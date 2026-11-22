@@ -1,0 +1,30 @@
+group star_s1 tolerance=2.0
+  S1_CLK_IN
+  S1_LO_S0
+  S1_LO_S1
+  S1_SCLK
+  S1_SYNC
+group eth_d0 tolerance=0.5
+  ETH_D0_P
+  ETH_D0_N
+group cat_d0 tolerance=0.5
+  CAT_D0_P
+  CAT_D0_N
+group eth_d1 tolerance=0.5
+  ETH_D1_P
+  ETH_D1_N
+group cat_d1 tolerance=0.5
+  CAT_D1_P
+  CAT_D1_N
+group eth_d2 tolerance=0.5
+  ETH_D2_P
+  ETH_D2_N
+group cat_d2 tolerance=0.5
+  CAT_D2_P
+  CAT_D2_N
+group eth_d3 tolerance=0.5
+  ETH_D3_P
+  ETH_D3_N
+group cat_d3 tolerance=0.5
+  CAT_D3_P
+  CAT_D3_N

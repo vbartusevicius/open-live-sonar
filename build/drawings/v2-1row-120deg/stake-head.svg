@@ -1,0 +1,857 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="3320" viewBox="0 0 2000 3320" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"/></marker></defs>
+<rect x="0.00" y="0.00" width="2000.00" height="3320.00" rx="0.00" fill="#ffffff" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<text x="40.00" y="44.00" font-size="26" text-anchor="start" font-weight="bold" fill="#1a1a1a">Open Live Sonar: river-pole head, 128-ch housing with 32-ch module #1 (ADR-0033)</text>
+<text x="40.00" y="70.00" font-size="14" text-anchor="start" font-weight="normal" fill="#7a7a7a">512 kHz · 120° fan · 1 fixed 50 mm row · 4 slots × 32 ch (1.49 mm pitch) · CNC PC shell, 5 m · beam frames + PoE over Cat6 · ADR-0016…0033</text>
+<text x="70.00" y="125.00" font-size="18" text-anchor="start" font-weight="bold" fill="#1a1a1a">A  External view from the water (looking at the window), 128 ch</text>
+<text x="70.00" y="143.00" font-size="12" text-anchor="start" font-weight="normal" fill="#7a7a7a" font-style="italic">scale 3 px/mm · mirrored (seen from the water): TX end on the left · module #1 (slot 2) in detail</text>
+<rect x="402.22" y="562.95" width="54.00" height="36.00" rx="3.00" fill="#a3a9af" stroke="#2e6b47" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="418.72" y="598.95" width="21.00" height="78.00" rx="0.00" fill="#b0b5ba" stroke="#2e6b47" stroke-width="1.0" fill-opacity="1.0"/>
+<line x1="456.22" y1="580.95" x2="549.22" y2="258.00" stroke="#7a7a7a" stroke-width="0.8"/>
+<circle cx="456.22" cy="580.95" r="2.00" fill="#7a7a7a" stroke="#7a7a7a" stroke-width="1.0"/>
+<text x="553.22" y="262.00" font-size="12" text-anchor="start" font-weight="normal" fill="#1a1a1a">bottom clamp: 360° swivel + ±30° fine tilt (M8 top / hugs Ø7 mm pole)</text>
+<line x1="429.22" y1="304.50" x2="549.22" y2="198.00" stroke="#7a7a7a" stroke-width="0.8"/>
+<circle cx="429.22" cy="304.50" r="2.00" fill="#7a7a7a" stroke="#7a7a7a" stroke-width="1.0"/>
+<text x="553.22" y="202.00" font-size="12" text-anchor="start" font-weight="normal" fill="#1a1a1a">top (+Y) water-surface side: 20 × 40 mm J8 submersion foil inside</text>
+<rect x="70.00" y="300.00" width="718.44" height="262.95" rx="30.00" fill="#b5dcc4" stroke="#2e6b47" stroke-width="1.5" fill-opacity="1.0"/>
+<rect x="172.54" y="312.00" width="596.16" height="238.95" rx="12.00" fill="#e3d3ef" stroke="#4a9bb0" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="138.04" y="363.52" width="4.50" height="149.25" rx="0.00" fill="#7b3fa0" stroke="#c0392b" stroke-width="0.6" fill-opacity="1.0"/>
+<line x1="138.04" y1="438.15" x2="156.04" y2="578.95" stroke="#7b3fa0" stroke-width="0.8"/>
+<circle cx="138.04" cy="438.15" r="2.00" fill="#7b3fa0" stroke="#7b3fa0" stroke-width="1.0"/>
+<text x="160.04" y="582.95" font-size="11" text-anchor="start" font-weight="normal" fill="#7b3fa0">TX strip 1.5 × 50 mm (1 section) at the array end</text>
+<rect x="613.66" y="363.15" width="143.04" height="150.00" rx="0.00" fill="#7d828b" stroke="#2e6b47" stroke-width="1.0" fill-opacity="0.45" stroke-dasharray="4 3"/>
+<text x="685.18" y="442.15" font-size="12" text-anchor="middle" font-weight="normal" fill="#ffffff">slot 1</text>
+<text x="685.18" y="527.15" font-size="11" text-anchor="middle" font-weight="normal" fill="#7a7a7a">module #2–4 (later)</text>
+<rect x="470.92" y="363.52" width="3.87" height="149.25" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="475.39" y="363.52" width="3.87" height="149.25" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="479.86" y="363.52" width="3.87" height="149.25" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="484.33" y="363.52" width="3.87" height="149.25" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="488.80" y="363.52" width="3.87" height="149.25" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="493.27" y="363.52" width="3.87" height="149.25" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="497.74" y="363.52" width="3.87" height="149.25" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="502.21" y="363.52" width="3.87" height="149.25" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="506.68" y="363.52" width="3.87" height="149.25" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="511.15" y="363.52" width="3.87" height="149.25" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="515.62" y="363.52" width="3.87" height="149.25" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="520.09" y="363.52" width="3.87" height="149.25" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="524.56" y="363.52" width="3.87" height="149.25" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="529.03" y="363.52" width="3.87" height="149.25" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="533.50" y="363.52" width="3.87" height="149.25" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="537.97" y="363.52" width="3.87" height="149.25" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="542.44" y="363.52" width="3.87" height="149.25" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="546.91" y="363.52" width="3.87" height="149.25" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="551.38" y="363.52" width="3.87" height="149.25" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="555.85" y="363.52" width="3.87" height="149.25" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="560.32" y="363.52" width="3.87" height="149.25" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="564.79" y="363.52" width="3.87" height="149.25" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="569.26" y="363.52" width="3.87" height="149.25" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="573.73" y="363.52" width="3.87" height="149.25" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="578.20" y="363.52" width="3.87" height="149.25" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="582.67" y="363.52" width="3.87" height="149.25" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="587.14" y="363.52" width="3.87" height="149.25" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="591.61" y="363.52" width="3.87" height="149.25" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="596.08" y="363.52" width="3.87" height="149.25" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="600.55" y="363.52" width="3.87" height="149.25" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="605.02" y="363.52" width="3.87" height="149.25" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="609.49" y="363.52" width="3.87" height="149.25" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="470.62" y="363.15" width="143.04" height="150.00" rx="0.00" fill="none" stroke="#2e8b57" stroke-width="1.6" fill-opacity="1.0"/>
+<text x="542.14" y="527.15" font-size="12" text-anchor="middle" font-weight="bold" fill="#2e8b57">slot 2 · module #1 · 32 × 1 elements</text>
+<rect x="327.58" y="363.15" width="143.04" height="150.00" rx="0.00" fill="#7d828b" stroke="#2e6b47" stroke-width="1.0" fill-opacity="0.45" stroke-dasharray="4 3"/>
+<text x="399.10" y="442.15" font-size="12" text-anchor="middle" font-weight="normal" fill="#ffffff">slot 3</text>
+<text x="399.10" y="527.15" font-size="11" text-anchor="middle" font-weight="normal" fill="#7a7a7a">module #2–4 (later)</text>
+<rect x="184.54" y="363.15" width="143.04" height="150.00" rx="0.00" fill="#7d828b" stroke="#2e6b47" stroke-width="1.0" fill-opacity="0.45" stroke-dasharray="4 3"/>
+<text x="256.06" y="442.15" font-size="12" text-anchor="middle" font-weight="normal" fill="#ffffff">slot 4</text>
+<text x="256.06" y="527.15" font-size="11" text-anchor="middle" font-weight="normal" fill="#7a7a7a">module #2–4 (later)</text>
+<rect x="172.54" y="312.00" width="596.16" height="238.95" rx="12.00" fill="#e3d3ef" stroke="#4a9bb0" stroke-width="1.0" fill-opacity="0.35"/>
+<text x="88.00" y="550.95" font-size="10" text-anchor="start" font-weight="normal" fill="#1f6b80">elements shown through the face: behind 1 mm soft PU + the diced matching layer; they never touch the water (see C)</text>
+<line x1="70.00" y1="596.95" x2="788.44" y2="596.95" stroke="#000" stroke-width="0.8"/>
+<line x1="70.00" y1="591.95" x2="70.00" y2="601.95" stroke="#000" stroke-width="0.8"/>
+<line x1="788.44" y1="591.95" x2="788.44" y2="601.95" stroke="#000" stroke-width="0.8"/>
+<text x="429.22" y="592.95" font-size="11" text-anchor="middle" font-weight="normal" fill="#1a1a1a">239 mm housing</text>
+<line x1="184.54" y1="616.95" x2="756.70" y2="616.95" stroke="#000" stroke-width="0.8"/>
+<line x1="184.54" y1="611.95" x2="184.54" y2="621.95" stroke="#000" stroke-width="0.8"/>
+<line x1="756.70" y1="611.95" x2="756.70" y2="621.95" stroke="#000" stroke-width="0.8"/>
+<text x="470.62" y="612.95" font-size="11" text-anchor="middle" font-weight="normal" fill="#1a1a1a">190.7 mm array = 4 × 47.68 mm slots (128 columns, 1.49 mm pitch)</text>
+<line x1="56.00" y1="300.00" x2="56.00" y2="562.95" stroke="#000" stroke-width="0.8"/>
+<line x1="51.00" y1="300.00" x2="61.00" y2="300.00" stroke="#000" stroke-width="0.8"/>
+<line x1="51.00" y1="562.95" x2="61.00" y2="562.95" stroke="#000" stroke-width="0.8"/>
+<text x="50.00" y="431.48" font-size="11" text-anchor="middle" transform="rotate(-90 50.00 431.48)">88 mm</text>
+<text x="782.44" y="314.00" font-size="11" text-anchor="end" font-weight="normal" fill="#1f6b80">PU acoustic window (flush)</text>
+<text x="1100.00" y="180.00" font-size="18" text-anchor="start" font-weight="bold" fill="#1a1a1a">B  External view from above (plan)</text>
+<text x="1100.00" y="198.00" font-size="12" text-anchor="start" font-weight="normal" fill="#7a7a7a" font-style="italic">scale 3 px/mm · window at the bottom faces across the river · long axis along the current</text>
+<path d="M 1136.0 441.6 L 1782.4400706099354 441.6 Q 1818.4400706099354 441.6 1818.4400706099354 399.6 L 1788.4400706099354 330.0 Q 1758.4400706099354 300 1698.4400706099354 300 L 1220.0 300 Q 1160.0 300 1130.0 330.0 L 1100 399.6 Q 1100 441.6 1136.0 441.6 Z" fill="#b5dcc4" stroke="#2e6b47" stroke-width="1.5"/>
+<rect x="1119.74" y="432.60" width="596.16" height="9.00" rx="0.00" fill="#e3d3ef" stroke="#4a9bb0" stroke-width="1.0" fill-opacity="1.0"/>
+<line x1="1124.00" y1="418.20" x2="1794.44" y2="418.20" stroke="#7a7a7a" stroke-width="1.0" stroke-dasharray="5 4"/>
+<line x1="1142.00" y1="341.70" x2="1776.44" y2="341.70" stroke="#7a7a7a" stroke-width="1.0" stroke-dasharray="2 3"/>
+<text x="1280.00" y="429.60" font-size="11" text-anchor="middle" font-weight="normal" fill="#7a7a7a">finished array plate (≈ 7 mm)</text>
+<text x="1280.00" y="342.60" font-size="11" text-anchor="middle" font-weight="normal" fill="#7a7a7a">dry electronics compartment</text>
+<text x="1728.44" y="279.10" font-size="10" text-anchor="middle" font-weight="normal" fill="#7a7a7a">rear lid</text>
+<circle cx="1459.22" cy="282.00" r="10.50" fill="#b0b5ba" stroke="#2e6b47" stroke-width="1.0"/>
+<text x="1477.22" y="286.00" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a">Ø7 mm pole (bottom M8 / rear hugger)</text>
+<rect x="1369.22" y="252.00" width="24.00" height="48.00" rx="0.00" fill="#8a4b00" stroke="#8a4b00" stroke-width="1.0" fill-opacity="1.0"/>
+<line x1="1393.22" y1="270.00" x2="1489.22" y2="234.00" stroke="#7a7a7a" stroke-width="0.8"/>
+<circle cx="1393.22" cy="270.00" r="2.00" fill="#7a7a7a" stroke="#7a7a7a" stroke-width="1.0"/>
+<text x="1493.22" y="238.00" font-size="12" text-anchor="start" font-weight="normal" fill="#1a1a1a">potted Cat6 + strain relief (no connector in water)</text>
+<path d="M 1459.2200353049677 441.6 L 1339.2200353049677 561.6 A 170 170 0 0 0 1579.2200353049677 561.6 Z" fill="#7fb3e0" stroke="#1f5fbf" stroke-width="0.8"/>
+<text x="1459.22" y="541.60" font-size="12" text-anchor="middle" font-weight="bold" fill="#0b3d75">120° fan (horizontal river-pole mode)</text>
+<text x="1459.22" y="557.60" font-size="11" text-anchor="middle" font-weight="normal" fill="#0b3d75">20–40 m across the river (2.8° thin slab)</text>
+<line x1="1100.00" y1="611.60" x2="1818.44" y2="611.60" stroke="#1f5fbf" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="1459.22" y="629.60" font-size="11" text-anchor="middle" font-weight="normal" fill="#1f5fbf">river current → (looking across: drag ≈ 4 N at 1.5 m/s; ≈ 20 N broadside)</text>
+<line x1="1086.00" y1="300.00" x2="1086.00" y2="441.60" stroke="#000" stroke-width="0.8"/>
+<line x1="1081.00" y1="300.00" x2="1091.00" y2="300.00" stroke="#000" stroke-width="0.8"/>
+<line x1="1081.00" y1="441.60" x2="1091.00" y2="441.60" stroke="#000" stroke-width="0.8"/>
+<text x="1080.00" y="370.80" font-size="11" text-anchor="middle" transform="rotate(-90 1080.00 370.80)">47 mm</text>
+<text x="130.00" y="790.00" font-size="18" text-anchor="start" font-weight="bold" fill="#1a1a1a">C  Cross-section through module #1 (perpendicular to the array)</text>
+<text x="130.00" y="808.00" font-size="12" text-anchor="start" font-weight="normal" fill="#7a7a7a" font-style="italic">scale 7 px/mm · water on the left · finished vendor plate + spring pins (ADR-0023/0026) · 3D-printed FDM ASA shell, 5 m (ADR-0029/0035)</text>
+<rect x="70.00" y="980.00" width="60.00" height="653.55" rx="0.00" fill="#d6ecf7" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<text x="100.00" y="1306.78" font-size="13" text-anchor="middle" font-weight="normal" fill="#2a6f97">water</text>
+<rect x="130.00" y="1000.00" width="330.40" height="613.55" rx="6.00" fill="#b5dcc4" stroke="#2e6b47" stroke-width="1.5" fill-opacity="1.0"/>
+<rect x="184.60" y="1021.00" width="237.30" height="571.55" rx="0.00" fill="#ffffff" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="421.90" y="1000.00" width="38.50" height="613.55" rx="0.00" fill="#b5dcc4" stroke="#2e6b47" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="363.10" y="1021.00" width="58.80" height="42.70" rx="0.00" fill="#b5dcc4" stroke="#2e6b47" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="363.10" y="1549.85" width="58.80" height="42.70" rx="0.00" fill="#b5dcc4" stroke="#2e6b47" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="130.00" y="1112.35" width="54.60" height="420.00" rx="0.00" fill="#efe6f5" stroke="#000" stroke-width="0.6" fill-opacity="1.0"/>
+<rect x="130.00" y="1112.35" width="7.00" height="420.00" rx="0.00" fill="#e3d3ef" stroke="#4a9bb0" stroke-width="0.6" fill-opacity="1.0"/>
+<rect x="137.00" y="1148.22" width="10.50" height="348.25" rx="0.00" fill="#b892d4" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="147.50" y="1148.22" width="30.10" height="348.25" rx="0.00" fill="#5a2a7d" stroke="#000" stroke-width="0.4" fill-opacity="1.0"/>
+<rect x="184.60" y="1169.22" width="2.10" height="308.00" rx="0.00" fill="#d4af37" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="146.80" y="1112.35" width="0.70" height="420.00" rx="0.00" fill="#c0c0c0" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="184.60" y="1115.85" width="2.10" height="21.00" rx="0.00" fill="#c0c0c0" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="129.00" y="1101.85" width="14.00" height="21.00" rx="0.00" fill="#b5dcc4" stroke="#2e6b47" stroke-width="0.6" fill-opacity="1.0"/>
+<rect x="129.00" y="1521.85" width="14.00" height="21.00" rx="0.00" fill="#b5dcc4" stroke="#2e6b47" stroke-width="0.6" fill-opacity="1.0"/>
+<circle cx="148.20" cy="1105.70" r="8.75" fill="#a85c00" stroke="none" stroke-width="1.0"/>
+<circle cx="148.20" cy="1539.00" r="8.75" fill="#a85c00" stroke="none" stroke-width="1.0"/>
+<rect x="184.60" y="1136.85" width="2.10" height="21.00" rx="0.00" fill="#e08a1e" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="186.70" y="1136.85" width="21.00" height="21.00" rx="0.00" fill="#2e6b47" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="184.60" y="1486.85" width="2.10" height="21.00" rx="0.00" fill="#e08a1e" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="186.70" y="1486.85" width="21.00" height="21.00" rx="0.00" fill="#2e6b47" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="207.70" y="1059.85" width="11.20" height="525.00" rx="0.00" fill="#2e8b57" stroke="#1d5e3a" stroke-width="0.6" fill-opacity="1.0"/>
+<rect x="218.90" y="1182.00" width="11.20" height="42.00" rx="0.00" fill="#222222" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="218.90" y="1252.00" width="11.20" height="42.00" rx="0.00" fill="#222222" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="218.90" y="1322.00" width="11.20" height="42.00" rx="0.00" fill="#222222" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="218.90" y="1392.00" width="11.20" height="42.00" rx="0.00" fill="#222222" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="218.90" y="1462.00" width="11.20" height="42.00" rx="0.00" fill="#222222" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="218.90" y="1518.00" width="11.20" height="42.00" rx="0.00" fill="#222222" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="184.60" y="1055.65" width="23.10" height="53.20" rx="0.00" fill="#b5dcc4" stroke="#2e6b47" stroke-width="0.6" fill-opacity="1.0"/>
+<rect x="205.60" y="1064.75" width="2.10" height="35.00" rx="0.00" fill="#e08a1e" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="184.60" y="1535.85" width="23.10" height="53.20" rx="0.00" fill="#b5dcc4" stroke="#2e6b47" stroke-width="0.6" fill-opacity="1.0"/>
+<rect x="205.60" y="1544.95" width="2.10" height="35.00" rx="0.00" fill="#e08a1e" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="218.90" y="1287.35" width="116.20" height="70.00" rx="0.00" fill="#f6c88d" stroke="#8a4b00" stroke-width="0.6" fill-opacity="1.0"/>
+<rect x="335.10" y="1035.00" width="11.20" height="543.55" rx="0.00" fill="#1f6e45" stroke="#0e2f45" stroke-width="0.6" fill-opacity="1.0"/>
+<rect x="346.30" y="1252.00" width="38.50" height="252.00" rx="0.00" fill="#e08a1e" stroke="#000" stroke-width="0.6" fill-opacity="1.0"/>
+<rect x="346.30" y="1035.00" width="49.00" height="105.00" rx="0.00" fill="none" stroke="#c0392b" stroke-width="1.4" fill-opacity="1.0" stroke-dasharray="3 2"/>
+<rect x="351.90" y="1049.00" width="35.00" height="42.00" rx="0.00" fill="#c0392b" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="326.70" y="1168.00" width="8.40" height="21.00" rx="0.00" fill="#8e44ad" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="326.70" y="1539.00" width="8.40" height="21.00" rx="0.00" fill="#222222" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="346.30" y="1518.00" width="28.00" height="42.00" rx="0.00" fill="#7f8c8d" stroke="#000" stroke-width="0.6" fill-opacity="1.0"/>
+<circle cx="363.10" cy="1031.50" r="3.00" fill="#a85c00" stroke="#000" stroke-width="1.0"/>
+<circle cx="363.10" cy="1582.05" r="3.00" fill="#a85c00" stroke="#000" stroke-width="1.0"/>
+<rect x="460.40" y="1476.00" width="154.00" height="35.00" rx="0.00" fill="#8a4b00" stroke="#8a4b00" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="446.40" y="1458.50" width="42.00" height="70.00" rx="0.00" fill="#e08a1e" stroke="#000" stroke-width="0.6" fill-opacity="1.0"/>
+<rect x="326.00" y="1613.55" width="98.00" height="56.00" rx="3.00" fill="#f6c88d" stroke="#8a4b00" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="350.50" y="1669.55" width="49.00" height="98.00" rx="0.00" fill="#f6c88d" stroke="#8a4b00" stroke-width="1.0" fill-opacity="1.0"/>
+<line x1="133.50" y1="1350.00" x2="107.50" y2="1350.00" stroke="#222" stroke-width="0.8"/>
+<circle cx="107.50" cy="1350.00" r="9.00" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="107.50" y="1354.00" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a">1</text>
+<circle cx="749.40" cy="1001.00" r="9.00" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="749.40" y="1005.00" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a">1</text>
+<text x="766.40" y="1005.00" font-size="12" text-anchor="start" font-weight="normal" fill="#1a1a1a">soft PU water face ≈ 1 mm (part of the vendor plate)</text>
+<circle cx="142.60" cy="1490.00" r="9.00" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="142.60" y="1494.00" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a">2</text>
+<circle cx="749.40" cy="1026.00" r="9.00" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="749.40" y="1030.00" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a">2</text>
+<text x="766.40" y="1030.00" font-size="12" text-anchor="start" font-weight="normal" fill="#1a1a1a">λ/4 matching layer ≈ 1.5 mm, diced with the PZT (≥ 85 %, 0.2 mm web)</text>
+<circle cx="162.20" cy="1322.35" r="9.00" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="162.20" y="1326.35" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a">3</text>
+<circle cx="749.40" cy="1051.00" r="9.00" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="749.40" y="1055.00" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a">3</text>
+<text x="766.40" y="1055.00" font-size="12" text-anchor="start" font-weight="normal" fill="#1a1a1a">PZT elements 1.29 × 49.75 × 4.3 mm, 1 row; soft PU kerfs</text>
+<line x1="147.15" y1="1122.85" x2="147.15" y2="1098.85" stroke="#222" stroke-width="0.8"/>
+<circle cx="147.15" cy="1098.85" r="9.00" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="147.15" y="1102.85" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a">4</text>
+<circle cx="749.40" cy="1076.00" r="9.00" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="749.40" y="1080.00" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a">4</text>
+<text x="766.40" y="1080.00" font-size="12" text-anchor="start" font-weight="normal" fill="#1a1a1a">continuous front ground electrode + wrap-around tab to the back</text>
+<circle cx="185.65" cy="1322.35" r="9.00" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="185.65" y="1326.35" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a">5</text>
+<circle cx="749.40" cy="1101.00" r="9.00" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="749.40" y="1105.00" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a">5</text>
+<text x="766.40" y="1105.00" font-size="12" text-anchor="start" font-weight="normal" fill="#1a1a1a">32 gold back pads (Ni/Au) for the spring pins</text>
+<line x1="162.20" y1="1091.35" x2="162.20" y2="1079.35" stroke="#222" stroke-width="0.8"/>
+<circle cx="162.20" cy="1079.35" r="9.00" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="162.20" y="1083.35" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a">6</text>
+<circle cx="749.40" cy="1126.00" r="9.00" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="749.40" y="1130.00" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a">6</text>
+<text x="766.40" y="1130.00" font-size="12" text-anchor="start" font-weight="normal" fill="#1a1a1a">TX strip: same stack, own pocket at the array end (view A); HV to the TX corner</text>
+<line x1="132.10" y1="1532.35" x2="106.10" y2="1542.35" stroke="#222" stroke-width="0.8"/>
+<circle cx="106.10" cy="1542.35" r="9.00" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="106.10" y="1546.35" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a">7</text>
+<circle cx="749.40" cy="1151.00" r="9.00" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="749.40" y="1155.00" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a">7</text>
+<text x="766.40" y="1155.00" font-size="12" text-anchor="start" font-weight="normal" fill="#1a1a1a">3D-printed FDM ASA shell lip: front stop on the SUS304 bezel (no glue)</text>
+<line x1="158.00" y1="1537.25" x2="158.00" y2="1559.25" stroke="#222" stroke-width="0.8"/>
+<circle cx="158.00" cy="1559.25" r="9.00" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="158.00" y="1563.25" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a">8</text>
+<circle cx="749.40" cy="1176.00" r="9.00" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="749.40" y="1180.00" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a">8</text>
+<text x="766.40" y="1180.00" font-size="12" text-anchor="start" font-weight="normal" fill="#1a1a1a">radial O-ring 2.5 mm in external SUS304 bezel groove = front seal (ADR-0035)</text>
+<circle cx="191.60" cy="1322.35" r="9.00" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="191.60" y="1326.35" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a">9</text>
+<circle cx="749.40" cy="1201.00" r="9.00" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="749.40" y="1205.00" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a">9</text>
+<text x="766.40" y="1205.00" font-size="12" text-anchor="start" font-weight="normal" fill="#1a1a1a">gold spring pins: 32 signals + 4 ground (tabs), stroke 0.7 mm</text>
+<circle cx="213.30" cy="1434.00" r="9.00" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="213.30" y="1438.00" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a">10</text>
+<circle cx="749.40" cy="1226.00" r="9.00" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="749.40" y="1230.00" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a">10</text>
+<text x="766.40" y="1230.00" font-size="12" text-anchor="start" font-weight="normal" fill="#1a1a1a">32-ch module: LNA, mixers, 8 × ADC; its plane supports the plate via the pins</text>
+<circle cx="198.60" cy="1562.45" r="9.00" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="198.60" y="1566.45" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a">11</text>
+<circle cx="749.40" cy="1251.00" r="9.00" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="749.40" y="1255.00" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a">11</text>
+<text x="766.40" y="1255.00" font-size="12" text-anchor="start" font-weight="normal" fill="#1a1a1a">frame posts + DIN 988 shims set the stroke; module ears screwed on</text>
+<circle cx="256.70" cy="1322.35" r="9.00" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="256.70" y="1326.35" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a">12</text>
+<circle cx="749.40" cy="1276.00" r="9.00" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="749.40" y="1280.00" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a">12</text>
+<text x="766.40" y="1280.00" font-size="12" text-anchor="start" font-weight="normal" fill="#1a1a1a">board stacker module → ECP5 carrier</text>
+<circle cx="195.10" cy="1147.35" r="9.00" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="195.10" y="1151.35" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a">13</text>
+<circle cx="749.40" cy="1301.00" r="9.00" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="749.40" y="1305.00" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a">13</text>
+<text x="766.40" y="1305.00" font-size="12" text-anchor="start" font-weight="normal" fill="#1a1a1a">SUS304 ribs + RTV bond line at border lines: carry 5 m, isolate</text>
+<circle cx="340.70" cy="1448.00" r="9.00" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="340.70" y="1452.00" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a">14</text>
+<circle cx="749.40" cy="1326.00" r="9.00" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="749.40" y="1330.00" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a">14</text>
+<text x="766.40" y="1330.00" font-size="12" text-anchor="start" font-weight="normal" fill="#1a1a1a">ECP5 carrier (spans all 4 slots): clock/LO star + 32–64 MB HyperRAM</text>
+<circle cx="365.20" cy="1378.00" r="9.00" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="365.20" y="1382.00" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a">15</text>
+<circle cx="749.40" cy="1351.00" r="9.00" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="749.40" y="1355.00" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a">15</text>
+<text x="766.40" y="1355.00" font-size="12" text-anchor="start" font-weight="normal" fill="#1a1a1a">Colorlight i9 (ECP5-45F, 72 DSPs): CHIRP + Fresnel-FFT + CF + Doppler</text>
+<circle cx="373.60" cy="1070.00" r="9.00" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="373.60" y="1074.00" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a">16</text>
+<circle cx="749.40" cy="1376.00" r="9.00" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="749.40" y="1380.00" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a">16</text>
+<text x="766.40" y="1380.00" font-size="12" text-anchor="start" font-weight="normal" fill="#1a1a1a">TX corner: boost + 3-level pulser (ADR-0024), shielded</text>
+<line x1="330.90" y1="1178.50" x2="308.90" y2="1178.50" stroke="#222" stroke-width="0.8"/>
+<circle cx="308.90" cy="1178.50" r="9.00" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="308.90" y="1182.50" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a">17</text>
+<circle cx="749.40" cy="1401.00" r="9.00" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="749.40" y="1405.00" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a">17</text>
+<text x="766.40" y="1405.00" font-size="12" text-anchor="start" font-weight="normal" fill="#1a1a1a">16.384 MHz TCXO → sync ÷2 CLKIN 8.192 MHz, SCLK, LO 2.048 MHz, TX 512 kHz</text>
+<line x1="330.90" y1="1549.50" x2="308.90" y2="1549.50" stroke="#222" stroke-width="0.8"/>
+<circle cx="308.90" cy="1549.50" r="9.00" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="308.90" y="1553.50" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a">18</text>
+<circle cx="749.40" cy="1426.00" r="9.00" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="749.40" y="1430.00" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a">18</text>
+<text x="766.40" y="1430.00" font-size="12" text-anchor="start" font-weight="normal" fill="#1a1a1a">IMU + magnetometer (level ±0.1°, heading)</text>
+<circle cx="377.10" cy="1539.00" r="9.00" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="377.10" y="1543.00" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a">19</text>
+<circle cx="749.40" cy="1451.00" r="9.00" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="749.40" y="1455.00" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a">19</text>
+<text x="766.40" y="1455.00" font-size="12" text-anchor="start" font-weight="normal" fill="#1a1a1a">Ethernet magnetics + passive-PoE splitter</text>
+<circle cx="380.60" cy="1280.00" r="9.00" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="380.60" y="1284.00" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a">20</text>
+<circle cx="749.40" cy="1476.00" r="9.00" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="749.40" y="1480.00" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a">20</text>
+<text x="766.40" y="1480.00" font-size="12" text-anchor="start" font-weight="normal" fill="#1a1a1a">rear lid, radial O-ring 4 mm (service access; front edge O-rings 2.5 mm)</text>
+<line x1="467.40" y1="1493.50" x2="467.40" y2="1469.50" stroke="#222" stroke-width="0.8"/>
+<circle cx="467.40" cy="1469.50" r="9.00" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="467.40" y="1473.50" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a">21</text>
+<circle cx="749.40" cy="1501.00" r="9.00" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="749.40" y="1505.00" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a">21</text>
+<text x="766.40" y="1505.00" font-size="12" text-anchor="start" font-weight="normal" fill="#1a1a1a">Cat6 through single rear-lid WetLink M10 penetrator (ADR-0024)</text>
+<line x1="375.00" y1="1641.55" x2="409.00" y2="1641.55" stroke="#222" stroke-width="0.8"/>
+<circle cx="409.00" cy="1641.55" r="9.00" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="409.00" y="1645.55" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a">22</text>
+<circle cx="749.40" cy="1526.00" r="9.00" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="749.40" y="1530.00" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a">22</text>
+<text x="766.40" y="1530.00" font-size="12" text-anchor="start" font-weight="normal" fill="#1a1a1a">bottom (-Y) clamp → M8 pole top or hugs Ø7 mm pole (opposite +Y J8 foil)</text>
+<line x1="28.00" y1="1000.00" x2="28.00" y2="1613.55" stroke="#000" stroke-width="0.8"/>
+<line x1="23.00" y1="1000.00" x2="33.00" y2="1000.00" stroke="#000" stroke-width="0.8"/>
+<line x1="23.00" y1="1613.55" x2="33.00" y2="1613.55" stroke="#000" stroke-width="0.8"/>
+<text x="22.00" y="1306.78" font-size="11" text-anchor="middle" transform="rotate(-90 22.00 1306.78)">88 mm</text>
+<line x1="130.00" y1="1639.55" x2="460.40" y2="1639.55" stroke="#000" stroke-width="0.8"/>
+<line x1="130.00" y1="1634.55" x2="130.00" y2="1644.55" stroke="#000" stroke-width="0.8"/>
+<line x1="460.40" y1="1634.55" x2="460.40" y2="1644.55" stroke="#000" stroke-width="0.8"/>
+<text x="295.20" y="1635.55" font-size="11" text-anchor="middle" font-weight="normal" fill="#1a1a1a">47 mm (face → rear lid)</text>
+<line x1="130.00" y1="1659.55" x2="184.60" y2="1659.55" stroke="#000" stroke-width="0.8"/>
+<line x1="130.00" y1="1654.55" x2="130.00" y2="1664.55" stroke="#000" stroke-width="0.8"/>
+<line x1="184.60" y1="1654.55" x2="184.60" y2="1664.55" stroke="#000" stroke-width="0.8"/>
+<text x="157.30" y="1655.55" font-size="11" text-anchor="middle" font-weight="normal" fill="#1a1a1a">vendor plate ≈ 6.8 mm</text>
+<text x="1100.00" y="708.00" font-size="18" text-anchor="start" font-weight="bold" fill="#1a1a1a">D  Longitudinal section from above (cut at mid-height): all 4 slots</text>
+<text x="1100.00" y="726.00" font-size="12" text-anchor="start" font-weight="normal" fill="#7a7a7a" font-style="italic">scale 3 px/mm · slot 2 = module #1 in detail; slots 1, 3, 4 empty until upgraded</text>
+<rect x="1100.00" y="800.00" width="718.44" height="141.60" rx="8.00" fill="#b5dcc4" stroke="#2e6b47" stroke-width="1.5" fill-opacity="1.0"/>
+<rect x="1112.00" y="841.70" width="694.44" height="76.50" rx="0.00" fill="#ffffff" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1131.74" y="918.20" width="143.04" height="23.40" rx="0.00" fill="#efe6f5" stroke="#7b3fa0" stroke-width="0.5" fill-opacity="1.0" stroke-dasharray="3 2"/>
+<rect x="1134.74" y="903.50" width="137.04" height="4.80" rx="0.00" fill="#e9ecef" stroke="#7a7a7a" stroke-width="1.0" fill-opacity="1.0" stroke-dasharray="3 2"/>
+<text x="1203.26" y="881.60" font-size="10" text-anchor="middle" font-weight="normal" fill="#7a7a7a">slot 1: later</text>
+<rect x="1274.78" y="918.20" width="143.04" height="23.40" rx="0.00" fill="#efe6f5" stroke="#7b3fa0" stroke-width="0.5" fill-opacity="1.0"/>
+<rect x="1274.78" y="938.60" width="143.04" height="3.00" rx="0.00" fill="#e3d3ef" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1275.14" y="934.10" width="4.50" height="4.50" rx="0.00" fill="#b892d4" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1275.14" y="918.20" width="4.50" height="12.90" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<line x1="1277.39" y1="918.20" x2="1277.39" y2="908.30" stroke="#e08a1e" stroke-width="1"/>
+<rect x="1279.61" y="934.10" width="4.50" height="4.50" rx="0.00" fill="#b892d4" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1279.61" y="918.20" width="4.50" height="12.90" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<line x1="1281.86" y1="918.20" x2="1281.86" y2="908.30" stroke="#e08a1e" stroke-width="1"/>
+<rect x="1284.08" y="934.10" width="4.50" height="4.50" rx="0.00" fill="#b892d4" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1284.08" y="918.20" width="4.50" height="12.90" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<line x1="1286.33" y1="918.20" x2="1286.33" y2="908.30" stroke="#e08a1e" stroke-width="1"/>
+<rect x="1288.55" y="934.10" width="4.50" height="4.50" rx="0.00" fill="#b892d4" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1288.55" y="918.20" width="4.50" height="12.90" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<line x1="1290.80" y1="918.20" x2="1290.80" y2="908.30" stroke="#e08a1e" stroke-width="1"/>
+<rect x="1293.02" y="934.10" width="4.50" height="4.50" rx="0.00" fill="#b892d4" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1293.02" y="918.20" width="4.50" height="12.90" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<line x1="1295.27" y1="918.20" x2="1295.27" y2="908.30" stroke="#e08a1e" stroke-width="1"/>
+<rect x="1297.49" y="934.10" width="4.50" height="4.50" rx="0.00" fill="#b892d4" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1297.49" y="918.20" width="4.50" height="12.90" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<line x1="1299.74" y1="918.20" x2="1299.74" y2="908.30" stroke="#e08a1e" stroke-width="1"/>
+<rect x="1301.96" y="934.10" width="4.50" height="4.50" rx="0.00" fill="#b892d4" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1301.96" y="918.20" width="4.50" height="12.90" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<line x1="1304.21" y1="918.20" x2="1304.21" y2="908.30" stroke="#e08a1e" stroke-width="1"/>
+<rect x="1306.43" y="934.10" width="4.50" height="4.50" rx="0.00" fill="#b892d4" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1306.43" y="918.20" width="4.50" height="12.90" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<line x1="1308.68" y1="918.20" x2="1308.68" y2="908.30" stroke="#e08a1e" stroke-width="1"/>
+<rect x="1310.90" y="934.10" width="4.50" height="4.50" rx="0.00" fill="#b892d4" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1310.90" y="918.20" width="4.50" height="12.90" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<line x1="1313.15" y1="918.20" x2="1313.15" y2="908.30" stroke="#e08a1e" stroke-width="1"/>
+<rect x="1315.37" y="934.10" width="4.50" height="4.50" rx="0.00" fill="#b892d4" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1315.37" y="918.20" width="4.50" height="12.90" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<line x1="1317.62" y1="918.20" x2="1317.62" y2="908.30" stroke="#e08a1e" stroke-width="1"/>
+<rect x="1319.84" y="934.10" width="4.50" height="4.50" rx="0.00" fill="#b892d4" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1319.84" y="918.20" width="4.50" height="12.90" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<line x1="1322.09" y1="918.20" x2="1322.09" y2="908.30" stroke="#e08a1e" stroke-width="1"/>
+<rect x="1324.31" y="934.10" width="4.50" height="4.50" rx="0.00" fill="#b892d4" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1324.31" y="918.20" width="4.50" height="12.90" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<line x1="1326.56" y1="918.20" x2="1326.56" y2="908.30" stroke="#e08a1e" stroke-width="1"/>
+<rect x="1328.78" y="934.10" width="4.50" height="4.50" rx="0.00" fill="#b892d4" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1328.78" y="918.20" width="4.50" height="12.90" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<line x1="1331.03" y1="918.20" x2="1331.03" y2="908.30" stroke="#e08a1e" stroke-width="1"/>
+<rect x="1333.25" y="934.10" width="4.50" height="4.50" rx="0.00" fill="#b892d4" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1333.25" y="918.20" width="4.50" height="12.90" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<line x1="1335.50" y1="918.20" x2="1335.50" y2="908.30" stroke="#e08a1e" stroke-width="1"/>
+<rect x="1337.72" y="934.10" width="4.50" height="4.50" rx="0.00" fill="#b892d4" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1337.72" y="918.20" width="4.50" height="12.90" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<line x1="1339.97" y1="918.20" x2="1339.97" y2="908.30" stroke="#e08a1e" stroke-width="1"/>
+<rect x="1342.19" y="934.10" width="4.50" height="4.50" rx="0.00" fill="#b892d4" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1342.19" y="918.20" width="4.50" height="12.90" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<line x1="1344.44" y1="918.20" x2="1344.44" y2="908.30" stroke="#e08a1e" stroke-width="1"/>
+<rect x="1346.66" y="934.10" width="4.50" height="4.50" rx="0.00" fill="#b892d4" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1346.66" y="918.20" width="4.50" height="12.90" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<line x1="1348.91" y1="918.20" x2="1348.91" y2="908.30" stroke="#e08a1e" stroke-width="1"/>
+<rect x="1351.13" y="934.10" width="4.50" height="4.50" rx="0.00" fill="#b892d4" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1351.13" y="918.20" width="4.50" height="12.90" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<line x1="1353.38" y1="918.20" x2="1353.38" y2="908.30" stroke="#e08a1e" stroke-width="1"/>
+<rect x="1355.60" y="934.10" width="4.50" height="4.50" rx="0.00" fill="#b892d4" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1355.60" y="918.20" width="4.50" height="12.90" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<line x1="1357.85" y1="918.20" x2="1357.85" y2="908.30" stroke="#e08a1e" stroke-width="1"/>
+<rect x="1360.07" y="934.10" width="4.50" height="4.50" rx="0.00" fill="#b892d4" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1360.07" y="918.20" width="4.50" height="12.90" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<line x1="1362.32" y1="918.20" x2="1362.32" y2="908.30" stroke="#e08a1e" stroke-width="1"/>
+<rect x="1364.54" y="934.10" width="4.50" height="4.50" rx="0.00" fill="#b892d4" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1364.54" y="918.20" width="4.50" height="12.90" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<line x1="1366.79" y1="918.20" x2="1366.79" y2="908.30" stroke="#e08a1e" stroke-width="1"/>
+<rect x="1369.01" y="934.10" width="4.50" height="4.50" rx="0.00" fill="#b892d4" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1369.01" y="918.20" width="4.50" height="12.90" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<line x1="1371.26" y1="918.20" x2="1371.26" y2="908.30" stroke="#e08a1e" stroke-width="1"/>
+<rect x="1373.48" y="934.10" width="4.50" height="4.50" rx="0.00" fill="#b892d4" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1373.48" y="918.20" width="4.50" height="12.90" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<line x1="1375.73" y1="918.20" x2="1375.73" y2="908.30" stroke="#e08a1e" stroke-width="1"/>
+<rect x="1377.95" y="934.10" width="4.50" height="4.50" rx="0.00" fill="#b892d4" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1377.95" y="918.20" width="4.50" height="12.90" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<line x1="1380.20" y1="918.20" x2="1380.20" y2="908.30" stroke="#e08a1e" stroke-width="1"/>
+<rect x="1382.42" y="934.10" width="4.50" height="4.50" rx="0.00" fill="#b892d4" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1382.42" y="918.20" width="4.50" height="12.90" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<line x1="1384.67" y1="918.20" x2="1384.67" y2="908.30" stroke="#e08a1e" stroke-width="1"/>
+<rect x="1386.89" y="934.10" width="4.50" height="4.50" rx="0.00" fill="#b892d4" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1386.89" y="918.20" width="4.50" height="12.90" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<line x1="1389.14" y1="918.20" x2="1389.14" y2="908.30" stroke="#e08a1e" stroke-width="1"/>
+<rect x="1391.36" y="934.10" width="4.50" height="4.50" rx="0.00" fill="#b892d4" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1391.36" y="918.20" width="4.50" height="12.90" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<line x1="1393.61" y1="918.20" x2="1393.61" y2="908.30" stroke="#e08a1e" stroke-width="1"/>
+<rect x="1395.83" y="934.10" width="4.50" height="4.50" rx="0.00" fill="#b892d4" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1395.83" y="918.20" width="4.50" height="12.90" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<line x1="1398.08" y1="918.20" x2="1398.08" y2="908.30" stroke="#e08a1e" stroke-width="1"/>
+<rect x="1400.30" y="934.10" width="4.50" height="4.50" rx="0.00" fill="#b892d4" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1400.30" y="918.20" width="4.50" height="12.90" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<line x1="1402.55" y1="918.20" x2="1402.55" y2="908.30" stroke="#e08a1e" stroke-width="1"/>
+<rect x="1404.77" y="934.10" width="4.50" height="4.50" rx="0.00" fill="#b892d4" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1404.77" y="918.20" width="4.50" height="12.90" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<line x1="1407.02" y1="918.20" x2="1407.02" y2="908.30" stroke="#e08a1e" stroke-width="1"/>
+<rect x="1409.24" y="934.10" width="4.50" height="4.50" rx="0.00" fill="#b892d4" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1409.24" y="918.20" width="4.50" height="12.90" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<line x1="1411.49" y1="918.20" x2="1411.49" y2="908.30" stroke="#e08a1e" stroke-width="1"/>
+<rect x="1413.71" y="934.10" width="4.50" height="4.50" rx="0.00" fill="#b892d4" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1413.71" y="918.20" width="4.50" height="12.90" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<line x1="1415.96" y1="918.20" x2="1415.96" y2="908.30" stroke="#e08a1e" stroke-width="1"/>
+<rect x="1277.78" y="903.50" width="137.04" height="4.80" rx="0.00" fill="#2e8b57" stroke="#1d5e3a" stroke-width="0.6" fill-opacity="1.0"/>
+<rect x="1283.30" y="862.70" width="24.00" height="18.00" rx="0.00" fill="#2e6b47" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1385.30" y="862.70" width="24.00" height="18.00" rx="0.00" fill="#2e6b47" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1277.78" y="889.70" width="137.04" height="4.80" rx="0.00" fill="#2e8b57" stroke="#1d5e3a" stroke-width="0.6" fill-opacity="1.0"/>
+<rect x="1310.30" y="894.50" width="72.00" height="9.00" rx="0.00" fill="#d9b44a" stroke="#7a5d10" stroke-width="0.5" fill-opacity="1.0"/>
+<rect x="1283.78" y="886.70" width="13.50" height="3.00" rx="0.00" fill="#222222" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1302.98" y="886.70" width="13.50" height="3.00" rx="0.00" fill="#222222" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1322.18" y="886.70" width="13.50" height="3.00" rx="0.00" fill="#222222" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1341.38" y="886.70" width="13.50" height="3.00" rx="0.00" fill="#222222" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1360.58" y="886.70" width="13.50" height="3.00" rx="0.00" fill="#222222" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1379.78" y="886.70" width="13.50" height="3.00" rx="0.00" fill="#222222" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1398.98" y="886.70" width="13.50" height="3.00" rx="0.00" fill="#222222" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1418.18" y="886.70" width="13.50" height="3.00" rx="0.00" fill="#222222" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1316.30" y="853.70" width="60.00" height="36.00" rx="0.00" fill="#d9b44a" stroke="#7a5d10" stroke-width="0.5" fill-opacity="1.0"/>
+<text x="1346.30" y="881.60" font-size="11" text-anchor="middle" font-weight="bold" fill="#2e8b57">module #1 (32 ch)</text>
+<rect x="1417.82" y="918.20" width="143.04" height="23.40" rx="0.00" fill="#efe6f5" stroke="#7b3fa0" stroke-width="0.5" fill-opacity="1.0" stroke-dasharray="3 2"/>
+<rect x="1420.82" y="903.50" width="137.04" height="4.80" rx="0.00" fill="#e9ecef" stroke="#7a7a7a" stroke-width="1.0" fill-opacity="1.0" stroke-dasharray="3 2"/>
+<text x="1489.34" y="881.60" font-size="10" text-anchor="middle" font-weight="normal" fill="#7a7a7a">slot 3: later</text>
+<rect x="1560.86" y="918.20" width="143.04" height="23.40" rx="0.00" fill="#efe6f5" stroke="#7b3fa0" stroke-width="0.5" fill-opacity="1.0" stroke-dasharray="3 2"/>
+<rect x="1563.86" y="903.50" width="137.04" height="4.80" rx="0.00" fill="#e9ecef" stroke="#7a7a7a" stroke-width="1.0" fill-opacity="1.0" stroke-dasharray="3 2"/>
+<text x="1632.38" y="881.60" font-size="10" text-anchor="middle" font-weight="normal" fill="#7a7a7a">slot 4: later</text>
+<rect x="1745.90" y="918.20" width="4.50" height="12.90" rx="0.00" fill="#7b3fa0" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1738.85" y="908.30" width="6.00" height="9.90" rx="0.00" fill="#2e6b47" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1759.85" y="908.30" width="6.00" height="9.90" rx="0.00" fill="#2e6b47" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1731.65" y="903.50" width="52.50" height="4.80" rx="0.00" fill="#2e8b57" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1736.15" y="876.50" width="24.00" height="18.00" rx="0.00" fill="#2e6b47" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<text x="1741.90" y="940.20" font-size="10" text-anchor="end" font-weight="bold" fill="#7b3fa0">TX</text>
+<rect x="1131.74" y="848.90" width="572.16" height="4.80" rx="0.00" fill="#1f6e45" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1357.22" y="832.40" width="204.00" height="16.50" rx="0.00" fill="#e08a1e" stroke="#000" stroke-width="0.6" fill-opacity="1.0"/>
+<text x="1459.22" y="828.40" font-size="11" text-anchor="middle" font-weight="normal" fill="#1a1a1a">Colorlight i9</text>
+<rect x="1291.22" y="827.90" width="48.00" height="21.00" rx="0.00" fill="none" stroke="#c0392b" stroke-width="1.2" fill-opacity="1.0" stroke-dasharray="3 2"/>
+<text x="1315.22" y="823.90" font-size="10" text-anchor="middle" font-weight="normal" fill="#c0392b">TX corner</text>
+<rect x="1369.22" y="752.00" width="24.00" height="48.00" rx="0.00" fill="#8a4b00" stroke="#8a4b00" stroke-width="1.0" fill-opacity="1.0"/>
+<text x="1399.22" y="776.00" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a">Cat6 (WetLink)</text>
+<line x1="1142.00" y1="841.70" x2="1776.44" y2="841.70" stroke="#7a7a7a" stroke-width="1.0" stroke-dasharray="2 3"/>
+<text x="1800.44" y="837.70" font-size="10" text-anchor="end" font-weight="normal" fill="#7a7a7a">rear lid</text>
+<text x="1800.44" y="950.60" font-size="10" text-anchor="end" font-weight="normal" fill="#1f6b80">soft PU face (water side)</text>
+<line x1="1131.74" y1="961.60" x2="1274.78" y2="961.60" stroke="#000" stroke-width="0.8"/>
+<line x1="1131.74" y1="956.60" x2="1131.74" y2="966.60" stroke="#000" stroke-width="0.8"/>
+<line x1="1274.78" y1="956.60" x2="1274.78" y2="966.60" stroke="#000" stroke-width="0.8"/>
+<text x="1203.26" y="957.60" font-size="10" text-anchor="middle" font-weight="normal" fill="#1a1a1a">slot 1: 47.68 mm</text>
+<line x1="1274.78" y1="961.60" x2="1417.82" y2="961.60" stroke="#000" stroke-width="0.8"/>
+<line x1="1274.78" y1="956.60" x2="1274.78" y2="966.60" stroke="#000" stroke-width="0.8"/>
+<line x1="1417.82" y1="956.60" x2="1417.82" y2="966.60" stroke="#000" stroke-width="0.8"/>
+<text x="1346.30" y="957.60" font-size="10" text-anchor="middle" font-weight="normal" fill="#1a1a1a">slot 2: 47.68 mm</text>
+<line x1="1417.82" y1="961.60" x2="1560.86" y2="961.60" stroke="#000" stroke-width="0.8"/>
+<line x1="1417.82" y1="956.60" x2="1417.82" y2="966.60" stroke="#000" stroke-width="0.8"/>
+<line x1="1560.86" y1="956.60" x2="1560.86" y2="966.60" stroke="#000" stroke-width="0.8"/>
+<text x="1489.34" y="957.60" font-size="10" text-anchor="middle" font-weight="normal" fill="#1a1a1a">slot 3: 47.68 mm</text>
+<line x1="1560.86" y1="961.60" x2="1703.90" y2="961.60" stroke="#000" stroke-width="0.8"/>
+<line x1="1560.86" y1="956.60" x2="1560.86" y2="966.60" stroke="#000" stroke-width="0.8"/>
+<line x1="1703.90" y1="956.60" x2="1703.90" y2="966.60" stroke="#000" stroke-width="0.8"/>
+<text x="1632.38" y="957.60" font-size="10" text-anchor="middle" font-weight="normal" fill="#1a1a1a">slot 4: 47.68 mm</text>
+<text x="130.00" y="1778.00" font-size="18" text-anchor="start" font-weight="bold" fill="#1a1a1a">E  32-ch PROTOTYPE plate seen from the BACK: electrodes + gold contact spots</text>
+<text x="130.00" y="1796.00" font-size="12" text-anchor="start" font-weight="normal" fill="#7a7a7a" font-style="italic">scale 8 px/mm · 32 × 1 elements · grey = electrode, gold = 0.90 × 3.0 mm pin spot · ≥ 5 mm border</text>
+<rect x="130.00" y="1830.00" width="461.44" height="480.00" rx="0.00" fill="#efe6f5" stroke="#000" stroke-width="1" fill-opacity="1.0"/>
+<rect x="170.80" y="1871.00" width="10.32" height="398.00" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="171.36" y="1871.80" width="9.20" height="396.40" rx="0.00" fill="#bfc3c7" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="172.36" y="2059.00" width="7.20" height="24.00" rx="0.00" fill="#d4af37" stroke="#7b3fa0" stroke-width="0.3" fill-opacity="1.0"/>
+<rect x="182.72" y="1871.00" width="10.32" height="398.00" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="183.28" y="1871.80" width="9.20" height="396.40" rx="0.00" fill="#bfc3c7" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="184.28" y="2059.00" width="7.20" height="24.00" rx="0.00" fill="#d4af37" stroke="#7b3fa0" stroke-width="0.3" fill-opacity="1.0"/>
+<rect x="194.64" y="1871.00" width="10.32" height="398.00" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="195.20" y="1871.80" width="9.20" height="396.40" rx="0.00" fill="#bfc3c7" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="196.20" y="2059.00" width="7.20" height="24.00" rx="0.00" fill="#d4af37" stroke="#7b3fa0" stroke-width="0.3" fill-opacity="1.0"/>
+<rect x="206.56" y="1871.00" width="10.32" height="398.00" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="207.12" y="1871.80" width="9.20" height="396.40" rx="0.00" fill="#bfc3c7" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="208.12" y="2059.00" width="7.20" height="24.00" rx="0.00" fill="#d4af37" stroke="#7b3fa0" stroke-width="0.3" fill-opacity="1.0"/>
+<rect x="218.48" y="1871.00" width="10.32" height="398.00" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="219.04" y="1871.80" width="9.20" height="396.40" rx="0.00" fill="#bfc3c7" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="220.04" y="2059.00" width="7.20" height="24.00" rx="0.00" fill="#d4af37" stroke="#7b3fa0" stroke-width="0.3" fill-opacity="1.0"/>
+<rect x="230.40" y="1871.00" width="10.32" height="398.00" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="230.96" y="1871.80" width="9.20" height="396.40" rx="0.00" fill="#bfc3c7" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="231.96" y="2059.00" width="7.20" height="24.00" rx="0.00" fill="#d4af37" stroke="#7b3fa0" stroke-width="0.3" fill-opacity="1.0"/>
+<rect x="242.32" y="1871.00" width="10.32" height="398.00" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="242.88" y="1871.80" width="9.20" height="396.40" rx="0.00" fill="#bfc3c7" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="243.88" y="2059.00" width="7.20" height="24.00" rx="0.00" fill="#d4af37" stroke="#7b3fa0" stroke-width="0.3" fill-opacity="1.0"/>
+<rect x="254.24" y="1871.00" width="10.32" height="398.00" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="254.80" y="1871.80" width="9.20" height="396.40" rx="0.00" fill="#bfc3c7" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="255.80" y="2059.00" width="7.20" height="24.00" rx="0.00" fill="#d4af37" stroke="#7b3fa0" stroke-width="0.3" fill-opacity="1.0"/>
+<rect x="266.16" y="1871.00" width="10.32" height="398.00" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="266.72" y="1871.80" width="9.20" height="396.40" rx="0.00" fill="#bfc3c7" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="267.72" y="2059.00" width="7.20" height="24.00" rx="0.00" fill="#d4af37" stroke="#7b3fa0" stroke-width="0.3" fill-opacity="1.0"/>
+<rect x="278.08" y="1871.00" width="10.32" height="398.00" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="278.64" y="1871.80" width="9.20" height="396.40" rx="0.00" fill="#bfc3c7" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="279.64" y="2059.00" width="7.20" height="24.00" rx="0.00" fill="#d4af37" stroke="#7b3fa0" stroke-width="0.3" fill-opacity="1.0"/>
+<rect x="290.00" y="1871.00" width="10.32" height="398.00" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="290.56" y="1871.80" width="9.20" height="396.40" rx="0.00" fill="#bfc3c7" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="291.56" y="2059.00" width="7.20" height="24.00" rx="0.00" fill="#d4af37" stroke="#7b3fa0" stroke-width="0.3" fill-opacity="1.0"/>
+<rect x="301.92" y="1871.00" width="10.32" height="398.00" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="302.48" y="1871.80" width="9.20" height="396.40" rx="0.00" fill="#bfc3c7" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="303.48" y="2059.00" width="7.20" height="24.00" rx="0.00" fill="#d4af37" stroke="#7b3fa0" stroke-width="0.3" fill-opacity="1.0"/>
+<rect x="313.84" y="1871.00" width="10.32" height="398.00" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="314.40" y="1871.80" width="9.20" height="396.40" rx="0.00" fill="#bfc3c7" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="315.40" y="2059.00" width="7.20" height="24.00" rx="0.00" fill="#d4af37" stroke="#7b3fa0" stroke-width="0.3" fill-opacity="1.0"/>
+<rect x="325.76" y="1871.00" width="10.32" height="398.00" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="326.32" y="1871.80" width="9.20" height="396.40" rx="0.00" fill="#bfc3c7" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="327.32" y="2059.00" width="7.20" height="24.00" rx="0.00" fill="#d4af37" stroke="#7b3fa0" stroke-width="0.3" fill-opacity="1.0"/>
+<rect x="337.68" y="1871.00" width="10.32" height="398.00" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="338.24" y="1871.80" width="9.20" height="396.40" rx="0.00" fill="#bfc3c7" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="339.24" y="2059.00" width="7.20" height="24.00" rx="0.00" fill="#d4af37" stroke="#7b3fa0" stroke-width="0.3" fill-opacity="1.0"/>
+<rect x="349.60" y="1871.00" width="10.32" height="398.00" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="350.16" y="1871.80" width="9.20" height="396.40" rx="0.00" fill="#bfc3c7" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="351.16" y="2059.00" width="7.20" height="24.00" rx="0.00" fill="#d4af37" stroke="#7b3fa0" stroke-width="0.3" fill-opacity="1.0"/>
+<rect x="361.52" y="1871.00" width="10.32" height="398.00" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="362.08" y="1871.80" width="9.20" height="396.40" rx="0.00" fill="#bfc3c7" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="363.08" y="2059.00" width="7.20" height="24.00" rx="0.00" fill="#d4af37" stroke="#7b3fa0" stroke-width="0.3" fill-opacity="1.0"/>
+<rect x="373.44" y="1871.00" width="10.32" height="398.00" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="374.00" y="1871.80" width="9.20" height="396.40" rx="0.00" fill="#bfc3c7" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="375.00" y="2059.00" width="7.20" height="24.00" rx="0.00" fill="#d4af37" stroke="#7b3fa0" stroke-width="0.3" fill-opacity="1.0"/>
+<rect x="385.36" y="1871.00" width="10.32" height="398.00" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="385.92" y="1871.80" width="9.20" height="396.40" rx="0.00" fill="#bfc3c7" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="386.92" y="2059.00" width="7.20" height="24.00" rx="0.00" fill="#d4af37" stroke="#7b3fa0" stroke-width="0.3" fill-opacity="1.0"/>
+<rect x="397.28" y="1871.00" width="10.32" height="398.00" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="397.84" y="1871.80" width="9.20" height="396.40" rx="0.00" fill="#bfc3c7" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="398.84" y="2059.00" width="7.20" height="24.00" rx="0.00" fill="#d4af37" stroke="#7b3fa0" stroke-width="0.3" fill-opacity="1.0"/>
+<rect x="409.20" y="1871.00" width="10.32" height="398.00" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="409.76" y="1871.80" width="9.20" height="396.40" rx="0.00" fill="#bfc3c7" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="410.76" y="2059.00" width="7.20" height="24.00" rx="0.00" fill="#d4af37" stroke="#7b3fa0" stroke-width="0.3" fill-opacity="1.0"/>
+<rect x="421.12" y="1871.00" width="10.32" height="398.00" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="421.68" y="1871.80" width="9.20" height="396.40" rx="0.00" fill="#bfc3c7" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="422.68" y="2059.00" width="7.20" height="24.00" rx="0.00" fill="#d4af37" stroke="#7b3fa0" stroke-width="0.3" fill-opacity="1.0"/>
+<rect x="433.04" y="1871.00" width="10.32" height="398.00" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="433.60" y="1871.80" width="9.20" height="396.40" rx="0.00" fill="#bfc3c7" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="434.60" y="2059.00" width="7.20" height="24.00" rx="0.00" fill="#d4af37" stroke="#7b3fa0" stroke-width="0.3" fill-opacity="1.0"/>
+<rect x="444.96" y="1871.00" width="10.32" height="398.00" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="445.52" y="1871.80" width="9.20" height="396.40" rx="0.00" fill="#bfc3c7" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="446.52" y="2059.00" width="7.20" height="24.00" rx="0.00" fill="#d4af37" stroke="#7b3fa0" stroke-width="0.3" fill-opacity="1.0"/>
+<rect x="456.88" y="1871.00" width="10.32" height="398.00" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="457.44" y="1871.80" width="9.20" height="396.40" rx="0.00" fill="#bfc3c7" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="458.44" y="2059.00" width="7.20" height="24.00" rx="0.00" fill="#d4af37" stroke="#7b3fa0" stroke-width="0.3" fill-opacity="1.0"/>
+<rect x="468.80" y="1871.00" width="10.32" height="398.00" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="469.36" y="1871.80" width="9.20" height="396.40" rx="0.00" fill="#bfc3c7" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="470.36" y="2059.00" width="7.20" height="24.00" rx="0.00" fill="#d4af37" stroke="#7b3fa0" stroke-width="0.3" fill-opacity="1.0"/>
+<rect x="480.72" y="1871.00" width="10.32" height="398.00" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="481.28" y="1871.80" width="9.20" height="396.40" rx="0.00" fill="#bfc3c7" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="482.28" y="2059.00" width="7.20" height="24.00" rx="0.00" fill="#d4af37" stroke="#7b3fa0" stroke-width="0.3" fill-opacity="1.0"/>
+<rect x="492.64" y="1871.00" width="10.32" height="398.00" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="493.20" y="1871.80" width="9.20" height="396.40" rx="0.00" fill="#bfc3c7" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="494.20" y="2059.00" width="7.20" height="24.00" rx="0.00" fill="#d4af37" stroke="#7b3fa0" stroke-width="0.3" fill-opacity="1.0"/>
+<rect x="504.56" y="1871.00" width="10.32" height="398.00" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="505.12" y="1871.80" width="9.20" height="396.40" rx="0.00" fill="#bfc3c7" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="506.12" y="2059.00" width="7.20" height="24.00" rx="0.00" fill="#d4af37" stroke="#7b3fa0" stroke-width="0.3" fill-opacity="1.0"/>
+<rect x="516.48" y="1871.00" width="10.32" height="398.00" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="517.04" y="1871.80" width="9.20" height="396.40" rx="0.00" fill="#bfc3c7" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="518.04" y="2059.00" width="7.20" height="24.00" rx="0.00" fill="#d4af37" stroke="#7b3fa0" stroke-width="0.3" fill-opacity="1.0"/>
+<rect x="528.40" y="1871.00" width="10.32" height="398.00" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="528.96" y="1871.80" width="9.20" height="396.40" rx="0.00" fill="#bfc3c7" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="529.96" y="2059.00" width="7.20" height="24.00" rx="0.00" fill="#d4af37" stroke="#7b3fa0" stroke-width="0.3" fill-opacity="1.0"/>
+<rect x="540.32" y="1871.00" width="10.32" height="398.00" rx="0.00" fill="#5a2a7d" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="540.88" y="1871.80" width="9.20" height="396.40" rx="0.00" fill="#bfc3c7" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="541.88" y="2059.00" width="7.20" height="24.00" rx="0.00" fill="#d4af37" stroke="#7b3fa0" stroke-width="0.3" fill-opacity="1.0"/>
+<rect x="138.00" y="1834.80" width="24.00" height="16.00" rx="0.00" fill="#c0c0c0" stroke="#555" stroke-width="0.6" fill-opacity="1.0"/>
+<line x1="150.00" y1="1842.80" x2="611.44" y2="1838.00" stroke="#7a7a7a" stroke-width="0.8"/>
+<circle cx="150.00" cy="1842.80" r="2.00" fill="#7a7a7a" stroke="#7a7a7a" stroke-width="1.0"/>
+<text x="615.44" y="1842.00" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a">ground tab (front electrode wrapped to the back)</text>
+<line x1="210.00" y1="1942.00" x2="611.44" y2="1870.00" stroke="#7a7a7a" stroke-width="0.8"/>
+<circle cx="210.00" cy="1942.00" r="2.00" fill="#7a7a7a" stroke="#7a7a7a" stroke-width="1.0"/>
+<text x="615.44" y="1874.00" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a">element electrode (Ni/Ag) + gold spot 0.90 × 3.0 mm</text>
+<line x1="146.00" y1="2070.00" x2="611.44" y2="1902.00" stroke="#7a7a7a" stroke-width="0.8"/>
+<circle cx="146.00" cy="2070.00" r="2.00" fill="#7a7a7a" stroke="#7a7a7a" stroke-width="1.0"/>
+<text x="615.44" y="1906.00" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a">≥ 5 mm border: lip stop; edge O-ring on the ground edge (ADR-0030)</text>
+<line x1="170.00" y1="2340.00" x2="551.44" y2="2340.00" stroke="#000" stroke-width="0.8"/>
+<line x1="170.00" y1="2335.00" x2="170.00" y2="2345.00" stroke="#000" stroke-width="0.8"/>
+<line x1="551.44" y1="2335.00" x2="551.44" y2="2345.00" stroke="#000" stroke-width="0.8"/>
+<text x="360.72" y="2336.00" font-size="11" text-anchor="middle" font-weight="normal" fill="#1a1a1a">47.68 mm = 32 × 1.49 mm</text>
+<text x="130.00" y="2362.00" font-size="11" text-anchor="start" font-weight="normal" fill="#c0392b">128 ch (ADR-0027): one-piece front; inner sections have NO left/right border, kerf pitch continues 1.49 mm across the joint.</text>
+<line x1="108.00" y1="1870.00" x2="108.00" y2="2270.00" stroke="#000" stroke-width="0.8"/>
+<line x1="103.00" y1="1870.00" x2="113.00" y2="1870.00" stroke="#000" stroke-width="0.8"/>
+<line x1="103.00" y1="2270.00" x2="113.00" y2="2270.00" stroke="#000" stroke-width="0.8"/>
+<text x="102.00" y="2070.00" font-size="11" text-anchor="middle" transform="rotate(-90 102.00 2070.00)">50 mm = 1 row × 50 mm</text>
+<text x="611.44" y="1940.00" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a">Pitch 1.49 mm, element 1.29 mm, kerf ≈ 0.20 mm (soft PU filled).</text>
+<text x="611.44" y="1958.00" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a">Kerfs cut from the back through the PZT and ≥ 85 % of the matching layer:</text>
+<text x="611.44" y="1976.00" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a">a ≤ 0.2 mm web keeps the front ground electrode and the PU face continuous.</text>
+<text x="611.44" y="1994.00" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a">Elevation: 1 fixed 50 mm tall row → ~2.8° thin river slab (ADR-0033).</text>
+<text x="611.44" y="2012.00" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a">128 ch: one-piece front, 4 plates on one matching sheet, all kerfs diced in one pass (ADR-0027).</text>
+<text x="1100.00" y="1780.00" font-size="18" text-anchor="start" font-weight="bold" fill="#1a1a1a">Legend and notes: colour = who makes it</text>
+<rect x="1100.00" y="1794.00" width="22.00" height="14.00" rx="0.00" fill="#7b3fa0" stroke="#333" stroke-width="0.6" fill-opacity="1.0"/>
+<text x="1130.00" y="1806.00" font-size="12" text-anchor="start" font-weight="bold" fill="#1a1a1a">piezo vendor (array plate, TX strip)</text>
+<rect x="1100.00" y="1816.00" width="22.00" height="14.00" rx="0.00" fill="#2e8b57" stroke="#333" stroke-width="0.6" fill-opacity="1.0"/>
+<text x="1130.00" y="1828.00" font-size="12" text-anchor="start" font-weight="bold" fill="#1a1a1a">JLC: PCBA (JLCPCB), CNC SUS304 bezels + laser-cut SUS304 ribs/bars (JLCCNC)</text>
+<rect x="1100.00" y="1838.00" width="22.00" height="14.00" rx="0.00" fill="#e08a1e" stroke="#333" stroke-width="0.6" fill-opacity="1.0"/>
+<text x="1130.00" y="1850.00" font-size="12" text-anchor="start" font-weight="bold" fill="#1a1a1a">bought: JLCMC (O-rings, shims, screws, brass inserts), Colorlight i9, WetLink, geared head</text>
+<rect x="1100.00" y="1860.00" width="22.00" height="14.00" rx="0.00" fill="#d0342c" stroke="#333" stroke-width="0.6" fill-opacity="1.0"/>
+<text x="1130.00" y="1872.00" font-size="12" text-anchor="start" font-weight="bold" fill="#1a1a1a">owner (3D-printed FDM ASA shell/lid, Hard-PU bezel potting, RTV bond line, assembly)</text>
+<rect x="1100.00" y="1890.00" width="22.00" height="14.00" rx="0.00" fill="#e3d3ef" stroke="#333" stroke-width="0.6" fill-opacity="1.0"/>
+<text x="1130.00" y="1902.00" font-size="12" text-anchor="start" font-weight="normal" fill="#1a1a1a">soft PU water face</text>
+<rect x="1330.00" y="1890.00" width="22.00" height="14.00" rx="0.00" fill="#b892d4" stroke="#333" stroke-width="0.6" fill-opacity="1.0"/>
+<text x="1360.00" y="1902.00" font-size="12" text-anchor="start" font-weight="normal" fill="#1a1a1a">λ/4 matching (diced)</text>
+<rect x="1560.00" y="1890.00" width="22.00" height="14.00" rx="0.00" fill="#5a2a7d" stroke="#333" stroke-width="0.6" fill-opacity="1.0"/>
+<text x="1590.00" y="1902.00" font-size="12" text-anchor="start" font-weight="normal" fill="#1a1a1a">PZT receive bars</text>
+<rect x="1100.00" y="1914.00" width="22.00" height="14.00" rx="0.00" fill="#7b3fa0" stroke="#333" stroke-width="0.6" fill-opacity="1.0"/>
+<text x="1130.00" y="1926.00" font-size="12" text-anchor="start" font-weight="normal" fill="#1a1a1a">TX strip (vendor)</text>
+<rect x="1330.00" y="1914.00" width="22.00" height="14.00" rx="0.00" fill="#efe6f5" stroke="#333" stroke-width="0.6" fill-opacity="1.0"/>
+<text x="1360.00" y="1926.00" font-size="12" text-anchor="start" font-weight="normal" fill="#1a1a1a">soft kerf filler / border</text>
+<rect x="1560.00" y="1914.00" width="22.00" height="14.00" rx="0.00" fill="#e08a1e" stroke="#333" stroke-width="0.6" fill-opacity="1.0"/>
+<text x="1590.00" y="1926.00" font-size="12" text-anchor="start" font-weight="normal" fill="#1a1a1a">spring pins, shims (bought)</text>
+<rect x="1100.00" y="1938.00" width="22.00" height="14.00" rx="0.00" fill="#2e8b57" stroke="#333" stroke-width="0.6" fill-opacity="1.0"/>
+<text x="1130.00" y="1950.00" font-size="12" text-anchor="start" font-weight="normal" fill="#1a1a1a">PCB (module #1)</text>
+<rect x="1330.00" y="1938.00" width="22.00" height="14.00" rx="0.00" fill="#a85c00" stroke="#333" stroke-width="0.6" fill-opacity="1.0"/>
+<text x="1360.00" y="1950.00" font-size="12" text-anchor="start" font-weight="normal" fill="#1a1a1a">O-rings: plate edge, lid (bought)</text>
+<rect x="1560.00" y="1938.00" width="22.00" height="14.00" rx="0.00" fill="#1f6e45" stroke="#333" stroke-width="0.6" fill-opacity="1.0"/>
+<text x="1590.00" y="1950.00" font-size="12" text-anchor="start" font-weight="normal" fill="#1a1a1a">ECP5 carrier / digital</text>
+<rect x="1100.00" y="1962.00" width="22.00" height="14.00" rx="0.00" fill="#d9b44a" stroke="#333" stroke-width="0.6" fill-opacity="1.0"/>
+<text x="1130.00" y="1974.00" font-size="12" text-anchor="start" font-weight="normal" fill="#1a1a1a">connectors / stackers</text>
+<rect x="1330.00" y="1962.00" width="22.00" height="14.00" rx="0.00" fill="#a85c00" stroke="#333" stroke-width="0.6" fill-opacity="1.0"/>
+<text x="1360.00" y="1974.00" font-size="12" text-anchor="start" font-weight="normal" fill="#1a1a1a">O-ring / WetLink (bought)</text>
+<rect x="1560.00" y="1962.00" width="22.00" height="14.00" rx="0.00" fill="#b5dcc4" stroke="#333" stroke-width="0.6" fill-opacity="1.0"/>
+<text x="1590.00" y="1974.00" font-size="12" text-anchor="start" font-weight="normal" fill="#1a1a1a">3D-printed FDM ASA shell / lid (owner)</text>
+<text x="1100.00" y="2006.00" font-size="12" text-anchor="start" font-weight="normal" fill="#1a1a1a">Concept only: all sizes are estimates from the docs (ADR-0014/0016/0020/0021); not a manufacturing drawing.</text>
+<text x="1100.00" y="2024.00" font-size="12" text-anchor="start" font-weight="normal" fill="#7a7a7a">Each view is to scale within itself; scales differ between views.</text>
+<text x="1100.00" y="2042.00" font-size="12" text-anchor="start" font-weight="normal" fill="#7a7a7a">Shown: finished vendor plate (PU face, diced matching layer, PZT, gold back pads) + spring pins (ADR-0023/0026).</text>
+<text x="1100.00" y="2060.00" font-size="12" text-anchor="start" font-weight="normal" fill="#7a7a7a">Alternative PVDF-on-PCB: film bonded on the module pads instead of the plate; the rest stays the same.</text>
+<text x="1100.00" y="2078.00" font-size="12" text-anchor="start" font-weight="normal" fill="#7a7a7a">Growth: a new module plugs into an empty slot through the rear lid only if the full 4-segment front was cast</text>
+<text x="1100.00" y="2096.00" font-size="12" text-anchor="start" font-weight="normal" fill="#7a7a7a">(option A); otherwise the front is rebuilt at 128 ch and the modules + carrier move across (option B).</text>
+<text x="1100.00" y="2114.00" font-size="12" text-anchor="start" font-weight="normal" fill="#7a7a7a">Regenerate: python3 tools/drawings/stake_head.py → build/drawings/v2-1row-120deg/stake-head.svg</text>
+<text x="390.00" y="2418.00" font-size="18" text-anchor="start" font-weight="bold" fill="#1a1a1a">F  32-channel 2×4 split module (47.3 × 75 mm; ADR-0032/0033/0034)</text>
+<text x="390.00" y="2436.00" font-size="12" text-anchor="start" font-weight="normal" fill="#7a7a7a" font-style="italic">scale 8 px/mm · rx-front-32 (32 pins + 32 × OPA2836) ↔ 3 mm J2 B2B ↔ rx-adc-32 (16 × CBT3253 + 8 × ADS131M08)</text>
+<rect x="390.00" y="2470.00" width="378.40" height="520.00" rx="4.00" fill="#2e8b57" stroke="#1d5e3a" stroke-width="1.4" fill-opacity="1.0"/>
+<circle cx="443.20" cy="3004.40" r="10.40" fill="#ffffff" stroke="#1d5e3a" stroke-width="1.0"/>
+<circle cx="443.20" cy="2455.60" r="10.40" fill="#ffffff" stroke="#1d5e3a" stroke-width="1.0"/>
+<circle cx="715.20" cy="3004.40" r="10.40" fill="#ffffff" stroke="#1d5e3a" stroke-width="1.0"/>
+<circle cx="715.20" cy="2455.60" r="10.40" fill="#ffffff" stroke="#1d5e3a" stroke-width="1.0"/>
+<text x="579.20" y="2462.00" font-size="12" text-anchor="middle" font-weight="bold" fill="#1a1a1a">rx-front-32 (pins → LNA → Stage-2 MFB)</text>
+<rect x="350.00" y="2490.00" width="458.40" height="480.00" rx="0.00" fill="none" stroke="#c0392b" stroke-width="1.2" fill-opacity="1.0" stroke-dasharray="5 3"/>
+<text x="350.00" y="2988.00" font-size="10" text-anchor="start" font-weight="normal" fill="#c0392b">dashed: plate outline above (5 mm border sits on the frame lip, outside this board)</text>
+<circle cx="355.24" cy="2730.00" r="4.00" fill="#e08a1e" stroke="#8a4b00" stroke-width="1.0"/>
+<circle cx="366.36" cy="2730.00" r="4.00" fill="#e08a1e" stroke="#8a4b00" stroke-width="1.0"/>
+<circle cx="378.28" cy="2730.00" r="4.00" fill="#e08a1e" stroke="#8a4b00" stroke-width="1.0"/>
+<circle cx="390.20" cy="2730.00" r="4.00" fill="#e08a1e" stroke="#8a4b00" stroke-width="1.0"/>
+<circle cx="402.12" cy="2730.00" r="4.00" fill="#e08a1e" stroke="#8a4b00" stroke-width="1.0"/>
+<circle cx="414.04" cy="2730.00" r="4.00" fill="#e08a1e" stroke="#8a4b00" stroke-width="1.0"/>
+<circle cx="425.96" cy="2730.00" r="4.00" fill="#e08a1e" stroke="#8a4b00" stroke-width="1.0"/>
+<circle cx="437.88" cy="2730.00" r="4.00" fill="#e08a1e" stroke="#8a4b00" stroke-width="1.0"/>
+<circle cx="449.80" cy="2730.00" r="4.00" fill="#e08a1e" stroke="#8a4b00" stroke-width="1.0"/>
+<circle cx="461.72" cy="2730.00" r="4.00" fill="#e08a1e" stroke="#8a4b00" stroke-width="1.0"/>
+<circle cx="473.64" cy="2730.00" r="4.00" fill="#e08a1e" stroke="#8a4b00" stroke-width="1.0"/>
+<circle cx="485.56" cy="2730.00" r="4.00" fill="#e08a1e" stroke="#8a4b00" stroke-width="1.0"/>
+<circle cx="497.48" cy="2730.00" r="4.00" fill="#e08a1e" stroke="#8a4b00" stroke-width="1.0"/>
+<circle cx="509.40" cy="2730.00" r="4.00" fill="#e08a1e" stroke="#8a4b00" stroke-width="1.0"/>
+<circle cx="521.32" cy="2730.00" r="4.00" fill="#e08a1e" stroke="#8a4b00" stroke-width="1.0"/>
+<circle cx="533.24" cy="2730.00" r="4.00" fill="#e08a1e" stroke="#8a4b00" stroke-width="1.0"/>
+<circle cx="545.16" cy="2730.00" r="4.00" fill="#e08a1e" stroke="#8a4b00" stroke-width="1.0"/>
+<circle cx="557.08" cy="2730.00" r="4.00" fill="#e08a1e" stroke="#8a4b00" stroke-width="1.0"/>
+<circle cx="569.00" cy="2730.00" r="4.00" fill="#e08a1e" stroke="#8a4b00" stroke-width="1.0"/>
+<circle cx="580.92" cy="2730.00" r="4.00" fill="#e08a1e" stroke="#8a4b00" stroke-width="1.0"/>
+<circle cx="592.84" cy="2730.00" r="4.00" fill="#e08a1e" stroke="#8a4b00" stroke-width="1.0"/>
+<circle cx="604.76" cy="2730.00" r="4.00" fill="#e08a1e" stroke="#8a4b00" stroke-width="1.0"/>
+<circle cx="616.68" cy="2730.00" r="4.00" fill="#e08a1e" stroke="#8a4b00" stroke-width="1.0"/>
+<circle cx="628.60" cy="2730.00" r="4.00" fill="#e08a1e" stroke="#8a4b00" stroke-width="1.0"/>
+<circle cx="640.52" cy="2730.00" r="4.00" fill="#e08a1e" stroke="#8a4b00" stroke-width="1.0"/>
+<circle cx="652.44" cy="2730.00" r="4.00" fill="#e08a1e" stroke="#8a4b00" stroke-width="1.0"/>
+<circle cx="664.36" cy="2730.00" r="4.00" fill="#e08a1e" stroke="#8a4b00" stroke-width="1.0"/>
+<circle cx="676.28" cy="2730.00" r="4.00" fill="#e08a1e" stroke="#8a4b00" stroke-width="1.0"/>
+<circle cx="688.20" cy="2730.00" r="4.00" fill="#e08a1e" stroke="#8a4b00" stroke-width="1.0"/>
+<circle cx="700.12" cy="2730.00" r="4.00" fill="#e08a1e" stroke="#8a4b00" stroke-width="1.0"/>
+<circle cx="712.04" cy="2730.00" r="4.00" fill="#e08a1e" stroke="#8a4b00" stroke-width="1.0"/>
+<circle cx="723.16" cy="2730.00" r="4.00" fill="#e08a1e" stroke="#8a4b00" stroke-width="1.0"/>
+<rect x="426.00" y="2614.00" width="20.00" height="39.20" rx="0.00" fill="#222222" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="424.40" y="2666.00" width="24.00" height="32.00" rx="0.00" fill="#444" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="464.40" y="2614.00" width="20.00" height="39.20" rx="0.00" fill="#222222" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="462.80" y="2666.00" width="24.00" height="32.00" rx="0.00" fill="#444" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="502.80" y="2614.00" width="20.00" height="39.20" rx="0.00" fill="#222222" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="501.20" y="2666.00" width="24.00" height="32.00" rx="0.00" fill="#444" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="541.20" y="2614.00" width="20.00" height="39.20" rx="0.00" fill="#222222" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="539.60" y="2666.00" width="24.00" height="32.00" rx="0.00" fill="#444" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="579.60" y="2614.00" width="20.00" height="39.20" rx="0.00" fill="#222222" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="578.00" y="2666.00" width="24.00" height="32.00" rx="0.00" fill="#444" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="618.00" y="2614.00" width="20.00" height="39.20" rx="0.00" fill="#222222" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="616.40" y="2666.00" width="24.00" height="32.00" rx="0.00" fill="#444" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="656.40" y="2614.00" width="20.00" height="39.20" rx="0.00" fill="#222222" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="654.80" y="2666.00" width="24.00" height="32.00" rx="0.00" fill="#444" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="694.80" y="2614.00" width="20.00" height="39.20" rx="0.00" fill="#222222" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="693.20" y="2666.00" width="24.00" height="32.00" rx="0.00" fill="#444" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="426.00" y="2750.00" width="20.00" height="39.20" rx="0.00" fill="#222222" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="424.40" y="2802.00" width="24.00" height="32.00" rx="0.00" fill="#444" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="464.40" y="2750.00" width="20.00" height="39.20" rx="0.00" fill="#222222" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="462.80" y="2802.00" width="24.00" height="32.00" rx="0.00" fill="#444" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="502.80" y="2750.00" width="20.00" height="39.20" rx="0.00" fill="#222222" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="501.20" y="2802.00" width="24.00" height="32.00" rx="0.00" fill="#444" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="541.20" y="2750.00" width="20.00" height="39.20" rx="0.00" fill="#222222" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="539.60" y="2802.00" width="24.00" height="32.00" rx="0.00" fill="#444" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="579.60" y="2750.00" width="20.00" height="39.20" rx="0.00" fill="#222222" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="578.00" y="2802.00" width="24.00" height="32.00" rx="0.00" fill="#444" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="618.00" y="2750.00" width="20.00" height="39.20" rx="0.00" fill="#222222" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="616.40" y="2802.00" width="24.00" height="32.00" rx="0.00" fill="#444" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="656.40" y="2750.00" width="20.00" height="39.20" rx="0.00" fill="#222222" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="654.80" y="2802.00" width="24.00" height="32.00" rx="0.00" fill="#444" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="694.80" y="2750.00" width="20.00" height="39.20" rx="0.00" fill="#222222" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="693.20" y="2802.00" width="24.00" height="32.00" rx="0.00" fill="#444" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="414.00" y="2894.00" width="330.40" height="16.00" rx="0.00" fill="none" stroke="#8e44ad" stroke-width="1.2" fill-opacity="1.0" stroke-dasharray="3 2"/>
+<text x="579.20" y="2906.00" font-size="9" text-anchor="middle" font-weight="normal" fill="#ffffff">CAL injection line (1 pF per input)</text>
+<rect x="414.00" y="2818.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="425.20" y="2818.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="436.40" y="2818.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="447.60" y="2818.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="458.80" y="2818.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="470.00" y="2818.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="481.20" y="2818.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="492.40" y="2818.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="503.60" y="2818.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="514.80" y="2818.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="526.00" y="2818.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="537.20" y="2818.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="548.40" y="2818.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="559.60" y="2818.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="570.80" y="2818.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="582.00" y="2818.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="593.20" y="2818.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="604.40" y="2818.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="615.60" y="2818.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="626.80" y="2818.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="638.00" y="2818.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="649.20" y="2818.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="660.40" y="2818.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="671.60" y="2818.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="682.80" y="2818.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="694.00" y="2818.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="705.20" y="2818.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="716.40" y="2818.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="727.60" y="2818.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="738.80" y="2818.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="414.00" y="2918.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="425.20" y="2918.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="436.40" y="2918.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="447.60" y="2918.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="458.80" y="2918.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="470.00" y="2918.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="481.20" y="2918.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="492.40" y="2918.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="503.60" y="2918.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="514.80" y="2918.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="526.00" y="2918.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="537.20" y="2918.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="548.40" y="2918.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="559.60" y="2918.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="570.80" y="2918.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="582.00" y="2918.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="593.20" y="2918.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="604.40" y="2918.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="615.60" y="2918.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="626.80" y="2918.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="638.00" y="2918.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="649.20" y="2918.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="660.40" y="2918.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="671.60" y="2918.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="682.80" y="2918.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="694.00" y="2918.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="705.20" y="2918.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="716.40" y="2918.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="727.60" y="2918.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="738.80" y="2918.00" width="6.40" height="4.00" rx="0.00" fill="#c8a165" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<line x1="446.00" y1="2626.00" x2="378.00" y2="2626.00" stroke="#7a7a7a" stroke-width="0.8"/>
+<circle cx="446.00" cy="2626.00" r="2.00" fill="#7a7a7a" stroke="#7a7a7a" stroke-width="1.0"/>
+<text x="374.00" y="2630.00" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a">16 × OPA2836 (one LNA stage per channel)</text>
+<line x1="446.00" y1="2682.00" x2="378.00" y2="2722.00" stroke="#7a7a7a" stroke-width="0.8"/>
+<circle cx="446.00" cy="2682.00" r="2.00" fill="#7a7a7a" stroke="#7a7a7a" stroke-width="1.0"/>
+<text x="374.00" y="2726.00" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a">16 × SN74CBT3253 (Tayloe)</text>
+<line x1="396.96" y1="2730.00" x2="378.00" y2="2546.00" stroke="#7a7a7a" stroke-width="0.8"/>
+<circle cx="396.96" cy="2730.00" r="2.00" fill="#7a7a7a" stroke="#7a7a7a" stroke-width="1.0"/>
+<text x="374.00" y="2550.00" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a">32 spring pins (1.49 mm pitch)</text>
+<line x1="422.00" y1="2820.40" x2="378.00" y2="2898.00" stroke="#7a7a7a" stroke-width="0.8"/>
+<circle cx="422.00" cy="2820.40" r="2.00" fill="#7a7a7a" stroke="#7a7a7a" stroke-width="1.0"/>
+<text x="374.00" y="2902.00" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a">C0G band-pass + 128 Tayloe caps</text>
+<rect x="838.40" y="2470.00" width="378.40" height="520.00" rx="4.00" fill="#2e8b57" stroke="#1d5e3a" stroke-width="1.4" fill-opacity="1.0"/>
+<circle cx="891.60" cy="3004.40" r="10.40" fill="#ffffff" stroke="#1d5e3a" stroke-width="1.0"/>
+<circle cx="891.60" cy="2455.60" r="10.40" fill="#ffffff" stroke="#1d5e3a" stroke-width="1.0"/>
+<circle cx="1163.60" cy="3004.40" r="10.40" fill="#ffffff" stroke="#1d5e3a" stroke-width="1.0"/>
+<circle cx="1163.60" cy="2455.60" r="10.40" fill="#ffffff" stroke="#1d5e3a" stroke-width="1.0"/>
+<text x="1027.60" y="2462.00" font-size="12" text-anchor="middle" font-weight="bold" fill="#1a1a1a">rx-adc-32 (Tayloe → AA RC → 8 × ADC)</text>
+<rect x="866.40" y="2562.00" width="52.00" height="52.00" rx="0.00" fill="#222222" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<text x="892.40" y="2594.00" font-size="9" text-anchor="middle" font-weight="normal" fill="#ffffff">ADC</text>
+<rect x="950.40" y="2562.00" width="52.00" height="52.00" rx="0.00" fill="#222222" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<text x="976.40" y="2594.00" font-size="9" text-anchor="middle" font-weight="normal" fill="#ffffff">ADC</text>
+<rect x="1034.40" y="2562.00" width="52.00" height="52.00" rx="0.00" fill="#222222" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<text x="1060.40" y="2594.00" font-size="9" text-anchor="middle" font-weight="normal" fill="#ffffff">ADC</text>
+<rect x="1118.40" y="2562.00" width="52.00" height="52.00" rx="0.00" fill="#222222" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<text x="1144.40" y="2594.00" font-size="9" text-anchor="middle" font-weight="normal" fill="#ffffff">ADC</text>
+<rect x="866.40" y="2642.00" width="52.00" height="52.00" rx="0.00" fill="#222222" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<text x="892.40" y="2674.00" font-size="9" text-anchor="middle" font-weight="normal" fill="#ffffff">ADC</text>
+<rect x="950.40" y="2642.00" width="52.00" height="52.00" rx="0.00" fill="#222222" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<text x="976.40" y="2674.00" font-size="9" text-anchor="middle" font-weight="normal" fill="#ffffff">ADC</text>
+<rect x="1034.40" y="2642.00" width="52.00" height="52.00" rx="0.00" fill="#222222" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<text x="1060.40" y="2674.00" font-size="9" text-anchor="middle" font-weight="normal" fill="#ffffff">ADC</text>
+<rect x="1118.40" y="2642.00" width="52.00" height="52.00" rx="0.00" fill="#222222" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<text x="1144.40" y="2674.00" font-size="9" text-anchor="middle" font-weight="normal" fill="#ffffff">ADC</text>
+<rect x="870.40" y="2738.00" width="24.00" height="24.00" rx="0.00" fill="#555" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="914.40" y="2738.00" width="24.00" height="24.00" rx="0.00" fill="#555" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="958.40" y="2738.00" width="24.00" height="24.00" rx="0.00" fill="#555" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1002.40" y="2738.00" width="24.00" height="24.00" rx="0.00" fill="#555" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1062.40" y="2738.00" width="24.00" height="24.00" rx="0.00" fill="#8e44ad" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="1110.40" y="2738.00" width="16.00" height="24.00" rx="0.00" fill="#777" stroke="none" stroke-width="1.0" fill-opacity="1.0"/>
+<rect x="890.40" y="2858.00" width="274.40" height="48.00" rx="0.00" fill="#d9b44a" stroke="#7a5d10" stroke-width="1.0" fill-opacity="1.0"/>
+<text x="1027.60" y="2888.40" font-size="10" text-anchor="middle" font-weight="normal" fill="#1a1a1a">stacker to ECP5 carrier</text>
+<line x1="1176.80" y1="2594.00" x2="1230.80" y2="2562.00" stroke="#7a7a7a" stroke-width="0.8"/>
+<circle cx="1176.80" cy="2594.00" r="2.00" fill="#7a7a7a" stroke="#7a7a7a" stroke-width="1.0"/>
+<text x="1234.80" y="2566.00" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a">8 × ADS131M08 (64 inputs = 32 × I/Q)</text>
+<line x1="950.40" y1="2750.00" x2="1230.80" y2="2658.00" stroke="#7a7a7a" stroke-width="0.8"/>
+<circle cx="950.40" cy="2750.00" r="2.00" fill="#7a7a7a" stroke="#7a7a7a" stroke-width="1.0"/>
+<text x="1234.80" y="2662.00" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a">4 × low-noise LDO, 5 V for CBT</text>
+<line x1="1074.40" y1="2750.00" x2="1230.80" y2="2746.00" stroke="#7a7a7a" stroke-width="0.8"/>
+<circle cx="1074.40" cy="2750.00" r="2.00" fill="#7a7a7a" stroke="#7a7a7a" stroke-width="1.0"/>
+<text x="1234.80" y="2750.00" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a">clock/LO fan-out buffer</text>
+<line x1="1118.40" y1="2758.00" x2="1230.80" y2="2826.00" stroke="#7a7a7a" stroke-width="0.8"/>
+<circle cx="1118.40" cy="2758.00" r="2.00" fill="#7a7a7a" stroke="#7a7a7a" stroke-width="1.0"/>
+<text x="1234.80" y="2830.00" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a">ID/calibration EEPROM</text>
+<line x1="1164.80" y1="2882.00" x2="1230.80" y2="2906.00" stroke="#7a7a7a" stroke-width="0.8"/>
+<circle cx="1164.80" cy="2882.00" r="2.00" fill="#7a7a7a" stroke="#7a7a7a" stroke-width="1.0"/>
+<text x="1234.80" y="2910.00" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a">SPI ×8 lanes, SCLK/CS/SYNC/DRDY, LO, CLKIN, power</text>
+<line x1="390.00" y1="2956.00" x2="768.40" y2="2956.00" stroke="#000" stroke-width="0.8"/>
+<line x1="390.00" y1="2951.00" x2="390.00" y2="2961.00" stroke="#000" stroke-width="0.8"/>
+<line x1="768.40" y1="2951.00" x2="768.40" y2="2961.00" stroke="#000" stroke-width="0.8"/>
+<text x="579.20" y="2952.00" font-size="11" text-anchor="middle" font-weight="normal" fill="#1a1a1a">47.3 mm (slot 47.68 mm)</text>
+<line x1="376.00" y1="2470.00" x2="376.00" y2="2990.00" stroke="#000" stroke-width="0.8"/>
+<line x1="371.00" y1="2470.00" x2="381.00" y2="2470.00" stroke="#000" stroke-width="0.8"/>
+<line x1="371.00" y1="2990.00" x2="381.00" y2="2990.00" stroke="#000" stroke-width="0.8"/>
+<text x="370.00" y="2730.00" font-size="11" text-anchor="middle" transform="rotate(-90 370.00 2730.00)">75 mm incl. ears (4 × M2.5 post bolts)</text>
+<text x="130.00" y="3060.00" font-size="18" text-anchor="start" font-weight="bold" fill="#1a1a1a">Per-channel signal chain (× 32 per module, 2×4 split) and CHIRP transmit path</text>
+<rect x="130.00" y="3090.00" width="150.00" height="54.00" rx="6.00" fill="#ffffff" stroke="#5f646d" stroke-width="1.6" fill-opacity="1.0"/>
+<text x="205.00" y="3112.00" font-size="13" text-anchor="middle" font-weight="bold" fill="#5f646d">element column</text>
+<text x="205.00" y="3130.00" font-size="11" text-anchor="middle" font-weight="normal" fill="#1a1a1a">1 row, gold pad + pin</text>
+<rect x="304.00" y="3090.00" width="150.00" height="54.00" rx="6.00" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.6" fill-opacity="1.0"/>
+<text x="379.00" y="3112.00" font-size="13" text-anchor="middle" font-weight="bold" fill="#8a8a8a">AC + clamp</text>
+<text x="379.00" y="3130.00" font-size="11" text-anchor="middle" font-weight="normal" fill="#1a1a1a">10 nF C0G + BAV99</text>
+<line x1="280.00" y1="3117.00" x2="301.00" y2="3117.00" stroke="#1f5fbf" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="478.00" y="3090.00" width="150.00" height="54.00" rx="6.00" fill="#ffffff" stroke="#1f5fbf" stroke-width="1.6" fill-opacity="1.0"/>
+<text x="553.00" y="3112.00" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f5fbf">Stage 1 LNA</text>
+<text x="553.00" y="3130.00" font-size="11" text-anchor="middle" font-weight="normal" fill="#1a1a1a">OPA2836 (+20 dB)</text>
+<line x1="454.00" y1="3117.00" x2="475.00" y2="3117.00" stroke="#1f5fbf" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="652.00" y="3090.00" width="150.00" height="54.00" rx="6.00" fill="#ffffff" stroke="#1f5fbf" stroke-width="1.6" fill-opacity="1.0"/>
+<text x="727.00" y="3112.00" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f5fbf">Stage 2 MFB</text>
+<text x="727.00" y="3130.00" font-size="11" text-anchor="middle" font-weight="normal" fill="#1a1a1a">OPA2836 LPF + 68 Ω</text>
+<line x1="628.00" y1="3117.00" x2="649.00" y2="3117.00" stroke="#1f5fbf" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="826.00" y="3090.00" width="150.00" height="54.00" rx="6.00" fill="#ffffff" stroke="#8e44ad" stroke-width="1.6" fill-opacity="1.0"/>
+<text x="901.00" y="3112.00" font-size="13" text-anchor="middle" font-weight="bold" fill="#8e44ad">Tayloe I/Q mixer</text>
+<text x="901.00" y="3130.00" font-size="11" text-anchor="middle" font-weight="normal" fill="#1a1a1a">½ SN74CBT3253 + 4 C0G</text>
+<line x1="802.00" y1="3117.00" x2="823.00" y2="3117.00" stroke="#1f5fbf" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="1000.00" y="3090.00" width="150.00" height="54.00" rx="6.00" fill="#ffffff" stroke="#1f6e45" stroke-width="1.6" fill-opacity="1.0"/>
+<text x="1075.00" y="3112.00" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f6e45">ADC inputs</text>
+<text x="1075.00" y="3130.00" font-size="11" text-anchor="middle" font-weight="normal" fill="#1a1a1a">diff AA RC (0.25 mm)</text>
+<line x1="976.00" y1="3117.00" x2="997.00" y2="3117.00" stroke="#1f5fbf" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="1174.00" y="3090.00" width="150.00" height="54.00" rx="6.00" fill="#ffffff" stroke="#1f6e45" stroke-width="1.6" fill-opacity="1.0"/>
+<text x="1249.00" y="3112.00" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f6e45">ADS131M08</text>
+<text x="1249.00" y="3130.00" font-size="11" text-anchor="middle" font-weight="normal" fill="#1a1a1a">32 kSPS, PGA=1 (92 dB)</text>
+<line x1="1150.00" y1="3117.00" x2="1171.00" y2="3117.00" stroke="#1f5fbf" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="1348.00" y="3090.00" width="150.00" height="54.00" rx="6.00" fill="#ffffff" stroke="#1f6e45" stroke-width="1.6" fill-opacity="1.0"/>
+<text x="1423.00" y="3112.00" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f6e45">ECP5</text>
+<text x="1423.00" y="3130.00" font-size="11" text-anchor="middle" font-weight="normal" fill="#1a1a1a">bistatic FFT + Hann</text>
+<line x1="1324.00" y1="3117.00" x2="1345.00" y2="3117.00" stroke="#1f5fbf" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="901.00" y1="3192.00" x2="901.00" y2="3147.00" stroke="#8e44ad" stroke-width="1.2" marker-end="url(#arr)"/>
+<text x="901.00" y="3208.00" font-size="11" text-anchor="middle" font-weight="normal" fill="#8e44ad">LO 2.048 MHz (= 4 × 512 kHz) via SN74LVC125A + 27 Ω</text>
+<line x1="1249.00" y1="3192.00" x2="1249.00" y2="3147.00" stroke="#8e44ad" stroke-width="1.2" marker-end="url(#arr)"/>
+<text x="1249.00" y="3224.00" font-size="11" text-anchor="middle" font-weight="normal" fill="#8e44ad">16.384 MHz TCXO → sync ÷2 CLKIN 8.192 MHz, SCLK, SYNC (no Global-Chop)</text>
+<rect x="130.00" y="3254.00" width="210.00" height="54.00" rx="6.00" fill="#fff5f4" stroke="#c0392b" stroke-width="1.6" fill-opacity="1.0"/>
+<text x="235.00" y="3276.00" font-size="13" text-anchor="middle" font-weight="bold" fill="#c0392b">ECP5</text>
+<text x="235.00" y="3294.00" font-size="11" text-anchor="middle" font-weight="normal" fill="#1a1a1a">CW &lt;2 m + 1.5 ms 16.8 kHz CHIRP</text>
+<rect x="364.00" y="3254.00" width="210.00" height="54.00" rx="6.00" fill="#fff5f4" stroke="#c0392b" stroke-width="1.6" fill-opacity="1.0"/>
+<text x="469.00" y="3276.00" font-size="13" text-anchor="middle" font-weight="bold" fill="#c0392b">driver</text>
+<text x="469.00" y="3294.00" font-size="11" text-anchor="middle" font-weight="normal" fill="#1a1a1a">≥10 µF HV + 3-lvl pulser, Q≤12</text>
+<line x1="340.00" y1="3281.00" x2="361.00" y2="3281.00" stroke="#c0392b" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="598.00" y="3254.00" width="210.00" height="54.00" rx="6.00" fill="#fff5f4" stroke="#c0392b" stroke-width="1.6" fill-opacity="1.0"/>
+<text x="703.00" y="3276.00" font-size="13" text-anchor="middle" font-weight="bold" fill="#c0392b">TX strip</text>
+<text x="703.00" y="3294.00" font-size="11" text-anchor="middle" font-weight="normal" fill="#1a1a1a">1.5 × 50 mm PZT-4, 50–200 Vpp</text>
+<line x1="574.00" y1="3281.00" x2="595.00" y2="3281.00" stroke="#c0392b" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="832.00" y="3254.00" width="210.00" height="54.00" rx="6.00" fill="#fff5f4" stroke="#c0392b" stroke-width="1.6" fill-opacity="1.0"/>
+<text x="937.00" y="3276.00" font-size="13" text-anchor="middle" font-weight="bold" fill="#c0392b">water</text>
+<text x="937.00" y="3294.00" font-size="11" text-anchor="middle" font-weight="normal" fill="#1a1a1a">≈ 190–196 dB + 14 dB CHIRP gain</text>
+<line x1="808.00" y1="3281.00" x2="829.00" y2="3281.00" stroke="#c0392b" stroke-width="1.4" marker-end="url(#arr)"/>
+</svg>

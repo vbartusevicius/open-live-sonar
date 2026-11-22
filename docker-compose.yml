@@ -1,0 +1,31 @@
+services:
+  cad:
+    build:
+      context: .
+      dockerfile: docker/cad.Dockerfile
+    image: fls-cad:2.4.0
+    platform: linux/amd64
+    volumes:
+      - .:/work
+    working_dir: /work
+    entrypoint: ["python3"]
+  pcb:
+    build:
+      context: .
+      dockerfile: docker/pcb.Dockerfile
+    image: fls-pcb:kicad-10.0
+    platform: linux/arm64
+    volumes:
+      - .:/work
+    working_dir: /work
+    entrypoint: ["python3"]
+  route:
+    build:
+      context: .
+      dockerfile: docker/route.Dockerfile
+    image: fls-route:bench-1
+    platform: linux/arm64
+    volumes:
+      - .:/work
+    working_dir: /work
+    entrypoint: ["sh", "-c"]

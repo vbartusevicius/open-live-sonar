@@ -1,0 +1,6 @@
+Item,Mates_To,Qty,Size_or_Spec,Manufacturer,MPN,Mouser_SKU,DigiKey_SKU,TME_SKU,Other_Source,Notes
+J10_THT,J10,1,JST-XH 2P 2.50 mm 250 V vertical THT header,JST,B2B-XH-A(LF)(SN),306-B2BXHABKLFSNP,455-2247-ND,B2B-XH-A,LCSC C158012,Hand-soldered THT HV input header on tx-board B.Cu rising past carrier right edge (excluded from SMD PCBA BOM)
+W_J10_HSG,J10,1,JST-XH 2P 2.50 mm 250 V receptacle housing,JST,XHP-2,306-XHP-2,455-2266-ND,XHP-2,LCSC C158014,Mating 250 V HV plug to carrier J10
+W_J10_CNT,J10,2+,JST-XH 22-28 AWG female crimp contact,JST,SXH-001T-P0.6,306-SXH-001T-P0.6,455-1135-1-ND,SXH-001T-P0.6,LCSC C158016,Crimp socket contacts for XHP-2
+SO_TX,Mounting,5,M2 x 3.0 mm SMT steel internal-thread spacer,Wurth Elektronik,9774030243R,710-9774030243R,732-7085-1-ND,SMTSO-M2-3ET,LCSC C2918231,Spaces tx-board B.Cu 3.0 mm from SUS304 tx-stiffener bar (docs/mechanical-fixing.md)
+PZT_TX,"J1,J4",1,5.50 x 57.20 x 6.80 mm PZT-4 TX strip + PU face,Custom Piezo Vendor,FLS-TX-512K-1ROW,,,,Piezo RFQ (docs/rfq-array-plate.md),Separate continuous PZT-4 TX strip contacted by spring pins J1 (TX1_HV) and J4 (TX_RTN)

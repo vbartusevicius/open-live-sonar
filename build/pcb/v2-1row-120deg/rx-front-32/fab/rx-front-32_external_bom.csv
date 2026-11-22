@@ -1,0 +1,3 @@
+Item,Mates_To,Qty,Size_or_Spec,Manufacturer,MPN,Mouser_SKU,DigiKey_SKU,TME_SKU,Other_Source,Notes
+SO_FRONT,Mounting,10,M2 x 3.0 mm SMT steel internal-thread spacer,Wurth Elektronik,9774030243R,710-9774030243R,732-7085-1-ND,SMTSO-M2-3ET,LCSC C2918231,3.0 mm inter-board standoffs matching J2 100-pin B2B stack height to rx-adc-32
+PZT_RX32,"J1A..J32A,JG1..4",1,32x1 diced PZT-5H + lambda/4 + PU array plate (6.80 mm),Custom Piezo Vendor,FLS-RX32-512K-1ROW,,,,Piezo RFQ (docs/rfq-array-plate.md),Finished vendor 32-element receive plate contacted by 32 signal + 4 ground spring pins

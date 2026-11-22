@@ -1,0 +1,255 @@
+    0.000 INFO  fastroute 0.1.14
+    0.002 INFO  parsed 'build/pcb/v2-1row-120deg/carrier-128/carrier-128.dsn' in 1.3 ms: 4 layers, 230 components, 218 nets, 254 wires
+    0.035 WARN  Board has 3 pre-existing clearance violation(s) in the loaded design (3 unfixable).
+    0.036 INFO  built board in 32.2 ms: 2598 items (1125 pins, 241 vias, 254 traces)
+    0.036 INFO  threads: autorouting passes run on router.autorouter.max_threads threads (1 = sequential); the optimizer uses router.optimizer.max_threads
+    0.037 INFO  optimizer mode: Parallel { threads: 14 }, board time limits: WallClock, stage wall clock limits: enabled
+    0.037 INFO  Pipeline thread limits: autorouter.max_threads=15, optimizer.max_threads=14.
+    0.070 INFO  checkpoint: best board so far (529 unrouted, 3 violations) written to 'build/pcb/v2-1row-120deg/carrier-128/carrier-128.ses'
+    0.070 INFO  Auto-routing stage started with baseline score 217.93 for 529 unrouted items.
+   30.563 INFO  Auto-routing pass #1: 685 of 746 items after 30 s, 169 unrouted (routed 526, failed 12, ripped 175; parallel: 434 copied, 292 retried, 94 re-routed).
+   36.824 INFO  Auto-routing pass #1 was completed in 36.75 seconds with score 767.55 (137 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 582, failed 12, ripped 197).
+   36.827 INFO  checkpoint: best board so far (137 unrouted, 3 violations) written to 'build/pcb/v2-1row-120deg/carrier-128/carrier-128.ses'
+   66.992 INFO  Auto-routing pass #2: 219 of 235 items after 30 s, 79 unrouted (routed 130, failed 25, ripped 92; parallel: 94 copied, 146 retried, 38 re-routed).
+   68.040 INFO  Auto-routing pass #2 was completed in 31.21 seconds with score 869.33 (77 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 136, failed 27, ripped 101).
+   68.044 INFO  checkpoint: best board so far (77 unrouted, 3 violations) written to 'build/pcb/v2-1row-120deg/carrier-128/carrier-128.ses'
+   93.793 INFO  Auto-routing pass #3 was completed in 25.75 seconds with score 943.97 (33 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 73, failed 21, ripped 32).
+   93.797 INFO  checkpoint: best board so far (33 unrouted, 3 violations) written to 'build/pcb/v2-1row-120deg/carrier-128/carrier-128.ses'
+  114.569 INFO  Auto-routing pass #4 was completed in 20.77 seconds with score 966.02 (20 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 31, failed 6, ripped 11).
+  114.573 INFO  checkpoint: best board so far (20 unrouted, 3 violations) written to 'build/pcb/v2-1row-120deg/carrier-128/carrier-128.ses'
+  120.402 INFO  Auto-routing pass #5 was completed in 5.83 seconds with score 989.77 (6 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 18, failed 4, ripped 3).
+  120.406 INFO  checkpoint: best board so far (6 unrouted, 3 violations) written to 'build/pcb/v2-1row-120deg/carrier-128/carrier-128.ses'
+  121.596 INFO  Auto-routing pass #6 was completed in 1.19 seconds with score 994.86 (3 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 4, failed 4, ripped 2).
+  121.601 INFO  checkpoint: best board so far (3 unrouted, 3 violations) written to 'build/pcb/v2-1row-120deg/carrier-128/carrier-128.ses'
+  122.107 INFO  Auto-routing pass #7 was completed in 0.51 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 2, failed 3, ripped 1).
+  122.112 INFO  checkpoint: best board so far (1 unrouted, 3 violations) written to 'build/pcb/v2-1row-120deg/carrier-128/carrier-128.ses'
+  122.553 INFO  Auto-routing pass #8 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  122.991 INFO  Auto-routing pass #9 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  123.433 INFO  Auto-routing pass #10 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  123.872 INFO  Auto-routing pass #11 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  124.318 INFO  Auto-routing pass #12 was completed in 0.45 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  124.758 INFO  Auto-routing pass #13 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  125.194 INFO  Auto-routing pass #14 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  125.636 INFO  Auto-routing pass #15 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  126.073 INFO  Auto-routing pass #16 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  126.514 INFO  Auto-routing pass #17 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  126.953 INFO  Auto-routing pass #18 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  127.395 INFO  Auto-routing pass #19 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  127.835 INFO  Auto-routing pass #20 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  128.274 INFO  Auto-routing pass #21 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  128.716 INFO  Auto-routing pass #22 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  129.156 INFO  Auto-routing pass #23 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  129.597 INFO  Auto-routing pass #24 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  130.035 INFO  Auto-routing pass #25 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  130.471 INFO  Auto-routing pass #26 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  130.910 INFO  Auto-routing pass #27 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  131.349 INFO  Auto-routing pass #28 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  131.784 INFO  Auto-routing pass #29 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  132.222 INFO  Auto-routing pass #30 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  132.661 INFO  Auto-routing pass #31 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  133.097 INFO  Auto-routing pass #32 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  133.540 INFO  Auto-routing pass #33 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  133.978 INFO  Auto-routing pass #34 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  134.415 INFO  Auto-routing pass #35 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  134.853 INFO  Auto-routing pass #36 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  135.289 INFO  Auto-routing pass #37 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  135.726 INFO  Auto-routing pass #38 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  136.161 INFO  Auto-routing pass #39 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  136.599 INFO  Auto-routing pass #40 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  137.038 INFO  Auto-routing pass #41 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  137.477 INFO  Auto-routing pass #42 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  137.916 INFO  Auto-routing pass #43 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  138.349 INFO  Auto-routing pass #44 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  138.783 INFO  Auto-routing pass #45 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  139.216 INFO  Auto-routing pass #46 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  139.651 INFO  Auto-routing pass #47 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  140.083 INFO  Auto-routing pass #48 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  140.517 INFO  Auto-routing pass #49 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  140.951 INFO  Auto-routing pass #50 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  141.383 INFO  Auto-routing pass #51 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  141.818 INFO  Auto-routing pass #52 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  142.249 INFO  Auto-routing pass #53 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  142.687 INFO  Auto-routing pass #54 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  143.124 INFO  Auto-routing pass #55 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  143.560 INFO  Auto-routing pass #56 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  143.992 INFO  Auto-routing pass #57 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  144.423 INFO  Auto-routing pass #58 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  144.858 INFO  Auto-routing pass #59 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  145.290 INFO  Auto-routing pass #60 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  145.729 INFO  Auto-routing pass #61 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  146.166 INFO  Auto-routing pass #62 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  146.601 INFO  Auto-routing pass #63 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  147.034 INFO  Auto-routing pass #64 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  147.466 INFO  Auto-routing pass #65 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  147.900 INFO  Auto-routing pass #66 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  148.330 INFO  Auto-routing pass #67 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  148.766 INFO  Auto-routing pass #68 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  149.204 INFO  Auto-routing pass #69 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  149.637 INFO  Auto-routing pass #70 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  150.072 INFO  Auto-routing pass #71 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  150.504 INFO  Auto-routing pass #72 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  150.942 INFO  Auto-routing pass #73 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  151.374 INFO  Auto-routing pass #74 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  151.809 INFO  Auto-routing pass #75 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  152.242 INFO  Auto-routing pass #76 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  152.675 INFO  Auto-routing pass #77 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  153.107 INFO  Auto-routing pass #78 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  153.538 INFO  Auto-routing pass #79 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  153.975 INFO  Auto-routing pass #80 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  154.405 INFO  Auto-routing pass #81 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  154.839 INFO  Auto-routing pass #82 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  155.273 INFO  Auto-routing pass #83 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  155.706 INFO  Auto-routing pass #84 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  156.138 INFO  Auto-routing pass #85 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  156.568 INFO  Auto-routing pass #86 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  157.007 INFO  Auto-routing pass #87 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  157.442 INFO  Auto-routing pass #88 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  157.876 INFO  Auto-routing pass #89 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  158.304 INFO  Auto-routing pass #90 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  158.736 INFO  Auto-routing pass #91 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  159.171 INFO  Auto-routing pass #92 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  159.602 INFO  Auto-routing pass #93 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  160.037 INFO  Auto-routing pass #94 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  160.467 INFO  Auto-routing pass #95 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  160.900 INFO  Auto-routing pass #96 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  161.330 INFO  Auto-routing pass #97 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  161.765 INFO  Auto-routing pass #98 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  162.196 INFO  Auto-routing pass #99 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  162.625 INFO  Auto-routing pass #100 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  163.060 INFO  Auto-routing pass #101 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  163.490 INFO  Auto-routing pass #102 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  163.924 INFO  Auto-routing pass #103 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  164.359 INFO  Auto-routing pass #104 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  164.788 INFO  Auto-routing pass #105 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  165.227 INFO  Auto-routing pass #106 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  165.657 INFO  Auto-routing pass #107 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  166.091 INFO  Auto-routing pass #108 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  166.520 INFO  Auto-routing pass #109 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  166.952 INFO  Auto-routing pass #110 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  167.386 INFO  Auto-routing pass #111 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  167.826 INFO  Auto-routing pass #112 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  168.258 INFO  Auto-routing pass #113 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  168.705 INFO  Auto-routing pass #114 was completed in 0.45 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  169.134 INFO  Auto-routing pass #115 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  169.562 INFO  Auto-routing pass #116 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  169.992 INFO  Auto-routing pass #117 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  170.429 INFO  Auto-routing pass #118 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  170.868 INFO  Auto-routing pass #119 was completed in 0.44 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  171.298 INFO  Auto-routing pass #120 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  171.728 INFO  Auto-routing pass #121 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  172.161 INFO  Auto-routing pass #122 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  172.593 INFO  Auto-routing pass #123 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  173.022 INFO  Auto-routing pass #124 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  173.451 INFO  Auto-routing pass #125 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  173.882 INFO  Auto-routing pass #126 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  174.310 INFO  Auto-routing pass #127 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  174.742 INFO  Auto-routing pass #128 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  175.171 INFO  Auto-routing pass #129 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  175.600 INFO  Auto-routing pass #130 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  176.031 INFO  Auto-routing pass #131 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  176.461 INFO  Auto-routing pass #132 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  176.888 INFO  Auto-routing pass #133 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  177.316 INFO  Auto-routing pass #134 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  177.742 INFO  Auto-routing pass #135 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  178.174 INFO  Auto-routing pass #136 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  178.603 INFO  Auto-routing pass #137 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  179.035 INFO  Auto-routing pass #138 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  179.463 INFO  Auto-routing pass #139 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  179.889 INFO  Auto-routing pass #140 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  180.319 INFO  Auto-routing pass #141 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  180.742 INFO  Auto-routing pass #142 was completed in 0.42 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  181.174 INFO  Auto-routing pass #143 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  181.603 INFO  Auto-routing pass #144 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  182.031 INFO  Auto-routing pass #145 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  182.461 INFO  Auto-routing pass #146 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  182.889 INFO  Auto-routing pass #147 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  183.320 INFO  Auto-routing pass #148 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  183.743 INFO  Auto-routing pass #149 was completed in 0.42 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  184.169 INFO  Auto-routing pass #150 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  184.595 INFO  Auto-routing pass #151 was completed in 0.42 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  185.024 INFO  Auto-routing pass #152 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  185.450 INFO  Auto-routing pass #153 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  185.884 INFO  Auto-routing pass #154 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  186.311 INFO  Auto-routing pass #155 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  186.739 INFO  Auto-routing pass #156 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  187.168 INFO  Auto-routing pass #157 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  187.595 INFO  Auto-routing pass #158 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  188.028 INFO  Auto-routing pass #159 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  188.455 INFO  Auto-routing pass #160 was completed in 0.43 seconds with score 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 2, ripped 0).
+  188.456 INFO  The router's score (998.25) has not improved by more than 0.5 points in the last 10 passes (1 item still unconnected). Stopping the auto-router.
+  188.458 INFO  Auto-routing stage completed: started with 529 unrouted nets, completed in 188.39 seconds, final score: 998.25 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items).
+  188.509 INFO  Pipeline thread limits: autorouter.max_threads=15, optimizer.max_threads=14.
+  188.509 INFO  Pipeline thread limits: autorouter.max_threads=15, optimizer.max_threads=14.
+  188.509 INFO  Pipeline thread limits: autorouter.max_threads=15, optimizer.max_threads=14.
+  188.539 INFO  Auto-routing stage started with baseline score 217.93 for 529 unrouted items.
+  188.539 INFO  Auto-routing stage started with baseline score 217.93 for 529 unrouted items.
+  188.539 INFO  Auto-routing stage started with baseline score 217.93 for 529 unrouted items.
+  218.665 INFO  Auto-routing pass #1: 610 of 746 items after 30 s (routed 527, failed 12, ripped 167).
+  218.823 INFO  Auto-routing pass #1: 626 of 746 items after 30 s (routed 548, failed 12, ripped 199).
+  219.607 INFO  Auto-routing pass #1: 534 of 746 items after 31 s (routed 480, failed 8, ripped 156).
+  229.407 INFO  Auto-routing pass #1 was completed in 40.87 seconds with score 745.50 (150 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 628, failed 17, ripped 262).
+  230.069 INFO  Auto-routing pass #1 was completed in 41.53 seconds with score 770.94 (135 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 615, failed 14, ripped 224).
+  232.340 INFO  Auto-routing pass #1 was completed in 43.80 seconds with score 743.80 (151 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 632, failed 10, ripped 254).
+  259.915 INFO  Auto-routing pass #2: 209 of 260 items after 31 s (routed 128, failed 8, ripped 57).
+  260.455 INFO  Auto-routing pass #2: 218 of 235 items after 30 s (routed 133, failed 9, ripped 81).
+  261.944 INFO  Auto-routing pass #2 was completed in 29.60 seconds with score 877.80 (72 unrouted and 4 violations, 3 of them pre-existing between fixed items) (routed 156, failed 9, ripped 77).
+  262.059 INFO  Auto-routing pass #2 was completed in 31.99 seconds with score 854.06 (86 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 141, failed 9, ripped 85).
+  264.582 INFO  Auto-routing pass #2 was completed in 35.17 seconds with score 872.72 (75 unrouted and 4 violations, 3 of them pre-existing between fixed items) (routed 159, failed 9, ripped 77).
+  289.886 INFO  Auto-routing pass #3 was completed in 27.83 seconds with score 942.27 (34 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 87, failed 2, ripped 36).
+  292.415 INFO  Auto-routing pass #3: 104 of 134 items after 30 s (routed 59, failed 2, ripped 23).
+  295.543 INFO  Auto-routing pass #3: 125 of 128 items after 31 s (routed 73, failed 4, ripped 16).
+  297.153 INFO  Auto-routing pass #3 was completed in 35.21 seconds with score 938.88 (36 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 77, failed 2, ripped 37).
+  297.486 INFO  Auto-routing pass #3 was completed in 32.90 seconds with score 966.01 (20 unrouted and 5 violations, 3 of them pre-existing between fixed items) (routed 74, failed 4, ripped 17).
+  306.209 INFO  Auto-routing pass #4 was completed in 8.72 seconds with score 977.88 (13 unrouted and 5 violations, 3 of them pre-existing between fixed items) (routed 20, failed 4, ripped 10).
+  306.726 INFO  Auto-routing pass #4 was completed in 16.84 seconds with score 974.51 (15 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 34, failed 1, ripped 15).
+  310.979 INFO  Auto-routing pass #5 was completed in 4.77 seconds with score 994.84 (3 unrouted and 5 violations, 3 of them pre-existing between fixed items) (routed 13, failed 0, ripped 2).
+  311.587 INFO  Auto-routing pass #6 was completed in 0.61 seconds with score 996.54 (2 unrouted and 5 violations, 3 of them pre-existing between fixed items) (routed 3, failed 1, ripped 2).
+  313.928 INFO  Auto-routing pass #7 was completed in 2.34 seconds with score 996.54 (2 unrouted and 5 violations, 3 of them pre-existing between fixed items) (routed 2, failed 0, ripped 1).
+  315.031 INFO  Auto-routing pass #8 was completed in 1.10 seconds with score 996.54 (2 unrouted and 5 violations, 3 of them pre-existing between fixed items) (routed 2, failed 0, ripped 2).
+  316.670 INFO  Auto-routing pass #9 was completed in 1.64 seconds with score 998.24 (1 unrouted and 5 violations, 3 of them pre-existing between fixed items) (routed 2, failed 0, ripped 2).
+  316.790 INFO  Auto-routing pass #4 was completed in 19.64 seconds with score 964.32 (21 unrouted and 4 violations, 3 of them pre-existing between fixed items) (routed 36, failed 2, ripped 17).
+  318.682 INFO  Auto-routing pass #10 was completed in 2.01 seconds with score 999.93 (0 unrouted and 5 violations, 3 of them pre-existing between fixed items) (routed 1, failed 0, ripped 0).
+  318.686 INFO  checkpoint: best board so far (0 unrouted, 5 violations) written to 'build/pcb/v2-1row-120deg/carrier-128/carrier-128.ses'
+  318.691 INFO  Auto-routing pass #11 was completed in 0.00 seconds with score 999.93 (0 unrouted and 5 violations, 3 of them pre-existing between fixed items) (routed 0, failed 0, ripped 0).
+  318.693 INFO  Auto-routing stage completed: started with 529 unrouted nets, completed in 130.15 seconds, final score: 999.93 (0 unrouted and 5 violations, 3 of them pre-existing between fixed items).
+  318.702 INFO  Auto-routing pass #5 was completed in 11.97 seconds with score 982.97 (10 unrouted and 5 violations, 3 of them pre-existing between fixed items) (routed 14, failed 3, ripped 8).
+  321.553 INFO  Auto-routing pass #6 was completed in 2.85 seconds with score 996.54 (2 unrouted and 5 violations, 3 of them pre-existing between fixed items) (routed 10, failed 0, ripped 3).
+  321.817 INFO  Auto-routing pass #7 was completed in 0.26 seconds with score 998.24 (1 unrouted and 5 violations, 3 of them pre-existing between fixed items) (routed 2, failed 0, ripped 1).
+  321.905 INFO  Auto-routing pass #8 was completed in 0.09 seconds with score 999.93 (0 unrouted and 5 violations, 3 of them pre-existing between fixed items) (routed 1, failed 0, ripped 0).
+  321.909 INFO  Auto-routing pass #9 was completed in 0.00 seconds with score 999.93 (0 unrouted and 5 violations, 3 of them pre-existing between fixed items) (routed 0, failed 0, ripped 0).
+  321.911 INFO  Auto-routing stage completed: started with 529 unrouted nets, completed in 133.37 seconds, final score: 999.93 (0 unrouted and 5 violations, 3 of them pre-existing between fixed items).
+  328.156 INFO  Auto-routing pass #5 was completed in 11.37 seconds with score 991.46 (5 unrouted and 4 violations, 3 of them pre-existing between fixed items) (routed 21, failed 0, ripped 6).
+  332.257 INFO  Auto-routing pass #6 was completed in 4.10 seconds with score 989.76 (6 unrouted and 4 violations, 3 of them pre-existing between fixed items) (routed 5, failed 0, ripped 6).
+  336.130 INFO  Auto-routing pass #7 was completed in 3.87 seconds with score 991.45 (5 unrouted and 5 violations, 3 of them pre-existing between fixed items) (routed 6, failed 0, ripped 5).
+  340.310 INFO  Auto-routing pass #8 was completed in 4.18 seconds with score 989.76 (6 unrouted and 5 violations, 3 of them pre-existing between fixed items) (routed 5, failed 1, ripped 4).
+  343.798 INFO  Auto-routing pass #9 was completed in 3.49 seconds with score 991.45 (5 unrouted and 5 violations, 3 of them pre-existing between fixed items) (routed 6, failed 0, ripped 4).
+  345.974 INFO  Auto-routing pass #10 was completed in 2.18 seconds with score 994.84 (3 unrouted and 5 violations, 3 of them pre-existing between fixed items) (routed 6, failed 0, ripped 3).
+  346.751 INFO  Auto-routing pass #11 was completed in 0.78 seconds with score 994.84 (3 unrouted and 5 violations, 3 of them pre-existing between fixed items) (routed 3, failed 0, ripped 2).
+  347.686 INFO  Auto-routing pass #12 was completed in 0.93 seconds with score 994.84 (3 unrouted and 5 violations, 3 of them pre-existing between fixed items) (routed 3, failed 0, ripped 2).
+  350.384 INFO  Auto-routing pass #13 was completed in 2.70 seconds with score 998.24 (1 unrouted and 5 violations, 3 of them pre-existing between fixed items) (routed 4, failed 0, ripped 2).
+  350.468 INFO  Auto-routing pass #14 was completed in 0.08 seconds with score 998.24 (1 unrouted and 5 violations, 3 of them pre-existing between fixed items) (routed 1, failed 0, ripped 1).
+  350.582 INFO  Auto-routing pass #15 was completed in 0.11 seconds with score 999.93 (0 unrouted and 5 violations, 3 of them pre-existing between fixed items) (routed 1, failed 0, ripped 0).
+  350.585 INFO  Auto-routing pass #16 was completed in 0.00 seconds with score 999.93 (0 unrouted and 5 violations, 3 of them pre-existing between fixed items) (routed 0, failed 0, ripped 0).
+  350.588 INFO  Auto-routing stage completed: started with 529 unrouted nets, completed in 162.05 seconds, final score: 999.93 (0 unrouted and 5 violations, 3 of them pre-existing between fixed items).
+  350.639 INFO  Multi-start variant 1: 0 unrouted, 5 violations, router score 999.93.
+  350.639 INFO  Multi-start variant 2: 0 unrouted, 5 violations, router score 999.93.
+  350.652 INFO  Multi-start variant 3: 0 unrouted, 5 violations, router score 999.93.
+  350.664 INFO  Multi-start: variant 1 is better (0 unrouted, 5 violations; first run 1 unrouted, 3 violations).
+  350.734 INFO  Optimization stage started. Baseline router score: 999.93, optimizer score: 156.44, incomplete connections: 0, clearance violations: 5.
+  350.734 INFO  Optimizer time budget: 351 s (as long as routing took; set router.optimizer.timeout to change).
+  360.036 WARN  --max-time (360 s) reached: finishing with the best result so far
+  360.057 INFO  Optimizer pass #1: stopped early, applying the best candidate found so far.
+  360.112 INFO  Optimizer pass #1 was completed in 9.38 seconds (275 of 1140 candidates) with the score of 159.11 (0 unrouted and 5 violations, 3 of them pre-existing between fixed items).
+  360.118 INFO  checkpoint: best board so far (0 unrouted, 5 violations) written to 'build/pcb/v2-1row-120deg/carrier-128/carrier-128.ses'
+  360.118 INFO  Optimizer pass #1: optimizer score 156.44 -> 159.11 (IMPROVED, 1.7045%), router score: 999.93, incomplete connections: 0, clearance violations: 5.
+  360.119 INFO  Stopping optimizer because the improvement in this pass (1.7045%) is below the threshold (2.50%).
+  360.120 INFO  Optimization stage interrupted: Baseline router score: 999.93, baseline optimizer score: 156.44, final router score: 999.93, final optimizer score: 159.11, completed in 9.39 seconds.
+  360.122 INFO  routing finished in 360.09 s
+  360.125 INFO  note: a board time limit fired (WallClock)
+  360.144 WARN  5 clearance violation(s) in the result:
+  360.144 WARN    F.Cu at (112.018, 55.306) mm: clearance 0.250 mm, actual 0.240 mm: trace [CLK_8M192] / trace [+3V3_CLK]
+  360.145 WARN    B.Cu at (120.226, 40.054) mm: clearance 0.250 mm, actual 0.240 mm: trace [FPGA_CLK16M] / trace [S2_LO_S1]
+  360.145 WARN    B.Cu at (28.800, 47.400) mm: clearance 0.103 mm, actual 0.000 mm (pre-existing, unfixable): pin U64 [GND] / via [GND]
+  360.146 WARN    B.Cu at (181.100, 29.400) mm: clearance 0.103 mm, actual 0.000 mm (pre-existing, unfixable): pin U41 [GND] / via [GND]
+  360.146 WARN    B.Cu at (168.600, 35.400) mm: clearance 0.103 mm, actual 0.000 mm (pre-existing, unfixable): pin U40 [GND] / via [GND]
+  360.151 INFO  saved 'build/pcb/v2-1row-120deg/carrier-128/carrier-128.ses' (371709 bytes)

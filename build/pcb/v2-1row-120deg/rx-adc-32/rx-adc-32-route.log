@@ -1,0 +1,144 @@
+    0.000 INFO  fastroute 0.1.14
+    0.002 INFO  parsed 'build/pcb/v2-1row-120deg/2x4/rx-adc-32.dsn' in 1.1 ms: 4 layers, 415 components, 332 nets, 271 wires
+    0.040 INFO  64 trace ends inside a pad but off its center joined to the center
+    0.041 INFO  built board in 38.1 ms: 3452 items (1483 pins, 187 vias, 335 traces)
+    0.041 INFO  threads: autorouting passes run on router.autorouter.max_threads threads (1 = sequential); the optimizer uses router.optimizer.max_threads
+    0.041 INFO  optimizer mode: Parallel { threads: 14 }, board time limits: WallClock, stage wall clock limits: enabled
+    0.042 INFO  Pipeline thread limits: autorouter.max_threads=15, optimizer.max_threads=14.
+    0.080 INFO  checkpoint: best board so far (877 unrouted, 0 violations) written to 'build/pcb/v2-1row-120deg/2x4/rx-adc-32.ses'
+    0.082 INFO  Auto-routing stage started with baseline score 142.77 for 877 unrouted items.
+   11.690 INFO  Auto-routing pass #1 was completed in 11.61 seconds with score 686.98 (262 unrouted and 0 violations) (routed 969, failed 17, ripped 353).
+   11.694 INFO  checkpoint: best board so far (262 unrouted, 0 violations) written to 'build/pcb/v2-1row-120deg/2x4/rx-adc-32.ses'
+   26.493 INFO  Auto-routing pass #2 was completed in 14.80 seconds with score 661.89 (283 unrouted and 0 violations) (routed 270, failed 16, ripped 161).
+   46.432 INFO  Auto-routing pass #3 was completed in 19.94 seconds with score 826.76 (145 unrouted and 0 violations) (routed 288, failed 16, ripped 133).
+   46.437 INFO  checkpoint: best board so far (145 unrouted, 0 violations) written to 'build/pcb/v2-1row-120deg/2x4/rx-adc-32.ses'
+   69.230 INFO  Auto-routing pass #4 was completed in 22.79 seconds with score 882.92 (98 unrouted and 0 violations) (routed 149, failed 14, ripped 93).
+   69.235 INFO  checkpoint: best board so far (98 unrouted, 0 violations) written to 'build/pcb/v2-1row-120deg/2x4/rx-adc-32.ses'
+   92.132 INFO  Auto-routing pass #5 was completed in 22.90 seconds with score 903.23 (81 unrouted and 0 violations) (routed 97, failed 10, ripped 57).
+   92.137 INFO  checkpoint: best board so far (81 unrouted, 0 violations) written to 'build/pcb/v2-1row-120deg/2x4/rx-adc-32.ses'
+  111.173 INFO  Auto-routing pass #6 was completed in 19.04 seconds with score 941.46 (49 unrouted and 0 violations) (routed 82, failed 8, ripped 43).
+  111.179 INFO  checkpoint: best board so far (49 unrouted, 0 violations) written to 'build/pcb/v2-1row-120deg/2x4/rx-adc-32.ses'
+  127.215 INFO  Auto-routing pass #7 was completed in 16.04 seconds with score 959.38 (34 unrouted and 0 violations) (routed 49, failed 6, ripped 36).
+  127.220 INFO  checkpoint: best board so far (34 unrouted, 0 violations) written to 'build/pcb/v2-1row-120deg/2x4/rx-adc-32.ses'
+  141.501 INFO  Auto-routing pass #8 was completed in 14.28 seconds with score 980.88 (16 unrouted and 0 violations) (routed 33, failed 7, ripped 18).
+  141.507 INFO  checkpoint: best board so far (16 unrouted, 0 violations) written to 'build/pcb/v2-1row-120deg/2x4/rx-adc-32.ses'
+  151.945 INFO  Auto-routing pass #9 was completed in 10.44 seconds with score 976.11 (20 unrouted and 0 violations) (routed 17, failed 3, ripped 23).
+  158.159 INFO  Auto-routing pass #10 was completed in 6.21 seconds with score 980.88 (16 unrouted and 0 violations) (routed 19, failed 3, ripped 15).
+  165.942 INFO  Auto-routing pass #11 was completed in 7.78 seconds with score 985.66 (12 unrouted and 0 violations) (routed 16, failed 1, ripped 8).
+  165.948 INFO  checkpoint: best board so far (12 unrouted, 0 violations) written to 'build/pcb/v2-1row-120deg/2x4/rx-adc-32.ses'
+  170.143 INFO  Auto-routing pass #12 was completed in 4.19 seconds with score 988.05 (10 unrouted and 0 violations) (routed 12, failed 1, ripped 8).
+  170.149 INFO  checkpoint: best board so far (10 unrouted, 0 violations) written to 'build/pcb/v2-1row-120deg/2x4/rx-adc-32.ses'
+  172.646 INFO  Auto-routing pass #13 was completed in 2.50 seconds with score 996.42 (3 unrouted and 0 violations) (routed 10, failed 0, ripped 3).
+  172.652 INFO  checkpoint: best board so far (3 unrouted, 0 violations) written to 'build/pcb/v2-1row-120deg/2x4/rx-adc-32.ses'
+  173.477 INFO  Auto-routing pass #14 was completed in 0.82 seconds with score 996.42 (3 unrouted and 0 violations) (routed 3, failed 0, ripped 3).
+  174.281 INFO  Auto-routing pass #15 was completed in 0.80 seconds with score 996.42 (3 unrouted and 0 violations) (routed 3, failed 0, ripped 3).
+  174.574 INFO  Auto-routing pass #16 was completed in 0.29 seconds with score 997.61 (2 unrouted and 0 violations) (routed 3, failed 1, ripped 2).
+  174.579 INFO  checkpoint: best board so far (2 unrouted, 0 violations) written to 'build/pcb/v2-1row-120deg/2x4/rx-adc-32.ses'
+  174.772 INFO  Auto-routing pass #17 was completed in 0.19 seconds with score 1000.00 (0 unrouted and 0 violations) (routed 2, failed 0, ripped 0).
+  174.778 INFO  checkpoint: best board so far (0 unrouted, 0 violations) written to 'build/pcb/v2-1row-120deg/2x4/rx-adc-32.ses'
+  174.781 INFO  Auto-routing pass #18 was completed in 0.00 seconds with score 1000.00 (0 unrouted and 0 violations) (routed 0, failed 0, ripped 0).
+  174.784 INFO  Auto-routing stage completed: started with 877 unrouted nets, completed in 174.70 seconds, final score: 1000.00 (0 unrouted and 0 violations).
+  174.785 INFO  1 item(s) cannot be routed even on the board as loaded (blocked by pins, keepouts or fixed wiring); they were skipped after their second failure.
+  174.903 INFO  Optimization stage started. Baseline router score: 1000.00, optimizer score: 172.08, incomplete connections: 0, clearance violations: 0.
+  174.904 INFO  Optimizer time budget: 175 s (as long as routing took; set router.optimizer.timeout to change).
+  186.164 INFO  Stopping optimization pass #1 early after 12 consecutive items could not be improved.
+  196.902 INFO  Optimizer greedy phase stopped after 86 of 153 candidates (8.3 s, no further improvements).
+  196.903 INFO  Optimizer pass #1: applied 26 more improving candidate(s).
+  196.966 INFO  Optimizer pass #1 was completed in 22.06 seconds (370 of 1735 candidates) with the score of 191.73 (0 unrouted and 0 violations).
+  196.974 INFO  checkpoint: best board so far (0 unrouted, 0 violations) written to 'build/pcb/v2-1row-120deg/2x4/rx-adc-32.ses'
+  196.974 INFO  Optimizer pass #1: optimizer score 172.08 -> 191.73 (IMPROVED, 11.4179%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.
+  227.159 INFO  Optimizer pass #2: 791 of 1714 candidates after 30 s (320 improving so far).
+  257.829 INFO  Optimizer pass #2: 1588 of 1714 candidates after 61 s (666 improving so far).
+  274.544 INFO  Optimizer greedy phase stopped after 31 of 743 candidates (4.8 s, no further improvements).
+  274.545 INFO  Optimizer pass #2: applied 4 more improving candidate(s).
+  274.607 INFO  Optimizer pass #2 was completed in 77.63 seconds (1714 of 1714 candidates) with the score of 207.66 (0 unrouted and 0 violations).
+  274.619 INFO  checkpoint: best board so far (0 unrouted, 0 violations) written to 'build/pcb/v2-1row-120deg/2x4/rx-adc-32.ses'
+  274.620 INFO  Optimizer pass #2: optimizer score 191.73 -> 207.66 (IMPROVED, 8.3094%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.
+  304.856 INFO  Optimizer pass #3: 822 of 1716 candidates after 30 s (304 improving so far).
+  342.638 INFO  Optimizer greedy phase stopped after 128 of 625 candidates (14.1 s, no further improvements).
+  342.639 INFO  Optimizer pass #3: applied 36 more improving candidate(s).
+  342.701 INFO  Optimizer pass #3 was completed in 68.08 seconds (1716 of 1716 candidates) with the score of 237.20 (0 unrouted and 0 violations).
+  342.710 INFO  checkpoint: best board so far (0 unrouted, 0 violations) written to 'build/pcb/v2-1row-120deg/2x4/rx-adc-32.ses'
+  342.710 INFO  Optimizer pass #3: optimizer score 207.66 -> 237.20 (IMPROVED, 14.2252%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.
+  361.376 INFO  Optimizer stage timed out.
+  361.377 INFO  Optimizer pass #4: stopped early, applying the best candidate found so far.
+  368.316 INFO  Optimizer greedy phase stopped after 60 of 94 candidates (6.9 s, no further improvements).
+  368.317 INFO  Optimizer pass #4: applied 21 more improving candidate(s).
+  368.380 INFO  Optimizer pass #4 was completed in 25.67 seconds (244 of 1714 candidates) with the score of 244.00 (0 unrouted and 0 violations).
+  368.382 INFO  Optimization stage completed with timeout: Baseline router score: 1000.00, baseline optimizer score: 172.08, final router score: 1000.00, final optimizer score: 244.00, completed in 193.48 seconds.
+  368.383 INFO  routing finished in 368.34 s
+  383.063 INFO  length tuning 'a_0_0': 2 nets, target 17.20 mm (-0.50), before 9.82..17.20 mm, after 10.42..17.20 mm, 1 still short
+  383.064 WARN  length tuning 'a_0_0': A0_0 is 10.42 mm, 6.29 mm short (no room for meanders)
+  383.065 INFO  length tuning 'a_0_1': 2 nets, target 14.60 mm (-0.50), before 14.17..14.60 mm, after 14.17..14.60 mm, 0 still short
+  383.065 INFO  length tuning 'a_1_0': 2 nets, target 11.01 mm (-0.50), before 8.47..11.01 mm, after 8.47..11.01 mm, 1 still short
+  383.066 WARN  length tuning 'a_1_0': A1_0 is 8.47 mm, 2.04 mm short (no room for meanders)
+  383.066 INFO  length tuning 'a_1_1': 2 nets, target 9.49 mm (-0.50), before 7.03..9.49 mm, after 9.24..9.49 mm, 0 still short
+  383.067 INFO  length tuning 'a_2_0': 2 nets, target 12.94 mm (-0.50), before 6.00..12.94 mm, after 6.60..12.94 mm, 1 still short
+  383.068 WARN  length tuning 'a_2_0': A2_0 is 6.60 mm, 5.84 mm short (no room for meanders)
+  383.068 INFO  length tuning 'a_2_1': 2 nets, target 10.67 mm (-0.50), before 6.20..10.67 mm, after 10.42..10.67 mm, 0 still short
+  383.069 INFO  length tuning 'a_3_0': 2 nets, target 12.31 mm (-0.50), before 9.25..12.31 mm, after 12.06..12.31 mm, 0 still short
+  383.070 INFO  length tuning 'a_3_1': 2 nets, target 9.95 mm (-0.50), before 7.43..9.95 mm, after 9.70..9.95 mm, 0 still short
+  383.070 INFO  length tuning 'a_4_0': 2 nets, target 6.51 mm (-0.50), before 5.06..6.51 mm, after 6.26..6.51 mm, 0 still short
+  383.071 INFO  length tuning 'a_4_1': 2 nets, target 18.12 mm (-0.50), before 14.45..18.12 mm, after 17.87..18.12 mm, 0 still short
+  383.072 INFO  length tuning 'a_5_0': 2 nets, target 10.76 mm (-0.50), before 9.42..10.76 mm, after 9.42..10.76 mm, 1 still short
+  383.072 WARN  length tuning 'a_5_0': A5_0 is 9.42 mm, 0.85 mm short (no room for meanders)
+  383.073 INFO  length tuning 'a_5_1': 2 nets, target 10.35 mm (-0.50), before 6.71..10.35 mm, after 10.10..10.35 mm, 0 still short
+  383.073 INFO  length tuning 'a_6_0': 2 nets, target 10.86 mm (-0.50), before 7.75..10.86 mm, after 10.61..10.86 mm, 0 still short
+  383.074 INFO  length tuning 'a_6_1': 2 nets, target 12.37 mm (-0.50), before 11.35..12.37 mm, after 12.12..12.37 mm, 0 still short
+  383.075 INFO  length tuning 'a_7_0': 2 nets, target 16.81 mm (-0.50), before 13.00..16.81 mm, after 16.56..16.81 mm, 0 still short
+  383.076 INFO  length tuning 'a_7_1': 2 nets, target 13.32 mm (-0.50), before 9.57..13.32 mm, after 13.07..13.32 mm, 0 still short
+  383.076 INFO  length tuning 'a_8_0': 2 nets, target 13.45 mm (-0.50), before 7.75..13.45 mm, after 13.20..13.45 mm, 0 still short
+  383.077 INFO  length tuning 'a_8_1': 2 nets, target 9.06 mm (-0.50), before 8.91..9.06 mm, after 8.91..9.06 mm, 0 still short
+  383.078 INFO  length tuning 'a_9_0': 2 nets, target 9.21 mm (-0.50), before 6.55..9.21 mm, after 7.15..9.21 mm, 1 still short
+  383.079 WARN  length tuning 'a_9_0': A9_0 is 7.15 mm, 1.56 mm short (no room for meanders)
+  383.079 INFO  length tuning 'a_9_1': 2 nets, target 9.72 mm (-0.50), before 9.64..9.72 mm, after 9.64..9.72 mm, 0 still short
+  383.080 INFO  length tuning 'a_10_0': 2 nets, target 6.86 mm (-0.50), before 6.83..6.86 mm, after 6.83..6.86 mm, 0 still short
+  383.080 INFO  length tuning 'a_10_1': 2 nets, target 6.73 mm (-0.50), before 5.60..6.73 mm, after 6.48..6.73 mm, 0 still short
+  383.081 INFO  length tuning 'a_11_0': 2 nets, target 14.62 mm (-0.50), before 12.56..14.62 mm, after 14.37..14.62 mm, 0 still short
+  383.082 INFO  length tuning 'a_11_1': 2 nets, target 17.22 mm (-0.50), before 10.62..17.22 mm, after 16.97..17.22 mm, 0 still short
+  383.082 INFO  length tuning 'a_12_0': 2 nets, target 15.00 mm (-0.50), before 12.73..15.00 mm, after 14.75..15.00 mm, 0 still short
+  383.083 INFO  length tuning 'a_12_1': 2 nets, target 10.85 mm (-0.50), before 9.82..10.85 mm, after 10.60..10.85 mm, 0 still short
+  383.084 INFO  length tuning 'a_13_0': 2 nets, target 12.49 mm (-0.50), before 9.16..12.49 mm, after 12.24..12.49 mm, 0 still short
+  383.085 INFO  length tuning 'a_13_1': 2 nets, target 15.68 mm (-0.50), before 7.79..15.68 mm, after 8.39..15.68 mm, 1 still short
+  383.086 WARN  length tuning 'a_13_1': A13_3 is 8.39 mm, 6.78 mm short (no room for meanders)
+  383.086 INFO  length tuning 'a_14_0': 2 nets, target 7.56 mm (-0.50), before 6.05..7.56 mm, after 7.31..7.56 mm, 0 still short
+  383.087 INFO  length tuning 'a_14_1': 2 nets, target 14.68 mm (-0.50), before 10.50..14.68 mm, after 14.43..14.68 mm, 0 still short
+  383.087 INFO  length tuning 'a_15_0': 2 nets, target 17.92 mm (-0.50), before 11.56..17.92 mm, after 11.56..17.92 mm, 1 still short
+  383.088 WARN  length tuning 'a_15_0': A15_0 is 11.56 mm, 5.86 mm short (no room for meanders)
+  383.088 INFO  length tuning 'a_15_1': 2 nets, target 22.61 mm (-0.50), before 21.51..22.61 mm, after 22.36..22.61 mm, 0 still short
+  383.089 INFO  length tuning 'a_16_0': 2 nets, target 16.39 mm (-0.50), before 10.98..16.39 mm, after 16.14..16.39 mm, 0 still short
+  383.090 INFO  length tuning 'a_16_1': 2 nets, target 17.69 mm (-0.50), before 15.26..17.69 mm, after 17.44..17.69 mm, 0 still short
+  383.091 INFO  length tuning 'a_17_0': 2 nets, target 6.26 mm (-0.50), before 4.71..6.26 mm, after 6.01..6.26 mm, 0 still short
+  383.092 INFO  length tuning 'a_17_1': 2 nets, target 12.10 mm (-0.50), before 6.56..12.10 mm, after 8.36..12.10 mm, 1 still short
+  383.092 WARN  length tuning 'a_17_1': A17_1 is 8.36 mm, 3.24 mm short (no room for meanders)
+  383.093 INFO  length tuning 'a_18_0': 2 nets, target 9.74 mm (-0.50), before 9.27..9.74 mm, after 9.27..9.74 mm, 0 still short
+  383.093 INFO  length tuning 'a_18_1': 2 nets, target 14.93 mm (-0.50), before 11.80..14.93 mm, after 14.68..14.93 mm, 0 still short
+  383.094 INFO  length tuning 'a_19_0': 2 nets, target 10.91 mm (-0.50), before 7.73..10.91 mm, after 8.93..10.91 mm, 1 still short
+  383.095 WARN  length tuning 'a_19_0': A19_0 is 8.93 mm, 1.48 mm short (no room for meanders)
+  383.095 INFO  length tuning 'a_19_1': 2 nets, target 6.86 mm (-0.50), before 5.34..6.86 mm, after 6.61..6.86 mm, 0 still short
+  383.096 INFO  length tuning 'a_20_0': 2 nets, target 7.46 mm (-0.50), before 6.95..7.46 mm, after 7.21..7.46 mm, 0 still short
+  383.097 INFO  length tuning 'a_20_1': 2 nets, target 7.20 mm (-0.50), before 4.45..7.20 mm, after 6.95..7.20 mm, 0 still short
+  383.097 INFO  length tuning 'a_21_0': 2 nets, target 11.13 mm (-0.50), before 7.82..11.13 mm, after 10.88..11.13 mm, 0 still short
+  383.098 INFO  length tuning 'a_21_1': 2 nets, target 14.42 mm (-0.50), before 11.58..14.42 mm, after 14.17..14.42 mm, 0 still short
+  383.099 INFO  length tuning 'a_22_0': 2 nets, target 8.09 mm (-0.50), before 6.71..8.09 mm, after 7.84..8.09 mm, 0 still short
+  383.099 INFO  length tuning 'a_22_1': 2 nets, target 13.88 mm (-0.50), before 8.32..13.88 mm, after 13.63..13.88 mm, 0 still short
+  383.100 INFO  length tuning 'a_23_0': 2 nets, target 21.33 mm (-0.50), before 15.26..21.33 mm, after 21.08..21.33 mm, 0 still short
+  383.101 INFO  length tuning 'a_23_1': 2 nets, target 11.06 mm (-0.50), before 9.12..11.06 mm, after 10.81..11.06 mm, 0 still short
+  383.102 INFO  length tuning 'a_24_0': 2 nets, target 9.31 mm (-0.50), before 4.74..9.31 mm, after 9.06..9.31 mm, 0 still short
+  383.102 INFO  length tuning 'a_24_1': 2 nets, target 8.13 mm (-0.50), before 6.63..8.13 mm, after 7.88..8.13 mm, 0 still short
+  383.103 INFO  length tuning 'a_25_0': 2 nets, target 21.66 mm (-0.50), before 7.64..21.66 mm, after 21.41..21.66 mm, 0 still short
+  383.104 INFO  length tuning 'a_25_1': 2 nets, target 13.20 mm (-0.50), before 10.27..13.20 mm, after 12.95..13.20 mm, 0 still short
+  383.104 INFO  length tuning 'a_26_0': 2 nets, target 21.97 mm (-0.50), before 16.90..21.97 mm, after 21.72..21.97 mm, 0 still short
+  383.105 INFO  length tuning 'a_26_1': 2 nets, target 14.18 mm (-0.50), before 10.96..14.18 mm, after 13.93..14.18 mm, 0 still short
+  383.106 INFO  length tuning 'a_27_0': 2 nets, target 14.69 mm (-0.50), before 13.66..14.69 mm, after 14.44..14.69 mm, 0 still short
+  383.106 INFO  length tuning 'a_27_1': 2 nets, target 11.97 mm (-0.50), before 9.24..11.97 mm, after 11.72..11.97 mm, 0 still short
+  383.107 INFO  length tuning 'a_28_0': 2 nets, target 16.25 mm (-0.50), before 12.95..16.25 mm, after 16.00..16.25 mm, 0 still short
+  383.108 INFO  length tuning 'a_28_1': 2 nets, target 23.26 mm (-0.50), before 12.30..23.26 mm, after 23.01..23.26 mm, 0 still short
+  383.108 INFO  length tuning 'a_29_0': 2 nets, target 6.94 mm (-0.50), before 5.86..6.94 mm, after 6.69..6.94 mm, 0 still short
+  383.109 INFO  length tuning 'a_29_1': 2 nets, target 12.22 mm (-0.50), before 12.09..12.22 mm, after 12.09..12.22 mm, 0 still short
+  383.110 INFO  length tuning 'a_30_0': 2 nets, target 25.22 mm (-0.50), before 19.96..25.22 mm, after 24.97..25.22 mm, 0 still short
+  383.111 INFO  length tuning 'a_30_1': 2 nets, target 16.21 mm (-0.50), before 8.94..16.21 mm, after 15.96..16.21 mm, 0 still short
+  383.111 INFO  length tuning 'a_31_0': 2 nets, target 12.09 mm (-0.50), before 8.35..12.09 mm, after 11.84..12.09 mm, 0 still short
+  383.112 INFO  length tuning 'a_31_1': 2 nets, target 15.05 mm (-0.50), before 9.26..15.05 mm, after 14.80..15.05 mm, 0 still short
+  383.113 INFO  length tuning finished in 14.73 s
+  383.130 INFO  saved 'build/pcb/v2-1row-120deg/2x4/rx-adc-32.ses' (520265 bytes)

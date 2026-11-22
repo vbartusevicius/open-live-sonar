@@ -1,0 +1,124 @@
+(pcb "build/pcb/v2-1row-120deg/2x4/tx-board.dsn"
+  (parser
+    (string_quote ")
+    (space_in_quoted_tokens on)
+    (host_cad "KiCad's Pcbnew")
+    (host_version "10.0.8-10.0.8~ubuntu24.04.1")
+  )
+  (resolution um 10)
+  (unit um)
+  (structure
+    (layer F.Cu
+      (type signal)
+      (property
+        (index 0)
+      )
+    )
+    (layer In1.Cu
+      (type signal)
+      (property
+        (index 1)
+      )
+    )
+    (layer In2.Cu
+      (type signal)
+      (property
+        (index 2)
+      )
+    )
+    (layer B.Cu
+      (type signal)
+      (property
+        (index 3)
+      )
+    )
+    (boundary
+      (path pcb 0  17500 -75000  0 -75000  0 0  17500 0  17500 -75000)
+    )
+    (keepout "" (polygon F.Cu 0  1500 799.999  9500 799.999  9500 -7200  1500 -7200  1500 799.999))
+    (keepout "" (polygon B.Cu 0  1500 799.999  9500 799.999  9500 -7200  1500 -7200  1500 799.999))
+    (keepout "" (polygon In1.Cu 0  1500 799.999  9500 799.999  9500 -7200  1500 -7200  1500 799.999))
+    (keepout "" (polygon In2.Cu 0  1500 799.999  9500 799.999  9500 -7200  1500 -7200  1500 799.999))
+    (keepout "" (polygon F.Cu 0  1500 -67800  9500 -67800  9500 -75800  1500 -75800  1500 -67800))
+    (keepout "" (polygon B.Cu 0  1500 -67800  9500 -67800  9500 -75800  1500 -75800  1500 -67800))
+    (keepout "" (polygon In1.Cu 0  1500 -67800  9500 -67800  9500 -75800  1500 -75800  1500 -67800))
+    (keepout "" (polygon In2.Cu 0  1500 -67800  9500 -67800  9500 -75800  1500 -75800  1500 -67800))
+    (keepout "" (polygon B.Cu 0  3000 -60000  8000 -60000  8000 -65000  3000 -65000  3000 -60000))
+    (keepout "" (polygon B.Cu 0  3000 -10000  8000 -10000  8000 -15000  3000 -15000  3000 -10000))
+    (keepout "" (polygon B.Cu 0  3000 -69300  8000 -69300  8000 -74300  3000 -74300  3000 -69300))
+    (keepout "" (polygon B.Cu 0  3000 -35000  8000 -35000  8000 -40000  3000 -40000  3000 -35000))
+    (keepout "" (polygon B.Cu 0  3000 -700  8000 -700  8000 -5700  3000 -5700  3000 -700))
+    (via "Via[0-3]_400:200_um")
+    (rule
+      (width 250)
+      (clearance 1000)
+      (clearance 250 (type smd_smd))
+    )
+  )
+  (placement
+    (component fls:pogo
+      (place J1 5500 -37500 front 0)
+      (place J5 5500 -65700 front 0)
+      (place J4 5500 -9300 front 0)
+    )
+    (component fls:jst_xh_2
+      (place J10 13750 -37500 back 0)
+    )
+  )
+  (library
+    (image fls:pogo
+      (outline (polygon signal 0  715 -715  -715 -715  -715 715  715 715))
+      (pin Round[T]Pad_1200.000000_um 1 0 0)
+    )
+    (image fls:jst_xh_2
+      (outline (polygon signal 0  -3145 3945  3145 3945  3145 -3945  -3145 -3945))
+      (outline (path signal 120  950 2200  950 -2200))
+      (outline (path signal 120  950 -2200  -950 -2200))
+      (outline (path signal 120  -950 2200  950 2200))
+      (outline (path signal 120  -950 -2200  -950 2200))
+      (outline (path signal 80  -1160 1250  -1143.96 1315.06  -1099.53 1365.22  -1036.88 1388.98
+            -970.355 1380.9  -915.208 1342.84  -884.068 1283.5  -884.068 1216.5
+            -915.208 1157.16  -970.355 1119.1  -1036.88 1111.02  -1099.53 1134.78
+            -1143.96 1184.94  -1160 1250))
+      (pin Round[A]Pad_1400.000000_um 1 0 1250)
+      (pin Round[A]Pad_1400.000000_um 2 0 -1250)
+    )
+    (padstack Round[T]Pad_1200.000000_um
+      (shape (circle F.Cu 1200))
+      (attach off)
+    )
+    (padstack Round[A]Pad_1400.000000_um
+      (shape (circle F.Cu 1400))
+      (shape (circle In1.Cu 1400))
+      (shape (circle In2.Cu 1400))
+      (shape (circle B.Cu 1400))
+      (attach off)
+    )
+    (padstack "Via[0-3]_400:200_um"
+      (shape (circle F.Cu 400))
+      (shape (circle In1.Cu 400))
+      (shape (circle In2.Cu 400))
+      (shape (circle B.Cu 400))
+      (attach off)
+    )
+  )
+  (network
+    (net TX1
+      (pins J1-1 J10-1)
+    )
+    (net TX_RTN
+      (pins J5-1 J4-1 J10-2)
+    )
+    (class kicad_default TX1 TX_RTN
+      (circuit
+        (use_via "Via[0-3]_400:200_um")
+      )
+      (rule
+        (width 250)
+        (clearance 1000)
+      )
+    )
+  )
+  (wiring
+  )
+)

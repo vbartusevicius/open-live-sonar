@@ -1,0 +1,76 @@
+(session "tx-board"
+  (base_design "tx-board")
+  (placement
+    (resolution um 10)
+    (component fls:pogo
+      (place J1 55000 -375000 front 0)
+      (place J5 55000 -657000 front 0)
+      (place J4 55000 -93000 front 0)
+    )
+    (component "fls:jst_xh_2"
+      (place J10 137500 -375000 back 0)
+    )
+  )
+  (was_is
+  )
+  (routes 
+    (resolution um 10)
+    (parser
+      (host_cad "KiCad's Pcbnew")
+      (host_version "10.0.8-10.0.8~ubuntu24.04.1")
+    )
+    (library_out 
+      (padstack "Via[0-3]_400:200_um"
+        (shape
+          (circle F.Cu 4000 0 0)
+        )
+        (shape
+          (circle In1.Cu 4000 0 0)
+        )
+        (shape
+          (circle In2.Cu 4000 0 0)
+        )
+        (shape
+          (circle B.Cu 4000 0 0)
+        )
+        (attach off)
+      )
+    )
+    (network_out 
+      (net TX1
+        (wire
+          (path F.Cu 2500
+            137500 -362500
+            67500 -362500
+            55000 -375000
+          )
+        )
+      )
+      (net "TX_RTN"
+        (wire
+          (path F.Cu 2500
+            92107 -130107
+            55000 -93000
+          )
+        )
+        (wire
+          (path In1.Cu 2500
+            137500 -387500
+            136641 -387500
+            92107 -342966
+            92107 -130107
+          )
+        )
+        (via "Via[0-3]_400:200_um" 92107 -130107
+        )
+        (wire
+          (path F.Cu 2500
+            137500 -387500
+            137500 -574500
+            55000 -657000
+          )
+        )
+      )
+    )
+  )
+)

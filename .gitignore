@@ -1,0 +1,23 @@
+# Build outputs and caches: never commit (ADR-0006)
+dist/
+.pio/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.venv/
+node_modules/
+.cache/
+.clangd
+compile_commands.json
+*.kicad_prl
+*-backups/
+fp-info-cache
+.DS_Store
+.vscode/
+.idea/
+
+# Datasets live in LFS/object storage; only manifests are committed
+test-data/**/*
+!test-data/**/
+!test-data/**/manifest.yaml

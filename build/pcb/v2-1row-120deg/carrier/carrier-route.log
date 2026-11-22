@@ -1,0 +1,58 @@
+    0.000 INFO  fastroute 0.1.14
+    0.002 INFO  parsed 'build/pcb/v2-1row-120deg/carrier/carrier.dsn' in 1.1 ms: 4 layers, 172 components, 144 nets, 147 wires
+    0.021 WARN  Board has 3 pre-existing clearance violation(s) in the loaded design (3 unfixable).
+    0.022 INFO  2 trace ends inside a pad but off its center joined to the center
+    0.022 INFO  built board in 18.8 ms: 1806 items (820 pins, 144 vias, 149 traces)
+    0.022 INFO  threads: autorouting passes run on router.autorouter.max_threads threads (1 = sequential); the optimizer uses router.optimizer.max_threads
+    0.023 INFO  optimizer mode: Parallel { threads: 14 }, board time limits: WallClock, stage wall clock limits: enabled
+    0.023 INFO  Pipeline thread limits: autorouter.max_threads=15, optimizer.max_threads=14.
+    0.036 INFO  checkpoint: best board so far (369 unrouted, 3 violations) written to 'build/pcb/v2-1row-120deg/carrier/carrier.ses'
+    0.037 INFO  Auto-routing stage started with baseline score 191.69 for 369 unrouted items.
+    6.291 INFO  Auto-routing pass #1 was completed in 6.25 seconds with score 788.86 (82 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 396, failed 9, ripped 110).
+    6.293 INFO  checkpoint: best board so far (82 unrouted, 3 violations) written to 'build/pcb/v2-1row-120deg/carrier/carrier.ses'
+   16.913 INFO  Auto-routing pass #2 was completed in 10.62 seconds with score 783.72 (84 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 84, failed 10, ripped 43).
+   23.396 INFO  Auto-routing pass #3 was completed in 6.48 seconds with score 917.56 (32 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 87, failed 4, ripped 35).
+   23.399 INFO  checkpoint: best board so far (32 unrouted, 3 violations) written to 'build/pcb/v2-1row-120deg/carrier/carrier.ses'
+   30.814 INFO  Auto-routing pass #4 was completed in 7.41 seconds with score 943.30 (22 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 31, failed 5, ripped 15).
+   30.817 INFO  checkpoint: best board so far (22 unrouted, 3 violations) written to 'build/pcb/v2-1row-120deg/carrier/carrier.ses'
+   35.432 INFO  Auto-routing pass #5 was completed in 4.61 seconds with score 976.77 (9 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 21, failed 3, ripped 10).
+   35.434 INFO  checkpoint: best board so far (9 unrouted, 3 violations) written to 'build/pcb/v2-1row-120deg/carrier/carrier.ses'
+   37.202 INFO  Auto-routing pass #6 was completed in 1.77 seconds with score 989.64 (4 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 8, failed 3, ripped 2).
+   37.205 INFO  checkpoint: best board so far (4 unrouted, 3 violations) written to 'build/pcb/v2-1row-120deg/carrier/carrier.ses'
+   37.381 INFO  Auto-routing pass #7 was completed in 0.18 seconds with score 997.36 (1 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 4, failed 0, ripped 1).
+   37.384 INFO  checkpoint: best board so far (1 unrouted, 3 violations) written to 'build/pcb/v2-1row-120deg/carrier/carrier.ses'
+   38.107 INFO  Auto-routing pass #8 was completed in 0.72 seconds with score 999.93 (0 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 1, failed 1, ripped 0).
+   38.110 INFO  checkpoint: best board so far (0 unrouted, 3 violations) written to 'build/pcb/v2-1row-120deg/carrier/carrier.ses'
+   38.111 INFO  Auto-routing pass #9 was completed in 0.00 seconds with score 999.93 (0 unrouted and 3 violations, 3 of them pre-existing between fixed items) (routed 0, failed 0, ripped 0).
+   38.113 INFO  Auto-routing stage completed: started with 369 unrouted nets, completed in 38.08 seconds, final score: 999.93 (0 unrouted and 3 violations, 3 of them pre-existing between fixed items).
+   38.160 INFO  Optimization stage started. Baseline router score: 999.93, optimizer score: 440.24, incomplete connections: 0, clearance violations: 3.
+   38.160 INFO  Optimizer time budget: 60 s (as long as routing took; set router.optimizer.timeout to change).
+   53.941 INFO  Optimizer greedy phase stopped after 34 of 261 candidates (3.7 s, no further improvements).
+   53.941 INFO  Optimizer pass #1: applied 9 more improving candidate(s).
+   53.966 INFO  Optimizer pass #1 was completed in 15.80 seconds (663 of 663 candidates) with the score of 455.28 (0 unrouted and 3 violations, 3 of them pre-existing between fixed items).
+   53.969 INFO  checkpoint: best board so far (0 unrouted, 3 violations) written to 'build/pcb/v2-1row-120deg/carrier/carrier.ses'
+   53.969 INFO  Optimizer pass #1: optimizer score 440.24 -> 455.28 (IMPROVED, 3.4164%), router score: 999.93, incomplete connections: 0, clearance violations: 3.
+   65.499 INFO  Optimizer greedy phase stopped after 19 of 396 candidates (2.2 s, no further improvements).
+   65.500 INFO  Optimizer pass #2: applied 3 more improving candidate(s).
+   65.524 INFO  Optimizer pass #2 was completed in 11.55 seconds (662 of 662 candidates) with the score of 465.85 (0 unrouted and 3 violations, 3 of them pre-existing between fixed items).
+   65.528 INFO  checkpoint: best board so far (0 unrouted, 3 violations) written to 'build/pcb/v2-1row-120deg/carrier/carrier.ses'
+   65.528 INFO  Optimizer pass #2: optimizer score 455.28 -> 465.85 (IMPROVED, 2.3214%), router score: 999.93, incomplete connections: 0, clearance violations: 3.
+   65.529 INFO  Stopping optimizer because the improvement in this pass (2.3214%) is below the threshold (2.50%).
+   65.529 INFO  Optimization stage completed: Baseline router score: 999.93, baseline optimizer score: 440.24, final router score: 999.93, final optimizer score: 465.85, completed in 27.37 seconds.
+   65.530 INFO  routing finished in 65.51 s
+   66.748 INFO  length tuning 'star_s1': 5 nets, target 21.67 mm (-2.00), before 5.25..21.67 mm, after 5.25..21.67 mm, 1 still short
+   66.749 WARN  length tuning 'star_s1': S1_CLK_IN is 5.25 mm, 14.42 mm short (no room for meanders)
+   66.749 INFO  length tuning 'eth_d0': 2 nets, target 50.02 mm (-0.50), before 49.73..50.02 mm, after 49.73..50.02 mm, 0 still short
+   66.750 INFO  length tuning 'cat_d0': 2 nets, target 41.73 mm (-0.50), before 39.39..41.73 mm, after 41.48..41.73 mm, 0 still short
+   66.751 INFO  length tuning 'eth_d1': 2 nets, target 53.63 mm (-0.50), before 51.96..53.63 mm, after 53.38..53.63 mm, 0 still short
+   66.751 INFO  length tuning 'cat_d1': 2 nets, target 41.33 mm (-0.50), before 38.56..41.33 mm, after 41.08..41.33 mm, 0 still short
+   66.752 INFO  length tuning 'eth_d2': 2 nets, target 58.16 mm (-0.50), before 57.47..58.16 mm, after 57.91..58.16 mm, 0 still short
+   66.753 INFO  length tuning 'cat_d2': 2 nets, target 40.34 mm (-0.50), before 37.63..40.34 mm, after 40.09..40.34 mm, 0 still short
+   66.753 INFO  length tuning 'eth_d3': 2 nets, target 59.40 mm (-0.50), before 57.30..59.40 mm, after 59.15..59.40 mm, 0 still short
+   66.754 INFO  length tuning 'cat_d3': 2 nets, target 40.10 mm (-0.50), before 37.80..40.10 mm, after 39.85..40.10 mm, 0 still short
+   66.755 INFO  length tuning finished in 1.22 s
+   66.763 WARN  3 clearance violation(s) in the result:
+   66.763 WARN    B.Cu at (28.400, 45.300) mm: clearance 0.103 mm, actual 0.000 mm (pre-existing, unfixable): pin U64 [GND] / via [GND]
+   66.764 WARN    B.Cu at (47.700, 30.100) mm: clearance 0.103 mm, actual 0.000 mm (pre-existing, unfixable): pin U40 [GND] / via [GND]
+   66.764 WARN    B.Cu at (57.200, 36.000) mm: clearance 0.103 mm, actual 0.000 mm (pre-existing, unfixable): pin U41 [GND] / via [GND]
+   66.767 INFO  saved 'build/pcb/v2-1row-120deg/carrier/carrier.ses' (205829 bytes)

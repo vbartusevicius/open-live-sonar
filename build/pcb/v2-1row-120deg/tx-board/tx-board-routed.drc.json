@@ -1,0 +1,233 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-22T08:19:28",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [],
+    "source": "tx-board-routed.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'TX_RTN' on F.Silkscreen",
+                    "pos": {
+                        "x": 9.0,
+                        "y": 9.3
+                    },
+                    "uuid": "cc8d972d-a897-429e-bff1-cf4e4ee26bc5"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'TX1 HV' on F.Silkscreen",
+                    "pos": {
+                        "x": 9.0,
+                        "y": 37.5
+                    },
+                    "uuid": "9f74cb19-4b33-4527-8211-9d26bd55b145"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'tx-board' on F.Silkscreen",
+                    "pos": {
+                        "x": 12.8,
+                        "y": 2.5
+                    },
+                    "uuid": "2c56cf9d-0e40-4042-8411-9fd9800507d1"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'tx-board' on B.Silkscreen",
+                    "pos": {
+                        "x": 12.8,
+                        "y": 2.5
+                    },
+                    "uuid": "15614fd8-1fed-43a2-9634-346fda8f81ba"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'J10 HV IN' on B.Silkscreen",
+                    "pos": {
+                        "x": 13.75,
+                        "y": 42.7
+                    },
+                    "uuid": "be919fb9-f57f-40de-a71e-213cafaf066c"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of J1",
+                    "pos": {
+                        "x": 5.5,
+                        "y": 34.0
+                    },
+                    "uuid": "8407d4e7-8095-49fc-9d10-b676479dbc38"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of J5",
+                    "pos": {
+                        "x": 2.0,
+                        "y": 65.7
+                    },
+                    "uuid": "672836c1-3525-4bef-950e-79027eb4a132"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of J4",
+                    "pos": {
+                        "x": 2.0,
+                        "y": 9.3
+                    },
+                    "uuid": "8b31c49f-9ef2-433d-88b2-86986a052b68"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of J10",
+                    "pos": {
+                        "x": 11.55,
+                        "y": 37.5
+                    },
+                    "uuid": "966f15b1-512a-4230-b047-5d19e901ca9b"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint J1",
+                    "pos": {
+                        "x": 5.5,
+                        "y": 37.5
+                    },
+                    "uuid": "0a0834dc-7046-417b-b963-a9f9b7acf33f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint J5",
+                    "pos": {
+                        "x": 5.5,
+                        "y": 65.7
+                    },
+                    "uuid": "140daf66-e99e-4214-9e18-76f511d18e1d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint J4",
+                    "pos": {
+                        "x": 5.5,
+                        "y": 9.3
+                    },
+                    "uuid": "5708fff0-619c-47d8-a818-6c800cefaf95"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint J10",
+                    "pos": {
+                        "x": 13.75,
+                        "y": 37.5
+                    },
+                    "uuid": "db168241-4c96-4fbe-a27c-077d0ee6acb9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        }
+    ]
+}

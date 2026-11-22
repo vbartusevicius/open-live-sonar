@@ -1,0 +1,2 @@
+Item,Mates_To,Qty,Size_or_Spec,Manufacturer,MPN,Mouser_SKU,DigiKey_SKU,TME_SKU,Other_Source,Notes
+SO_BAR,Mounting,4,M2 x 3.0 mm SMT steel internal-thread spacer,Wurth Elektronik,9774030243R,710-9774030243R,732-7085-1-ND,SMTSO-M2-3ET,LCSC C2918231,3.0 mm spacers between rx-adc-32 B.Cu and the two SUS304 module stiffener bars

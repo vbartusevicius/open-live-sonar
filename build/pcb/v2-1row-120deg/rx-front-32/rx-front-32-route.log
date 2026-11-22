@@ -1,0 +1,35 @@
+    0.000 INFO  fastroute 0.1.14
+    0.001 INFO  parsed 'build/pcb/v2-1row-120deg/2x4/rx-front-32.dsn' in 0.7 ms: 4 layers, 581 components, 324 nets, 186 wires
+    0.036 INFO  built board in 34.6 ms: 3769 items (1512 pins, 177 vias, 186 traces)
+    0.037 INFO  threads: autorouting passes run on router.autorouter.max_threads threads (1 = sequential); the optimizer uses router.optimizer.max_threads
+    0.037 INFO  optimizer mode: Parallel { threads: 14 }, board time limits: WallClock, stage wall clock limits: enabled
+    0.038 INFO  Pipeline thread limits: autorouter.max_threads=15, optimizer.max_threads=14.
+    0.058 INFO  checkpoint: best board so far (1003 unrouted, 0 violations) written to 'build/pcb/v2-1row-120deg/2x4/rx-front-32.ses'
+    0.059 INFO  Auto-routing stage started with baseline score 104.29 for 1003 unrouted items.
+    5.584 INFO  Auto-routing pass #1 was completed in 5.52 seconds with score 781.33 (195 unrouted and 0 violations) (routed 1045, failed 11, ripped 243).
+    5.587 INFO  checkpoint: best board so far (195 unrouted, 0 violations) written to 'build/pcb/v2-1row-120deg/2x4/rx-front-32.ses'
+    8.430 INFO  Auto-routing pass #2 was completed in 2.84 seconds with score 912.53 (78 unrouted and 0 violations) (routed 203, failed 3, ripped 83).
+    8.434 INFO  checkpoint: best board so far (78 unrouted, 0 violations) written to 'build/pcb/v2-1row-120deg/2x4/rx-front-32.ses'
+   10.098 INFO  Auto-routing pass #3 was completed in 1.66 seconds with score 962.99 (33 unrouted and 0 violations) (routed 83, failed 3, ripped 36).
+   10.102 INFO  checkpoint: best board so far (33 unrouted, 0 violations) written to 'build/pcb/v2-1row-120deg/2x4/rx-front-32.ses'
+   10.971 INFO  Auto-routing pass #4 was completed in 0.87 seconds with score 982.06 (16 unrouted and 0 violations) (routed 34, failed 2, ripped 17).
+   10.975 INFO  checkpoint: best board so far (16 unrouted, 0 violations) written to 'build/pcb/v2-1row-120deg/2x4/rx-front-32.ses'
+   11.292 INFO  Auto-routing pass #5 was completed in 0.32 seconds with score 989.91 (9 unrouted and 0 violations) (routed 16, failed 1, ripped 9).
+   11.296 INFO  checkpoint: best board so far (9 unrouted, 0 violations) written to 'build/pcb/v2-1row-120deg/2x4/rx-front-32.ses'
+   11.762 INFO  Auto-routing pass #6 was completed in 0.47 seconds with score 993.27 (6 unrouted and 0 violations) (routed 9, failed 1, ripped 5).
+   11.766 INFO  checkpoint: best board so far (6 unrouted, 0 violations) written to 'build/pcb/v2-1row-120deg/2x4/rx-front-32.ses'
+   11.917 INFO  Auto-routing pass #7 was completed in 0.15 seconds with score 1000.00 (0 unrouted and 0 violations) (routed 7, failed 0, ripped 0).
+   11.921 INFO  checkpoint: best board so far (0 unrouted, 0 violations) written to 'build/pcb/v2-1row-120deg/2x4/rx-front-32.ses'
+   11.923 INFO  Auto-routing pass #8 was completed in 0.00 seconds with score 1000.00 (0 unrouted and 0 violations) (routed 0, failed 0, ripped 0).
+   11.926 INFO  Auto-routing stage completed: started with 1003 unrouted nets, completed in 11.87 seconds, final score: 1000.00 (0 unrouted and 0 violations).
+   12.035 INFO  Optimization stage started. Baseline router score: 1000.00, optimizer score: 531.19, incomplete connections: 0, clearance violations: 0.
+   12.035 INFO  Optimizer time budget: 60 s (as long as routing took; set router.optimizer.timeout to change).
+   12.402 INFO  Stopping optimization pass #1 early after 12 consecutive items could not be improved.
+   13.775 INFO  Optimizer pass #1: applied 5 more improving candidate(s).
+   13.775 INFO  Optimizer pass #1 was completed in 1.74 seconds (46 of 1529 candidates) with the score of 532.39 (0 unrouted and 0 violations).
+   13.780 INFO  checkpoint: best board so far (0 unrouted, 0 violations) written to 'build/pcb/v2-1row-120deg/2x4/rx-front-32.ses'
+   13.781 INFO  Optimizer pass #1: optimizer score 531.19 -> 532.39 (IMPROVED, 0.2255%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.
+   13.782 INFO  Stopping optimizer because the improvement in this pass (0.2255%) is below the threshold (2.50%).
+   13.783 INFO  Optimization stage completed: Baseline router score: 1000.00, baseline optimizer score: 531.19, final router score: 1000.00, final optimizer score: 532.39, completed in 1.75 seconds.
+   13.785 INFO  routing finished in 13.75 s
+   13.798 INFO  saved 'build/pcb/v2-1row-120deg/2x4/rx-front-32.ses' (408376 bytes)

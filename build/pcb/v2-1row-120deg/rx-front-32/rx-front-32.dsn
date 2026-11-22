@@ -1,0 +1,2459 @@
+(pcb "build/pcb/v2-1row-120deg/2x4/rx-front-32.dsn"
+  (parser
+    (string_quote ")
+    (space_in_quoted_tokens on)
+    (host_cad "KiCad's Pcbnew")
+    (host_version "10.0.8-10.0.8~ubuntu24.04.1")
+  )
+  (resolution um 10)
+  (unit um)
+  (structure
+    (layer F.Cu
+      (type signal)
+      (property
+        (index 0)
+      )
+    )
+    (layer In1.Cu
+      (type power)
+      (property
+        (index 1)
+      )
+    )
+    (layer In2.Cu
+      (type signal)
+      (property
+        (index 2)
+      )
+    )
+    (layer B.Cu
+      (type signal)
+      (property
+        (index 3)
+      )
+    )
+    (boundary
+      (path pcb 0  47300 -75000  0 -75000  0 0  47300 0  47300 -75000)
+    )
+    (plane GND (polygon In1.Cu 0  300 -300  47000 -300  47000 -74700  300 -74700  300 -300))
+    (keepout "" (polygon F.Cu 0  36650 -67800  44650 -67800  44650 -75800  36650 -75800
+            36650 -67800))
+    (keepout "" (polygon B.Cu 0  36650 -67800  44650 -67800  44650 -75800  36650 -75800
+            36650 -67800))
+    (keepout "" (polygon In1.Cu 0  36650 -67800  44650 -67800  44650 -75800  36650 -75800
+            36650 -67800))
+    (keepout "" (polygon In2.Cu 0  36650 -67800  44650 -67800  44650 -75800  36650 -75800
+            36650 -67800))
+    (keepout "" (polygon F.Cu 0  2650 -67800  10650 -67800  10650 -75800  2650 -75800  2650 -67800))
+    (keepout "" (polygon B.Cu 0  2650 -67800  10650 -67800  10650 -75800  2650 -75800  2650 -67800))
+    (keepout "" (polygon In1.Cu 0  2650 -67800  10650 -67800  10650 -75800  2650 -75800
+            2650 -67800))
+    (keepout "" (polygon In2.Cu 0  2650 -67800  10650 -67800  10650 -75800  2650 -75800
+            2650 -67800))
+    (keepout "" (polygon F.Cu 0  36650 799.999  44650 799.999  44650 -7200  36650 -7200
+            36650 799.999))
+    (keepout "" (polygon B.Cu 0  36650 799.999  44650 799.999  44650 -7200  36650 -7200
+            36650 799.999))
+    (keepout "" (polygon In1.Cu 0  36650 799.999  44650 799.999  44650 -7200  36650 -7200
+            36650 799.999))
+    (keepout "" (polygon In2.Cu 0  36650 799.999  44650 799.999  44650 -7200  36650 -7200
+            36650 799.999))
+    (keepout "" (polygon F.Cu 0  2650 799.999  10650 799.999  10650 -7200  2650 -7200  2650 799.999))
+    (keepout "" (polygon B.Cu 0  2650 799.999  10650 799.999  10650 -7200  2650 -7200  2650 799.999))
+    (keepout "" (polygon In1.Cu 0  2650 799.999  10650 799.999  10650 -7200  2650 -7200
+            2650 799.999))
+    (keepout "" (polygon In2.Cu 0  2650 799.999  10650 799.999  10650 -7200  2650 -7200
+            2650 799.999))
+    (keepout "" (polygon B.Cu 0  38150 -35000  43150 -35000  43150 -40000  38150 -40000
+            38150 -35000))
+    (keepout "" (polygon B.Cu 0  4150 -60000  9150 -60000  9150 -65000  4150 -65000  4150 -60000))
+    (keepout "" (polygon B.Cu 0  4150 -35000  9150 -35000  9150 -40000  4150 -40000  4150 -35000))
+    (keepout "" (polygon B.Cu 0  38150 -700  43150 -700  43150 -5700  38150 -5700  38150 -700))
+    (keepout "" (polygon B.Cu 0  38150 -69300  43150 -69300  43150 -74300  38150 -74300
+            38150 -69300))
+    (keepout "" (polygon B.Cu 0  4150 -10000  9150 -10000  9150 -15000  4150 -15000  4150 -10000))
+    (keepout "" (polygon B.Cu 0  38150 -10000  43150 -10000  43150 -15000  38150 -15000
+            38150 -10000))
+    (keepout "" (polygon B.Cu 0  4150 -69300  9150 -69300  9150 -74300  4150 -74300  4150 -69300))
+    (keepout "" (polygon B.Cu 0  4150 -700  9150 -700  9150 -5700  4150 -5700  4150 -700))
+    (keepout "" (polygon B.Cu 0  38150 -60000  43150 -60000  43150 -65000  38150 -65000
+            38150 -60000))
+    (via "Via[0-3]_400:200_um")
+    (rule
+      (width 120)
+      (clearance 103)
+      (clearance 25 (type smd_smd))
+    )
+  )
+  (placement
+    (component fls:c0402
+      (place C1008 11550 -35600 front 0)
+      (place C969 29950 -34000 front 0)
+      (place R1117 31650 -20200 front 0)
+      (place R1424 38850 -22200 front 0)
+      (place C1029 42250 -39400 front 0)
+      (place C977 43150 -34000 front 0)
+      (place C1214 25350 -65300 front 0)
+      (place R1328 36150 -44100 front 0)
+      (place R1023 32350 -57800 front 0)
+      (place C1204 4150 -56000 front 0)
+      (place R1405 7950 -43400 front 0)
+      (place R1417 31550 -32299.999 front 0)
+      (place R1313 15650 -53700 front 0)
+      (place R1416 31650 -26600 front 0)
+      (place C1218 28850 -31800 front 0)
+      (place C1222 29650 -58900 front 0)
+      (place R1111 24250 -17200 front 0)
+      (place R1314 20150 -56200 front 0)
+      (place C1206 10350 -65300 front 0)
+      (place R1324 38850 -20600 front 0)
+      (place C976 40450 -35600 front 0)
+      (place R1311 17850 -18800 front 0)
+      (place C1102 7550 -8100 front 0)
+      (place R1316 31650 -25000 front 0)
+      (place R1310 23150 -28200 front 0)
+      (place C1026 36150 -35600 front 0)
+      (place R1013 17450 -56200 front 0)
+      (place R1005 5750 -54400 front 0)
+      (place C1023 34750 -39400 front 0)
+      (place R1308 12450 -18800 front 0)
+      (place R1427 40450 -33200 front 0)
+      (place R1323 32350 -56200 front 0)
+      (place R1302 9750 -18500 front 0)
+      (place R1410 23150 -29800 front 0)
+      (place R1119 31250 -15900 front 0)
+      (place C1208 11750 -9700 front 0)
+      (place R1318 31650 -23400 front 0)
+      (place R1102 11150 -29800 front 0)
+      (place R1116 26950 -17200 front 0)
+      (place C1013 15550 -39400 front 0)
+      (place R1105 6850 -56000 front 0)
+      (place C1220 26950 -58900 front 0)
+      (place R1026 38950 -31600 front 0)
+      (place R1024 34850 -18800 front 0)
+      (place R1325 37550 -18800 front 0)
+      (place C1226 43550 -30000 front 0)
+      (place C1126 39950 -9700 front 0)
+      (place R1100 9750 -16900 front 0)
+      (place R1326 36950 -17200 front 0)
+      (place C960 20150 -34000 front 0)
+      (place R1411 20550 -18800 front 0)
+      (place R1103 11150 -28200 front 0)
+      (place R1301 9750 -15300 front 0)
+      (place R1108 16149.999 -31800 front 0)
+      (place R1309 15150 -17200 front 0)
+      (place R1408 15150 -18800 front 0)
+      (place R1418 31650 -21800 front 0)
+      (place R1127 45150 -23200 front 0)
+      (place C1202 8050 -9700 front 0)
+      (place C1024 36150 -34000 front 0)
+      (place C1012 18250 -39400 front 0)
+      (place R1007 9550 -57800 front 0)
+      (place R1028 36350 -42500 front 0)
+      (place C1112 19150 -68900 front 0)
+      (place C1128 39650 -65300 front 0)
+      (place C1116 24450 -7000 front 0)
+      (place C1106 10350 -66900 front 0)
+      (place R1307 9550 -56200 front 0)
+      (place C1228 43850 -57100 front 0)
+      (place R1312 15650 -50000 front 0)
+      (place R1315 20150 -57800 front 0)
+      (place C1014 19650 -41000 front 0)
+      (place R1400 5050 -19500 front 0)
+      (place C1100 4550 -8100 front 0)
+      (place R1031 43350 -55500 front 0)
+      (place C1124 35250 -6100 front 0)
+      (place R1303 12450 -17200 front 0)
+      (place C1005 7250 -39400 front 0)
+      (place C961 22850 -35600 front 0)
+      (place R1401 12450 -15600 front 0)
+      (place C1122 34050 -69400 front 0)
+      (place C1216 26950 -15600 front 0)
+      (place C1118 28050 -6100 front 0)
+      (place C1200 4550 -9700 front 0)
+      (place R1327 41650 -31600 front 0)
+      (place C952 8850 -35600 front 0)
+      (place R1322 32950 -46800 front 0)
+    )
+    (component fls:c0402::1
+      (place C1104 7100 -65849.999 front 90)
+      (place R1125 41000 -21250 front 90)
+      (place C1114 24800 -67450 front 90)
+      (place R1426 39100 -16649.999 front 90)
+      (place R1321 28600 -56750 front 90)
+      (place R1425 42600 -21250 front 90)
+      (place C1130 46000 -56050 front 90)
+      (place C1230 43300 -65849.999 front 90)
+      (place R1329 36700 -46250 front 90)
+      (place C950 1300 -16250 front 90)
+      (place C1224 34800 -16649.999 front 90)
+      (place C1031 46000 -39950 front 90)
+      (place C953 6300 -32350 front 90)
+      (place R1331 46000 -53350 front 90)
+      (place R1029 37600 -53350 front 90)
+      (place R1300 2900 -18950 front 90)
+      (place C1030 44400 -39950 front 90)
+      (place R1419 29100 -16649.999 front 90)
+      (place R1429 38500 -42850 front 90)
+      (place C1028 38500 -39950 front 90)
+      (place R1422 31900 -44650 front 90)
+      (place C968 30800 -18050 front 90)
+      (place C1110 18000 -9150 front 90)
+      (place R1409 20500 -16649.999 front 90)
+      (place R1304 5800 -42750 front 90)
+      (place R1124 43000 -24250 front 90)
+      (place R1428 33500 -44650 front 90)
+      (place C1212 15300 -58550 front 90)
+      (place C966 26700 -31850 front 90)
+      (place C1004 5100 -39950 front 90)
+      (place R1305 10300 -46250 front 90)
+      (place C1022 32600 -39950 front 90)
+      (place C1021 31000 -39950 front 90)
+      (place R1008 13300 -29250 front 90)
+      (place R1101 4500 -21650 front 90)
+      (place R1109 18900 -16649.999 front 90)
+      (place C1108 12300 -7550 front 90)
+      (place C958 13700 -35050 front 90)
+      (place C1120 28200 -65849.999 front 90)
+      (place C959 15300 -35050 front 90)
+      (place R1317 26900 -28750 front 90)
+      (place C975 38300 -35050 front 90)
+      (place C1020 29400 -39950 front 90)
+      (place R1330 46000 -42850 front 90)
+      (place R1122 27200 -41050 front 90)
+      (place C1210 22100 -16649.999 front 90)
+      (place R1319 25700 -9150 front 90)
+      (place R1002 14000 -32350 front 90)
+      (place R1403 17300 -16649.999 front 90)
+      (place R1404 4200 -42750 front 90)
+      (place R1664 21400 -54250 back 90)
+      (place C1321 26200 -54250 back 90)
+      (place R1549 12600 -8650 back 90)
+      (place C1305 4099.999 -50350 back 90)
+      (place C1316 21000 -25750 back 90)
+      (place R1672 34800 -54250 back 90)
+      (place R1662 20400 -51550 back 90)
+      (place C1307 8300 -66349.999 back 90)
+      (place R1568 35700 -49950 back 90)
+      (place R1678 37300 -49950 back 90)
+      (place R1654 8400 -50450 back 90)
+      (place C1315 24700 -69550 back 90)
+      (place C1300 3000 -29350 back 90)
+      (place C1320 30500 -46850 back 90)
+      (place C1329 39000 -47250 back 90)
+      (place R1624 32700 -20750 back 90)
+      (place R1616 25600 -22350 back 90)
+      (place C1330 45900 -44050 back 90)
+      (place R1602 11500 -23450 back 90)
+      (place R1553 16200 -59350 back 90)
+    )
+    (component fls:vssop10
+      (place U205 17900 -23500 front 90)
+      (place U212 35300 -23500 front 90)
+      (place U213 40000 -26900 front 90)
+      (place U200 2900 -26900 front 90)
+      (place U201 7600 -26900 front 90)
+      (place U204 13200 -23500 front 90)
+      (place U209 28100 -23500 front 90)
+      (place U208 23400 -23500 front 90)
+    )
+    (component fls:pogo
+      (place J28A 40785 -37500 front 0)
+      (place J11A 15454.999 -37500 front 0)
+      (place JG3 45190 -9300 front 0)
+      (place J10A 13965 -37500 front 0)
+      (place J13A 18435 -37500 front 0)
+      (place J31A 45254.999 -37500 front 0)
+      (place J17A 24395 -37500 front 0)
+      (place J3A 3534.999 -37500 front 0)
+      (place J14A 19924.999 -37500 front 0)
+      (place J22A 31844.999 -37500 front 0)
+      (place J6A 8004.999 -37500 front 0)
+      (place J26A 37804.999 -37500 front 0)
+      (place J27A 39295 -37500 front 0)
+      (place J18A 25884.999 -37500 front 0)
+      (place J16A 22904.999 -37500 front 0)
+      (place J19A 27374.999 -37500 front 0)
+      (place J23A 33334.999 -37500 front 0)
+      (place J25A 36315 -37500 front 0)
+      (place J24A 34825 -37500 front 0)
+      (place J5A 6514.999 -37500 front 0)
+      (place J21A 30355 -37500 front 0)
+      (place JG4 45190 -65700 front 0)
+      (place J4A 5024.999 -37500 front 0)
+      (place J20A 28865 -37500 front 0)
+      (place J8A 10985 -37500 front 0)
+      (place J9A 12474.999 -37500 front 0)
+      (place J30A 43765 -37500 front 0)
+      (place JG2 2109.999 -65700 front 0)
+      (place J12A 16945 -37500 front 0)
+      (place J7A 9495 -37500 front 0)
+      (place JG1 2109.999 -9300 front 0)
+      (place J15A 21415 -37500 front 0)
+      (place J29A 42274.999 -37500 front 0)
+      (place J2A 2044.999 -37500 front 0)
+    )
+    (component fls:r0402
+      (place R1430 42250 -43400 front 180)
+      (place R1112 15150 -46800 front 180)
+      (place R1027 45150 -24800 front 180)
+      (place C972 32049.999 -42100 front 180)
+      (place R1011 23250 -18800 front 180)
+      (place R1017 25950 -18800 front 180)
+      (place C1015 25050 -41000 front 180)
+      (place C964 20950 -39400 front 180)
+      (place R1415 17450 -57800 front 180)
+      (place R1123 32350 -59400 front 180)
+      (place C1002 4550 -35600 front 180)
+      (place C951 1850 -35600 front 180)
+      (place C1009 17450 -34000 front 180)
+      (place C1007 12650 -39400 front 180)
+      (place R1320 30250 -46800 front 180)
+      (place C974 36150 -32400 front 180)
+      (place R1413 15650 -52100 front 180)
+      (place C1010 20150 -35600 front 180)
+      (place R1018 28650 -18800 front 180)
+      (place R1009 15150 -15600 front 180)
+      (place R1407 8450 -54400 front 180)
+      (place R1025 44750 -21300 front 180)
+      (place R1414 20150 -59400 front 180)
+      (place R1120 22150 -46800 front 180)
+      (place C962 14250 -41000 front 180)
+      (place R1406 8450 -52800 front 180)
+      (place C1006 9950 -39400 front 180)
+      (place C971 29350 -42100 front 180)
+      (place C1019 31350 -35600 front 180)
+      (place R1306 12450 -46800 front 180)
+      (place C955 7950 -41000 front 180)
+      (place C967 25850 -35600 front 180)
+      (place C954 2950 -39400 front 180)
+      (place R1121 24850 -46800 front 180)
+      (place R1420 27550 -46800 front 180)
+      (place C1017 27250 -34000 front 180)
+      (place C963 16950 -41000 front 180)
+      (place R1412 15650 -48400 front 180)
+      (place R1118 24250 -15600 front 180)
+      (place R1106 5750 -52800 front 180)
+      (place C981 42250 -41000 front 180)
+      (place R1104 2150 -46000 front 180)
+      (place R1010 20150 -32400 front 180)
+      (place C970 23650 -39400 front 180)
+      (place R1130 44350 -58700 front 180)
+      (place R1113 17450 -59400 front 180)
+      (place C1027 43150 -35600 front 180)
+      (place C1018 28550 -35600 front 180)
+      (place C965 22350 -41000 front 180)
+      (place R1107 9550 -59400 front 180)
+      (place R1114 19450 -46800 front 180)
+      (place C1011 17450 -35600 front 180)
+    )
+    (component fls:sot23_3
+      (place D2 16149.999 -29200 front 90)
+      (place D19 31450 -5100 front 90)
+      (place D27 44750 -27400 front 90)
+      (place D16 28550 -8700 front 90)
+      (place D3 10750 -32600 front 90)
+      (place D25 41950 -18000 front 90)
+      (place D10 23850 -32400 front 90)
+      (place D1 3450 -32600 front 90)
+      (place D17 29750 -29200 front 90)
+      (place D0 5750 -16900 front 90)
+      (place D9 15150 -8700 front 90)
+    )
+    (component fls:sot23_3::1
+      (place D7 12700 -57450 front 0)
+      (place D30 40200 -54050 front 0)
+      (place D29 40700 -58350 front 0)
+      (place D31 34900 -66550 front 0)
+      (place D26 34400 -29450 front 0)
+      (place D4 2600 -52450 front 0)
+      (place D28 35500 -57450 front 0)
+      (place D8 20000 -29450 front 0)
+    )
+    (component fls:sot23_3::2
+      (place D6 3050 -48600 front -90)
+      (place D22 25850 -44200 front -90)
+      (place D5 6150 -58600 front -90)
+      (place D24 34650 -8700 front -90)
+      (place D23 31050 -66300 front -90)
+      (place D15 21950 -66300 front -90)
+      (place D13 17850 -66300 front -90)
+      (place D11 8950 -21100 front -90)
+      (place D12 13750 -66300 front -90)
+      (place D21 23550 -57200 front -90)
+    )
+    (component fls:r0402::1
+      (place R1003 6100 -21650 front -90)
+      (place C1025 45300 -35050 front -90)
+      (place R1128 35100 -46250 front -90)
+      (place C979 44400 -42650 front -90)
+      (place R1423 30200 -56750 front -90)
+      (place R1004 2600 -43850 front -90)
+      (place C978 36900 -39950 front -90)
+      (place C973 34200 -41550 front -90)
+      (place R1001 2900 -21650 front -90)
+      (place R1131 42800 -53350 front -90)
+      (place R1015 17300 -46250 front -90)
+      (place R1030 40100 -42850 front -90)
+      (place R1421 27000 -56750 front -90)
+      (place R1022 30300 -44250 front -90)
+      (place R1129 38100 -57450 front -90)
+      (place R1012 12100 -44650 front -90)
+      (place C980 40100 -39950 front -90)
+      (place R1019 32400 -18050 front -90)
+      (place C1000 1300 -18950 front -90)
+      (place R1110 25300 -28750 front -90)
+      (place R1126 37000 -29150 front -90)
+      (place C956 10100 -41550 front -90)
+      (place R1115 15300 -55850 front -90)
+      (place C1003 6700 -35050 front -90)
+      (place R1020 23000 -43950 front -90)
+      (place C957 11700 -41550 front -90)
+      (place C1016 33500 -35050 front -90)
+      (place R1006 4300 -45450 front -90)
+      (place R1016 24100 -9150 front -90)
+      (place R1402 7900 -32150 front -90)
+      (place R1014 17800 -43450 front -90)
+      (place R1000 2900 -16250 front -90)
+      (place C1001 1300 -21650 front -90)
+      (place R1021 28700 -44250 front -90)
+      (place R1431 44400 -53350 front -90)
+      (place C1400 1400 -26150 back 270)
+      (place C1728 36400 -54250 back 270)
+      (place R1519 26400 -4350 back 270)
+      (place R1512 18800 -47850 back 270)
+      (place R1507 11400 -69050 back 270)
+      (place R1501 1800 -6550 back 270)
+      (place R1543 10900 -20750 back 270)
+      (place R1666 22400 -22350 back 270)
+      (place C1778 41600 -50450 back 270)
+      (place C1319 26400 -7050 back 270)
+      (place C1404 8400 -47750 back 270)
+      (place R1657 13700 -64750 back 270)
+      (place R1515 23100 -69550 back 270)
+      (place R1658 13100 -23450 back 270)
+      (place C1403 11500 -26150 back 270)
+      (place R1530 44300 -44050 back 270)
+      (place R1609 11000 -8650 back 270)
+      (place R1521 24600 -54250 back 270)
+      (place R1679 37400 -66349.999 back 270)
+      (place C1758 9900 -11350 back 270)
+      (place R1681 45600 -62550 back 270)
+      (place C1421 23000 -54250 back 270)
+      (place R1571 44000 -62550 back 270)
+      (place C1463 16200 -62050 back 270)
+      (place C1417 25300 -25050 back 270)
+      (place C1411 23900 -10250 back 270)
+      (place R1621 28700 -66349.999 back 270)
+      (place R1622 30500 -54250 back 270)
+      (place C1754 4300 -54150 back 270)
+      (place R1606 13300 -54250 back 270)
+      (place R1525 44600 -15250 back 270)
+      (place C1480 43200 -50450 back 270)
+      (place C1325 44600 -17950 back 270)
+      (place C1726 43000 -17150 back 270)
+      (place R1569 37400 -60950 back 270)
+      (place C1718 31100 -12450 back 270)
+      (place R1605 3300 -61150 back 270)
+      (place R1628 33700 -51050 back 270)
+      (place C1468 31100 -17850 back 270)
+      (place R1607 10500 -64750 back 270)
+      (place C1453 9900 -14050 back 270)
+      (place C1458 14100 -20750 back 270)
+      (place C1413 16100 -52350 back 270)
+      (place R1653 12500 -20750 back 270)
+      (place C1301 1800 -3850 back 270)
+      (place R1668 30000 -22350 back 270)
+      (place R1556 24000 -22350 back 270)
+      (place C1479 37400 -63650 back 270)
+      (place C1409 12600 -5950 back 270)
+      (place C1710 16900 -10250 back 270)
+      (place C1772 35800 -66349.999 back 270)
+      (place R1528 37400 -47250 back 270)
+      (place R1500 1400 -28850 back 270)
+      (place R1618 31100 -15150 back 270)
+      (place C1451 3300 -12450 back 270)
+      (place C1476 43000 -22250 back 270)
+      (place R1548 14700 -23450 back 270)
+      (place C1426 45600 -25450 back 270)
+      (place R1613 16100 -66349.999 back 270)
+      (place C1428 35800 -47250 back 270)
+      (place R1503 13100 -26150 back 270)
+      (place C1430 42700 -44550 back 270)
+      (place R1652 8300 -24550 back 270)
+      (place R1567 37000 -21850 back 270)
+      (place C1431 40600 -47250 back 270)
+      (place C1702 6700 -24550 back 270)
+      (place R1601 1700 -12450 back 270)
+      (place C1457 12100 -64750 back 270)
+      (place C1312 20400 -48850 back 270)
+      (place C1706 15200 -56650 back 270)
+      (place C1704 4300 -56850 back 270)
+      (place C1764 25200 -51550 back 270)
+      (place R1655 1600 -59450 back 270)
+      (place C1415 21500 -69550 back 270)
+      (place C1407 13000 -69050 back 270)
+      (place C1452 9900 -24550 back 270)
+    )
+    (component fls:vssop10::1
+      (place U206 19200 -51500 front -90)
+      (place U207 23900 -51500 front -90)
+      (place U210 29400 -51500 front -90)
+      (place U203 12000 -51500 front -90)
+      (place U215 44400 -48100 front -90)
+      (place U214 39700 -48100 front -90)
+      (place U202 7300 -48100 front -90)
+      (place U211 34100 -51500 front -90)
+    )
+    (component fls:sot23_3::3
+      (place D18 21300 -8450 front 180)
+      (place D14 14700 -43950 front 180)
+      (place D20 20400 -43950 front 180)
+    )
+    (component fls:pogo_edge
+      (place J1A 654.999 -37500 front 0)
+      (place J32A 46644.999 -37500 front 0)
+    )
+    (component fls:c0402::2
+      (place C1416 23150 -24500 back 0)
+      (place R1513 16149.999 -48400 back 0)
+      (place C1722 35250 -64200 back 0)
+      (place C1401 1850 -8700 back 0)
+      (place R1526 43450 -25400 back 0)
+      (place R1627 40550 -24000 back 0)
+      (place C1752 6650 -28300 back 0)
+      (place C1424 34850 -25000 back 0)
+      (place R1516 23150 -26100 back 0)
+      (place C1420 28350 -48400 back 0)
+      (place C1406 13850 -51600 back 0)
+      (place C1423 30950 -67400 back 0)
+      (place R1659 14750 -9200 back 0)
+      (place C1716 22650 -4400 back 0)
+      (place R1542 8950 -26700 back 0)
+      (place C1314 15550 -54500 back 0)
+      (place C1306 12950 -48400 back 0)
+      (place C1402 9350 -28300 back 0)
+      (place C1776 40250 -25600 back 0)
+      (place R1550 19550 -23400 back 0)
+      (place R1614 23050 -50500 back 0)
+      (place C1405 2150 -55700 back 0)
+      (place C1323 31850 -70600 back 0)
+      (place C1469 28750 -9200 back 0)
+      (place C1766 21350 -6000 back 0)
+      (place R1520 28350 -46800 back 0)
+      (place C1475 35950 -10800 back 0)
+      (place R1527 40250 -27200 back 0)
+      (place C1429 39450 -51000 back 0)
+      (place R1610 21750 -20200 back 0)
+      (place R1517 25150 -27700 back 0)
+      (place C1317 25150 -29300 back 0)
+      (place R1660 19550 -21800 back 0)
+      (place C1422 31550 -51600 back 0)
+      (place R1667 26050 -9200 back 0)
+      (place R1629 39550 -65800 back 0)
+      (place C1730 45350 -51000 back 0)
+      (place C1770 30850 -65800 back 0)
+      (place C1412 18250 -50000 back 0)
+      (place C1780 44750 -66300 back 0)
+      (place C1712 19050 -64200 back 0)
+      (place R1558 30150 -20200 back 0)
+      (place R1511 21750 -9200 back 0)
+      (place R1509 14750 -6000 back 0)
+      (place C1720 29850 -64200 back 0)
+      (place R1651 4550 -8700 back 0)
+      (place R1669 28550 -7600 back 0)
+      (place C1327 40250 -28800 back 0)
+      (place R1547 13150 -66900 back 0)
+      (place C1467 24050 -7600 back 0)
+      (place R1563 33650 -67400 back 0)
+      (place C1750 1850 -24000 back 0)
+      (place C1460 19050 -20200 back 0)
+      (place C1410 18150 -25000 back 0)
+      (place R1566 45150 -23300 back 0)
+      (place C1419 28550 -4400 back 0)
+      (place R1557 26050 -10800 back 0)
+      (place C1408 15250 -25600 back 0)
+      (place R1504 8250 -45600 back 0)
+      (place C1700 2550 -14600 back 0)
+      (place C1455 3750 -59000 back 0)
+      (place R1620 28350 -54800 back 0)
+      (place C1414 18450 -65800 back 0)
+      (place R1675 35350 -7600 back 0)
+      (place R1676 45150 -21700 back 0)
+      (place C1474 34850 -20200 back 0)
+      (place R1505 2150 -54100 back 0)
+      (place R1625 33250 -10800 back 0)
+      (place C1478 35850 -52100 back 0)
+      (place C1450 4550 -24000 back 0)
+      (place C1774 32150 -22900 back 0)
+      (place R1650 3550 -27200 back 0)
+      (place C1471 27150 -64200 back 0)
+      (place R1619 28750 -10800 back 0)
+      (place R1518 27750 -23400 back 0)
+      (place R1506 12950 -50000 back 0)
+      (place C1427 37550 -27200 back 0)
+      (place R1523 30950 -69000 back 0)
+      (place R1560 28350 -50000 back 0)
+      (place C1724 34050 -9200 back 0)
+      (place R1615 23750 -67400 back 0)
+      (place R1522 31550 -50000 back 0)
+      (place R1510 18150 -26600 back 0)
+      (place C1768 27750 -21800 back 0)
+      (place C1466 24450 -20200 back 0)
+      (place C1756 10450 -66900 back 0)
+      (place R1626 43550 -20100 back 0)
+      (place R1630 45450 -49400 back 0)
+      (place C1459 14750 -10800 back 0)
+      (place R1565 36750 -9200 back 0)
+      (place R1524 34850 -26600 back 0)
+      (place R1514 18250 -67400 back 0)
+      (place C1714 26450 -67400 back 0)
+      (place R1623 32549.999 -64200 back 0)
+      (place C1708 12050 -10800 back 0)
+      (place R1502 9350 -29900 back 0)
+      (place C1418 27450 -20200 back 0)
+      (place R1551 21750 -10800 back 0)
+      (place C1461 19050 -10800 back 0)
+      (place R1631 44550 -64700 back 0)
+      (place C1760 16850 -21800 back 0)
+      (place R1529 39450 -49400 back 0)
+      (place C1304 8250 -44000 back 0)
+      (place R1531 45450 -47800 back 0)
+      (place R1508 15250 -27200 back 0)
+      (place C1477 37850 -24000 back 0)
+      (place C1762 19250 -69000 back 0)
+      (place R1661 19050 -9200 back 0)
+      (place R1552 18250 -51600 back 0)
+      (place C1425 39450 -9200 back 0)
+    )
+    (component fls:c0402::3
+      (place C1472 32650 -54800 back 180)
+      (place C1326 42950 -27000 back 180)
+      (place R1545 2150 -57300 back 180)
+      (place R1541 2750 -10300 back 180)
+      (place R1656 11150 -53200 back 180)
+      (place C1324 34850 -28200 back 180)
+      (place R1608 16250 -20200 back 180)
+      (place C1465 23850 -65800 back 180)
+      (place C1328 37350 -45100 back 180)
+      (place C1309 14750 -7600 back 180)
+      (place R1559 28550 -6000 back 180)
+      (place R1540 3550 -25600 back 180)
+      (place R1673 33650 -69000 back 180)
+      (place R1612 18250 -54800 back 180)
+      (place C1456 11150 -54800 back 180)
+      (place C1310 18150 -28200 back 180)
+      (place C1318 27750 -25000 back 180)
+      (place C1473 33650 -65800 back 180)
+      (place R1611 18650 -7600 back 180)
+      (place C1470 28350 -53200 back 180)
+      (place R1670 28350 -51600 back 180)
+      (place C1308 12250 -28300 back 180)
+      (place R1674 34850 -23400 back 180)
+      (place R1562 32650 -53200 back 180)
+      (place C1481 44550 -60400 back 180)
+      (place C1303 12050 -29900 back 180)
+      (place R1677 37550 -25600 back 180)
+      (place C1464 23050 -52100 back 180)
+      (place C1462 18250 -53200 back 180)
+      (place R1603 8450 -9200 back 180)
+      (place C1311 21350 -7600 back 180)
+      (place R1544 6250 -47800 back 180)
+      (place C1454 6250 -51000 back 180)
+      (place R1561 24450 -64200 back 180)
+      (place R1663 16250 -64200 back 180)
+      (place R1617 24050 -6000 back 180)
+      (place C1331 45450 -46200 back 180)
+      (place R1680 42750 -48300 back 180)
+      (place R1555 21050 -67400 back 180)
+      (place C1322 32650 -48400 back 180)
+      (place C1313 16149.999 -46800 back 180)
+      (place R1600 6250 -26700 back 180)
+      (place R1665 21150 -65800 back 180)
+      (place R1570 42750 -46700 back 180)
+      (place R1564 34850 -21800 back 180)
+      (place R1604 6250 -49400 back 180)
+      (place R1546 11150 -51600 back 180)
+      (place R1554 21750 -64200 back 180)
+      (place C1302 6650 -29900 back 180)
+      (place R1671 26550 -65800 back 180)
+    )
+    (component fls:vssop10::2
+      (place U259 28100 -15500 back 270)
+      (place U250 3000 -19300 back 270)
+      (place U263 40000 -19300 back 270)
+      (place U262 35100 -15500 back 270)
+      (place U251 7900 -19300 back 270)
+      (place U254 13200 -15500 back 270)
+      (place U258 23200 -15500 back 270)
+      (place U255 18100 -15500 back 270)
+    )
+    (component fls:vssop10::3
+      (place U252 7300 -55700 back 90)
+      (place U265 44300 -55700 back 90)
+      (place U261 34100 -59500 back 90)
+      (place U256 19200 -59500 back 90)
+      (place U257 24100 -59500 back 90)
+      (place U253 12200 -59500 back 90)
+      (place U260 29200 -59500 back 90)
+      (place U264 39400 -55700 back 90)
+    )
+    (component fls:b2b_100_mate
+      (place J2 23650 -37500 back 0)
+    )
+  )
+  (library
+    (image fls:c0402
+      (outline (polygon signal 0  1175 -625  -1175 -625  -1175 625  1175 625))
+      (outline (path signal 120  -200 410  200 410))
+      (outline (path signal 120  -200 -410  200 -410))
+      (pin RoundRect[T]Pad_600.000000x500.000000_125.476000_um_0.000000_0 1 -500 0)
+      (pin RoundRect[T]Pad_600.000000x500.000000_125.476000_um_0.000000_0 2 500 0)
+    )
+    (image fls:c0402::1
+      (outline (polygon signal 0  -1175 -625  -1175 625  1175 625  1175 -625))
+      (outline (path signal 120  -200 410  200 410))
+      (outline (path signal 120  -200 -410  200 -410))
+      (pin RoundRect[T]Pad_600.000000x500.000000_125.476000_um_0.000000_0 1 -500 0)
+      (pin RoundRect[T]Pad_600.000000x500.000000_125.476000_um_0.000000_0 2 500 0)
+    )
+    (image fls:vssop10
+      (outline (polygon signal 0  -3570 -1845  -3570 1845  3570 1845  3570 -1845))
+      (outline (path signal 120  3125 1400  3125 -1400))
+      (outline (path signal 120  -3125 1400  3125 1400))
+      (outline (path signal 120  3125 -1400  -3125 -1400))
+      (outline (path signal 120  -3125 -1400  -3125 1400))
+      (outline (path signal 80  -3195 859.999  -3260.06 876.035  -3310.22 920.47  -3333.98 983.125
+            -3325.9 1049.64  -3287.84 1104.79  -3228.5 1135.93  -3161.5 1135.93
+            -3102.16 1104.79  -3064.1 1049.64  -3056.02 983.125  -3079.78 920.47
+            -3129.94 876.035  -3195 859.999))
+      (pin RoundRect[T]Pad_1350.000000x300.000000_75.285000_um_0.000000_0 1 -2200 1000)
+      (pin RoundRect[T]Pad_1350.000000x300.000000_75.285000_um_0.000000_0 2 -2200 500)
+      (pin RoundRect[T]Pad_1350.000000x300.000000_75.285000_um_0.000000_0 3 -2200 0)
+      (pin RoundRect[T]Pad_1350.000000x300.000000_75.285000_um_0.000000_0 4 -2200 -500)
+      (pin RoundRect[T]Pad_1350.000000x300.000000_75.285000_um_0.000000_0 5 -2200 -1000)
+      (pin RoundRect[T]Pad_1350.000000x300.000000_75.285000_um_0.000000_0 6 2200 -1000)
+      (pin RoundRect[T]Pad_1350.000000x300.000000_75.285000_um_0.000000_0 7 2200 -500)
+      (pin RoundRect[T]Pad_1350.000000x300.000000_75.285000_um_0.000000_0 8 2200 0)
+      (pin RoundRect[T]Pad_1350.000000x300.000000_75.285000_um_0.000000_0 9 2200 500)
+      (pin RoundRect[T]Pad_1350.000000x300.000000_75.285000_um_0.000000_0 10 2200 1000)
+    )
+    (image fls:pogo
+      (outline (polygon signal 0  715 -715  -715 -715  -715 715  715 715))
+      (pin Round[T]Pad_1200.000000_um 1 0 0)
+    )
+    (image fls:r0402
+      (outline (polygon signal 0  -1175 625  1175 625  1175 -625  -1175 -625))
+      (outline (path signal 120  -200 -410  200 -410))
+      (outline (path signal 120  -200 410  200 410))
+      (pin RoundRect[T]Pad_600.000000x500.000000_125.476000_um_0.000000_0 1 -500 0)
+      (pin RoundRect[T]Pad_600.000000x500.000000_125.476000_um_0.000000_0 2 500 0)
+    )
+    (image fls:sot23_3
+      (outline (polygon signal 0  -1625 -1875  -1625 1875  1625 1875  1625 -1875))
+      (outline (path signal 120  1500 1750  1500 -1750))
+      (outline (path signal 120  -1500 1750  1500 1750))
+      (outline (path signal 120  1500 -1750  -1500 -1750))
+      (outline (path signal 120  -1500 -1750  -1500 1750))
+      (outline (path signal 80  -1570 -1240  -1635.06 -1223.96  -1685.22 -1179.53  -1708.98 -1116.88
+            -1700.9 -1050.36  -1662.84 -995.208  -1603.5 -964.068  -1536.5 -964.068
+            -1477.16 -995.208  -1439.1 -1050.36  -1431.02 -1116.88  -1454.78 -1179.53
+            -1504.94 -1223.96  -1570 -1240))
+      (pin RoundRect[T]Pad_600.000000x800.000000_150.571000_um_0.000000_0 1 -950 -1100)
+      (pin RoundRect[T]Pad_600.000000x800.000000_150.571000_um_0.000000_0 2 950 -1100)
+      (pin RoundRect[T]Pad_600.000000x800.000000_150.571000_um_0.000000_0 3 0 1100)
+    )
+    (image fls:sot23_3::1
+      (outline (polygon signal 0  1625 -1875  -1625 -1875  -1625 1875  1625 1875))
+      (outline (path signal 120  -1500 1750  1500 1750))
+      (outline (path signal 120  -1500 -1750  -1500 1750))
+      (outline (path signal 120  1500 1750  1500 -1750))
+      (outline (path signal 120  1500 -1750  -1500 -1750))
+      (outline (path signal 80  -1430 -1100  -1446.04 -1165.06  -1490.47 -1215.22  -1553.12 -1238.98
+            -1619.64 -1230.9  -1674.79 -1192.84  -1705.93 -1133.5  -1705.93 -1066.5
+            -1674.79 -1007.16  -1619.64 -969.098  -1553.12 -961.021  -1490.47 -984.782
+            -1446.04 -1034.94  -1430 -1100))
+      (pin RoundRect[T]Pad_600.000000x800.000000_150.571000_um_0.000000_0 1 -950 -1100)
+      (pin RoundRect[T]Pad_600.000000x800.000000_150.571000_um_0.000000_0 2 950 -1100)
+      (pin RoundRect[T]Pad_600.000000x800.000000_150.571000_um_0.000000_0 3 0 1100)
+    )
+    (image fls:sot23_3::2
+      (outline (polygon signal 0  1625 1875  1625 -1875  -1625 -1875  -1625 1875))
+      (outline (path signal 120  -1500 -1750  -1500 1750))
+      (outline (path signal 120  1500 -1750  -1500 -1750))
+      (outline (path signal 120  -1500 1750  1500 1750))
+      (outline (path signal 120  1500 1750  1500 -1750))
+      (outline (path signal 80  -1570 -960  -1504.94 -976.036  -1454.78 -1020.47  -1431.02 -1083.12
+            -1439.1 -1149.64  -1477.16 -1204.79  -1536.5 -1235.93  -1603.5 -1235.93
+            -1662.84 -1204.79  -1700.9 -1149.64  -1708.98 -1083.12  -1685.22 -1020.47
+            -1635.06 -976.036  -1570 -960))
+      (pin RoundRect[T]Pad_600.000000x800.000000_150.571000_um_0.000000_0 1 -950 -1100)
+      (pin RoundRect[T]Pad_600.000000x800.000000_150.571000_um_0.000000_0 2 950 -1100)
+      (pin RoundRect[T]Pad_600.000000x800.000000_150.571000_um_0.000000_0 3 0 1100)
+    )
+    (image fls:r0402::1
+      (outline (polygon signal 0  1175 625  1175 -625  -1175 -625  -1175 625))
+      (outline (path signal 120  -200 -410  200 -410))
+      (outline (path signal 120  -200 410  200 410))
+      (pin RoundRect[T]Pad_600.000000x500.000000_125.476000_um_0.000000_0 1 -500 0)
+      (pin RoundRect[T]Pad_600.000000x500.000000_125.476000_um_0.000000_0 2 500 0)
+    )
+    (image fls:vssop10::1
+      (outline (polygon signal 0  3570 1845  3570 -1845  -3570 -1845  -3570 1845))
+      (outline (path signal 120  -3125 -1400  -3125 1400))
+      (outline (path signal 120  3125 -1400  -3125 -1400))
+      (outline (path signal 120  -3125 1400  3125 1400))
+      (outline (path signal 120  3125 1400  3125 -1400))
+      (outline (path signal 80  -3195 1140  -3129.94 1123.96  -3079.78 1079.53  -3056.02 1016.88
+            -3064.1 950.355  -3102.16 895.208  -3161.5 864.067  -3228.5 864.067
+            -3287.84 895.208  -3325.9 950.355  -3333.98 1016.88  -3310.22 1079.53
+            -3260.06 1123.96  -3195 1140))
+      (pin RoundRect[T]Pad_1350.000000x300.000000_75.285000_um_0.000000_0 1 -2200 1000)
+      (pin RoundRect[T]Pad_1350.000000x300.000000_75.285000_um_0.000000_0 2 -2200 500)
+      (pin RoundRect[T]Pad_1350.000000x300.000000_75.285000_um_0.000000_0 3 -2200 0)
+      (pin RoundRect[T]Pad_1350.000000x300.000000_75.285000_um_0.000000_0 4 -2200 -500)
+      (pin RoundRect[T]Pad_1350.000000x300.000000_75.285000_um_0.000000_0 5 -2200 -1000)
+      (pin RoundRect[T]Pad_1350.000000x300.000000_75.285000_um_0.000000_0 6 2200 -1000)
+      (pin RoundRect[T]Pad_1350.000000x300.000000_75.285000_um_0.000000_0 7 2200 -500)
+      (pin RoundRect[T]Pad_1350.000000x300.000000_75.285000_um_0.000000_0 8 2200 0)
+      (pin RoundRect[T]Pad_1350.000000x300.000000_75.285000_um_0.000000_0 9 2200 500)
+      (pin RoundRect[T]Pad_1350.000000x300.000000_75.285000_um_0.000000_0 10 2200 1000)
+    )
+    (image fls:sot23_3::3
+      (outline (polygon signal 0  -1625 1875  1625 1875  1625 -1875  -1625 -1875))
+      (outline (path signal 120  1500 -1750  -1500 -1750))
+      (outline (path signal 120  1500 1750  1500 -1750))
+      (outline (path signal 120  -1500 -1750  -1500 1750))
+      (outline (path signal 120  -1500 1750  1500 1750))
+      (outline (path signal 80  -1710 -1100  -1693.96 -1034.94  -1649.53 -984.782  -1586.88 -961.021
+            -1520.36 -969.098  -1465.21 -1007.16  -1434.07 -1066.5  -1434.07 -1133.5
+            -1465.21 -1192.84  -1520.36 -1230.9  -1586.88 -1238.98  -1649.53 -1215.22
+            -1693.96 -1165.06  -1710 -1100))
+      (pin RoundRect[T]Pad_600.000000x800.000000_150.571000_um_0.000000_0 1 -950 -1100)
+      (pin RoundRect[T]Pad_600.000000x800.000000_150.571000_um_0.000000_0 2 950 -1100)
+      (pin RoundRect[T]Pad_600.000000x800.000000_150.571000_um_0.000000_0 3 0 1100)
+    )
+    (image fls:pogo_edge
+      (outline (polygon signal 0  595 -595  -595 -595  -595 595  595 595))
+      (pin Round[T]Pad_900.000000_um 1 0 0)
+    )
+    (image fls:c0402::2
+      (outline (polygon signal 0  -1175 625  1175 625  1175 -625  -1175 -625))
+      (outline (path signal 120  -200 410  200 410))
+      (outline (path signal 120  -200 -410  200 -410))
+      (pin RoundRect[T]Pad_600.000000x500.000000_125.476000_um_0.000000_0 1 -500 0)
+      (pin RoundRect[T]Pad_600.000000x500.000000_125.476000_um_0.000000_0 2 500 0)
+    )
+    (image fls:c0402::3
+      (outline (polygon signal 0  1175 -625  -1175 -625  -1175 625  1175 625))
+      (outline (path signal 120  -200 -410  200 -410))
+      (outline (path signal 120  -200 410  200 410))
+      (pin RoundRect[T]Pad_600.000000x500.000000_125.476000_um_0.000000_0 1 -500 0)
+      (pin RoundRect[T]Pad_600.000000x500.000000_125.476000_um_0.000000_0 2 500 0)
+    )
+    (image fls:vssop10::2
+      (outline (polygon signal 0  3570 1845  3570 -1845  -3570 -1845  -3570 1845))
+      (outline (path signal 120  3125 -1400  -3125 -1400))
+      (outline (path signal 120  -3125 -1400  -3125 1400))
+      (outline (path signal 120  3125 1400  3125 -1400))
+      (outline (path signal 120  -3125 1400  3125 1400))
+      (outline (path signal 80  -3195 1140  -3129.94 1123.96  -3079.78 1079.53  -3056.02 1016.88
+            -3064.1 950.355  -3102.16 895.208  -3161.5 864.067  -3228.5 864.067
+            -3287.84 895.208  -3325.9 950.355  -3333.98 1016.88  -3310.22 1079.53
+            -3260.06 1123.96  -3195 1140))
+      (pin RoundRect[T]Pad_1350.000000x300.000000_75.285000_um_0.000000_0 1 -2200 1000)
+      (pin RoundRect[T]Pad_1350.000000x300.000000_75.285000_um_0.000000_0 2 -2200 500)
+      (pin RoundRect[T]Pad_1350.000000x300.000000_75.285000_um_0.000000_0 3 -2200 0)
+      (pin RoundRect[T]Pad_1350.000000x300.000000_75.285000_um_0.000000_0 4 -2200 -500)
+      (pin RoundRect[T]Pad_1350.000000x300.000000_75.285000_um_0.000000_0 5 -2200 -1000)
+      (pin RoundRect[T]Pad_1350.000000x300.000000_75.285000_um_0.000000_0 6 2200 -1000)
+      (pin RoundRect[T]Pad_1350.000000x300.000000_75.285000_um_0.000000_0 7 2200 -500)
+      (pin RoundRect[T]Pad_1350.000000x300.000000_75.285000_um_0.000000_0 8 2200 0)
+      (pin RoundRect[T]Pad_1350.000000x300.000000_75.285000_um_0.000000_0 9 2200 500)
+      (pin RoundRect[T]Pad_1350.000000x300.000000_75.285000_um_0.000000_0 10 2200 1000)
+    )
+    (image fls:vssop10::3
+      (outline (polygon signal 0  -3570 -1845  -3570 1845  3570 1845  3570 -1845))
+      (outline (path signal 120  -3125 1400  3125 1400))
+      (outline (path signal 120  3125 1400  3125 -1400))
+      (outline (path signal 120  -3125 -1400  -3125 1400))
+      (outline (path signal 120  3125 -1400  -3125 -1400))
+      (outline (path signal 80  -3195 859.999  -3260.06 876.035  -3310.22 920.47  -3333.98 983.125
+            -3325.9 1049.64  -3287.84 1104.79  -3228.5 1135.93  -3161.5 1135.93
+            -3102.16 1104.79  -3064.1 1049.64  -3056.02 983.125  -3079.78 920.47
+            -3129.94 876.035  -3195 859.999))
+      (pin RoundRect[T]Pad_1350.000000x300.000000_75.285000_um_0.000000_0 1 -2200 1000)
+      (pin RoundRect[T]Pad_1350.000000x300.000000_75.285000_um_0.000000_0 2 -2200 500)
+      (pin RoundRect[T]Pad_1350.000000x300.000000_75.285000_um_0.000000_0 3 -2200 0)
+      (pin RoundRect[T]Pad_1350.000000x300.000000_75.285000_um_0.000000_0 4 -2200 -500)
+      (pin RoundRect[T]Pad_1350.000000x300.000000_75.285000_um_0.000000_0 5 -2200 -1000)
+      (pin RoundRect[T]Pad_1350.000000x300.000000_75.285000_um_0.000000_0 6 2200 -1000)
+      (pin RoundRect[T]Pad_1350.000000x300.000000_75.285000_um_0.000000_0 7 2200 -500)
+      (pin RoundRect[T]Pad_1350.000000x300.000000_75.285000_um_0.000000_0 8 2200 0)
+      (pin RoundRect[T]Pad_1350.000000x300.000000_75.285000_um_0.000000_0 9 2200 500)
+      (pin RoundRect[T]Pad_1350.000000x300.000000_75.285000_um_0.000000_0 10 2200 1000)
+    )
+    (image fls:b2b_100_mate
+      (outline (polygon signal 0  -10795 1845  10795 1845  10795 -1845  -10795 -1845))
+      (outline (path signal 120  10150 1550  10150 -1550))
+      (outline (path signal 120  10150 -1550  -10150 -1550))
+      (outline (path signal 120  -10150 1550  10150 1550))
+      (outline (path signal 120  -10150 -1550  -10150 1550))
+      (outline (path signal 80  10080 950  10096 1015.06  10140.5 1065.22  10203.1 1088.98
+            10269.6 1080.9  10324.8 1042.84  10355.9 983.504  10355.9 916.496
+            10324.8 857.163  10269.6 819.098  10203.1 811.021  10140.5 834.782
+            10096 884.939  10080 950))
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 1 9800 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 2 9400 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 3 9000 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 4 8600 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 5 8200 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 6 7800 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 7 7400 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 8 7000 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 9 6600 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 10 6200 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 11 5800 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 12 5400 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 13 5000 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 14 4600 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 15 4200 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 16 3800 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 17 3400 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 18 3000 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 19 2600 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 20 2200 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 21 1800 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 22 1400 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 23 1000 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 24 600 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 25 200 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 26 -200 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 27 -600 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 28 -1000 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 29 -1400 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 30 -1800 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 31 -2200 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 32 -2600 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 33 -3000 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 34 -3400 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 35 -3800 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 36 -4200 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 37 -4600 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 38 -5000 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 39 -5400 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 40 -5800 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 41 -6200 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 42 -6600 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 43 -7000 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 44 -7400 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 45 -7800 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 46 -8200 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 47 -8600 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 48 -9000 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 49 -9400 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 50 -9800 950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 51 -9800 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 52 -9400 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 53 -9000 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 54 -8600 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 55 -8200 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 56 -7800 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 57 -7400 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 58 -7000 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 59 -6600 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 60 -6200 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 61 -5800 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 62 -5400 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 63 -5000 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 64 -4600 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 65 -4200 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 66 -3800 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 67 -3400 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 68 -3000 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 69 -2600 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 70 -2200 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 71 -1800 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 72 -1400 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 73 -1000 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 74 -600 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 75 -200 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 76 200 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 77 600 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 78 1000 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 79 1400 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 80 1800 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 81 2200 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 82 2600 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 83 3000 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 84 3400 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 85 3800 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 86 4200 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 87 4600 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 88 5000 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 89 5400 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 90 5800 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 91 6200 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 92 6600 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 93 7000 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 94 7400 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 95 7800 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 96 8200 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 97 8600 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 98 9000 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 99 9400 -950)
+      (pin RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0 100 9800 -950)
+    )
+    (padstack Round[T]Pad_1200.000000_um
+      (shape (circle F.Cu 1200))
+      (attach off)
+    )
+    (padstack Round[T]Pad_900.000000_um
+      (shape (circle F.Cu 900))
+      (attach off)
+    )
+    (padstack RoundRect[T]Pad_200.000000x700.000000_50.190000_um_0.000000_0
+      (shape (polygon F.Cu 0  -100.19 300  -96.37 319.207  -85.49 335.49  -69.207 346.37
+            -50 350.19  50 350.19  69.207 346.37  85.49 335.49  96.37 319.207
+            100.19 300  100.19 -300  96.37 -319.207  85.49 -335.49  69.207 -346.37
+            50 -350.19  -50 -350.19  -69.207 -346.37  -85.49 -335.49  -96.37 -319.207
+            -100.19 -300  -100.19 300))
+      (attach off)
+    )
+    (padstack RoundRect[T]Pad_600.000000x500.000000_125.476000_um_0.000000_0
+      (shape (polygon F.Cu 0  -300.476 125  -290.925 173.018  -263.725 213.725  -223.018 240.925
+            -175 250.476  175 250.476  223.018 240.925  263.725 213.725
+            290.925 173.018  300.476 125  300.476 -125  290.925 -173.018
+            263.725 -213.725  223.018 -240.925  175 -250.476  -175 -250.476
+            -223.018 -240.925  -263.725 -213.725  -290.925 -173.018  -300.476 -125
+            -300.476 125))
+      (attach off)
+    )
+    (padstack RoundRect[T]Pad_600.000000x800.000000_150.571000_um_0.000000_0
+      (shape (polygon F.Cu 0  -300.571 250  -289.109 307.621  -256.47 356.47  -207.621 389.109
+            -149.999 400.57  150 400.571  207.621 389.109  256.47 356.47
+            289.109 307.621  300.57 249.999  300.571 -250  289.109 -307.621
+            256.47 -356.47  207.621 -389.109  149.999 -400.57  -150 -400.571
+            -207.621 -389.109  -256.47 -356.47  -289.109 -307.621  -300.57 -249.999
+            -300.571 250))
+      (attach off)
+    )
+    (padstack RoundRect[T]Pad_1350.000000x300.000000_75.285000_um_0.000000_0
+      (shape (polygon F.Cu 0  -675.285 75  -669.554 103.81  -653.235 128.235  -628.81 144.554
+            -599.999 150.284  600 150.285  628.81 144.554  653.235 128.235
+            669.554 103.81  675.284 74.999  675.285 -75  669.554 -103.81
+            653.235 -128.235  628.81 -144.554  599.999 -150.284  -600 -150.285
+            -628.81 -144.554  -653.235 -128.235  -669.554 -103.81  -675.284 -74.999
+            -675.285 75))
+      (attach off)
+    )
+    (padstack "Via[0-3]_400:200_um"
+      (shape (circle F.Cu 400))
+      (shape (circle In1.Cu 400))
+      (shape (circle In2.Cu 400))
+      (shape (circle B.Cu 400))
+      (attach off)
+    )
+  )
+  (network
+    (class Power +5VA VCM
+      (circuit (use_via "Via[0-3]_400:200_um"))
+      (rule (width 240) (clearance 103)))
+    (net CAL
+      (pins C1008-1 C1029-1 C1025-1 C1015-1 C1031-1 C1002-1 C1030-1 C1026-1 C1009-1
+        C1007-1 C1023-1 C1028-1 C1010-1 C1006-1 C1019-1 C1013-1 C1004-1 C1022-1 C1017-1
+        C1000-1 C1021-1 C1003-1 C1024-1 C1016-1 C1012-1 C1020-1 C1027-1 C1014-1 C1018-1
+        C1005-1 C1001-1 C1011-1 J2-57)
+    )
+    (net SUM8
+      (pins C1008-2 C958-1 J9A-1)
+    )
+    (net SUM19
+      (pins C969-1 C1019-2 J20A-1)
+    )
+    (net IAC19
+      (pins C969-2 R1019-1)
+    )
+    (net VCM
+      (pins C1104-1 R1125-2 R1117-2 R1424-2 R1430-2 C1114-1 R1426-2 R1112-2 R1425-2
+        C1130-1 R1405-2 R1417-2 R1128-2 R1416-2 R1111-2 R1415-2 R1123-2 C1102-1 R1419-2
+        R1413-2 R1423-2 R1429-2 R1422-2 R1427-2 R1407-2 C1110-1 R1414-2 R1409-2 R1120-2
+        R1410-2 R1119-2 R1406-2 R1102-2 R1116-2 R1105-2 R1131-2 R1124-2 R1421-2 R1428-2
+        C1126-1 R1100-2 R1129-2 R1121-2 R1420-2 R1411-2 R1103-2 R1110-2 R1126-2 R1101-2
+        R1109-2 R1115-2 R1108-2 R1408-2 R1412-2 R1418-2 R1118-2 R1127-2 C1108-1 R1106-2
+        C1112-1 C1128-1 C1116-1 C1120-1 C1106-1 R1104-2 R1130-2 R1113-2 R1402-2 R1400-2
+        R1122-2 C1100-1 R1107-2 C1124-1 R1114-2 R1401-2 C1122-1 C1118-1 R1403-2 R1431-2
+        R1404-2 C1416-2 C1400-2 C1401-2 U259-3 U259-7 U252-3 U252-7 U265-3 U265-7
+        C1752-1 J2-52 J2-54 C1424-2 U261-3 U261-7 C1420-2 C1406-2 C1423-2 U250-3 U250-7
+        C1778-1 U263-3 U263-7 C1402-2 C1404-2 C1776-1 C1405-2 C1403-2 C1766-1 C1429-2
+        C1758-1 C1421-2 C1417-2 C1422-2 U262-3 U262-7 C1411-2 C1754-1 U251-3 U251-7
+        C1770-1 C1412-2 C1780-1 U256-3 U256-7 U257-3 U257-7 C1750-1 U254-3 U254-7
+        C1413-2 C1410-2 C1419-2 C1408-2 C1409-2 C1414-2 U258-3 U258-7 C1772-1 C1774-1
+        C1426-2 C1428-2 C1430-2 C1427-2 U253-3 U253-7 C1768-1 C1431-2 C1756-1 U255-3
+        U255-7 C1418-2 C1760-1 C1764-1 U260-3 U260-7 U264-3 U264-7 C1762-1 C1415-2
+        C1407-2 C1425-2)
+    )
+    (net GND
+      (pins C1104-2 U205-5 C1114-2 D2-1 D7-1 D6-1 D22-1 C1130-2 U206-5 C1214-2 C1230-2
+        D5-1 D24-1 C1204-2 U207-5 U210-5 D19-1 JG3-1 D27-1 D18-1 U212-5 C1218-2 C1224-2
+        C1222-2 C1206-2 D30-1 U203-5 D23-1 U213-5 D29-1 C1102-2 D15-1 C1110-2 U215-5
+        D14-1 D16-1 C1208-2 D13-1 D11-1 D12-1 U200-5 D31-1 C1220-2 U201-5 U214-5 D3-1
+        U204-5 D20-1 C1226-2 C1126-2 C1212-2 U202-5 U211-5 D25-1 D10-1 U209-5 D21-1
+        D26-1 D4-1 U208-5 C1108-2 C1202-2 JG4-1 C1112-2 D28-1 C1128-2 C1116-2 C1120-2
+        C1106-2 D1-1 C1228-2 JG2-1 D17-1 C1100-2 D0-1 C1124-2 C1210-2 D9-1 JG1-1 C1122-2
+        C1216-2 C1118-2 C1200-2 D8-1 C1728-2 C1722-2 U259-5 U252-5 U265-5 C1752-2
+        J2-1 J2-3 J2-4 J2-6 J2-8 J2-9 J2-11 J2-12 J2-14 J2-15 J2-17 J2-18 J2-20 J2-22
+        J2-23 J2-25 J2-26 J2-28 J2-29 J2-31 J2-33 J2-34 J2-36 J2-37 J2-39 J2-40 J2-42
+        J2-43 J2-45 J2-47 J2-48 J2-50 J2-51 J2-53 J2-55 J2-56 J2-58 J2-59 J2-61 J2-63
+        J2-64 J2-66 J2-67 J2-69 J2-71 J2-72 J2-74 J2-76 J2-77 J2-79 J2-80 J2-82 J2-84
+        J2-85 J2-87 J2-88 J2-90 J2-92 J2-93 J2-95 J2-96 J2-98 J2-100 U261-5 U250-5
+        C1778-2 C1716-2 U263-5 C1776-2 C1766-2 C1758-2 U262-5 C1754-2 U251-5 C1726-2
+        C1718-2 C1730-2 C1770-2 C1780-2 C1712-2 C1720-2 U256-5 U257-5 C1750-2 U254-5
+        C1700-2 U258-5 C1710-2 C1772-2 C1774-2 C1724-2 U253-5 C1768-2 C1702-2 C1756-2
+        U255-5 C1714-2 C1708-2 C1706-2 C1704-2 C1760-2 C1764-2 U260-5 U264-5 C1762-2)
+    )
+    (net LIN25
+      (pins R1125-1 U212-7 R1025-2 D25-3)
+    )
+    (net LIN17
+      (pins R1117-1 R1017-2 U208-7 D17-3)
+    )
+    (net LO10
+      (pins U205-1 R1310-1 C1310-1)
+    )
+    (net FB10
+      (pins U205-2 R1310-2 R1410-1)
+    )
+    (net LIN10
+      (pins U205-3 D10-3 R1110-1 R1010-2)
+    )
+    (net +5VA
+      (pins U205-4 U205-6 U205-10 D2-2 D7-2 D6-2 D22-2 U206-4 U206-6 U206-10 C1214-1
+        C1230-1 D5-2 D24-2 C1204-1 U207-4 U207-6 U207-10 U210-4 U210-6 U210-10 D19-2
+        D27-2 D18-2 U212-4 U212-6 U212-10 C1218-1 C1224-1 C1222-1 C1206-1 D30-2 U203-4
+        U203-6 U203-10 D23-2 U213-4 U213-6 U213-10 D29-2 D15-2 U215-4 U215-6 U215-10
+        D14-2 D16-2 C1208-1 D13-2 D11-2 D12-2 U200-4 U200-6 U200-10 D31-2 C1220-1
+        U201-4 U201-6 U201-10 U214-4 U214-6 U214-10 D3-2 U204-4 U204-6 U204-10 D20-2
+        C1226-1 C1212-1 U202-4 U202-6 U202-10 U211-4 U211-6 U211-10 D25-2 D10-2 U209-4
+        U209-6 U209-10 D21-2 D26-2 D4-2 U208-4 U208-6 U208-10 C1202-1 D28-2 D1-2 C1228-1
+        D17-2 D0-2 C1210-1 D9-2 C1216-1 C1200-1 D8-2 C1728-1 C1722-1 U259-4 U259-6
+        U259-10 U252-4 U252-6 U252-10 U265-4 U265-6 U265-10 J2-46 J2-49 U261-4 U261-6
+        U261-10 U250-4 U250-6 U250-10 C1716-1 U263-4 U263-6 U263-10 U262-4 U262-6
+        U262-10 U251-4 U251-6 U251-10 C1726-1 C1718-1 C1730-1 C1712-1 C1720-1 U256-4
+        U256-6 U256-10 U257-4 U257-6 U257-10 U254-4 U254-6 U254-10 C1700-1 U258-4
+        U258-6 U258-10 C1710-1 C1724-1 U253-4 U253-6 U253-10 C1702-1 U255-4 U255-6
+        U255-10 C1714-1 C1708-1 C1706-1 C1704-1 U260-4 U260-6 U260-10 U264-4 U264-6
+        U264-10)
+    )
+    (net LIN11
+      (pins U205-7 R1011-2 R1111-1 D11-3)
+    )
+    (net FB11
+      (pins U205-8 R1311-2 R1411-1)
+    )
+    (net LO11
+      (pins U205-9 R1311-1 C1311-1)
+    )
+    (net FB24
+      (pins R1424-1 U212-2 R1324-2)
+    )
+    (net SUM27
+      (pins J28A-1 C977-1 C1027-2)
+    )
+    (net FB30
+      (pins R1430-1 U215-2 R1330-2)
+    )
+    (net LIN2
+      (pins D2-3 R1102-1 U201-3 R1002-2)
+    )
+    (net FB26
+      (pins R1426-1 U213-2 R1326-2)
+    )
+    (net LIN12
+      (pins R1112-1 U206-3 D12-3 R1012-2)
+    )
+    (net LO21
+      (pins R1321-1 U210-9 C1321-1)
+    )
+    (net FB21
+      (pins R1321-2 U210-8 R1421-1)
+    )
+    (net LIN7
+      (pins D7-3 U203-7 R1007-2 R1107-1)
+    )
+    (net LIN6
+      (pins D6-3 U203-3 R1106-1 R1006-2)
+    )
+    (net IAC27
+      (pins R1027-1 C977-2)
+    )
+    (net LIN27
+      (pins R1027-2 D27-3 U213-7 R1127-1)
+    )
+    (net SUM29
+      (pins C1029-2 C979-1 J30A-1)
+    )
+    (net FB25
+      (pins R1425-1 U212-8 R1325-2)
+    )
+    (net LIN22
+      (pins D22-3 R1022-2 U211-3 R1122-1)
+    )
+    (net IAC3
+      (pins R1003-1 C953-2)
+    )
+    (net LIN3
+      (pins R1003-2 U201-7 D3-3 R1103-1)
+    )
+    (net SUM10
+      (pins J11A-1 C1010-2 C960-1)
+    )
+    (net LO12
+      (pins U206-1 R1312-1 C1312-1)
+    )
+    (net FB12
+      (pins U206-2 R1412-1 R1312-2)
+    )
+    (net LIN13
+      (pins U206-7 R1013-2 D13-3 R1113-1)
+    )
+    (net FB13
+      (pins U206-8 R1313-2 R1413-1)
+    )
+    (net LO13
+      (pins U206-9 R1313-1 C1313-1)
+    )
+    (net SUM25
+      (pins C1025-2 J26A-1 C975-1)
+    )
+    (net LO28
+      (pins R1328-1 U214-1 C1328-1)
+    )
+    (net FB28
+      (pins R1328-2 U214-2 R1428-1)
+    )
+    (net LIN5
+      (pins D5-3 R1005-2 R1105-1 U202-7)
+    )
+    (net LO29
+      (pins R1329-1 U214-9 C1329-1)
+    )
+    (net FB29
+      (pins R1329-2 R1429-1 U214-8)
+    )
+    (net IAC23
+      (pins R1023-1 C973-2)
+    )
+    (net LIN23
+      (pins R1023-2 R1123-1 D23-3 U211-7)
+    )
+    (net LIN24
+      (pins D24-3 U212-3 R1124-1 R1024-2)
+    )
+    (net SUM22
+      (pins C972-1 J23A-1 C1022-2)
+    )
+    (net IAC22
+      (pins C972-2 R1022-1)
+    )
+    (net LO14
+      (pins U207-1 R1314-1 C1314-1)
+    )
+    (net FB14
+      (pins U207-2 R1314-2 R1414-1)
+    )
+    (net LIN14
+      (pins U207-3 D14-3 R1014-2 R1114-1)
+    )
+    (net LIN15
+      (pins U207-7 D15-3 R1015-2 R1115-1)
+    )
+    (net FB15
+      (pins U207-8 R1415-1 R1315-2)
+    )
+    (net LO15
+      (pins U207-9 R1315-1 C1315-1)
+    )
+    (net FB5
+      (pins R1405-1 U202-8 R1305-2)
+    )
+    (net LO20
+      (pins U210-1 R1320-1 C1320-1)
+    )
+    (net FB20
+      (pins U210-2 R1320-2 R1420-1)
+    )
+    (net LIN20
+      (pins U210-3 R1120-1 D20-3 R1020-2)
+    )
+    (net LIN21
+      (pins U210-7 D21-3 R1121-1 R1021-2)
+    )
+    (net LIN19
+      (pins D19-3 R1119-1 U209-7 R1019-2)
+    )
+    (net FB17
+      (pins R1417-1 U208-8 R1317-2)
+    )
+    (net LIN28
+      (pins R1128-1 U214-3 R1028-2 D28-3)
+    )
+    (net IAC11
+      (pins R1011-1 C961-2)
+    )
+    (net SUM0
+      (pins C950-1 J1A-1 C1000-2)
+    )
+    (net IAC0
+      (pins C950-2 R1000-1)
+    )
+    (net LIN18
+      (pins D18-3 R1018-2 U209-3 R1118-1)
+    )
+    (net LO24
+      (pins U212-1 R1324-1 C1324-1)
+    )
+    (net LO25
+      (pins U212-9 R1325-1 C1325-1)
+    )
+    (net IAC17
+      (pins R1017-1 C967-2)
+    )
+    (net SUM15
+      (pins C1015-2 J16A-1 C965-1)
+    )
+    (net SUM9
+      (pins J10A-1 C1009-2 C959-1)
+    )
+    (net FB16
+      (pins R1416-1 R1316-2 U208-2)
+    )
+    (net SUM31
+      (pins C1031-2 C981-1 J32A-1)
+    )
+    (net SUM12
+      (pins J13A-1 C962-1 C1012-2)
+    )
+    (net SUM14
+      (pins C964-1 C1014-2 J15A-1)
+    )
+    (net IAC14
+      (pins C964-2 R1014-1)
+    )
+    (net SUM3
+      (pins C953-1 C1003-2 J4A-1)
+    )
+    (net SUM26
+      (pins C976-1 C1026-2 J27A-1)
+    )
+    (net IAC26
+      (pins C976-2 R1026-1)
+    )
+    (net LIN30
+      (pins D30-3 U215-3 R1030-2 R1130-1)
+    )
+    (net LO31
+      (pins R1331-1 U215-9 C1331-1)
+    )
+    (net FB31
+      (pins R1331-2 U215-8 R1431-1)
+    )
+    (net IAC29
+      (pins C979-2 R1029-1)
+    )
+    (net LIN29
+      (pins R1029-2 D29-3 U214-7 R1129-1)
+    )
+    (net LO0
+      (pins R1300-1 U200-1 C1300-1)
+    )
+    (net FB0
+      (pins R1300-2 U200-2 R1400-1)
+    )
+    (net LO6
+      (pins U203-1 R1306-1 C1306-1)
+    )
+    (net FB6
+      (pins U203-2 R1406-1 R1306-2)
+    )
+    (net FB7
+      (pins U203-8 R1407-1 R1307-2)
+    )
+    (net LO7
+      (pins U203-9 R1307-1 C1307-1)
+    )
+    (net SUM2
+      (pins C1002-2 J3A-1 C952-1)
+    )
+    (net LO26
+      (pins U213-1 R1326-1 C1326-1)
+    )
+    (net LIN26
+      (pins U213-3 R1026-2 D26-3 R1126-1)
+    )
+    (net FB27
+      (pins U213-8 R1427-1 R1327-2)
+    )
+    (net LO27
+      (pins U213-9 R1327-1 C1327-1)
+    )
+    (net SUM30
+      (pins C1030-2 J31A-1 C980-1)
+    )
+    (net SUM1
+      (pins C951-1 C1001-2 J2A-1)
+    )
+    (net IAC1
+      (pins C951-2 R1001-1)
+    )
+    (net LO16
+      (pins R1316-1 U208-1 C1316-1)
+    )
+    (net IAC13
+      (pins R1013-1 C963-2)
+    )
+    (net SUM7
+      (pins C1007-2 C957-1 J8A-1)
+    )
+    (net IAC5
+      (pins R1005-1 C955-2)
+    )
+    (net SUM24
+      (pins C974-1 J25A-1 C1024-2)
+    )
+    (net IAC24
+      (pins C974-2 R1024-1)
+    )
+    (net FB19
+      (pins R1419-1 U209-8 R1319-2)
+    )
+    (net SUM23
+      (pins C1023-2 C973-1 J24A-1)
+    )
+    (net FB23
+      (pins R1423-1 R1323-2 U211-8)
+    )
+    (net SUM16
+      (pins J17A-1 C966-1 C1016-2)
+    )
+    (net LO8
+      (pins R1308-1 U204-1 C1308-1)
+    )
+    (net FB8
+      (pins R1308-2 U204-2 R1408-1)
+    )
+    (net SUM28
+      (pins C1028-2 C978-1 J29A-1)
+    )
+    (net IAC4
+      (pins R1004-1 C954-2)
+    )
+    (net LIN4
+      (pins R1004-2 U202-3 D4-3 R1104-1)
+    )
+    (net FB22
+      (pins R1422-1 U211-2 R1322-2)
+    )
+    (net IAC18
+      (pins R1018-1 C968-2)
+    )
+    (net IAC28
+      (pins C978-2 R1028-1)
+    )
+    (net SUM13
+      (pins J14A-1 C1013-2 C963-1)
+    )
+    (net IAC9
+      (pins R1009-1 C959-2)
+    )
+    (net LIN9
+      (pins R1009-2 U204-7 R1109-1 D9-3)
+    )
+    (net SUM18
+      (pins C968-1 J19A-1 C1018-2)
+    )
+    (net SUM21
+      (pins J22A-1 C971-1 C1021-2)
+    )
+    (net SUM5
+      (pins J6A-1 C955-1 C1005-2)
+    )
+    (net IAC25
+      (pins R1025-1 C975-2)
+    )
+    (net FB9
+      (pins R1409-1 U204-8 R1309-2)
+    )
+    (net LO23
+      (pins R1323-1 U211-9 C1323-1)
+    )
+    (net LO2
+      (pins R1302-1 U201-1 C1302-1)
+    )
+    (net FB2
+      (pins R1302-2 U201-2 R1402-1)
+    )
+    (net LO30
+      (pins U215-1 R1330-1 C1330-1)
+    )
+    (net LIN31
+      (pins U215-7 D31-3 R1131-1 R1031-2)
+    )
+    (net LIN16
+      (pins D16-3 R1116-1 U208-3 R1016-2)
+    )
+    (net IAC12
+      (pins C962-2 R1012-1)
+    )
+    (net SUM6
+      (pins C1006-2 C956-1 J7A-1)
+    )
+    (net LIN1
+      (pins R1001-2 U200-7 R1101-1 D1-3)
+    )
+    (net IAC21
+      (pins C971-2 R1021-1)
+    )
+    (net LO18
+      (pins R1318-1 U209-1 C1318-1)
+    )
+    (net FB18
+      (pins R1318-2 U209-2 R1418-1)
+    )
+    (net LO4
+      (pins R1304-1 U202-1 C1304-1)
+    )
+    (net FB4
+      (pins R1304-2 U202-2 R1404-1)
+    )
+    (net LIN0
+      (pins U200-3 R1100-1 D0-3 R1000-2)
+    )
+    (net FB1
+      (pins U200-8 R1301-2 R1401-1)
+    )
+    (net LO1
+      (pins U200-9 R1301-1 C1301-1)
+    )
+    (net FB3
+      (pins U201-8 R1303-2 R1403-1)
+    )
+    (net LO3
+      (pins U201-9 R1303-1 C1303-1)
+    )
+    (net SUM17
+      (pins J18A-1 C967-1 C1017-2)
+    )
+    (net IAC15
+      (pins R1015-1 C965-2)
+    )
+    (net IAC30
+      (pins R1030-1 C980-2)
+    )
+    (net LIN8
+      (pins U204-3 R1008-2 R1108-1 D8-3)
+    )
+    (net LO9
+      (pins U204-9 R1309-1 C1309-1)
+    )
+    (net LO5
+      (pins U202-9 R1305-1 C1305-1)
+    )
+    (net LO22
+      (pins U211-1 R1322-1 C1322-1)
+    )
+    (net LO19
+      (pins U209-9 R1319-1 C1319-1)
+    )
+    (net IAC16
+      (pins C966-2 R1016-1)
+    )
+    (net SUM4
+      (pins C954-1 C1004-2 J5A-1)
+    )
+    (net IAC10
+      (pins C960-2 R1010-1)
+    )
+    (net IAC8
+      (pins R1008-1 C958-2)
+    )
+    (net LO17
+      (pins U208-9 R1317-1 C1317-1)
+    )
+    (net IAC6
+      (pins C956-2 R1006-1)
+    )
+    (net IAC20
+      (pins R1020-1 C970-2)
+    )
+    (net IAC7
+      (pins C957-2 R1007-1)
+    )
+    (net SUM20
+      (pins J21A-1 C970-1 C1020-2)
+    )
+    (net IAC31
+      (pins C981-2 R1031-1)
+    )
+    (net SUM11
+      (pins J12A-1 C961-1 C1011-2)
+    )
+    (net IAC2
+      (pins R1002-1 C952-2)
+    )
+    (net BP2_16
+      (pins C1416-1 R1516-2 R1666-1 R1556-1)
+    )
+    (net MXA22
+      (pins C1472-1 U261-1 R1622-1 R1562-2)
+    )
+    (net FB2_22
+      (pins C1472-2 U261-2 R1672-2)
+    )
+    (net BP1_26
+      (pins C1326-2 R1526-1)
+    )
+    (net BP2_0
+      (pins C1400-1 R1540-1 R1500-2 R1650-1)
+    )
+    (net BP2_5
+      (pins R1545-1 C1405-1 R1505-2 R1655-1)
+    )
+    (net MXA5
+      (pins R1545-2 U252-9 R1605-1 C1455-1)
+    )
+    (net BP1_13
+      (pins R1513-1 C1313-2)
+    )
+    (net BP2_13
+      (pins R1513-2 C1413-1 R1663-1 R1553-1)
+    )
+    (net BP1_19
+      (pins R1519-1 C1319-2)
+    )
+    (net BP2_19
+      (pins R1519-2 R1559-1 R1669-1 C1419-1)
+    )
+    (net BP2_1
+      (pins C1401-1 R1541-1 R1501-2 R1651-1)
+    )
+    (net MXA1
+      (pins R1541-2 U250-9 C1451-1 R1601-1)
+    )
+    (net BP2_6
+      (pins R1656-1 C1406-1 R1506-2 R1546-1)
+    )
+    (net FB2_6
+      (pins R1656-2 C1456-2 U253-2)
+    )
+    (net BP1_24
+      (pins C1324-2 R1524-1)
+    )
+    (net BP1_12
+      (pins R1512-1 C1312-2)
+    )
+    (net BP2_12
+      (pins R1512-2 R1662-1 C1412-1 R1552-1)
+    )
+    (net BP2_26
+      (pins R1526-2 R1566-1 R1676-1 C1426-1)
+    )
+    (net MXA18
+      (pins U259-1 R1558-2 C1468-1 R1618-1)
+    )
+    (net FB2_18
+      (pins U259-2 C1468-2 R1668-2)
+    )
+    (net FB2_19
+      (pins U259-8 C1469-2 R1669-2)
+    )
+    (net MXA19
+      (pins U259-9 R1559-2 C1469-1 R1619-1)
+    )
+    (net MXA27
+      (pins R1627-1 U263-9 R1567-2 C1477-1)
+    )
+    (net MX27
+      (pins R1627-2 J2-44)
+    )
+    (net MXA4
+      (pins U252-1 R1544-2 C1454-1 R1604-1)
+    )
+    (net FB2_4
+      (pins U252-2 C1454-2 R1654-2)
+    )
+    (net FB2_5
+      (pins U252-8 C1455-2 R1655-2)
+    )
+    (net MXA30
+      (pins U265-1 C1480-1 R1630-1 R1570-2)
+    )
+    (net FB2_30
+      (pins U265-2 C1480-2 R1680-2)
+    )
+    (net FB2_31
+      (pins U265-8 R1681-2 C1481-2)
+    )
+    (net MXA31
+      (pins U265-9 R1571-2 C1481-1 R1631-1)
+    )
+    (net MX0
+      (pins J2-2 R1600-2)
+    )
+    (net MX1
+      (pins J2-5 R1601-2)
+    )
+    (net MX2
+      (pins J2-7 R1602-2)
+    )
+    (net MX3
+      (pins J2-10 R1603-2)
+    )
+    (net MX8
+      (pins J2-13 R1608-2)
+    )
+    (net MX9
+      (pins J2-16 R1609-2)
+    )
+    (net MX10
+      (pins J2-19 R1610-2)
+    )
+    (net MX11
+      (pins J2-21 R1611-2)
+    )
+    (net MX16
+      (pins J2-24 R1616-2)
+    )
+    (net MX17
+      (pins J2-27 R1617-2)
+    )
+    (net MX18
+      (pins J2-30 R1618-2)
+    )
+    (net MX19
+      (pins J2-32 R1619-2)
+    )
+    (net MX24
+      (pins J2-35 R1624-2)
+    )
+    (net MX25
+      (pins J2-38 R1625-2)
+    )
+    (net MX26
+      (pins J2-41 R1626-2)
+    )
+    (net MX31
+      (pins J2-60 R1631-2)
+    )
+    (net MX30
+      (pins J2-62 R1630-2)
+    )
+    (net MX29
+      (pins J2-65 R1629-2)
+    )
+    (net MX28
+      (pins J2-68 R1628-2)
+    )
+    (net MX23
+      (pins J2-70 R1623-2)
+    )
+    (net MX22
+      (pins J2-73 R1622-2)
+    )
+    (net MX21
+      (pins J2-75 R1621-2)
+    )
+    (net MX20
+      (pins J2-78 R1620-2)
+    )
+    (net MX15
+      (pins J2-81 R1615-2)
+    )
+    (net MX14
+      (pins J2-83 R1614-2)
+    )
+    (net MX13
+      (pins J2-86 R1613-2)
+    )
+    (net MX12
+      (pins J2-89 R1612-2)
+    )
+    (net MX7
+      (pins J2-91 R1607-2)
+    )
+    (net MX6
+      (pins J2-94 R1606-2)
+    )
+    (net MX5
+      (pins J2-97 R1605-2)
+    )
+    (net MX4
+      (pins J2-99 R1604-2)
+    )
+    (net BP2_24
+      (pins C1424-1 R1674-1 R1524-2 R1564-1)
+    )
+    (net MXA8
+      (pins R1608-1 C1458-1 U254-1 R1548-2)
+    )
+    (net FB2_23
+      (pins U261-8 R1673-2 C1473-2)
+    )
+    (net MXA23
+      (pins U261-9 C1473-1 R1563-2 R1623-1)
+    )
+    (net BP1_16
+      (pins R1516-1 C1316-2)
+    )
+    (net BP2_20
+      (pins C1420-1 R1520-2 R1670-1 R1560-1)
+    )
+    (net MXA15
+      (pins C1465-1 U257-9 R1555-2 R1615-1)
+    )
+    (net FB2_15
+      (pins C1465-2 U257-8 R1665-2)
+    )
+    (net BP1_7
+      (pins R1507-1 C1307-2)
+    )
+    (net BP2_7
+      (pins R1507-2 R1657-1 R1547-1 C1407-1)
+    )
+    (net BP1_1
+      (pins R1501-1 C1301-2)
+    )
+    (net BP1_28
+      (pins C1328-2 R1528-1)
+    )
+    (net BP2_3
+      (pins R1543-1 C1403-1 R1653-1 R1503-2)
+    )
+    (net MXA3
+      (pins R1543-2 U251-9 C1453-1 R1603-1)
+    )
+    (net BP2_14
+      (pins R1664-1 C1414-1 R1514-2 R1554-1)
+    )
+    (net FB2_14
+      (pins R1664-2 U257-2 C1464-2)
+    )
+    (net BP2_23
+      (pins C1423-1 R1673-1 R1563-1 R1523-2)
+    )
+    (net BP2_9
+      (pins R1659-1 R1549-1 R1509-2 C1409-1)
+    )
+    (net FB2_9
+      (pins R1659-2 U254-8 C1459-2)
+    )
+    (net FB2_16
+      (pins R1666-2 U258-2 C1466-2)
+    )
+    (net MXA0
+      (pins U250-1 R1540-2 C1450-1 R1600-1)
+    )
+    (net FB2_0
+      (pins U250-2 C1450-2 R1650-2)
+    )
+    (net FB2_1
+      (pins U250-8 R1651-2 C1451-2)
+    )
+    (net BP2_2
+      (pins R1542-1 C1402-1 R1652-1 R1502-2)
+    )
+    (net MXA2
+      (pins R1542-2 U251-1 C1452-1 R1602-1)
+    )
+    (net BP1_14
+      (pins C1314-2 R1514-1)
+    )
+    (net BP1_6
+      (pins C1306-2 R1506-1)
+    )
+    (net MXA26
+      (pins U263-1 R1566-2 C1476-1 R1626-1)
+    )
+    (net FB2_26
+      (pins U263-2 R1676-2 C1476-2)
+    )
+    (net FB2_27
+      (pins U263-8 R1677-2 C1477-2)
+    )
+    (net BP1_9
+      (pins C1309-2 R1509-1)
+    )
+    (net BP2_4
+      (pins C1404-1 R1544-1 R1504-2 R1654-1)
+    )
+    (net FB2_7
+      (pins R1657-2 U253-8 C1457-2)
+    )
+    (net BP2_10
+      (pins R1550-1 R1660-1 C1410-1 R1510-2)
+    )
+    (net MXA10
+      (pins R1550-2 R1610-1 C1460-1 U255-1)
+    )
+    (net MXA14
+      (pins R1614-1 U257-1 C1464-1 R1554-2)
+    )
+    (net BP1_15
+      (pins R1515-1 C1315-2)
+    )
+    (net BP2_15
+      (pins R1515-2 R1555-1 R1665-1 C1415-1)
+    )
+    (net BP2_8
+      (pins R1658-1 C1408-1 R1548-1 R1508-2)
+    )
+    (net FB2_8
+      (pins R1658-2 C1458-2 U254-2)
+    )
+    (net BP1_23
+      (pins C1323-2 R1523-1)
+    )
+    (net BP1_21
+      (pins C1321-2 R1521-1)
+    )
+    (net BP1_30
+      (pins R1530-1 C1330-2)
+    )
+    (net BP2_30
+      (pins R1530-2 R1680-1 C1430-1 R1570-1)
+    )
+    (net MXA9
+      (pins R1609-1 R1549-2 U254-9 C1459-1)
+    )
+    (net BP2_21
+      (pins R1521-2 C1421-1 R1561-1 R1671-1)
+    )
+    (net BP2_29
+      (pins R1679-1 C1429-1 R1569-1 R1529-2)
+    )
+    (net FB2_29
+      (pins R1679-2 C1479-2 U264-8)
+    )
+    (net BP1_20
+      (pins R1520-1 C1320-2)
+    )
+    (net BP1_5
+      (pins C1305-2 R1505-1)
+    )
+    (net MXA25
+      (pins C1475-1 U262-9 R1625-1 R1565-2)
+    )
+    (net FB2_25
+      (pins C1475-2 U262-8 R1675-2)
+    )
+    (net BP1_27
+      (pins R1527-1 C1327-2)
+    )
+    (net BP2_27
+      (pins R1527-2 R1677-1 C1427-1 R1567-1)
+    )
+    (net MXA12
+      (pins R1612-1 U256-1 C1462-1 R1552-2)
+    )
+    (net BP2_31
+      (pins R1681-1 R1571-1 C1431-1 R1531-2)
+    )
+    (net MXA6
+      (pins C1456-1 R1606-1 U253-1 R1546-2)
+    )
+    (net BP1_10
+      (pins C1310-2 R1510-1)
+    )
+    (net BP1_17
+      (pins R1517-1 C1317-2)
+    )
+    (net BP2_17
+      (pins R1517-2 C1417-1 R1667-1 R1557-1)
+    )
+    (net MXA13
+      (pins C1463-1 U256-9 R1613-1 R1553-2)
+    )
+    (net FB2_13
+      (pins C1463-2 U256-8 R1663-2)
+    )
+    (net FB2_10
+      (pins R1660-2 C1460-2 U255-2)
+    )
+    (net BP2_22
+      (pins C1422-1 R1672-1 R1562-1 R1522-2)
+    )
+    (net BP1_18
+      (pins C1318-2 R1518-1)
+    )
+    (net FB2_17
+      (pins R1667-2 C1467-2 U258-8)
+    )
+    (net MXA24
+      (pins U262-1 C1474-1 R1624-1 R1564-2)
+    )
+    (net FB2_24
+      (pins U262-2 R1674-2 C1474-2)
+    )
+    (net BP2_11
+      (pins C1411-1 R1511-2 R1551-1 R1661-1)
+    )
+    (net MXA29
+      (pins R1629-1 R1569-2 C1479-1 U264-9)
+    )
+    (net MXA21
+      (pins R1621-1 R1561-2 C1471-1 U260-9)
+    )
+    (net MXA11
+      (pins R1611-1 U255-9 R1551-2 C1461-1)
+    )
+    (net BP1_25
+      (pins R1525-1 C1325-2)
+    )
+    (net BP2_25
+      (pins R1525-2 R1675-1 R1565-1 C1425-1)
+    )
+    (net MXA20
+      (pins C1470-1 R1620-1 R1560-2 U260-1)
+    )
+    (net FB2_20
+      (pins C1470-2 R1670-2 U260-2)
+    )
+    (net FB2_2
+      (pins U251-2 R1652-2 C1452-2)
+    )
+    (net FB2_3
+      (pins U251-8 C1453-2 R1653-2)
+    )
+    (net BP1_8
+      (pins C1308-2 R1508-1)
+    )
+    (net FB2_12
+      (pins R1662-2 U256-2 C1462-2)
+    )
+    (net MXA28
+      (pins R1628-1 R1568-2 C1478-1 U264-1)
+    )
+    (net BP2_28
+      (pins R1568-1 R1678-1 R1528-2 C1428-1)
+    )
+    (net BP2_18
+      (pins R1558-1 R1668-1 R1518-2 C1418-1)
+    )
+    (net BP1_11
+      (pins R1511-1 C1311-2)
+    )
+    (net MXA7
+      (pins R1607-1 R1547-2 U253-9 C1457-1)
+    )
+    (net BP1_3
+      (pins C1303-2 R1503-1)
+    )
+    (net MXA17
+      (pins C1467-1 R1557-2 U258-9 R1617-1)
+    )
+    (net FB2_28
+      (pins R1678-2 C1478-2 U264-2)
+    )
+    (net MXA16
+      (pins R1556-2 U258-1 C1466-1 R1616-1)
+    )
+    (net BP1_4
+      (pins R1504-1 C1304-2)
+    )
+    (net BP1_31
+      (pins C1331-2 R1531-1)
+    )
+    (net BP1_0
+      (pins R1500-1 C1300-2)
+    )
+    (net FB2_21
+      (pins C1471-2 U260-8 R1671-2)
+    )
+    (net BP1_22
+      (pins C1322-2 R1522-1)
+    )
+    (net BP1_29
+      (pins C1329-2 R1529-1)
+    )
+    (net FB2_11
+      (pins U255-8 C1461-2 R1661-2)
+    )
+    (net BP1_2
+      (pins R1502-1 C1302-2)
+    )
+    (class kicad_default BP1_0 BP1_1 BP1_10 BP1_11 BP1_12 BP1_13 BP1_14 BP1_15 BP1_16 BP1_17 BP1_18 BP1_19 BP1_2 BP1_20 BP1_21 BP1_22 BP1_23 BP1_24 BP1_25 BP1_26 BP1_27 BP1_28 BP1_29 BP1_3 BP1_30 BP1_31 BP1_4 BP1_5 BP1_6 BP1_7 BP1_8 BP1_9 BP2_0 BP2_1 BP2_10 BP2_11 BP2_12 BP2_13 BP2_14 BP2_15 BP2_16 BP2_17 BP2_18 BP2_19 BP2_2 BP2_20 BP2_21 BP2_22 BP2_23 BP2_24 BP2_25 BP2_26 BP2_27 BP2_28 BP2_29 BP2_3 BP2_30 BP2_31 BP2_4 BP2_5 BP2_6 BP2_7 BP2_8 BP2_9 CAL FB0 FB1 FB10 FB11 FB12 FB13 FB14 FB15 FB16 FB17 FB18 FB19 FB2 FB20 FB21 FB22 FB23 FB24 FB25 FB26 FB27 FB28 FB29 FB2_0 FB2_1 FB2_10 FB2_11 FB2_12 FB2_13 FB2_14 FB2_15 FB2_16 FB2_17 FB2_18 FB2_19 FB2_2 FB2_20 FB2_21 FB2_22 FB2_23 FB2_24 FB2_25 FB2_26 FB2_27 FB2_28 FB2_29 FB2_3 FB2_30 FB2_31 FB2_4 FB2_5 FB2_6 FB2_7 FB2_8 FB2_9 FB3 FB30 FB31 FB4 FB5 FB6 FB7 FB8 FB9 GND IAC0 IAC1 IAC10 IAC11 IAC12 IAC13 IAC14 IAC15 IAC16 IAC17 IAC18 IAC19 IAC2 IAC20 IAC21 IAC22 IAC23 IAC24 IAC25 IAC26 IAC27 IAC28 IAC29 IAC3 IAC30 IAC31 IAC4 IAC5 IAC6 IAC7 IAC8 IAC9 LIN0 LIN1 LIN10 LIN11 LIN12 LIN13 LIN14 LIN15 LIN16 LIN17 LIN18 LIN19 LIN2 LIN20 LIN21 LIN22 LIN23 LIN24 LIN25 LIN26 LIN27 LIN28 LIN29 LIN3 LIN30 LIN31 LIN4 LIN5 LIN6 LIN7 LIN8 LIN9 LO0 LO1 LO10 LO11 LO12 LO13 LO14 LO15 LO16 LO17 LO18 LO19 LO2 LO20 LO21 LO22 LO23 LO24 LO25 LO26 LO27 LO28 LO29 LO3 LO30 LO31 LO4 LO5 LO6 LO7 LO8 LO9 MX0 MX1 MX10 MX11 MX12 MX13 MX14 MX15 MX16 MX17 MX18 MX19 MX2 MX20 MX21 MX22 MX23 MX24 MX25 MX26 MX27 MX28 MX29 MX3 MX30 MX31 MX4 MX5 MX6 MX7 MX8 MX9 MXA0 MXA1 MXA10 MXA11 MXA12 MXA13 MXA14 MXA15 MXA16 MXA17 MXA18 MXA19 MXA2 MXA20 MXA21 MXA22 MXA23 MXA24 MXA25 MXA26 MXA27 MXA28 MXA29 MXA3 MXA30 MXA31 MXA4 MXA5 MXA6 MXA7 MXA8 MXA9 SUM0 SUM1 SUM10 SUM11 SUM12 SUM13 SUM14 SUM15 SUM16 SUM17 SUM18 SUM19 SUM2 SUM20 SUM21 SUM22 SUM23 SUM24 SUM25 SUM26 SUM27 SUM28 SUM29 SUM3 SUM30 SUM31 SUM4 SUM5 SUM6 SUM7 SUM8 SUM9
+      (circuit
+        (use_via "Via[0-3]_400:200_um")
+      )
+      (rule
+        (width 120)
+        (clearance 103)
+      )
+    )
+  )
+  (wiring
+    (wire (path F.Cu 120  36300 -25700  36300 -24545)(net GND)(type route))
+    (wire (path F.Cu 120  8550 -9700  9712.5 -8537.5)(net GND)(type route))
+    (wire (path F.Cu 120  4650 -56000  5430 -56000)(net GND)(type route))
+    (wire (path F.Cu 120  38700 -45900  38700 -44745)(net GND)(type route))
+    (wire (path F.Cu 120  22450 -56250  22450 -55370)(net GND)(type route))
+    (wire (path F.Cu 120  19050 -30550  19050 -29670)(net GND)(type route))
+    (wire (path F.Cu 120  33950 -67650  33950 -66770)(net GND)(type route))
+    (wire (path F.Cu 120  12300 -7050  11520 -7050)(net GND)(type route))
+    (wire (path F.Cu 120  41000 -29100  41000 -27945)(net GND)(type route))
+    (wire (path F.Cu 120  15300 -58050  14520 -58050)(net GND)(type route))
+    (wire (path F.Cu 120  28550 -6100  28550 -5320)(net GND)(type route))
+    (wire (path F.Cu 120  18900 -25700  20055 -25700)(net GND)(type route))
+    (wire (path F.Cu 120  30850 -30150  30850 -29270)(net GND)(type route))
+    (wire (path F.Cu 120  24950 -33350  24950 -32470)(net GND)(type route))
+    (wire (path F.Cu 120  15650 -42850  15650 -41970)(net GND)(type route))
+    (wire (path F.Cu 120  11000 -49300  11000 -48145)(net GND)(type route))
+    (wire (path F.Cu 120  10850 -65300  10850 -66080)(net GND)(type route))
+    (wire (path F.Cu 120  5050 -8100  5830 -8100)(net GND)(type route))
+    (wire (path F.Cu 120  8050 -8100  8830 -8100)(net GND)(type route))
+    (wire (path F.Cu 120  34550 -58550  34550 -59430)(net GND)(type route))
+    (wire (path F.Cu 120  28200 -65350  28785 -64765)(net GND)(type route))
+    (wire (path F.Cu 120  44050 -30000  44050 -29220)(net GND)(type route))
+    (wire (path F.Cu 120  27450 -15600  27450 -14820)(net GND)(type route))
+    (wire (path F.Cu 120  40450 -9700  41035 -9115)(net GND)(type route))
+    (wire (path F.Cu 120  29650 -9650  30530 -9650)(net GND)(type route))
+    (wire (path F.Cu 120  19650 -68900  19650 -68120)(net GND)(type route))
+    (wire (path F.Cu 120  45850 -28350  45850 -27470)(net GND)(type route))
+    (wire (path F.Cu 120  21350 -42850  21350 -43730)(net GND)(type route))
+    (wire (path F.Cu 120  2110 -65700  2110 -64620)(net GND)(type route))
+    (wire (path F.Cu 120  39250 -55150  39250 -56030)(net GND)(type route))
+    (wire (path F.Cu 120  24400 -25700  24400 -24545)(net GND)(type route))
+    (wire (path F.Cu 120  29100 -25700  29100 -24545)(net GND)(type route))
+    (wire (path F.Cu 120  33100 -49300  33100 -50455)(net GND)(type route))
+    (wire (path F.Cu 120  10850 -66900  11630 -66900)(net GND)(type route))
+    (wire (path F.Cu 120  43300 -65350  42520 -65350)(net GND)(type route))
+    (wire (path F.Cu 120  18200 -49300  18200 -48145)(net GND)(type route))
+    (wire (path F.Cu 120  34800 -16150  34800 -15370)(net GND)(type route))
+    (wire (path F.Cu 120  2110 -9300  1030 -9300)(net GND)(type route))
+    (wire (path F.Cu 120  40150 -65300  40735 -65885)(net GND)(type route))
+    (wire (path F.Cu 120  18000 -8650  17415 -8065)(net GND)(type route))
+    (wire (path F.Cu 120  35750 -6100  35750 -5320)(net GND)(type route))
+    (wire (path F.Cu 120  22100 -16150  22100 -15370)(net GND)(type route))
+    (wire (path F.Cu 120  6300 -45900  6300 -44745)(net GND)(type route))
+    (wire (path F.Cu 120  4550 -33550  4550 -32670)(net GND)(type route))
+    (wire (path F.Cu 120  32550 -6050  32550 -5170)(net GND)(type route))
+    (wire (path F.Cu 120  12250 -9700  13250 -9700)(net GND)(type route))
+    (wire (path F.Cu 120  3900 -29100  3900 -27945)(net GND)(type route))
+    (wire (path F.Cu 120  16250 -9650  16250 -8770)(net GND)(type route))
+    (wire (path F.Cu 120  14200 -25700  14200 -24545)(net GND)(type route))
+    (wire (path F.Cu 120  44350 -57100  44350 -56320)(net GND)(type route))
+    (wire (path F.Cu 120  7850 -20150  7850 -19270)(net GND)(type route))
+    (wire (path F.Cu 120  24950 -7000  25730 -7000)(net GND)(type route))
+    (wire (path F.Cu 120  33450 -30550  33450 -29670)(net GND)(type route))
+    (wire (path F.Cu 120  30150 -58900  30150 -59680)(net GND)(type route))
+    (wire (path F.Cu 120  39750 -59450  38870 -59450)(net GND)(type route))
+    (wire (path F.Cu 120  22250 -7350  22250 -8230)(net GND)(type route))
+    (wire (path F.Cu 120  20850 -65350  19970 -65350)(net GND)(type route))
+    (wire (path F.Cu 120  12650 -65350  12650 -66230)(net GND)(type route))
+    (wire (path F.Cu 120  27450 -58900  27450 -58120)(net GND)(type route))
+    (wire (path F.Cu 120  33550 -7750  33550 -6870)(net GND)(type route))
+    (wire (path F.Cu 120  29950 -65350  29350 -65950)(net GND)(type route))
+    (wire (path F.Cu 120  46000 -55550  46000 -54770)(net GND)(type route))
+    (wire (path F.Cu 120  6850 -17850  6850 -18730)(net GND)(type route))
+    (wire (path F.Cu 120  22900 -49300  22900 -48145)(net GND)(type route))
+    (wire (path F.Cu 120  1650 -53550  1650 -52670)(net GND)(type route))
+    (wire (path F.Cu 120  17250 -30150  17250 -29270)(net GND)(type route))
+    (wire (path F.Cu 120  16750 -65350  16750 -66230)(net GND)(type route))
+    (wire (path F.Cu 120  43050 -18950  42170 -18950)(net GND)(type route))
+    (wire (path F.Cu 120  45190 -9300  45190 -8220)(net GND)(type route))
+    (wire (path F.Cu 120  1950 -47650  1950 -46770)(net GND)(type route))
+    (wire (path F.Cu 120  43400 -45900  43400 -44745)(net GND)(type route))
+    (wire (path F.Cu 120  5050 -9700  5800 -8950)(net GND)(type route))
+    (wire (path F.Cu 120  29350 -31800  29350 -31020)(net GND)(type route))
+    (wire (path F.Cu 120  34550 -69400  34550 -70180)(net GND)(type route))
+    (wire (path F.Cu 120  11750 -58550  11750 -59430)(net GND)(type route))
+    (wire (path F.Cu 120  8600 -29100  9755 -29100)(net GND)(type route))
+    (wire (path F.Cu 120  25850 -65300  25850 -64520)(net GND)(type route))
+    (wire (path F.Cu 120  24800 -66950  25385 -66365)(net GND)(type route))
+    (wire (path F.Cu 120  11850 -33550  11850 -32670)(net GND)(type route))
+    (wire (path F.Cu 120  7100 -65350  6320 -65350)(net GND)(type route))
+    (wire (path F.Cu 120  24750 -43250  24750 -42370)(net GND)(type route))
+    (wire (path F.Cu 120  28400 -49300  27245 -49300)(net GND)(type route))
+    (wire (path F.Cu 120  45190 -65700  46270 -65700)(net GND)(type route))
+    (wire (path F.Cu 120  5050 -57650  5050 -56770)(net GND)(type route))
+    (wire (path B.Cu 120  20850 -6000  20850 -5220)(net GND)(type route))
+    (wire (path B.Cu 120  33550 -9200  33550 -8420)(net GND)(type route))
+    (wire (path B.Cu 120  43000 -16650  43000 -15870)(net GND)(type route))
+    (wire (path B.Cu 120  22150 -4400  22150 -3620)(net GND)(type route))
+    (wire (path B.Cu 120  25200 -51050  24420 -51050)(net GND)(type route))
+    (wire (path B.Cu 120  27100 -17700  27100 -16545)(net GND)(type route))
+    (wire (path B.Cu 200  27050 -38450  27450 -38450)(net GND)(type route))
+    (wire (path B.Cu 120  33450 -36550  33450 -33650)(net GND)(type route))
+    (wire (path B.Cu 200  26650 -36550  27050 -36550)(net GND)(type route))
+    (wire (path B.Cu 120  24650 -36550  24650 -34450)(net GND)(type route))
+    (wire (path B.Cu 120  39000 -21500  37845 -21500)(net GND)(type route))
+    (wire (path B.Cu 120  34100 -17700  34100 -16545)(net GND)(type route))
+    (wire (path B.Cu 200  27850 -36550  28250 -36550)(net GND)(type route))
+    (wire (path B.Cu 120  6900 -21500  6900 -20345)(net GND)(type route))
+    (wire (path B.Cu 120  28250 -38450  28250 -40550)(net GND)(type route))
+    (wire (path B.Cu 200  25050 -38450  25450 -38450)(net GND)(type route))
+    (wire (path B.Cu 120  11550 -10800  11550 -11580)(net GND)(type route))
+    (wire (path B.Cu 120  24250 -38450  24250 -41750)(net GND)(type route))
+    (wire (path B.Cu 120  17100 -17700  16300 -17700)(net GND)(type route))
+    (wire (path B.Cu 120  4300 -53650  4300 -52870)(net GND)(type route))
+    (wire (path B.Cu 120  15200 -56150  14420 -56150)(net GND)(type route))
+    (wire (path B.Cu 200  29050 -36550  29450 -36550)(net GND)(type route))
+    (wire (path B.Cu 120  16650 -38450  16650 -41750)(net GND)(type route))
+    (wire (path B.Cu 200  24650 -36550  25050 -36550)(net GND)(type route))
+    (wire (path B.Cu 120  17050 -36550  17050 -33250)(net GND)(type route))
+    (wire (path B.Cu 120  2000 -21500  2000 -20345)(net GND)(type route))
+    (wire (path B.Cu 120  15850 -36550  15850 -34050)(net GND)(type route))
+    (wire (path B.Cu 120  31450 -38450  31700 -40550)(net GND)(type route))
+    (wire (path B.Cu 120  29450 -38450  29450 -41350)(net GND)(type route))
+    (wire (path B.Cu 120  30250 -38450  30250 -40550)(net GND)(type route))
+    (wire (path B.Cu 120  15850 -38450  15600 -41350)(net GND)(type route))
+    (wire (path B.Cu 120  23450 -38450  23450 -40550)(net GND)(type route))
+    (wire (path B.Cu 120  13850 -36550  13850 -33650)(net GND)(type route))
+    (wire (path B.Cu 120  6150 -28300  6150 -27520)(net GND)(type route))
+    (wire (path B.Cu 120  32250 -36550  32250 -34450)(net GND)(type route))
+    (wire (path B.Cu 120  23050 -38450  23050 -41750)(net GND)(type route))
+    (wire (path B.Cu 120  34750 -64200  34750 -63420)(net GND)(type route))
+    (wire (path B.Cu 120  18250 -36550  18250 -33250)(net GND)(type route))
+    (wire (path B.Cu 120  2050 -14600  2050 -13820)(net GND)(type route))
+    (wire (path B.Cu 120  20200 -57300  20200 -58455)(net GND)(type route))
+    (wire (path B.Cu 120  16900 -9750  16900 -8970)(net GND)(type route))
+    (wire (path B.Cu 120  29350 -64200  29350 -63420)(net GND)(type route))
+    (wire (path B.Cu 120  30650 -38450  30650 -41350)(net GND)(type route))
+    (wire (path B.Cu 120  21050 -38450  21050 -40550)(net GND)(type route))
+    (wire (path B.Cu 120  31100 -11950  31100 -11170)(net GND)(type route))
+    (wire (path B.Cu 120  22200 -17700  21045 -17700)(net GND)(type route))
+    (wire (path B.Cu 120  35100 -57300  36255 -57300)(net GND)(type route))
+    (wire (path B.Cu 120  44850 -51000  44850 -51780)(net GND)(type route))
+    (wire (path B.Cu 200  31450 -38450  31850 -38450)(net GND)(type route))
+    (wire (path B.Cu 120  30650 -36550  30650 -33250)(net GND)(type route))
+    (wire (path B.Cu 120  20650 -36550  20650 -33250)(net GND)(type route))
+    (wire (path B.Cu 120  13200 -57300  14355 -57300)(net GND)(type route))
+    (wire (path B.Cu 120  21450 -36550  21450 -34450)(net GND)(type route))
+    (wire (path B.Cu 120  30200 -57300  31066.2 -56433.8)(net GND)(type route))
+    (wire (path B.Cu 120  15050 -36550  15050 -33650)(net GND)(type route))
+    (wire (path B.Cu 120  16350 -21800  16350 -21020)(net GND)(type route))
+    (wire (path B.Cu 120  18550 -64200  18550 -63420)(net GND)(type route))
+    (wire (path B.Cu 120  21850 -38450  21850 -41750)(net GND)(type route))
+    (wire (path B.Cu 120  26250 -38450  26250 -40550)(net GND)(type route))
+    (wire (path B.Cu 120  23850 -36550  23850 -34450)(net GND)(type route))
+    (wire (path B.Cu 120  4300 -56350  4300 -55350)(net GND)(type route))
+    (wire (path B.Cu 120  17850 -38450  17850 -41750)(net GND)(type route))
+    (wire (path B.Cu 120  22650 -36550  22650 -34450)(net GND)(type route))
+    (wire (path B.Cu 120  25950 -67400  25950 -66620)(net GND)(type route))
+    (wire (path B.Cu 120  35800 -65850  35800 -65070)(net GND)(type route))
+    (wire (path B.Cu 200  32250 -36550  32650 -36550)(net GND)(type route))
+    (wire (path B.Cu 120  8300 -53500  9455 -53500)(net GND)(type route))
+    (wire (path B.Cu 120  32650 -38450  32650 -41350)(net GND)(type route))
+    (wire (path B.Cu 120  25850 -36550  25850 -34450)(net GND)(type route))
+    (wire (path B.Cu 120  33450 -38450  33450 -40550)(net GND)(type route))
+    (wire (path B.Cu 120  44250 -66300  44250 -67080)(net GND)(type route))
+    (wire (path B.Cu 120  19450 -36550  19450 -33250)(net GND)(type route))
+    (wire (path B.Cu 120  9950 -66900  9950 -66120)(net GND)(type route))
+    (wire (path B.Cu 120  12200 -17700  12200 -16545)(net GND)(type route))
+    (wire (path B.Cu 120  9900 -10850  9900 -10070)(net GND)(type route))
+    (wire (path B.Cu 120  39750 -25600  39750 -26380)(net GND)(type route))
+    (wire (path B.Cu 120  31650 -22900  31650 -24150)(net GND)(type route))
+    (wire (path B.Cu 120  1350 -24000  1350 -23220)(net GND)(type route))
+    (wire (path B.Cu 120  30350 -65800  30350 -66580)(net GND)(type route))
+    (wire (path B.Cu 120  40400 -53500  40400 -54655)(net GND)(type route))
+    (wire (path B.Cu 120  29050 -36550  29050 -33250)(net GND)(type route))
+    (wire (path B.Cu 120  23450 -36550  23450 -34050)(net GND)(type route))
+    (wire (path B.Cu 120  26650 -36550  26650 -33250)(net GND)(type route))
+    (wire (path B.Cu 120  27250 -21800  27250 -22580)(net GND)(type route))
+    (wire (path B.Cu 200  28250 -38450  28650 -38450)(net GND)(type route))
+    (wire (path B.Cu 120  22250 -36550  22250 -34050)(net GND)(type route))
+    (wire (path B.Cu 120  15450 -38450  15450 -40550)(net GND)(type route))
+    (wire (path B.Cu 120  25050 -38450  25050 -41750)(net GND)(type route))
+    (wire (path B.Cu 120  25100 -57300  25100 -56145)(net GND)(type route))
+    (wire (path B.Cu 120  41600 -49950  41600 -49170)(net GND)(type route))
+    (wire (path B.Cu 120  6700 -24050  6700 -23270)(net GND)(type route))
+    (wire (path B.Cu 120  27850 -36550  27850 -33250)(net GND)(type route))
+    (wire (path B.Cu 120  19850 -38450  19850 -41750)(net GND)(type route))
+    (wire (path B.Cu 120  14650 -36550  14650 -34450)(net GND)(type route))
+    (wire (path B.Cu 120  14650 -38450  14650 -41750)(net GND)(type route))
+    (wire (path B.Cu 120  18750 -69000  18750 -68220)(net GND)(type route))
+    (wire (path B.Cu 120  18650 -38450  18650 -41750)(net GND)(type route))
+    (wire (path B.Cu 120  31450 -36550  31450 -34450)(net GND)(type route))
+    (wire (path B.Cu 120  45300 -53500  45300 -52345)(net GND)(type route))
+    (wire (path B.Cu 120  13850 -38450  13850 -41750)(net GND)(type route))
+    (wire (path B.Cu 120  19050 -36550  19050 -34450)(net GND)(type route))
+    (wire (path B.Cu 120  36400 -53750  36400 -52970)(net GND)(type route))
+    (via "Via[0-3]_400:200_um"  34800 -15370 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  22250 -34050 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  43400 -44745 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  21045 -17700 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  42520 -65350 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  18750 -68220 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  16650 -41750 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  33450 -33650 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  15050 -33650 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  30850 -29270 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  11630 -66900 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  10850 -66080 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  6300 -44745 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  29100 -24545 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  16900 -8970 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  21850 -41750 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  18250 -33250 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  25730 -7000 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  1650 -52670 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  5050 -56770 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  14650 -41750 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  6900 -20345 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  1350 -23220 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  9455 -53500 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  15850 -34050 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  31450 -34450 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  25950 -66620 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  37845 -21500 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  21050 -40550 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  38870 -59450 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  25050 -41750 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  36255 -57300 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  5830 -8100 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  23450 -40550 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  29450 -41350 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  15600 -41350 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  38700 -44745 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  26650 -33250 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  46270 -65700 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  14355 -57300 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  4300 -55350 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  22450 -55370 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  30530 -9650 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  5800 -8950 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  44350 -56320 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  6850 -18730 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  34750 -63420 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  20650 -33250 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  45300 -52345 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  28785 -64765 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  32250 -34450 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  22650 -34450 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  28550 -5320 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  16750 -66230 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  44850 -51780 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  2050 -13820 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  9950 -66120 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  30150 -59680 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  42170 -18950 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  41000 -27945 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  25385 -66365 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  33450 -29670 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  4550 -32670 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  19650 -68120 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  41035 -9115 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  6320 -65350 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  11520 -7050 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  11000 -48145 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  22900 -48145 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  24950 -32470 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  3900 -27945 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  30650 -41350 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  7850 -19270 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  20055 -25700 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  29350 -63420 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  20200 -58455 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  40400 -54655 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  31650 -24150 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  29050 -33250 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  9712.5 -8537.5 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  44250 -67080 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  22150 -3620 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  29350 -65950 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  23850 -34450 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  33950 -66770 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  33550 -8420 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  33100 -50455 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  18650 -41750 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  30350 -66580 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  25850 -64520 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  23450 -34050 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  5430 -56000 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  25100 -56145 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  27450 -58120 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  11750 -59430 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  11850 -32670 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  41600 -49170 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  19050 -34450 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  17050 -33250 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  17250 -29270 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  44050 -29220 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  31100 -11170 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  16300 -17700 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  15650 -41970 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  22100 -15370 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  27250 -22580 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  27245 -49300 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  24650 -34450 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  1950 -46770 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  17415 -8065 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  40735 -65885 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  21450 -34450 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  19850 -41750 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  14520 -58050 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  22250 -8230 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  34550 -70180 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  12200 -16545 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  39750 -26380 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  4300 -52870 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  27450 -14820 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  2000 -20345 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  33450 -40550 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  13250 -9700 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  19970 -65350 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  6700 -23270 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  9755 -29100 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  31066.2 -56433.8 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  17850 -41750 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  35750 -5320 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  18550 -63420 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  24420 -51050 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  13850 -41750 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  24250 -41750 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  28250 -40550 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  26250 -40550 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  9900 -10070 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  30650 -33250 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  16250 -8770 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  24750 -42370 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  6150 -27520 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  8830 -8100 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  18200 -48145 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  16350 -21020 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  2110 -64620 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  14420 -56150 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  36300 -24545 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  15450 -40550 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  31700 -40550 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  46000 -54770 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  27100 -16545 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  14650 -34450 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  39250 -56030 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  30250 -40550 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  35800 -65070 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  34100 -16545 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  19050 -29670 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  34550 -59430 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  29350 -31020 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  25850 -34450 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  33550 -6870 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  19450 -33250 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  32650 -41350 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  12650 -66230 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  20850 -5220 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  32550 -5170 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  27850 -33250 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  36400 -52970 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  14200 -24545 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  43000 -15870 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  45850 -27470 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  1030 -9300 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  13850 -33650 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  24400 -24545 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  45190 -8220 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  21350 -43730 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  23050 -41750 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  11550 -11580 (net GND)(type route))
+  )
+)
