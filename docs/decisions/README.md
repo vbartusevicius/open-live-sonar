@@ -22,3 +22,4 @@ Consolidated active Architecture Decision Records (obsolete and intermediate ADR
 | 0035 | 5 m mechanical & Z-stack: FDM ASA/ASA-CF shell, SUS304 L-bezel + Hard-PU fill, rectangular carrier, 8 mm SODIMM | Accepted |
 | 0036 | ECP5 Carrier digital, 64 MB HyperRAM, sensors, Cu/Al submersion foil, T568B FTP & Wi-Fi 6 + PoE pocket pod | Accepted |
 | 0037 | OR-Tools CP-SAT placement, FastRoute 0.1.14, planar loop pruning, +Y-up views & organized build/BOM layout | Accepted |
+| 0038 | Wader-pocket pod architecture (`Cudy TR3000` + `pocket-poe` PCB, single IP65 ASA shell) & unified ordering BOMs | Accepted |

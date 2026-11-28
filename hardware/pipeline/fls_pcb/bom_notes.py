@@ -166,7 +166,96 @@ EXTERNAL_BOM = {
          "710-9774030243R", "732-7085-1-ND", "SMTSO-M2-3ET", "LCSC C2918231",
          "3.0 mm spacers between rx-adc-32 B.Cu and the two SUS304 module stiffener bars"),
     ],
+    "pocket-poe": [
+        ("TR3000_PCB", "J5,J6", "1", "Cudy TR3000 (v1, MT7981B AX3000) shucked bare PCB (~105x68x16 mm, 5V/3A)",
+         "Cudy", "TR3000-V1", "", "", "", "EU retailers / Amazon / AliExpress (~35-45 EUR; flash official OpenWrt cudy,tr3000-v1)",
+         "Naked Wi-Fi 6 5 GHz AP bridge inside IP65 ASA pocket pod (ADR-0038)"),
+        ("WIFI_FPC_ANT", "TR3000 IPEX-1", "2", "Dual-band 2.4/5 GHz FPC adhesive internal Wi-Fi antenna (42x20 mm, IPEX-1, 100-150 mm RG1.13)",
+         "Aboosty / Generic", "IPEX1-2458G-FPC", "712-ANT-DB1-FPC", "1475-1039-ND", "ANT-2.4-5G-FPC",
+         "AliExpress (search: 2.4G 5G dual band FPC WiFi antenna IPEX 1)",
+         "Replaces external folding paddles on shucked Cudy TR3000; sticks inside pocket pod lid"),
+        ("GLAND_POD_M16", "Pod -X Port #1 (Cat6 FTP)", "1", "OBO V-TEC VM16+ M16x1.5 IP68 (5 bar) compression cable gland w/ locknut & gasket (4.5-10 mm OD)",
+         "OBO Bettermann", "V-TEC VM16+ (2022764)", "536-2022764", "OBO-2022764-ND", "OBO-2022764",
+         "elietkabelis.lt (OBO V-TEC VM16 IP68) / Lemona / TME",
+         "Clamps continuous Cat6 FTP cable watertight straight to internal pocket-poe J7"),
+        ("USBC_IP67_BH", "Pod -X Port #2 (J1 6-wire JST-PH)", "1", "IP67 waterproof screw-lock/threaded panel-mount USB-C female socket w/ 6 bare wire leads (VBUS, GND, CC1, CC2, D+, D-; 22AWG) + JST-PH 6P plug",
+         "JBL-EC / Generic", "USB-20C-F-06F159L-6W", "306-PHR-6", "455-1163-ND", "PHR-6",
+         "JBL-EC USB-20C-F-06F159L (Option 4: 6-wire) / AliExpress IP67 waterproof USB-C female 6-pin pigtail + LCSC C131341",
+         "Wires directly into pocket-poe J1 (1=VBUS, 2=GND, 3=CC1, 4=CC2, 5=D+, 6=D-) — zero bulky molded USB-C plug inside pod"),
+        ("VENT_M12_IP68", "Pod -X Port #4 (PWR-3 Vent)", "1", "Amphenol LTW M12x1.5 IP68 hydrophobic ePTFE breather / pressure-relief vent (3157 in TME stock)",
+         "Amphenol LTW", "VENT-PS1NBK-N8001", "523-VENT-PS1NBK-N80", "VENT-PS1NBK-N8001-ND", "VENT-PS1NBK-N8001",
+         "TME VENT-PS1NBK-N8001 (2.44 USD, EU stock)",
+         "Mandatory PWR-3 pressure relief & barometric equalization for sealed battery enclosure"),
+        ("SW_M12_IP67", "Pod -X Port #3 (J4 ON/OFF)", "1", "IP67 waterproof M12 latching stainless pushbutton switch (3A/125V, Ø12mm cutout + O-ring, e.g. ONPOW GQ12/DS12) + JST-XH 2P lead",
+         "ONPOW / Generic", "GQ12-11E-IP67-LATCH", "611-7101SYZQE", "CKN1059-ND", "GQ12-IP67-L",
+         "AliExpress / TME (IP67 M12 latching metal pushbutton switch 3A-5A + JST-XH 2P XHP-2)",
+         "Master sonar ON/OFF wired to pocket-poe J4; when OFF, TR3000 & PoE are 0mA while USB-C still charges & LED1 glows"),
+        ("CELL_606090_LIPO", "J2A..J2D (Reused JST-PH 2P)", "4", "606090 flat rectangular 3.7V 4000mAh Li-Po pouch (6.0x60x90mm, 2x2 = 122x90x12.4mm, 4S1P = 59.2Wh -> ~4.8h @ 128ch / ~7h @ 32ch)",
+         "ASOL / DNK / Generic", "LP606090-4000", "", "", "LP606090",
+         "AliExpress / eBay / DNK (606090 3.7V 4000mAh Li-Po, 6x60x90mm, ~72g each; desolder built-in 1S PCM & reuse JST-PH 2P plug onto bare cell tabs!)",
+         "Widely stocked flat pouch; pocket-poe onboard 4S BMS handles 4.20V balancing (4x HY2213), 11.5V hard UVLO (Q9), 3A PTC & 0-45C NTC"),
+        ("NTC_PACK_10K", "J3 (BQ25798 TS)", "1", "10kR B=3950 insulated NTC thermistor w/ JST-SH 2P plug (taped to 706090 pouches for 0-45C charge window)",
+         "TDK / Murata", "B57861S0103F040", "871-B57861S103F40", "495-2142-ND", "B57861S103F40",
+         "LCSC C160388 (JST-SH 2P) + TDK 10k NTC",
+         "Mandatory PWR-3 hardware 0-45C charge inhibit wired to BQ25798 Pin 16 (TS)"),
+        ("PD_CHARGER_ANY", "USBC_IP67_BH", "1", "Any 5V USB wall charger (overnight boost charge) OR 45-100W 20V USB-C PD powerbank (live fishing + fast charge)",
+         "Anker / UGREEN", "USB-C-5V-TO-20V-PD", "", "", "",
+         "Any existing 5V phone charger at home + optional 20V USB-C PD power bank in the field",
+         "BQ25798 buck-boost charges 4S pack from 5V wall chargers AND runs/fast-charges from 20V PD power banks"),
+        ("TR3000_PATCH", "J6 <-> TR3000 LAN", "1", "100 mm ultra-slim flat Cat6 patch cable (cut 1 end -> 8-pin 2x4 2.0mm T568B on J6; RJ45 plug into TR3000 LAN) + JST-XH 2P 5V lead (J5)",
+         "Generic / JST", "PATCH-CAT6-FLAT-10CM", "306-XHP-2", "455-2266-ND", "XHP-2",
+         "AliExpress / Local (10cm flat Cat6 patch w/ right-angle or slim RJ45 + 18AWG USB-C 5V pigtail)",
+         "J6/J7 T568B colors: 1=Wht/Org 2=Org | 3=Wht/Grn 4=Grn | 5=Blu 6=Wht/Blu (PoE+) | 7=Wht/Brn 8=Brn (PoE-); solder Cat6 FTP drain wire to J8 (GND)"),
+        ("CAT6_FTP", "J7 -> Head J6", "1", "5-10 m Cat6 FTP stranded 24-26 AWG outdoor PUR/PE shielded cable (OD 6.0-6.5 mm)",
+         "Belden / Lapp", "CAT6-FTP-OUTDOOR", "566-2183R-100", "BEL1600-100-ND", "BIT-ICAT6-FTP",
+         "Local / TME / AliExpress (verify OD 6.0-6.5 mm for WetLink M10 seal)",
+         "Carries 1000BASE-T + 12-24 V passive PoE from pocket pod to Stake head"),
+        ("PD_BANK", "J1", "1", "74-99 Wh (20000-27000 mAh) certified USB-C PD 3.0 power bank (>= 45 W, 12 V / 20 V profiles)",
+         "Anker / UGREEN", "PD-BANK-74WH", "", "", "",
+         "Retail (Anker 737 / UGREEN Nexode 20000 mAh 65W+ with 12V & 20V PD)",
+         "Primary field power source; or use any 12 V EC5 / 12-24 V DC 5.5x2.5 battery"),
+        ("POCKET_ORING", "Pocket Pod Lid", "1", "NBR70 O-ring 2.5 mm CS x 118 mm ID (371 mm perimeter groove) + 6x M2.5x4 heat-set + M2.5x10 A4",
+         "Trelleborg / Bossard", "OR-118x2.5-NBR70", "", "", "OR-118X2.5-NBR",
+         "123Bearing / AliExpress (2.5 mm NBR70 cord/O-ring) + M2.5 inserts/screws",
+         "IP65 splash seal & hardware for printed ASA pocket pod enclosure"),
+    ],
 }
+
+
+def write_order_elsewhere_csv(out_csv: Path, mech_bom_csv: Path | None = None) -> int:
+    """Write one unified order_elsewhere.csv matching: Item,Quantity,Part,Mouser,Digi-Key,TME,Other sources."""
+    seen = {}
+    order = []
+
+    def add_row(key, item, qty, part, mouser, digikey, tme, other):
+        if key in seen:
+            return
+        seen[key] = (item, qty, part, mouser, digikey, tme, other)
+        order.append(key)
+
+    for bname in ("carrier", "tx-board", "rx-front-32", "rx-adc-32", "pocket-poe"):
+        for item, mates, qty, sz, mfr, mpn, mouser, digikey, tme, other, notes in EXTERNAL_BOM.get(bname, []):
+            # Skip items whose primary source is LCSC (already in per-board order_lcsc.csv) unless off-board/pigtail
+            part_desc = f"{mfr} {mpn} ({sz}) — {notes}" if mpn else f"{sz} — {notes}"
+            add_row((bname, item), f"{bname}:{item} ({mates})", qty, part_desc, mouser, digikey, tme, other)
+
+    if mech_bom_csv and mech_bom_csv.exists():
+        with open(mech_bom_csv, encoding="utf-8") as fh:
+            for row in csv.DictReader(fh):
+                add_row(
+                    ("mech", row["Item"]),
+                    f"mech-32ch:{row['Item']} ({row['Category']})",
+                    row["Qty"],
+                    f"{row['Manufacturer']} {row['MPN']} ({row['Size_or_Spec']}) — {row['Notes']}",
+                    row["Mouser_SKU"], row["DigiKey_SKU"], row["TME_SKU"], row["JLCMC_BlueRobotics_Other"],
+                )
+
+    with open(out_csv, "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        w.writerow(["Item", "Quantity", "Part", "Mouser", "Digi-Key", "TME", "Other sources"])
+        for k in order:
+            w.writerow(seen[k])
+    return len(order)
 
 
 def _ext_rows(board_name: str) -> list:

@@ -86,7 +86,9 @@ def load(board, path) -> dict:
             board.Add(v)
             count["vias"] += 1
     from .clean_tracks import clean_board
+    from .smooth_tracks import smooth_board
     count["cleaned_nets"] = clean_board(board)
+    count["smoothed_jogs"] = smooth_board(board)
     # Strip redundant plane-net tracks routed on their own filled inner copper zone when the zone already connects them
     plane_lyrs = {z.GetLayer(): z.GetNetname() for z in board.Zones() if not z.GetIsRuleArea()}
     cand_trks = [t for t in list(board.GetTracks())

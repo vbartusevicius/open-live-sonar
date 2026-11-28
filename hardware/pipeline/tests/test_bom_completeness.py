@@ -15,6 +15,7 @@ from fls_pcb.carrier import HV_NETS, carrier_circuit  # noqa: E402
 from fls_pcb.footprints import PARTS  # noqa: E402
 from fls_pcb.layout import Rect, from_carrier  # noqa: E402
 from fls_pcb.part_catalog import LIB, resolve_part  # noqa: E402
+from fls_pcb.pocket_poe import pocket_poe_circuit  # noqa: E402
 
 PCB_DIR = ROOT / "build" / "pcb" / "v2-1row-120deg"
 PLACEHOLDERS = {"1k", "100nF", "1uF", "49.9k_200V", "10nF_250V_C0G", "10uF_250V_X7T"}
@@ -34,6 +35,7 @@ def _all_circuits() -> dict:
         "tx-board": tc,
         "carrier": carrier_circuit(p32),
         "carrier-128": carrier_circuit(for_channels(128)),
+        "pocket-poe": pocket_poe_circuit(),
     }
 
 
@@ -56,7 +58,29 @@ def test_zero_generic_passive_placeholders_across_all_5_boards():
         bom_refs = {ref.strip() for row in bom_rows for ref in row["Designator"].split(",") if ref.strip()}
         assert bom_refs == smd_expected == cpl_refs, f"{bname} SMD BOM/CPL mismatch"
         ext_mates = {m.strip() for row in ext_rows for m in row["Mates_To"].split(",")}
-        assert tht_expected <= ext_mates, f"{bname} THT parts {tht_expected} missing from external BOM"
+        if bname != "pocket-poe":
+            assert tht_expected <= ext_mates, f"{bname} THT parts {tht_expected} missing from external BOM"
+
+        # Per-board order_lcsc.csv exact schema check
+        lcsc_csv = PCB_DIR / bname / "fab" / "order_lcsc.csv"
+        assert lcsc_csv.exists(), f"{bname} missing order_lcsc.csv"
+        with lcsc_csv.open(encoding="utf-8") as fh:
+            lr = csv.reader(fh)
+            assert next(lr) == ["LCSC Part Number", "Quantity", "Manufacturer Part Number", "Value", "Footprint", "Designators"]
+            lrows = list(lr)
+            assert lrows and all(re.match(r"^C\d+$", r[0]) and int(r[1]) >= 1 for r in lrows)
+
+    # Single unified order_elsewhere.csv exact schema & Pocket Pod coverage check
+    else_csv = PCB_DIR / "order_elsewhere.csv"
+    assert else_csv.exists()
+    with else_csv.open(encoding="utf-8") as fh:
+        er = csv.reader(fh)
+        assert next(er) == ["Item", "Quantity", "Part", "Mouser", "Digi-Key", "TME", "Other sources"]
+        items_text = "\n".join(r[0] for r in er)
+        for req in ("pocket-poe:TR3000_PCB", "pocket-poe:WIFI_FPC_ANT", "pocket-poe:GLAND_POD_M16",
+                    "pocket-poe:USBC_IP67_BH", "pocket-poe:SW_M12_IP67", "pocket-poe:VENT_M12_IP68",
+                    "pocket-poe:CELL_606090_LIPO", "pocket-poe:NTC_PACK_10K", "pocket-poe:TR3000_PATCH"):
+            assert req in items_text, f"Missing {req} in unified order_elsewhere.csv"
 
         # Every single BOM row must have exact MPN, LCSC, Mouser, DigiKey, TME, and zero generic placeholders
         for row in bom_rows:

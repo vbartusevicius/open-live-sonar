@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-11-22T08:19:28",
+    "date": "2026-11-27T23:08:11",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -43,7 +43,7 @@
                         "x": 9.0,
                         "y": 9.3
                     },
-                    "uuid": "cc8d972d-a897-429e-bff1-cf4e4ee26bc5"
+                    "uuid": "a586b32d-760b-45b9-9e95-8d134d88ffb7"
                 }
             ],
             "severity": "warning",
@@ -58,7 +58,7 @@
                         "x": 9.0,
                         "y": 37.5
                     },
-                    "uuid": "9f74cb19-4b33-4527-8211-9d26bd55b145"
+                    "uuid": "e7ead77e-f2c8-48d3-bb04-82f14445942b"
                 }
             ],
             "severity": "warning",
@@ -73,7 +73,7 @@
                         "x": 12.8,
                         "y": 2.5
                     },
-                    "uuid": "2c56cf9d-0e40-4042-8411-9fd9800507d1"
+                    "uuid": "72502207-97e6-44dc-bb70-e31331fb6bad"
                 }
             ],
             "severity": "warning",
@@ -88,7 +88,7 @@
                         "x": 12.8,
                         "y": 2.5
                     },
-                    "uuid": "15614fd8-1fed-43a2-9634-346fda8f81ba"
+                    "uuid": "0d299392-2fd3-4556-be03-2ab46cf67c0f"
                 }
             ],
             "severity": "warning",
@@ -103,37 +103,7 @@
                         "x": 13.75,
                         "y": 42.7
                     },
-                    "uuid": "be919fb9-f57f-40de-a71e-213cafaf066c"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
-            "items": [
-                {
-                    "description": "Reference field of J1",
-                    "pos": {
-                        "x": 5.5,
-                        "y": 34.0
-                    },
-                    "uuid": "8407d4e7-8095-49fc-9d10-b676479dbc38"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
-            "items": [
-                {
-                    "description": "Reference field of J5",
-                    "pos": {
-                        "x": 2.0,
-                        "y": 65.7
-                    },
-                    "uuid": "672836c1-3525-4bef-950e-79027eb4a132"
+                    "uuid": "300dcce0-827c-4ef4-b6ac-709421b26e10"
                 }
             ],
             "severity": "warning",
@@ -148,7 +118,37 @@
                         "x": 2.0,
                         "y": 9.3
                     },
-                    "uuid": "8b31c49f-9ef2-433d-88b2-86986a052b68"
+                    "uuid": "404ba9e8-50d3-4050-933e-4860ede716a3"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of J5",
+                    "pos": {
+                        "x": 2.0,
+                        "y": 65.7
+                    },
+                    "uuid": "b1b176c9-1ef2-4d4c-81ab-0877a6c50a1b"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of J1",
+                    "pos": {
+                        "x": 5.5,
+                        "y": 34.0
+                    },
+                    "uuid": "34f471d8-d64d-4520-82cc-8ecd48b9242a"
                 }
             ],
             "severity": "warning",
@@ -163,7 +163,7 @@
                         "x": 11.55,
                         "y": 37.5
                     },
-                    "uuid": "966f15b1-512a-4230-b047-5d19e901ca9b"
+                    "uuid": "405e5184-a009-4bc9-85ad-3bdd616b53fc"
                 }
             ],
             "severity": "warning",
@@ -173,12 +173,12 @@
             "description": "The current configuration does not include the footprint library 'fls'",
             "items": [
                 {
-                    "description": "Footprint J1",
+                    "description": "Footprint J4",
                     "pos": {
                         "x": 5.5,
-                        "y": 37.5
+                        "y": 9.3
                     },
-                    "uuid": "0a0834dc-7046-417b-b963-a9f9b7acf33f"
+                    "uuid": "35be38e1-eb5b-42b1-9e63-c2b5481e2cc0"
                 }
             ],
             "severity": "warning",
@@ -193,7 +193,7 @@
                         "x": 5.5,
                         "y": 65.7
                     },
-                    "uuid": "140daf66-e99e-4214-9e18-76f511d18e1d"
+                    "uuid": "da3284d3-dec7-4f05-aa09-c9a9f6305a92"
                 }
             ],
             "severity": "warning",
@@ -203,12 +203,12 @@
             "description": "The current configuration does not include the footprint library 'fls'",
             "items": [
                 {
-                    "description": "Footprint J4",
+                    "description": "Footprint J1",
                     "pos": {
                         "x": 5.5,
-                        "y": 9.3
+                        "y": 37.5
                     },
-                    "uuid": "5708fff0-619c-47d8-a818-6c800cefaf95"
+                    "uuid": "f42bdf7b-46e1-423e-a590-611be852d0ff"
                 }
             ],
             "severity": "warning",
@@ -223,7 +223,7 @@
                         "x": 13.75,
                         "y": 37.5
                     },
-                    "uuid": "db168241-4c96-4fbe-a27c-077d0ee6acb9"
+                    "uuid": "89a6cac6-15ee-4d70-85bb-bf6f33b83e73"
                 }
             ],
             "severity": "warning",

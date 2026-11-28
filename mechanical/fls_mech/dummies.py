@@ -259,18 +259,18 @@ def _m10_nut(x: float, y: float, z0: float, z1: float, od: float = 18.0, flats: 
 
 
 def wetlink_penetrator(p: Params) -> tuple:
-    """Blue Robotics WetLink M10 penetrator + inner slotted M10 nut + AS568-013 bulkhead O-ring."""
+    """EU/LT OBO Bettermann V-TEC VM12 IP68 M12x1.5 compression cable gland (3.5-7.0 mm) + hex locknut + NBR gasket."""
     wx, wy = wetlink_xy(p)
     zf = p.z_lid_flange
     z_out = zf + p.wetlink_panel
     nut_h = p.m10_stem_l - p.wetlink_panel
-    stem = cyl(wx, wy, zf - nut_h, z_out + 0.05, 9.9)
-    nut = _m10_nut(wx, wy, zf - nut_h, zf - 0.04, p.m10_nut_od, p.m10_nut_flats, slot_w=5.0)
-    flange = _m10_nut(wx, wy, z_out + 0.04, z_out + 8.0, p.m10_nut_od, p.m10_nut_flats)
-    flange = flange.cut(cyl(wx, wy, z_out + 0.02, z_out + 1.40, 14.4)).clean()
-    plug = cyl(wx, wy, z_out + 8.0, z_out + 20.0, 14.0)
-    body = fuse_all(stem, [nut, flange, plug]).cut(cyl(wx, wy, zf - nut_h - 0.1, z_out + 20.1, 4.8)).clean()
-    oring_wlp = cyl(wx, wy, z_out + 0.06, z_out + 1.34, 14.2).cut(cyl(wx, wy, z_out, z_out + 1.4, 10.2)).clean()
+    stem = cyl(wx, wy, zf - nut_h, z_out + 0.05, 11.9)
+    nut = _m10_nut(wx, wy, zf - nut_h, zf - 0.04, p.m10_nut_od, p.m10_nut_flats)
+    flange = _m10_nut(wx, wy, z_out + 0.04, z_out + 6.0, 17.3, 15.0)
+    flange = flange.cut(cyl(wx, wy, z_out + 0.02, z_out + 1.50, 16.6)).clean()
+    dome = cyl(wx, wy, z_out + 6.0, z_out + 21.0, 15.2)
+    body = fuse_all(stem, [nut, flange, dome]).cut(cyl(wx, wy, zf - nut_h - 0.1, z_out + 21.1, 6.4)).clean()
+    oring_wlp = cyl(wx, wy, z_out + 0.06, z_out + 1.44, 16.4).cut(cyl(wx, wy, z_out, z_out + 1.5, 12.1)).clean()
     return body, oring_wlp
 
 

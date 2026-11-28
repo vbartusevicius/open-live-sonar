@@ -81,6 +81,7 @@ SPICE_MODELS = """
 * ==============================================================================
 .model D_BAV99    D(Is=2.5n Rs=1.2 N=1.75 Cjo=0.9p Tt=4n Bv=85 Ibv=1u)
 .model D_B5819W   D(Is=18u Rs=0.06 N=1.06 Cjo=95p Tt=1n Bv=42 Ibv=10u)
+.model D_SS56     D(Is=40u Rs=0.04 N=1.08 Cjo=180p Tt=1n Bv=60 Ibv=1m)
 .model D_BAV21W   D(Is=1.5n Rs=1.8 N=1.80 Cjo=2.5p Tt=35n Bv=255 Ibv=1u)
 .model D_SMBJ28A  D(Is=10n Rs=0.08 N=1.40 Cjo=450p Bv=31.1 Ibv=1m)
 .model D_BZT52C12 D(Is=1.0n Rs=0.8 N=1.50 Cjo=35p Bv=12.0 Ibv=5m)
@@ -343,6 +344,89 @@ R_VDD VCC VSS 50k
 C_SDA SDA VSS 4p
 C_SCL SCL VSS 4p
 R_NC  NC  VSS 10Meg
+.ends
+
+* TI LM74700QDBVRQ1 Active Ideal-Diode / Reverse-Polarity + UVLO Controller SOT-23-6 (1=VCAP 2=GND 3=EN 4=CATH 5=GATE 6=ANODE)
+.subckt LM74700QDBVRQ1 VCAP GND EN CATH GATE ANODE
+R_GN  GND  GND_I 1u
+R_EN  EN   GND_I 1Meg
+B_ON  N_ON 0     V = 0.25 * (1.0 + tanh(4.0 * (V(EN,GND_I) - 1.24))) * (1.0 + tanh(20.0 * (V(ANODE,CATH) + 0.015)))
+B_VG  N_VG 0     V = V(ANODE) + 10.0 * V(N_ON)
+R_G   N_VG GATE  50.0
+.ends
+
+* Diodes Inc DMN6068SE-13 60V 5.2A 65mR N-MOSFET SOT-223 (1=G 2=D1 3=S 4=D2)
+.model NMOS_ID NMOS(LEVEL=1 VTO=1.8 KP=8.0 RD=0.03 RS=0.02 CBD=80p CBS=80p CGSO=200p)
+.subckt DMN6068SE_13 G D1 S D2
+R_TAB D1 D2 1m
+M1 D1 G S S NMOS_ID
+D_BD S D1 D_B5819W
+.ends
+
+* ON Semi SRV05-4 4-Ch 0.5pF Ethernet ESD/Surge Array SOT-23-6 (1=IO1 2=GND 3=IO2 4=IO3 5=VP 6=IO4)
+.subckt SRV05_4 IO1 GND IO2 IO3 VP IO4
+C1 IO1 GND 0.5p
+C2 IO2 GND 0.5p
+C3 IO3 GND 0.5p
+C4 IO4 GND 0.5p
+D1 IO1 VP D_BAV99
+D2 IO2 VP D_BAV99
+D3 IO3 VP D_BAV99
+D4 IO4 VP D_BAV99
+DZ GND VP D_BZT52C12
+.ends
+
+* XINGLIGHT XL-5050RGBC 6-Pin 5050 RGB LED (C2843868: 1=B-, 2=R-, 3=G-, 4=G+, 5=R+, 6=B+)
+.subckt XL_5050RGBC BK RK GK GA RA BA
+DB BA BK D_LED_RED
+DR RA RK D_LED_RED
+DG GA GK D_LED_RED
+.ends
+
+* WCH CH224K USB-C PD 3.0 Sink ESSOP-10 (1=VDD 2=CFG2 3=CFG3 4=DP 5=DM 6=CC2 7=CC1 8=VBUS 9=CFG1 10=PG EP=GND)
+.subckt CH224K VDD CFG2 CFG3 DP DM CC2 CC1 VBUS CFG1 PG EP
+R_GN  EP GND_I 1u
+R_VDD VDD GND_I 10k
+R_VS  VBUS GND_I 100k
+B_PD  N_PD 0     V = 0.5 * (1.0 + tanh(2.0 * (V(VBUS,GND_I) - 11.0)))
+B_PGO PG   GND_I I = (1e-8 + 0.05 * V(N_PD)) * V(PG, GND_I)
+.ends
+
+* TI BQ25798RQMR 3.6-24V 1-4S Integrated Buck-Boost Charger w/ NVDC & 0-45C NTC VQFN-29
+.subckt BQ25798RQMR STAT VB1 VB2 BT1 REGN DP DM VAC2 VAC1 ACD2 ACD1 QON CE SCL SDA TS ILIM BATP BT2 PROG INT BAT1 BAT2 SDRV SYS SW2 GND SW1 PMID
+R_GN  GND  GND_I 1u
+R_B12 BAT1 BAT2  1m
+R_V12 VB1  VB2   1m
+B_RG  REGN GND_I V = 2.50 * (1.0 + tanh(2.0 * (max(V(VB1,GND_I), V(BAT1,GND_I)) - 3.6)))
+* Adapter present for ANY USB-C source 4.2V..24V (5V wall charger boost OR 20V PD power bank buck!)
+B_VIN N_VI 0     V = 0.5 * (1.0 + tanh(4.0 * (V(VB1,GND_I) - 4.2)))
+* Hardware 0-45C JEITA NTC window on TS (BQ25798: 34.4%..73.5% of REGN 5.0V -> 1.72V..3.675V)
+B_TS  N_TS 0     V = 0.25 * (1.0 + tanh(45.0 * (V(TS,GND_I) - 1.72))) * (1.0 + tanh(45.0 * (3.675 - V(TS,GND_I))))
+B_CE  N_CE 0     V = 0.5 * (1.0 + tanh(5.0 * (0.8 - V(CE,GND_I))))
+B_EN  N_EN 0     V = V(N_VI) * V(N_TS) * V(N_CE)
+B_NF  N_NF 0     V = 0.5 * (1.0 + tanh(10.0 * (16.75 - V(BAT1,GND_I))))
+B_CHG N_CH 0     V = V(N_EN) * V(N_NF)
+* Buck-boost charge current: scales automatically with VBUS (0.5A from 5V/1.5A wall boost -> 2.5A from 20V PD buck!)
+B_IB  BAT1 GND_I I = -(0.45 + 0.12 * max(0.0, V(VB1,GND_I) - 4.5)) * V(N_CH)
+* NVDC System Output (SYS): passes VBAT seamlessly in field, or regulates >= 12.2V / VBAT when USB-C plugged in
+B_SY  N_SY 0     V = max(V(BAT1,GND_I), 12.2 * V(N_VI))
+R_SY  N_SY SYS   0.04
+* Active-low open-drain STAT pin driving RGB LED1 Red when charging
+B_ST  STAT GND_I I = (1e-8 + 0.05 * V(N_CH)) * V(STAT, GND_I)
+.ends
+
+* HYCON HY2213-BB3A 4.20V 1-Cell Balance IC SOT-23-6 (1=NC 2=VDD 3=VSS 4=NC 5=NC 6=OUT)
+.subckt HY2213_BB3A NC1 VDD VSS NC4 NC5 OUT
+B_BAL OUT VSS V = 0.5 * V(VDD,VSS) * (1.0 + tanh(40.0 * (V(VDD,VSS) - 4.20)))
+.ends
+
+* Alpha & Omega AO3400A (N-Ch) & AO3401A (P-Ch) SOT-23-3 (1=G 2=S 3=D)
+.model PMOS_ID PMOS(LEVEL=1 VTO=-1.3 KP=6.0 RD=0.025 RS=0.02 CBD=100p CBS=100p CGSO=250p)
+.subckt AO3400A G S D
+M1 D G S S NMOS_ID
+.ends
+.subckt AO3401A G S D
+M1 D G S S PMOS_ID
 .ends
 
 * Butterworth-Van Dyke 512 kHz Water-Loaded PZT Element Models

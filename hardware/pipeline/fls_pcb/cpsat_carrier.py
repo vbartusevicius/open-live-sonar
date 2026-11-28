@@ -7,6 +7,10 @@ from ortools.sat.python import cp_model
 from .carrier import CARRIER_PWR_NETS
 from .footprints import PARTS
 from .layout import carrier_dims, carrier_keepouts, hv_box, to_carrier
+from .orient_passives import (
+    add_4orient_passive_vars, is_symmetric_2pin, orientation_from_flags,
+    pad_offset as _pad_offset, shared_parent_targets, uncross_passives,
+)
 
 SCALE = 10  # 0.1 mm integer grid for fast exact CP-SAT
 PLANE_SET = {"GND", *CARRIER_PWR_NETS}
@@ -14,14 +18,6 @@ PLANE_SET = {"GND", *CARRIER_PWR_NETS}
 
 def _u(mm: float) -> int:
     return int(round(mm * SCALE))
-
-def _pad_offset(kind: str, rot: int, side: str, pin: str) -> tuple:
-    for p, px, py, *_ in PARTS[kind]["pads"]:
-        if p == pin:
-            a = math.radians(rot)
-            rx, ry = px * math.cos(a) + py * math.sin(a), -px * math.sin(a) + py * math.cos(a)
-            return (-rx if side == "B" else rx, ry)
-    return (0.0, 0.0)
 
 def _add_disjoint_fixed(model: cp_model.CpModel, ix: list, iy: list, boxes: list, w: float, h: float, tag: str) -> None:
     clamped = [(max(0, _u(x0)), max(0, _u(y0)), min(_u(w), _u(x1)), min(_u(h), _u(y1))) for x0, y0, x1, y1 in boxes]
@@ -335,12 +331,39 @@ def _solve_passives_batch(c, p, keep: dict, placed_so_far: dict, refs: list, sid
         model.add(vcx2 == vx0 + vx1); model.add(vcy2 == vy0 + vy1)
         ix_list.append(model.new_interval_var(vx0, iw, vx1, f"{ref}_ix"))
         iy_list.append(model.new_interval_var(vy0, ih, vy1, f"{ref}_iy"))
-        p_vars[ref] = (vcx2, vcy2, is_vert, my_nets)
-        for tx, ty, wt in anchors:
-            dx, dy = model.new_int_var(0, 2 * _u(w), ""), model.new_int_var(0, 2 * _u(h), "")
-            model.add_abs_equality(dx, vcx2 - int(round(2 * SCALE * tx)))
-            model.add_abs_equality(dy, vcy2 - int(round(2 * SCALE * ty)))
-            obj.append(wt * (dx + dy))
+        sym = is_symmetric_2pin(ref, pt.kind)
+        if sym:
+            p1x2, p1y2, p2x2, p2y2, is_flip = add_4orient_passive_vars(
+                model, ref, pt.kind, side, vcx2, vcy2, SCALE, 2 * _u(w), 2 * _u(h), is_vert
+            )
+            p_vars[ref] = (vcx2, vcy2, is_vert, is_flip, my_nets)
+            sh = shared_parent_targets(c, placed_so_far, ref, side=side)
+            if sh is not None:
+                _, t1, t2 = sh
+                for pxv, pyv, (tx, ty) in ((p1x2, p1y2, t1), (p2x2, p2y2, t2)):
+                    dx, dy = model.new_int_var(0, 4 * _u(w), ""), model.new_int_var(0, 4 * _u(h), "")
+                    model.add_abs_equality(dx, pxv - int(round(2 * SCALE * tx)))
+                    model.add_abs_equality(dy, pyv - int(round(2 * SCALE * ty)))
+                    obj.append(16 * (dx + dy))
+            else:
+                for pin, net in my_nets:
+                    if net in ("GND", "TX_RTN"):
+                        continue
+                    pxv, pyv = (p1x2, p1y2) if pin == "1" else (p2x2, p2y2)
+                    for tx, ty, same_s, iref in net_pts.get(net, ()):
+                        if net in PLANE_SET and iref == "J5" and pt.group != "sodimm":
+                            continue
+                        dx, dy = model.new_int_var(0, 4 * _u(w), ""), model.new_int_var(0, 4 * _u(h), "")
+                        model.add_abs_equality(dx, pxv - int(round(2 * SCALE * tx)))
+                        model.add_abs_equality(dy, pyv - int(round(2 * SCALE * ty)))
+                        obj.append((10 if same_s else 6) * (dx + dy))
+        else:
+            p_vars[ref] = (vcx2, vcy2, is_vert, None, my_nets)
+            for tx, ty, wt in anchors:
+                dx, dy = model.new_int_var(0, 2 * _u(w), ""), model.new_int_var(0, 2 * _u(h), "")
+                model.add_abs_equality(dx, vcx2 - int(round(2 * SCALE * tx)))
+                model.add_abs_equality(dy, vcy2 - int(round(2 * SCALE * ty)))
+                obj.append(wt * (dx + dy))
 
     for a, b_ in (("R600", "R601"), ("R603", "R604"), ("R640", "R641"), ("R642", "R643"), ("R644", "R645"), ("R652", "R653")):
         if a in p_vars and b_ in p_vars:
@@ -356,19 +379,22 @@ def _solve_passives_batch(c, p, keep: dict, placed_so_far: dict, refs: list, sid
     if solver.solve(model) not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
         return None
     centers = {ref: (solver.value(vcx2) / (2 * SCALE), solver.value(vcy2) / (2 * SCALE))
-               for ref, (vcx2, vcy2, _, _) in p_vars.items()}
+               for ref, (vcx2, vcy2, _, _, _) in p_vars.items()}
     for net, pins in c.nets.items():
         pts_b = [(centers[r][0], centers[r][1], True, r) for r, _ in pins if r in centers]
         if pts_b:
             net_pts.setdefault(net, []).extend(pts_b)
     out = {}
-    for ref, (_, _, is_vert, my_nets) in p_vars.items():
+    for ref, (_, _, is_vert, is_flip, my_nets) in p_vars.items():
         cx, cy = centers[ref]
-        cands = (90, 270) if solver.value(is_vert) else (0, 180)
-        best_rot = min(cands, key=lambda rot: sum(
-            min(abs(cx + _pad_offset(c.parts[ref].kind, rot, side, pin)[0] - q[0])
-                + abs(cy + _pad_offset(c.parts[ref].kind, rot, side, pin)[1] - q[1]) for q in net_pts[net])
-            for pin, net in my_nets if net not in ("GND", "TX_RTN") and net in net_pts))
+        if is_flip is not None:
+            best_rot = orientation_from_flags(solver.value(is_vert), solver.value(is_flip))
+        else:
+            cands = (90, 270) if solver.value(is_vert) else (0, 180)
+            best_rot = min(cands, key=lambda rot: sum(
+                min(abs(cx + _pad_offset(c.parts[ref].kind, rot, side, pin)[0] - q[0])
+                    + abs(cy + _pad_offset(c.parts[ref].kind, rot, side, pin)[1] - q[1]) for q in net_pts[net])
+                for pin, net in my_nets if net not in ("GND", "TX_RTN") and net in net_pts))
         out[ref] = (round(cx, 3), round(cy, 3), best_rot, side)
     return out
 
@@ -396,5 +422,6 @@ def place_carrier(c, p) -> tuple:
                 break
             placed.update(sub)
         if ok_all:
+            uncross_passives(c, placed, keep=keep, board_wh=(w, h), pad_margin=0.22)
             return c, placed, []
     return c, {}, list(c.parts)

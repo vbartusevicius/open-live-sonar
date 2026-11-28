@@ -1,0 +1,43 @@
+LCSC Part Number,Quantity,Manufacturer Part Number,Value,Footprint,Designators
+C107147,1,CC0805KRX7R9BB223,22nF +-10% 50V X7R 0805,c0805,pocket-poe:C5
+C11334,1,REF3025AIDBZR,2.50V +-0.2% Precision Reference SOT-23-3,sot23_3,pocket-poe:U4
+C113632,4,HY2213-BB3A,4.20V +-25mV 1-Cell Li-Ion Balance IC SOT-23-6,sot23_6,pocket-poe:U10 pocket-poe:U7 pocket-poe:U8 pocket-poe:U9
+C113984,1,SMBJ28A,28V 600W Unidirectional Surge TVS SMB,smb,pocket-poe:D4
+C12891,7,CL31A226KAHNNNE,22uF +-10% 35V X5R 1206,c1206,pocket-poe:C1 pocket-poe:C2 pocket-poe:C30 pocket-poe:C31 pocket-poe:C32 pocket-poe:C6 pocket-poe:C7
+C131337,4,B2B-PH-K-S(LF)(SN),2P 2.0mm JST-PH THT Header (706090 battery cell plug),jst_ph_2,pocket-poe:J2A pocket-poe:J2B pocket-poe:J2C pocket-poe:J2D
+C131341,1,B6B-PH-K-S(LF)(SN),6P 2.0mm JST-PH THT Header (IP67 USB-C 6-wire pigtail),jst_ph_6,pocket-poe:J1
+C149504,2,0805W8F1003T5E,100kR +-1% 150V 0805,r0805,pocket-poe:R4 pocket-poe:R46
+C15127,1,AO3401A,-30V -4.0A 45mR P-Ch UVLO Cutoff MOSFET SOT-23-3,sot23_3,pocket-poe:Q9
+C158012,2,B2B-XH-A(LF)(SN),2P 2.5mm 250V JST-XH THT Header,jst_xh_2,pocket-poe:J4 pocket-poe:J5
+C160402,1,SM02B-SRSS-TB(LF)(SN),2P 1.0mm JST-SH Vertical SMD Header,jst_sh_2,pocket-poe:J3
+C17414,10,0805W8F1002T5E,10.0kR +-1% 150V 0805,r0805,pocket-poe:R13 pocket-poe:R22 pocket-poe:R26 pocket-poe:R33 pocket-poe:R34 pocket-poe:R35 pocket-poe:R36 pocket-poe:R44 pocket-poe:R45 pocket-poe:R6
+C17513,4,0805W8F1001T5E,1.00kR +-1% 150V 0805,r0805,pocket-poe:R14 pocket-poe:R16 pocket-poe:R18 pocket-poe:R25
+C17520,3,0805W8F2201T5E,2.20kR +-1% 150V 0805,r0805,pocket-poe:R15 pocket-poe:R17 pocket-poe:R19
+C17593,1,0805W8F2702T5E,27.0kR +-1% 150V 0805 (BQ25798 4S PROG),r0805,pocket-poe:R30
+C17650,1,0805W8F3602T5E,36.0kR +-1% 150V 0805 (11.5V Hard UVLO),r0805,pocket-poe:R21
+C17695,1,0805W8F4302T5E,43.0kR +-1% 150V 0805,r0805,pocket-poe:R12
+C17756,1,0805W8F5602T5E,56.0kR +-1% 150V 0805,r0805,pocket-poe:R32
+C17758,1,0805W8F5762T5E,57.6kR +-1% 150V 0805,r0805,pocket-poe:R5
+C17807,1,0805W8F7501T5E,7.50kR +-1% 150V 0805,r0805,pocket-poe:R31
+C17820,2,0805W8F750JT5E,75R +-1% 150V 0805,r0805,pocket-poe:R10 pocket-poe:R11
+C17987,4,RC1206FR-0762RL,62R +-1% 50V 250mW 1206 Cell Balance Bleed,r1206,pocket-poe:R40 pocket-poe:R41 pocket-poe:R42 pocket-poe:R43
+C192576,3,SHLD-THT-1P,Cat6 FTP Shield Drain Wire Solder Pad (GND),shld_pad,pocket-poe:J6 pocket-poe:J7 pocket-poe:J8
+C20917,5,AO3400A,30V 5.7A 26mR N-Ch MOSFET SOT-23-3,sot23_3,pocket-poe:Q4 pocket-poe:Q5 pocket-poe:Q6 pocket-poe:Q7 pocket-poe:Q8
+C22452,1,SS56,60V 5A Schottky Catch Diode SMB,smb,pocket-poe:D5
+C25335,1,RL1206FR-070R15L,0.15R +-1% 50V 1206 PoE Shunt,r1206,pocket-poe:R20
+C28323,1,CL21B105KBFNNNE,1.0uF +-10% 50V X7R 0805,c0805,pocket-poe:C10
+C2843868,2,XL-5050RGBC,"5.0x5.0mm 6-Pin J-Lead RGB LED (1=B-,2=R-,3=G-,4=G+,5=R+,6=B+)",rgb_5050,pocket-poe:LED1 pocket-poe:LED2
+C2865059,1,LM393BIDR,Dual 36V Open-Collector OVP Comparator SOIC-8,soic8,pocket-poe:U3
+C2934829,1,G2474CE,1000BASE-T PoE Isolation Magnetics 24-SOIC,eth_xfmr_24,pocket-poe:T1
+C38126,1,SWPA6045S100MT,10uH +-20% 4.5A Low-Profile Inductor 6x6x4.5mm,ind_6x6_hv,pocket-poe:L2
+C479755,1,C1206C102KGRACTU,1.0nF +-10% 2000V X7R 1206,c1206,pocket-poe:C12
+C49678,12,CC0805KRX7R9BB104,100nF +-10% 50V X7R 0805,c0805,pocket-poe:C11 pocket-poe:C13 pocket-poe:C14 pocket-poe:C20 pocket-poe:C21 pocket-poe:C22 pocket-poe:C23 pocket-poe:C34 pocket-poe:C35 pocket-poe:C4 pocket-poe:C8 pocket-poe:C9
+C51205,1,CL31B475KBHNNNE,4.7uF +-10% 50V X7R 1206,c1206,pocket-poe:C33
+C5350697,1,BQ25798RQMR,3.6-24V 1-4S 5A Integrated Buck-Boost Charger w/ NVDC & NTC VQFN-29,qfn29_4x4,pocket-poe:U6
+C70071,1,MF-MSMF150/24X,1.5A 24V 1812 Resettable PTC Polyfuse,ptc_1812,pocket-poe:F2
+C70075,1,MF-MSMF300/24X,3.0A 24V 1812 Resettable PTC Polyfuse,ptc_1812,pocket-poe:F1
+C7440136,2,SRV05-4,5V 0.5pF 4-Ch 1000BASE-T ESD/Surge Array SOT-23-6,sot23_6,pocket-poe:D10 pocket-poe:D11
+C84928,2,NR4018T2R2M,2.2uH +-20% 2.7A Shielded Inductor 4x4x1.8mm,ind_4x4,pocket-poe:L1 pocket-poe:L3
+C8598,4,B5819W-7-F,40V 1A Schottky Barrier Diode SOD-123,sod123,pocket-poe:D12 pocket-poe:D13 pocket-poe:D14 pocket-poe:D15
+C90992,1,LMR14030SDDAR,40V 3.5A Sync Buck w/ RT/SYNC HSOIC-8,soic8_ep,pocket-poe:U2
+C970725,1,CH224K,USB-C PD 3.0 5-20V Auto-Fallback Sink ESSOP-10,essop10_ep,pocket-poe:U5

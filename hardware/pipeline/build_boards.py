@@ -17,6 +17,9 @@ from fls_pcb.carrier import HV_NETS  # noqa: E402
 from fls_pcb.layout import (  # noqa: E402
     adc_keepouts, board_holes, carrier_cutouts, carrier_dims, carrier_keepouts, gnd_plane_poly, keepouts, tx_keepouts,
 )
+from fls_pcb.pocket_poe import (  # noqa: E402
+    POCKET_CR, POCKET_H, POCKET_W, place_pocket_poe, pocket_poe_circuit, pocket_poe_keepouts,
+)
 
 
 def main() -> None:
@@ -45,6 +48,9 @@ def main() -> None:
         c_pls4 = (("GND", 1, gnd_plane_poly(p128)),)
         specs.append(("carrier-128", place.carrier(p128), carrier_keepouts(p128), cw4, ch4, 0.10, 4, 0.12, c_pls4,
                       p128, cr4, carrier_cutouts(p128), hv_cls))
+    if not only or "pocket-poe" in only:
+        specs.append(("pocket-poe", place_pocket_poe(pocket_poe_circuit()), pocket_poe_keepouts(),
+                      POCKET_W, POCKET_H, 0.10, 4, 0.12, ("GND",), p, POCKET_CR, (), None))
     for name, (c, placed, failed), keep, w, h, clr, n, trk, pls, pm, cr, cuts, xcls in specs:
         if only and name not in only:
             continue

@@ -20,10 +20,11 @@ sys.path[:0] = [str(ROOT / "hardware" / "pipeline"), str(ROOT / "mechanical")]
 
 from fls_mech.params import for_channels  # noqa: E402
 from fls_pcb import circuit, split  # noqa: E402
-from fls_pcb.bom_notes import write_components_csv, write_external_bom_csv  # noqa: E402
+from fls_pcb.bom_notes import write_components_csv, write_external_bom_csv, write_order_elsewhere_csv  # noqa: E402
 from fls_pcb.carrier import carrier_circuit  # noqa: E402
 from fls_pcb.footprints import PARTS  # noqa: E402
 from fls_pcb.part_catalog import resolve_part  # noqa: E402
+from fls_pcb.pocket_poe import pocket_poe_circuit  # noqa: E402
 
 FAB_LAYERS = ["F.Mask", "B.Mask", "F.Paste", "B.Paste", "F.SilkS", "B.SilkS", "Edge.Cuts"]
 
@@ -77,9 +78,27 @@ def export_board(tag: str, name: str, pcb_path: Path, circ: circuit.Circuit, out
                     "Mouser_SKU", "DigiKey_SKU", "TME_SKU"])
         for (spec, mpn, mfr, fp, lcsc, mouser, digikey, tme), refs in sorted(groups.items()):
             w.writerow([f"{spec} ({mpn})", ",".join(refs), fp, lcsc, mpn, mfr, mouser, digikey, tme])
+
+    # Per-board order_lcsc.csv (exact columns: LCSC Part Number,Quantity,Manufacturer Part Number,Value,Footprint,Designators)
+    lcsc_groups = defaultdict(list)
+    lcsc_meta = {}
+    for ref, part in sorted(circ.parts.items()):
+        ps = resolve_part(name, ref, part.kind)
+        if not ps.lcsc or not ps.lcsc.startswith("C"):
+            continue
+        lcsc_groups[ps.lcsc].append(ref)
+        lcsc_meta[ps.lcsc] = (ps.mpn, ps.spec, part.kind)
+    with open(out_dir / "order_lcsc.csv", "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        w.writerow(["LCSC Part Number", "Quantity", "Manufacturer Part Number", "Value", "Footprint", "Designators"])
+        for lcsc in sorted(lcsc_groups):
+            refs = lcsc_groups[lcsc]
+            mpn, spec, fp = lcsc_meta[lcsc]
+            w.writerow([lcsc, len(refs), mpn, spec, fp, " ".join(f"{name}:{r}" for r in refs)])
+
     write_components_csv(name, pcb_path, circ, pcb_path.parent / f"{name}_components.csv")
     write_external_bom_csv(name, out_dir / f"{name}_external_bom.csv")
-    return {"smd_parts": len(smd_refs), "bom_lines": len(groups), "gerbers": zpath.name}
+    return {"smd_parts": len(smd_refs), "bom_lines": len(groups), "lcsc_lines": len(lcsc_groups), "gerbers": zpath.name}
 
 
 def main() -> None:
@@ -101,6 +120,8 @@ def main() -> None:
         ("carrier", "carrier", v2 / "carrier" / "carrier-routed.kicad_pcb", carrier_circuit(p), v2 / "carrier" / "fab"),
         ("carrier-128", "carrier-128", v2 / "carrier-128" / "carrier-128-routed.kicad_pcb",
          carrier_circuit(for_channels(128)), v2 / "carrier-128" / "fab"),
+        ("pocket-poe", "pocket-poe", v2 / "pocket-poe" / "pocket-poe-routed.kicad_pcb",
+         pocket_poe_circuit(), v2 / "pocket-poe" / "fab"),
     ]
     for tag, name, kpath, circ, fab_dir in targets:
         if not kpath.exists():
@@ -108,6 +129,9 @@ def main() -> None:
             continue
         info = export_board(tag, name, kpath, circ, fab_dir)
         print(f"{tag}/{name}: {info}")
+    mech_csv = ROOT / "build" / "mechanical" / "32ch" / "mechanical_bom.csv"
+    n_else = write_order_elsewhere_csv(v2 / "order_elsewhere.csv", mech_csv)
+    print(f"order_elsewhere.csv: {n_else} consolidated non-LCSC items")
 
 
 if __name__ == "__main__":

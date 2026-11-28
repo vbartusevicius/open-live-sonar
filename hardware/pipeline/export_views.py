@@ -39,6 +39,8 @@ MODELS = {                         # official KiCad models; parts without one re
     "r0402": "Resistor_SMD.3dshapes/R_0402_1005Metric.step",
     "c0402": "Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
     "c0603": "Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+    "r0805": "Resistor_SMD.3dshapes/R_0805_2012Metric.step",
+    "c0805": "Capacitor_SMD.3dshapes/C_0805_2012Metric.step",
     "qfn10_2x2": "Package_DFN_QFN.3dshapes/QFN-16-1EP_3x3mm_P0.5mm_EP1.7x1.7mm.step",
     "vssop10": "Package_SO.3dshapes/VSSOP-10_3x3mm_P0.5mm.step",
     "sot23_3": "Package_TO_SOT_SMD.3dshapes/SOT-23.step",

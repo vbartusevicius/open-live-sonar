@@ -65,6 +65,8 @@ PARTS["r0402"] = _two(0.6, 0.5, 1.0, 1.6, 1.0)
 PARTS["c0402"] = _two(0.6, 0.5, 1.0, 1.6, 1.0)
 PARTS["r0603"] = _two(0.9, 0.8, 1.6, 2.4, 1.3)
 PARTS["c0603"] = _two(0.9, 0.8, 1.6, 2.4, 1.3)
+PARTS["r0805"] = _two(1.1, 1.35, 1.9, 2.9, 1.9)
+PARTS["c0805"] = _two(1.1, 1.35, 1.9, 2.9, 1.9)
 PARTS["qfn10_2x2"] = _qfn(12, 2.0, 0.4)                 # 10 used of 12 positions (generic)
 PARTS["vssop10"] = _dual_row(10, 0.5, 4.4, pad_w=1.35, pad_h=0.30, body_l=3.0, height=1.1)
 PARTS["qfn16_2x2"] = _qfn(16, 2.0, 0.4, ep=0.9)
@@ -156,12 +158,73 @@ PARTS["jst_xh_2"] = {"pads": [(str(i + 1), 0, (i - 0.5) * 2.5, 1.4, 1.4) for i i
                      "height": 7.0, "drill": 0.95}
 PARTS["jst_xh_4"] = {"pads": [(str(i + 1), 0, (i - 1.5) * 2.5, 1.4, 1.4) for i in range(4)], "court": (6.3, 12.9),
                      "height": 7.0, "drill": 0.95}
+PARTS["jst_ph_2"] = {"pads": [(str(i + 1), (i - 0.5) * 2.0, 0, 1.25, 1.25) for i in range(2)], "court": (6.2, 4.8),
+                     "height": 6.0, "drill": 0.80}
+PARTS["jst_ph_6"] = {"pads": [(str(i + 1), (i - 2.5) * 2.0, 0, 1.25, 1.25) for i in range(6)], "court": (14.2, 4.8),
+                     "height": 6.0, "drill": 0.80}
+PARTS["shld_pad"] = {"pads": [("1", 0, 0, 2.4, 2.4)], "court": (3.2, 3.2), "height": 0.5, "drill": 1.10}
 PARTS["wire_pads_4"] = {"pads": [(str(i + 1), 0, (i - 1.5) * 3.0, 2.0, 1.4) for i in range(4)], "court": (2.6, 11.0),
                         "height": 0.5}               # HV wire solder pads in one row: 1.6 mm gaps (≥ 1.0 mm HV rule)
 PARTS["pogo"] = {"pads": [("1", 0, 0, 1.2, 1.2)], "court": (1.44, 1.44), "height": 3.3}
 # outer columns sit 0.685 mm from the 55 mm board edge (1.73 mm acoustic pitch): 0.9 mm pad keeps 0.235 mm copper
 # to edge (rule 0.2 mm = JLCPCB routed-edge minimum, to confirm); the 1.0 mm pin barrel still lands on it
 PARTS["pogo_edge"] = {"pads": [("1", 0, 0, 0.9, 0.9)], "court": (1.2, 1.2), "height": 3.3}
+PARTS["ptc_1812"] = {**_two(1.4, 3.2, 4.1, 6.2, 4.0), "height": 1.1}
+PARTS["essop10_ep"] = {
+    **_dual_row(10, 1.00, 5.4, pad_w=1.2, pad_h=0.58, body_l=5.1, height=1.75),
+    "pads": [*_dual_row(10, 1.00, 5.4, pad_w=1.2, pad_h=0.58, body_l=5.1)["pads"], ("EP", 0, 0, 2.2, 3.2)],
+}
+# HRO TYPE-C-31-M-12 16P power/USB2 SMD receptacle (C165948): 10 signal/power pins on 0.65 mm pitch + 2 shield lugs
+PARTS["usbc_16p"] = {
+    "pads": [
+        ("G1", -3.20, -2.6, 0.60, 1.1), ("V1", -2.40, -2.6, 0.55, 1.1),
+        ("CC1", -1.65, -2.6, 0.32, 1.1), ("DP1", -1.00, -2.6, 0.32, 1.1), ("DM1", -0.35, -2.6, 0.32, 1.1),
+        ("DM2", 0.35, -2.6, 0.32, 1.1), ("DP2", 1.00, -2.6, 0.32, 1.1), ("CC2", 1.65, -2.6, 0.32, 1.1),
+        ("V2", 2.40, -2.6, 0.55, 1.1), ("G2", 3.20, -2.6, 0.60, 1.1),
+        ("SH1", -4.32, 0.4, 1.0, 2.1), ("SH2", 4.32, 0.4, 1.0, 2.1),
+    ],
+    "court": (10.2, 8.2), "height": 3.2,
+}
+# Non-magnetic shielded 8P8C THT RJ45 (XKB X8811-S01-12 / Amphenol RJHSE5380): staggered 1.27 mm pins + 2 shield tabs
+PARTS["rj45_sh"] = {
+    "pads": [
+        *[(str(i + 1), (i - 3.5) * 1.27, -2.54 if i % 2 == 0 else -5.08, 1.50, 1.50) for i in range(8)],
+        ("SH1", -7.87, 0.0, 2.5, 2.5), ("SH2", 7.87, 0.0, 2.5, 2.5),
+    ],
+    "court": (17.2, 16.4), "height": 13.5, "drill": 0.95,
+}
+PARTS["term_2p_508"] = {
+    "pads": [("1", -2.54, 0.0, 2.6, 2.6), ("2", 2.54, 0.0, 2.6, 2.6)],
+    "court": (10.6, 8.2), "height": 10.0, "drill": 1.40,
+}
+PARTS["sot23_6"] = {
+    "pads": [
+        ("1", -1.25, -0.95, 0.9, 0.55), ("2", -1.25, 0.0, 0.9, 0.55), ("3", -1.25, 0.95, 0.9, 0.55),
+        ("4", 1.25, 0.95, 0.9, 0.55), ("5", 1.25, 0.0, 0.9, 0.55), ("6", 1.25, -0.95, 0.9, 0.55),
+    ],
+    "court": (4.0, 3.6), "height": 1.45,
+}
+# Lite-On LTST-C19HE1WT 1.6x1.6 mm 4-pin Common-Anode SMD RGB LED (1=R, 2=G, 3=B, 4=Common Anode)
+PARTS["rgb_1616"] = {
+    "pads": [
+        ("1", -0.65, -0.50, 0.65, 0.55), ("2", -0.65, 0.50, 0.65, 0.55),
+        ("3", 0.65, 0.50, 0.65, 0.55), ("4", 0.65, -0.50, 0.65, 0.55),
+    ],
+    "court": (2.6, 2.4), "height": 0.60,
+}
+# XINGLIGHT XL-5050RGBC 5.0x5.0 mm 6-pin J-lead SMD RGB LED (C2843868: 1=B-, 2=R-, 3=G-, 4=G+, 5=R+, 6=B+)
+PARTS["rgb_5050"] = _dual_row(6, 1.60, 4.4, pad_w=1.4, pad_h=0.95, body_l=5.2, height=1.60)
+PARTS["qfn24_4x4"] = _qfn(24, 4.0, 0.5, pad_l=0.65, ep=2.4, height=0.9)  # 4x4 mm VQFN-24
+# TI BQ25798RQMR 29-pin VQFN-HR (4x4 mm): 9 Left (1..9), 6 Bottom (10..15), 9 Right (16..24), 5 Top (25..29)
+PARTS["qfn29_4x4"] = {
+    "pads": [
+        *[(str(i + 1), -2.05, -1.6 + i * 0.4, 0.65, 0.22) for i in range(9)],
+        *[(str(10 + i), -1.0 + i * 0.4, 2.05, 0.22, 0.65) for i in range(6)],
+        *[(str(16 + i), 2.05, 1.6 - i * 0.4, 0.65, 0.22) for i in range(9)],
+        *[(str(25 + i), 1.0 - i * 0.5, -2.05, 0.28, 0.65) for i in range(5)],
+    ],
+    "court": (5.4, 5.4), "height": 0.90,
+}
 
 
 for _name, _fp in PARTS.items():                  # courtyard ≥ pad extent + margin (the placer packs courtyards)

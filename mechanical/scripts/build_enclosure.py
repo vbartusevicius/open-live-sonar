@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "mechanical"))
 
-from fls_mech import assembly, report  # noqa: E402
+from fls_mech import assembly, pocket_pod, report  # noqa: E402
 from fls_mech.params import PROCESS, for_channels  # noqa: E402
 
 
@@ -42,6 +42,8 @@ def main() -> None:
             files += render_all(p, parts, a.out / f"{n}ch", slot=0 if n == 32 else 1)
         for f in files:
             print(f.relative_to(ROOT) if f.is_relative_to(ROOT) else f)
+    for f in pocket_pod.export_pocket_pod(a.out):
+        print(f.relative_to(ROOT) if f.is_relative_to(ROOT) else f)
     drawings()
 
 

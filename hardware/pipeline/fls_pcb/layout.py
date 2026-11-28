@@ -180,6 +180,8 @@ def board_holes(name: str, p, k: int = 0) -> list:
         return [(cx, -p.post_y + p.mod_ear, p.screw_hole_d), (cx, p.plate_h + p.post_y + p.mod_ear, p.screw_hole_d)]
     if name.startswith("carrier"):
         return [(*to_carrier(p, x, y), 2.7) for x, y in p.carrier_mounts()]
+    if name == "pocket-poe":
+        return [(3.5, 3.5, 2.7), (66.5, 3.5, 2.7), (3.5, 44.5, 2.7), (66.5, 44.5, 2.7)]
     return []
 
 

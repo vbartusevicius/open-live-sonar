@@ -35,7 +35,7 @@ def add_fp_silk(fp, ref, kind, show_all_refs=False):
         ref_item.SetLayer(pcbnew.F_SilkS if show else pcbnew.F_Fab)
         ref_item.SetVisible(show)
         return
-    if kind in ("r0402", "c0402", "r0603", "c0603", "r1206", "c1206", "c1812", "led0805", "sod123", "sod123_hv", "smb"):
+    if kind in ("r0402", "c0402", "r0603", "c0603", "r0805", "c0805", "r1206", "c1206", "c1812", "ptc_1812", "led0805", "sod123", "sod123_hv", "smb"):
         _, px1, _, pw, ph = pads[0]
         half = max(0.20, abs(px1) - pw / 2 - 0.22) if abs(px1) - pw / 2 > 0.40 else (0.32 if kind.endswith("0603") else 0.20)
         y = ph / 2 + 0.20

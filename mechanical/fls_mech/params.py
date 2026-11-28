@@ -164,13 +164,13 @@ class Params:
     i5_parts_h: float = 2.0
     i5_bot_parts_h: float = 1.3               # bottom-side SMDs hanging beneath Colorlight i9 PCB (leaves 4.3 mm clear)
     lid_clr: float = 2.0
-    wetlink_hole: float = 10.2                # Single rear-lid M10 port: WetLink bulkhead, 16 mm nut flats
-    wetlink_spot: float = 22.0                # Ø22 mm external spotfaced boss for M10 bulkhead O-ring
-    wetlink_panel: float = 12.0               # 12 mm boss + 8 mm WLP slotted nut = 20 mm M10 stem
+    wetlink_hole: float = 12.2                # Single rear-lid M12x1.5 IP68 compression gland (OBO V-TEC VM12, 3.5-7 mm)
+    wetlink_spot: float = 22.0                # Ø22 mm external spotfaced flat for M12 IP68 sealing ring
+    wetlink_panel: float = 5.5                # flush with 5.5 mm hydrostatic lid wall (zero wall thinning)
     wetlink_nut_clr: float = 22.0
-    m10_nut_od: float = 18.0
-    m10_nut_flats: float = 16.0
-    m10_stem_l: float = 20.0
+    m10_nut_od: float = 19.6                  # 17 mm hex M12 locknut corner dia
+    m10_nut_flats: float = 17.0
+    m10_stem_l: float = 10.5                  # 5.5 mm lid wall + 5.0 mm inner M12 hex locknut & thread engagement
     foil_w: float = 40.0                      # J8 top-wall (+Y, water surface side) capacitive foil X length
     foil_z: float = 20.0                      # J8 top-wall (+Y) capacitive foil Z width (20 x 40 mm)
     foil_pocket_d: float = 0.20               # shallow 0.20 mm dry-side locator pocket on +Y shell wall

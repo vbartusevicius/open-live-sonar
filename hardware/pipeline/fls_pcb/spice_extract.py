@@ -131,7 +131,7 @@ class ExtractedBoard:
         for ref, (kind, _) in sorted(self.footprints.items()):
             if include_refs is not None and ref not in include_refs:
                 continue
-            if kind.startswith(("pogo", "b2b_", "sodimm_", "hdr_", "jst_")):
+            if kind.startswith(("pogo", "b2b_", "sodimm_", "hdr_", "jst_", "usbc_", "rj45_", "term_", "shld_")):
                 continue
             mpn, spec = self.bom[ref]
             p = lambda pin: self.pad_nodes[(ref, str(pin))]  # noqa: E731
@@ -144,6 +144,9 @@ class ExtractedBoard:
                 val = _parse_rlc_spice_val(spec)
                 lines.append(f"C_{self.prefix}_{ref} {p(1)} {p(2)} {val}")
                 used_nodes.update((p(1), p(2)))
+            elif ref.startswith("LED"):
+                lines.append(f"X_{self.prefix}_{ref} {p(1)} {p(2)} {p(3)} {p(4)} {p(5)} {p(6)} XL_5050RGBC")
+                used_nodes.update(p(i) for i in range(1, 7))
             elif ref.startswith("L"):
                 if "Ferrite Bead" in spec:
                     lines.append(f"R_{self.prefix}_{ref} {p(1)} {p(2)} 0.05")
@@ -154,20 +157,34 @@ class ExtractedBoard:
                     lines.append(f"L_{self.prefix}_{ref} {p(1)} {mid} {val}")
                     lines.append(f"R_{self.prefix}_{ref}_DCR {mid} {p(2)} {dcr}")
                 used_nodes.update((p(1), p(2)))
+            elif ref.startswith("F"):
+                lines.append(f"R_{self.prefix}_{ref} {p(1)} {p(2)} 0.04")
+                used_nodes.update((p(1), p(2)))
             elif ref.startswith("D"):
                 if kind == "sot23_3":
                     lines.append(f"X_{self.prefix}_{ref} {p(1)} {p(2)} {p(3)} BAV99_3")
                     used_nodes.update((p(1), p(2), p(3)))
+                elif mpn == "SRV05-4":
+                    pins = " ".join(p(i) for i in range(1, 7))
+                    lines.append(f"X_{self.prefix}_{ref} {pins} SRV05_4")
+                    used_nodes.update(p(i) for i in range(1, 7))
                 else:
                     dmod = {
-                        "B5819W-7-F": "D_B5819W", "BAV21W-7-F": "D_BAV21W", "SMBJ28A": "D_SMBJ28A",
-                        "BZT52C12-7-F": "D_BZT52C12", "17-21SURC/S530-A3/TR8": "D_LED_RED",
+                        "B5819W-7-F": "D_B5819W", "SS56": "D_SS56", "BAV21W-7-F": "D_BAV21W",
+                        "SMBJ28A": "D_SMBJ28A", "BZT52C12-7-F": "D_BZT52C12",
+                        "17-21SURC/S530-A3/TR8": "D_LED_RED", "17-21SYGC/S530-E2/TR8": "D_LED_RED",
+                        "17-21UYC/S530-A3/TR8": "D_LED_RED",
                     }[mpn]
                     lines.append(f"D_{self.prefix}_{ref} {p(1)} {p(2)} {dmod}")
                     used_nodes.update((p(1), p(2)))
             elif ref.startswith("Q"):
-                lines.append(f"X_{self.prefix}_{ref} {p(1)} {p(2)} {p(3)} {p(4)} {mpn}")
-                used_nodes.update((p(1), p(2), p(3), p(4)))
+                sub = mpn.replace("-", "_")
+                if kind == "sot23_3":
+                    lines.append(f"X_{self.prefix}_{ref} {p(1)} {p(2)} {p(3)} {sub}")
+                    used_nodes.update((p(1), p(2), p(3)))
+                else:
+                    lines.append(f"X_{self.prefix}_{ref} {p(1)} {p(2)} {p(3)} {p(4)} {sub}")
+                    used_nodes.update((p(1), p(2), p(3), p(4)))
             elif mpn == "OPA2836IDGSR":
                 pins = " ".join(p(i) for i in range(1, 11))
                 lines.append(f"X_{self.prefix}_{ref} {pins} OPA2836IDGSR")
@@ -219,6 +236,22 @@ class ExtractedBoard:
             elif mpn == "24LC02BT-I/OT":
                 lines.append(f"X_{self.prefix}_{ref} {p(1)} {p(2)} {p(3)} {p(4)} {p(5)} 24LC02BT_I_OT")
                 used_nodes.update(p(i) for i in range(1, 6))
+            elif mpn == "LM74700QDBVRQ1":
+                pins = " ".join(p(i) for i in range(1, 7))
+                lines.append(f"X_{self.prefix}_{ref} {pins} LM74700QDBVRQ1")
+                used_nodes.update(p(i) for i in range(1, 7))
+            elif mpn == "CH224K":
+                pins = " ".join([*(p(i) for i in range(1, 11)), p("EP")])
+                lines.append(f"X_{self.prefix}_{ref} {pins} CH224K")
+                used_nodes.update(p(i) for i in range(1, 11))
+            elif mpn == "BQ25798RQMR":
+                pins = " ".join(p(i) for i in range(1, 30))
+                lines.append(f"X_{self.prefix}_{ref} {pins} BQ25798RQMR")
+                used_nodes.update(p(i) for i in range(1, 30))
+            elif mpn == "HY2213-BB3A":
+                pins = " ".join(p(i) for i in range(1, 7))
+                lines.append(f"X_{self.prefix}_{ref} {pins} HY2213_BB3A")
+                used_nodes.update(p(i) for i in range(1, 7))
             elif mpn == "G2474CE":
                 # PoE center-taps 16 & 13 couple DC from cable pairs (18/17) & (15/14) with 0.6R winding DCR
                 lines.append(f"R_{self.prefix}_T1_P1 {p(18)} {p(16)} 0.6")

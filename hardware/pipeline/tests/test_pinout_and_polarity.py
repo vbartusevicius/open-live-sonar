@@ -13,10 +13,10 @@ sys.path[:0] = [str(ROOT / "hardware" / "pipeline"), str(ROOT / "mechanical")]
 from fls_pcb.part_catalog import resolve_part  # noqa: E402
 
 PCB_DIR = ROOT / "build" / "pcb" / "v2-1row-120deg"
-BOARDS = ("rx-front-32", "rx-adc-32", "tx-board", "carrier", "carrier-128")
+BOARDS = ("rx-front-32", "rx-adc-32", "tx-board", "carrier", "carrier-128", "pocket-poe")
 
 RAILS_3V3 = {"+3V3", "+3V3_IN", "+3V3_CLK", "AVDD", "DVDD"}
-RAILS_5V = {"+5V", "+5V_IN", "+5V_FILT", "+5VA", "+5V_ANA", "+5V_ANA_S1", "+5V_ANA_S2", "+5V_ANA_S3", "+5V_ANA_S4"}
+RAILS_5V = {"+5V", "+5V_IN", "+5V_FILT", "+5VA", "+5V_TR", "CHG_REGN", "+5V_ANA", "+5V_ANA_S1", "+5V_ANA_S2", "+5V_ANA_S3", "+5V_ANA_S4"}
 GNDS = {"GND", "TX_RTN"}
 
 
@@ -136,7 +136,7 @@ def test_independent_ic_datasheet_pinouts_across_all_5_boards():
             elif mpn == "LMR14030SDDAR":
                 # TI LMR14030 HSOIC-8: 1=BOOT, 2=VIN, 3=EN, 4=RT/SYNC, 5=FB, 6=SS, 7=GND, 8=SW, EP=GND
                 assert pm["7"] == "GND" and pm["EP"] == "GND" and pm["2"] == pm["3"]
-                assert pm["1"].endswith("_BOOT") and pm["4"].endswith("_SYNC") and pm["5"].endswith("_FB")
+                assert pm["1"].endswith("_BOOT") and pm["4"].endswith(("_SYNC", "_RT")) and pm["5"].endswith("_FB")
                 assert pm["6"].endswith("_SS") and pm["8"].endswith("_SW")
 
             elif mpn == "ICM-42688-P":
@@ -177,10 +177,12 @@ def test_independent_ic_datasheet_pinouts_across_all_5_boards():
 
             elif mpn == "LM393BIDR":
                 # TI LM393B SOIC-8 (SLCS005AH Table 4-1): 1=1OUT, 2=1IN-, 3=1IN+, 4=GND, 5=2IN+, 6=2IN-, 7=2OUT, 8=VCC!
-                # Ch1 trips low when HV_SNS_P (1IN-, pin 2) > VREF_2V5 (1IN+, pin 3);
-                # Ch2 trips low when HV_SNS_N (2IN+, pin 5) < HV_NEG_TH (2IN-, pin 6)!
-                assert pm["1"] == pm["7"] == "HV_TRIP_N" and pm["4"] == "GND" and pm["8"] == "+5V"
-                assert pm["2"] == "HV_SNS_P" and pm["3"] == "VREF_2V5" and pm["5"] == "HV_SNS_N" and pm["6"] == "HV_NEG_TH"
+                if bname == "pocket-poe":
+                    assert pm["1"] == "BAT_LOW_N" and pm["2"] == "VREF_2V5" and pm["3"] == "VBAT_SNS" and pm["4"] == "GND"
+                    assert pm["5"] == "UVLO_SNS" and pm["6"] == "VREF_2V5" and pm["7"] == "UVLO_EN" and pm["8"] == "CHG_REGN"
+                else:
+                    assert pm["1"] == pm["7"] == "HV_TRIP_N" and pm["4"] == "GND" and pm["8"] == "+5V"
+                    assert pm["2"] == "HV_SNS_P" and pm["3"] == "VREF_2V5" and pm["5"] == "HV_SNS_N" and pm["6"] == "HV_NEG_TH"
 
             elif mpn == "MD1213K6-G":
                 # Microchip MD1213 QFN-12: 1=INA, 2=VL, 3=INB, 4=GND, 5=VSS1, 6=VSS2, 7=OUTB, 8=VH, 9=OUTA, 10=VDD2, 11=VDD1, 12=OE
@@ -192,6 +194,43 @@ def test_independent_ic_datasheet_pinouts_across_all_5_boards():
             elif mpn == "BSP92PH6327XTSA1":
                 # Infineon -250V P-MOSFET SOT-223: 1=Gate, 2=Drain, 3=Source(+HV!), 4=Drain
                 assert pm["1"] == "HV_GP" and pm["2"] == pm["4"] == "TX_DRV" and pm["3"] == "+HV"
+
+            elif mpn == "CH224K":
+                assert pm["EP"] == "GND" and pm["1"] == "PD_VDD" and pm["8"] == "PD_VSNS" and pm["10"] == "PD_PG_N"
+                assert pm["4"] == "USB_DP" and pm["5"] == "USB_DM" and pm["6"] == "USB_CC2" and pm["7"] == "USB_CC1"
+
+            elif mpn == "BQ25798RQMR":
+                # TI BQ25798RQMR VQFN-29: 1=STAT,2/3=VBUS,4=BT1,5=REGN,6=D+,7=D-,8/9=VAC,13=CE#,16=TS,18/22/23=BAT,20=PROG,25=SYS,26=SW2,27=GND,28=SW1,29=PMID
+                assert pm["1"] == "CHG_STAT_N" and pm["2"] == pm["3"] == pm["8"] == pm["9"] == "VBUS_IN"
+                assert pm["5"] == "CHG_REGN" and pm["6"] == "USB_DP" and pm["7"] == "USB_DM"
+                assert pm["13"] == pm["27"] == "GND" and pm["16"] == "CHG_TS" and pm["20"] == "CHG_PROG"
+                assert pm["18"] == pm["22"] == pm["23"] == "VBAT_4S" and pm["25"] == "VSYS_NVDC"
+                assert pm["26"] == "CHG_SW2" and pm["28"] == "CHG_SW1" and pm["29"] == "CHG_PMID"
+
+            elif mpn == "HY2213-BB3A":
+                # HYCON HY2213-BB3A SOT-23-6: 2=VDD (cell+), 3=VSS (cell-), 6=OUT (balance gate)
+                assert pm["2"] and pm["3"] and pm["2"] != pm["3"] and pm["6"].startswith("BAL_G")
+
+            elif mpn == "AO3400A":
+                # AO3400A SOT-23-3: 1=Gate, 2=Source, 3=Drain
+                if ref == "Q8":
+                    assert pm["1"] == "UVLO_EN" and pm["2"] == "GND" and pm["3"] == "UVLO_Q8D"
+                else:
+                    assert pm["1"].startswith("BAL_G") and pm["3"].startswith("BAL_D") and pm["2"]
+
+            elif mpn == "AO3401A":
+                # AO3401A P-Ch SOT-23-3: 1=Gate, 2=Source(VBUS_PRE), 3=Drain(VBUS_SW)
+                assert pm["1"] == "UVLO_PG" and pm["2"] == "VBUS_PRE" and pm["3"] == "VBUS_SW"
+
+            elif mpn == "SRV05-4":
+                # ON Semi SRV05-4 (5V) MUST sit on isolated TR3000 PHY side of T1 (0V DC, never 24V PoE cable side!)
+                assert pm["2"] == "GND" and pm["5"] == "ESD_VP"
+                assert all(pm[p].startswith("TR_D") for p in ("1", "3", "4", "6"))
+
+            elif mpn == "XL-5050RGBC":
+                # XINGLIGHT XL-5050RGBC (C2843868): 1=B-, 2=R-, 3=G-, 4=G+, 5=R+, 6=B+
+                assert pm["4"] == pm["5"] == pm["6"] and pm["4"] in ("CHG_REGN", "+5V_TR")
+                assert pm["1"].endswith("_B") and pm["2"].endswith("_R") and pm["3"].endswith("_G")
 
             elif mpn == "STN3NF25":
                 # ST 250V N-MOSFET SOT-223: 1=Gate, 2=Drain, 3=Source(-HV!), 4=Drain
@@ -218,6 +257,13 @@ def test_diode_led_tvs_zener_polarity_and_passives_topology():
         "D604": ("TX1_HV", "+HV"),           # Output clamp to +HV
         "D605": ("-HV", "TX1_HV"),           # Output clamp from -HV
         "D610": ("HV_LED_A", "TX_RTN"),      # Red HV-present LED: Anode -> HV_LED_A, Cathode -> TX_RTN
+        # pocket-poe BQ25798 SMBJ28A + LMR14030 catch + 4x 1S-PCM reverse-bypass Schottkys
+        "D4": ("GND", "VBUS_IN"),
+        "D5": ("GND", "B5_SW"),
+        "D12": ("GND", "BAT_B1"),
+        "D13": ("BAT_B1", "BAT_B2"),
+        "D14": ("BAT_B2", "BAT_B3"),
+        "D15": ("BAT_B3", "VBAT_4S"),
     }
     for bname in BOARDS:
         board = pcbnew.LoadBoard(str(PCB_DIR / bname / f"{bname}-routed.kicad_pcb"))
@@ -245,5 +291,5 @@ def test_diode_led_tvs_zener_polarity_and_passives_topology():
                                        pcbnew.ToMM((g.GetStart().y + g.GetEnd().y) // 2 - p1_pos.y)) for g in silk_segs]
                 assert min(dists_p2) + 0.3 < min(dists_p1), f"{bname} {ref} silkscreen cathode bar on wrong end!"
 
-            elif ref[0] in ("R", "C", "L"):
+            elif ref[0] in ("R", "C", "L") and not ref.startswith("LED"):
                 assert len(pm) == 2 and pm["1"] and pm["2"] and pm["1"] != pm["2"], f"{bname} {ref} shorted/open: {pm}"

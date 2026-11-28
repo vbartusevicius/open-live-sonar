@@ -6,6 +6,10 @@ import os
 from ortools.sat.python import cp_model
 
 from .footprints import PARTS
+from .orient_passives import (
+    add_4orient_passive_vars, is_symmetric_2pin, orientation_from_flags,
+    shared_parent_targets, uncross_passives,
+)
 
 SCALE = 10
 PLANE_NETS = {"GND", "+5VA", "VCM", "+3V3", "AVDD", "DVDD", "+5V_IN", "+3V3_IN", "VCM_IN"}
@@ -287,7 +291,21 @@ def _solve_passives_subset(ac, keep: dict, placed_so_far: dict, refs: list, side
         model.add(vcy2 == vy0 + vy1)
         ix_list.append(model.new_interval_var(vx0, iw, vx1, f"{ref}_ix"))
         iy_list.append(model.new_interval_var(vy0, ih, vy1, f"{ref}_iy"))
-        p_vars[ref] = (vcx2, vcy2, is_vert, my_nets)
+        sym = is_symmetric_2pin(ref, pt.kind)
+        is_flip = None
+        if sym:
+            p1x2, p1y2, p2x2, p2y2, is_flip = add_4orient_passive_vars(
+                model, ref, pt.kind, side, vcx2, vcy2, SCALE, 2 * _u(w), 2 * _u(h), is_vert
+            )
+            sh = shared_parent_targets(ac, placed_so_far, ref, side=side)
+            if sh is not None:
+                _, t1, t2 = sh
+                for pxv, pyv, (tx, ty) in ((p1x2, p1y2, t1), (p2x2, p2y2, t2)):
+                    dx, dy = model.new_int_var(0, 4 * _u(w), ""), model.new_int_var(0, 4 * _u(h), "")
+                    model.add_abs_equality(dx, pxv - int(round(2 * SCALE * tx)))
+                    model.add_abs_equality(dy, pyv - int(round(2 * SCALE * ty)))
+                    obj.append(16 * (dx + dy))
+        p_vars[ref] = (vcx2, vcy2, is_vert, is_flip, my_nets)
 
         for tx, ty, wt in anchors:
             dx, dy = model.new_int_var(0, 2 * _u(w), ""), model.new_int_var(0, 2 * _u(h), "")
@@ -299,7 +317,7 @@ def _solve_passives_subset(ac, keep: dict, placed_so_far: dict, refs: list, side
         if net.startswith("A") and "_" in net:
             p_refs = [r for r, _ in pins if r in p_vars]
             if len(p_refs) == 2:
-                (x1, y1, _, _), (x2, y2, _, _) = p_vars[p_refs[0]], p_vars[p_refs[1]]
+                (x1, y1, *_), (x2, y2, *_) = p_vars[p_refs[0]], p_vars[p_refs[1]]
                 dx, dy = model.new_int_var(0, 2 * _u(w), ""), model.new_int_var(0, 2 * _u(h), "")
                 model.add_abs_equality(dx, x1 - x2)
                 model.add_abs_equality(dy, y1 - y2)
@@ -309,7 +327,7 @@ def _solve_passives_subset(ac, keep: dict, placed_so_far: dict, refs: list, side
         for p_idx, n_idx in ((0, 2), (1, 3)):
             rp, rn = f"R{2000 + 4 * ch + p_idx}", f"R{2000 + 4 * ch + n_idx}"
             if rp in p_vars and rn in p_vars:
-                (x1, y1, _, _), (x2, y2, _, _) = p_vars[rp], p_vars[rn]
+                (x1, y1, *_), (x2, y2, *_) = p_vars[rp], p_vars[rn]
                 dx, dy = model.new_int_var(0, 2 * _u(w), ""), model.new_int_var(0, 2 * _u(h), "")
                 model.add_abs_equality(dx, x1 - x2)
                 model.add_abs_equality(dy, y1 - y2)
@@ -326,20 +344,23 @@ def _solve_passives_subset(ac, keep: dict, placed_so_far: dict, refs: list, side
         return None
 
     out = {}
-    for ref, (vcx2, vcy2, is_vert, my_nets) in p_vars.items():
+    for ref, (vcx2, vcy2, is_vert, is_flip, my_nets) in p_vars.items():
         cx, cy = solver.value(vcx2) / (2 * SCALE), solver.value(vcy2) / (2 * SCALE)
-        cands = (90, 270) if solver.value(is_vert) else (0, 180)
-        best_rot, best_sc = cands[0], 1e9
-        for rot in cands:
-            sc = 0.0
-            for pin, net in my_nets:
-                if net != "GND" and net in net_ic_pts:
-                    ox, oy = _pad_offset(ac.parts[ref].kind, rot, side, pin)
-                    px, py = cx + ox, cy + oy
-                    tx, ty, _, _ = min(net_ic_pts[net], key=lambda q: abs(px - q[0]) + abs(py - q[1]))
-                    sc += abs(px - tx) + abs(py - ty)
-            if sc < best_sc:
-                best_sc, best_rot = sc, rot
+        if is_flip is not None:
+            best_rot = orientation_from_flags(solver.value(is_vert), solver.value(is_flip))
+        else:
+            cands = (90, 270) if solver.value(is_vert) else (0, 180)
+            best_rot, best_sc = cands[0], 1e9
+            for rot in cands:
+                sc = 0.0
+                for pin, net in my_nets:
+                    if net != "GND" and net in net_ic_pts:
+                        ox, oy = _pad_offset(ac.parts[ref].kind, rot, side, pin)
+                        px, py = cx + ox, cy + oy
+                        tx, ty, _, _ = min(net_ic_pts[net], key=lambda q: abs(px - q[0]) + abs(py - q[1]))
+                        sc += abs(px - tx) + abs(py - ty)
+                if sc < best_sc:
+                    best_sc, best_rot = sc, rot
         out[ref] = (round(cx, 3), round(cy, 3), best_rot, side)
     return out
 
@@ -363,5 +384,6 @@ def place_adc(ac, keep: dict, w: float, h: float, b2b_xy: tuple) -> tuple:
         if sub is None:
             return ac, placed, [r for r in ac.parts if r not in placed]
         placed.update(sub)
+    uncross_passives(ac, placed, keep=keep, board_wh=(w, h), pad_margin=0.18)
     failed = [r for r in ac.parts if r not in placed]
     return ac, placed, failed

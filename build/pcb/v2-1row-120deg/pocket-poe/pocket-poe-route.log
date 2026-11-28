@@ -1,0 +1,27 @@
+    0.000 INFO  fastroute 0.1.14
+    0.002 INFO  parsed 'build/pcb/v2-1row-120deg/pocket-poe/pocket-poe.dsn' in 1.1 ms: 4 layers, 97 components, 83 nets, 44 wires
+    0.011 INFO  built board in 6.7 ms: 839 items (319 pins, 43 vias, 44 traces)
+    0.011 INFO  threads: autorouting passes run on router.autorouter.max_threads threads (1 = sequential); the optimizer uses router.optimizer.max_threads
+    0.011 INFO  optimizer mode: Parallel { threads: 14 }, board time limits: WallClock, stage wall clock limits: enabled
+    0.012 INFO  Pipeline thread limits: autorouter.max_threads=15, optimizer.max_threads=14.
+    0.015 INFO  checkpoint: best board so far (169 unrouted, 0 violations) written to 'build/pcb/v2-1row-120deg/pocket-poe/pocket-poe.ses'
+    0.015 INFO  Auto-routing stage started with baseline score 147.47 for 169 unrouted items.
+    0.383 INFO  Auto-routing pass #1 was completed in 0.37 seconds with score 852.53 (24 unrouted and 0 violations) (routed 177, failed 4, ripped 32).
+    0.385 INFO  checkpoint: best board so far (24 unrouted, 0 violations) written to 'build/pcb/v2-1row-120deg/pocket-poe/pocket-poe.ses'
+    0.533 INFO  Auto-routing pass #2 was completed in 0.15 seconds with score 963.13 (6 unrouted and 0 violations) (routed 24, failed 0, ripped 6).
+    0.535 INFO  checkpoint: best board so far (6 unrouted, 0 violations) written to 'build/pcb/v2-1row-120deg/pocket-poe/pocket-poe.ses'
+    0.585 INFO  Auto-routing pass #3 was completed in 0.05 seconds with score 1000.00 (0 unrouted and 0 violations) (routed 6, failed 0, ripped 0).
+    0.586 INFO  checkpoint: best board so far (0 unrouted, 0 violations) written to 'build/pcb/v2-1row-120deg/pocket-poe/pocket-poe.ses'
+    0.587 INFO  Auto-routing pass #4 was completed in 0.00 seconds with score 1000.00 (0 unrouted and 0 violations) (routed 0, failed 0, ripped 0).
+    0.588 INFO  Auto-routing stage completed: started with 169 unrouted nets, completed in 0.57 seconds, final score: 1000.00 (0 unrouted and 0 violations).
+    0.596 INFO  Optimization stage started. Baseline router score: 1000.00, optimizer score: 610.24, incomplete connections: 0, clearance violations: 0.
+    0.597 INFO  Optimizer time budget: 60 s (as long as routing took; set router.optimizer.timeout to change).
+    0.631 INFO  Stopping optimization pass #1 early after 12 consecutive items could not be improved.
+    0.725 INFO  Optimizer pass #1: applied 3 more improving candidate(s).
+    0.729 INFO  Optimizer pass #1 was completed in 0.13 seconds (31 of 273 candidates) with the score of 618.08 (0 unrouted and 0 violations).
+    0.731 INFO  checkpoint: best board so far (0 unrouted, 0 violations) written to 'build/pcb/v2-1row-120deg/pocket-poe/pocket-poe.ses'
+    0.731 INFO  Optimizer pass #1: optimizer score 610.24 -> 618.08 (IMPROVED, 1.2842%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.
+    0.732 INFO  Stopping optimizer because the improvement in this pass (1.2842%) is below the threshold (2.50%).
+    0.732 INFO  Optimization stage completed: Baseline router score: 1000.00, baseline optimizer score: 610.24, final router score: 1000.00, final optimizer score: 618.08, completed in 0.14 seconds.
+    0.733 INFO  routing finished in 0.72 s
+    0.737 INFO  saved 'build/pcb/v2-1row-120deg/pocket-poe/pocket-poe.ses' (77392 bytes)

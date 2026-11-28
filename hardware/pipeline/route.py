@@ -62,9 +62,13 @@ def main() -> None:
         quiet = [n for n in ("CLKIN", "CLK_IN", "CLKIN_DRV", "SCLK", "SCLK_IN", "SCLK_DRV",
                              "LO_S0", "LO_S1", "LO_S0_IN", "LO_S1_IN", "LO_S0_DRV", "LO_S1_DRV", *QUIET_NETS)
                  if n in net_names and n not in mclk]
+        hi_cur = [n for n in ("BAT_B1", "BAT_B2", "BAT_B3", "VBUS_F", "VBUS_PRE", "VBUS_SW",
+                              "B5_SW", "+5V_TR", "POE_F", "POE_SH", "POE_PLUS") if n in net_names]
+        qfn_cur = [n for n in ("VBUS_IN", "VBAT_4S", "VSYS_NVDC", "CHG_SW1", "CHG_SW2", "CHG_PMID") if n in net_names]
+        poe_pair = [n for n in ("CAT_D2_P", "CAT_D2_N", "CAT_D3_P", "CAT_D3_N") if n in net_names]
         pwr = [n for n in ("+5VA", "+5V_IN", "+3V3", "+3V3_IN", "AVDD", "DVDD", "VCM", "VCM_IN", *CARRIER_PWR_NETS)
-               if n in net_names and n not in quiet and n not in mclk]
-        special = set(hv + pwr + quiet + mclk)
+               if n in net_names and n not in quiet and n not in mclk and n not in hi_cur and n not in qfn_cur]
+        special = set(hv + hi_cur + qfn_cur + poe_pair + pwr + quiet + mclk)
         if special:
             def _strip(m):
                 toks = [t for t in m.group(1).split() if t not in special and t.strip('"') not in special]
@@ -74,6 +78,17 @@ def main() -> None:
         if hv:
             q_hv = " ".join(f'"{n}"' if any(c in n for c in "+-") else n for n in hv)
             cls += f'    (class HV {q_hv}\n      (circuit (use_via "Via[0-3]_400:200_um"))\n      (rule (width 250) (clearance 1045)))\n'
+        if hi_cur:
+            q_hc = " ".join(f'"{n}"' if any(c in n for c in "+-") else n for n in hi_cur)
+            cls += (f'    (class HighCurrent {q_hc}\n      (circuit (use_via "Via[0-3]_400:200_um"))\n'
+                    f'      (rule (width 700) (clearance 140) (clearance 103 (type wire_smd)) (clearance 103 (type via_smd))))\n')
+        if qfn_cur:
+            q_qc = " ".join(f'"{n}"' if any(c in n for c in "+-") else n for n in qfn_cur)
+            cls += (f'    (class QfnPower {q_qc}\n      (circuit (use_via "Via[0-3]_400:200_um"))\n'
+                    f'      (rule (width 420) (clearance 120) (clearance 103 (type wire_smd)) (clearance 103 (type via_smd))))\n')
+        if poe_pair:
+            cls += (f'    (class PoEPair {" ".join(poe_pair)}\n      (circuit (use_via "Via[0-3]_400:200_um"))\n'
+                    f'      (rule (width 320) (clearance 120) (clearance 103 (type wire_smd))))\n')
         if pwr:
             q_pwr = " ".join(f'"{n}"' if any(c in n for c in "+-") else n for n in pwr)
             cls += f'    (class Power {q_pwr}\n      (circuit (use_via "Via[0-3]_400:200_um"))\n      (rule (width 240) (clearance 103)))\n'
