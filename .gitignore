@@ -1,4 +1,7 @@
 # Build outputs and caches: never commit (ADR-0006)
+build/dsp/
+build/fpga/
+build/*.log
 dist/
 .pio/
 __pycache__/

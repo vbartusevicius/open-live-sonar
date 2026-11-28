@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  docs-and-protocol:
+    name: Docs & FLS1 Protocol (fast lane)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --no-cache-dir pytest==8.3.5
+      - run: python3 tools/check_docs.py
+      - run: pytest tools/protocol/tests -q
+
+  fpga-and-dsp:
+    name: C++20 DSP, FPGA Sim/Verilator & ECP5 Synthesis (32ch + 128ch)
+    runs-on: ubuntu-24.04
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check relevant paths
+        id: filter
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            BASE="${{ github.event.pull_request.base.sha }}"
+          else
+            BASE="HEAD~1"
+          fi
+          if git diff --name-only "$BASE" HEAD 2>/dev/null | grep -Eq '^(dsp/|fpga/|tools/protocol/|tools/ota_flash\.py|hardware/pipeline/fls_pcb/carrier\.py|mechanical/fls_mech/params\.py|docker/fpga\.Dockerfile|\.github/workflows/)'; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build pinned FPGA/DSP Docker image
+        if: steps.filter.outputs.run == 'true'
+        run: docker build -f docker/fpga.Dockerfile -t fls-fpga:ci .
+
+      - name: Build & test C++20 DSP, FLS1, and FPGA (Amaranth + Verilator/cocotb)
+        if: steps.filter.outputs.run == 'true'
+        run: |
+          docker run --rm -v "$PWD:/work" -w /work --entrypoint bash fls-fpga:ci -c "
+            set -euo pipefail
+            cmake -S dsp -B build/dsp
+            cmake --build build/dsp -j
+            ctest --test-dir build/dsp --output-on-failure
+            python3 -m pytest tools/protocol/tests -q
+            python3 -m pytest -c fpga/pytest.ini fpga/tests -q
+          "
+
+      - name: Synthesize 32ch & 128ch ECP5 multiboot bitstreams
+        if: steps.filter.outputs.run == 'true'
+        run: |
+          docker run --rm -v "$PWD:/work" -w /work --entrypoint bash fls-fpga:ci -c "
+            set -euo pipefail
+            python3 fpga/build_bitstream.py --channels 32 --multiboot
+            python3 fpga/build_bitstream.py --channels 128 --multiboot
+            mkdir -p build/release
+            cp build/fpga/32ch/fls_colorlight_32ch.bit \
+               build/fpga/32ch/fls_colorlight_32ch_multiboot.bit \
+               build/fpga/32ch/fls_colorlight_32ch.lpf \
+               build/fpga/32ch/fls_colorlight_32ch_report.json \
+               build/fpga/128ch/fls_colorlight_128ch.bit \
+               build/fpga/128ch/fls_colorlight_128ch_multiboot.bit \
+               build/fpga/128ch/fls_colorlight_128ch.lpf \
+               build/fpga/128ch/fls_colorlight_128ch_report.json \
+               build/release/
+            tar -czf build/release/fls-dsp-linux-x86_64.tar.gz -C build/dsp libfls_dsp.a fls_dsp_golden
+            (cd build/release && sha256sum * > SHA256SUMS.txt)
+          "
+
+      - name: Upload CI build artifacts
+        if: steps.filter.outputs.run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: fls-colorlight-ecp5-and-dsp
+          path: build/release/*
+          retention-days: 14

@@ -1,0 +1,6 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1795853351" />
+    <testcase name="test_beamformer_verilog_matches_cpp_golden_verilator" classname="tb_sonar_core" file="/work/fpga/tests/cocotb_tb/tb_sonar_core.py" lineno="59" time="0.004843235015869141" sim_time_ns="1320.001" ratio_time="272545.3123119031" />
+  </testsuite>
+</testsuites>

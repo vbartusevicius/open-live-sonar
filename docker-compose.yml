@@ -29,3 +29,13 @@ services:
       - .:/work
     working_dir: /work
     entrypoint: ["sh", "-c"]
+  fpga:
+    build:
+      context: .
+      dockerfile: docker/fpga.Dockerfile
+    image: fls-fpga:ecp5-1
+    platform: linux/arm64
+    volumes:
+      - .:/work
+    working_dir: /work
+    entrypoint: ["python3"]

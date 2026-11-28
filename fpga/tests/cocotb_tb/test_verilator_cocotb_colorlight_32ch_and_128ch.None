@@ -1,0 +1,6 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1795853347" />
+    <testcase name="test_colorlight_top_clocks_and_safety_verilator" classname="tb_sonar_core" file="/work/fpga/tests/cocotb_tb/tb_sonar_core.py" lineno="21" time="0.005348920822143555" sim_time_ns="9699.001" ratio_time="1813263.14643655" />
+  </testsuite>
+</testsuites>

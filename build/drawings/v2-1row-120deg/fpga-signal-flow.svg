@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="960" viewBox="0 0 1600 960" font-family="DejaVu Sans, Arial, sans-serif">
+  <defs><marker id="arr-1f5fbf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1f5fbf"/></marker><marker id="arr-1f6e45" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1f6e45"/></marker><marker id="arr-8e44ad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#8e44ad"/></marker><marker id="arr-c0392b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#c0392b"/></marker><marker id="arr-6c3483" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#6c3483"/></marker><marker id="arr-b7950b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#b7950b"/></marker></defs>
+  <rect width="1600" height="960" fill="#fbfcfd"/>
+  <text x="24" y="34" font-size="20" font-weight="bold" fill="#1a1a1a">Open Live Sonar — Signal Flow: Water → Analog Front-End → Colorlight i9 (ECP5) → Cat6 FTP → Pocket Pod</text>
+  <text x="24" y="54" font-size="12" fill="#555555">Baseline v2-1row-120deg (512 kHz, 1.49 mm pitch, 32ch 1-slot carrier / 128ch 1..4-slot carrier-128, LFE5U-45F-6BG381C + W25Q64 Multiboot OTA)</text>
+  <rect x="20" y="72" width="330" height="860" rx="12" fill="#eef6fb" stroke="#1f5fbf" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="34" y="94" font-size="14" font-weight="bold" fill="#1f5fbf">1. WET FRONT &amp; SPLIT RX MODULES (×1..4)</text>
+  <rect x="368" y="72" width="290" height="860" rx="12" fill="#fdf4ec" stroke="#b35c00" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="382" y="94" font-size="14" font-weight="bold" fill="#b35c00">2. CARRIER ANALOG / TX / SENSORS</text>
+  <rect x="676" y="72" width="620" height="860" rx="12" fill="#eef8f0" stroke="#1f6e45" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="690" y="94" font-size="14" font-weight="bold" fill="#1f6e45">3. COLORLIGHT i9 v7.2 (ECP5 LFE5U-45F GATEWARE)</text>
+  <rect x="1314" y="72" width="266" height="860" rx="12" fill="#f5effa" stroke="#6c3483" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="1328" y="94" font-size="14" font-weight="bold" fill="#6c3483">4. CAT6 FTP &amp; DRY POD</text>
+  <rect x="36" y="110" width="298" height="128" rx="8" fill="#e3d3ef" stroke="#5a2a7d" stroke-width="1.8"/>
+  <text x="46" y="130" font-size="13" font-weight="bold" fill="#1a252f">Vendor PZT Array Plate (6.80 mm)</text>
+  <text x="46" y="148" font-size="11" fill="#2c3e50">1.0 mm soft PU + 1.5 mm λ/4 + 4.3 mm PZT</text>
+  <text x="46" y="163" font-size="11" fill="#2c3e50">32×1 (51.7×57.2 mm) or 128×1 (194.7×57.2 mm)</text>
+  <text x="46" y="178" font-size="11" fill="#2c3e50">1.49 mm pitch -&gt; 120° fan, ~2.8° thin slab</text>
+  <text x="46" y="193" font-size="11" fill="#2c3e50">32 signal + 4 GND gold spring pins / slot</text>
+  <text x="46" y="208" font-size="11" fill="#2c3e50">SUS304 L-bezel + Hard-PU + 2.5 mm O-ring</text>
+  <rect x="36" y="268" width="298" height="148" rx="8" fill="#ffffff" stroke="#1f5fbf" stroke-width="1.8"/>
+  <text x="46" y="288" font-size="13" font-weight="bold" fill="#1a252f">rx-front-32 (4-layer, 0 digital clocks)</text>
+  <text x="46" y="306" font-size="11" fill="#2c3e50">32× 10 nF C0G + 100 Ω R_prot + BAV99 clamp</text>
+  <text x="46" y="321" font-size="11" fill="#2c3e50">Stage 1: 16× OPA2836 (+20 dB low-noise LNA)</text>
+  <text x="46" y="336" font-size="11" fill="#2c3e50">Stage 2: 16× OPA2836 (+20 dB MFB LPF &lt;700 kHz)</text>
+  <text x="46" y="351" font-size="11" fill="#2c3e50">1 pF CAL injection cap per ch (CAL_DRV)</text>
+  <text x="46" y="366" font-size="11" fill="#2c3e50">Quiet +5V_ANA_S1..4 LDO + VCM 2.50 V bias</text>
+  <text x="46" y="381" font-size="11" fill="#2c3e50">100-pin 0.4 mm B2B J2 (interleaved GND)</text>
+  <rect x="36" y="448" width="298" height="168" rx="8" fill="#ffffff" stroke="#1f5fbf" stroke-width="1.8"/>
+  <text x="46" y="468" font-size="13" font-weight="bold" fill="#1a252f">rx-adc-32 (4-layer, per 32-ch slot)</text>
+  <text x="46" y="486" font-size="11" fill="#2c3e50">16× SN74CBT3253 quadrature Tayloe mixers</text>
+  <text x="46" y="501" font-size="11" fill="#2c3e50">Driven by 512 kHz Gray LO_S0 / LO_S1</text>
+  <text x="46" y="516" font-size="11" fill="#2c3e50">8× ADS131M08 (24-bit, 8-ch simultaneous)</text>
+  <text x="46" y="531" font-size="11" fill="#2c3e50">32 kSPS (OSR=128), PGA=1, Global-Chop OFF</text>
+  <text x="46" y="546" font-size="11" fill="#2c3e50">4 complex (I,Q) sonar channels per ADC</text>
+  <text x="46" y="561" font-size="11" fill="#2c3e50">U511 24LC02B slot EEPROM (0x50 on S*_SDA)</text>
+  <text x="46" y="576" font-size="11" fill="#2c3e50">J1 50-pin stacker -&gt; 8 parallel DOUT0..7</text>
+  <rect x="36" y="650" width="298" height="120" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="1.8"/>
+  <text x="46" y="670" font-size="13" font-weight="bold" fill="#1a252f">Separate PZT-4 TX Strip + tx-board</text>
+  <text x="46" y="688" font-size="11" fill="#2c3e50">5.5 × 57.2 mm low-loss PZT-4 (tan δ ≤ 0.4%)</text>
+  <text x="46" y="703" font-size="11" fill="#2c3e50">Wide ±60° TX fan, Q ≤ 12 (≥43 kHz BW)</text>
+  <text x="46" y="718" font-size="11" fill="#2c3e50">50–200 Vpp CW (60 µs) or LFM CHIRP (1.5 ms)</text>
+  <text x="46" y="733" font-size="11" fill="#2c3e50">J10 250 V JST-XH HV harness from carrier</text>
+  <rect x="36" y="796" width="298" height="114" rx="8" fill="#e8f6f3" stroke="#117864" stroke-width="1.8"/>
+  <text x="46" y="816" font-size="13" font-weight="bold" fill="#1a252f">Water &amp; Enclosure Sensors</text>
+  <text x="46" y="834" font-size="11" fill="#2c3e50">J8: 20×40 mm Cu foil -&gt; U53 SUB_OSC (J19)</text>
+  <text x="46" y="849" font-size="11" fill="#2c3e50">   ~85 kHz submerged vs ~250 kHz dry air</text>
+  <text x="46" y="864" font-size="11" fill="#2c3e50">J7: Bezel 10 kΩ NTC -&gt; water temp (c(T))</text>
+  <text x="46" y="879" font-size="11" fill="#2c3e50">U54: HDC2080 internal leak / RH alarm</text>
+  <rect x="384" y="110" width="258" height="152" rx="8" fill="#f8eefc" stroke="#8e44ad" stroke-width="1.8"/>
+  <text x="394" y="130" font-size="13" font-weight="bold" fill="#1a252f">Coherent Clock Star (F.Cu Quiet)</text>
+  <text x="394" y="148" font-size="11" fill="#2c3e50">Y1 16.384 MHz TCXO -&gt; J5 Pin 89 (J20)</text>
+  <text x="394" y="163" font-size="11" fill="#2c3e50">U31 LVC74A: /2 -&gt; 8.192 MHz ADC CLKIN</text>
+  <text x="394" y="178" font-size="11" fill="#2c3e50">U32 LVC74A: crystal-edge LO_S0/S1 retime</text>
+  <text x="394" y="193" font-size="11" fill="#2c3e50">U33..37 LVC125A + 27 Ω source terms</text>
+  <text x="394" y="208" font-size="11" fill="#2c3e50">128ch: S1..S4_CLK_EN_N Hi-Z empty slots</text>
+  <text x="394" y="223" font-size="11" fill="#2c3e50">U40/U41 LMR14030 synced @ 2.048 MHz</text>
+  <rect x="384" y="286" width="258" height="134" rx="8" fill="#ffffff" stroke="#b35c00" stroke-width="1.8"/>
+  <text x="394" y="306" font-size="13" font-weight="bold" fill="#1a252f">J1..J4 Stackers -&gt; J5 SODIMM-200</text>
+  <text x="394" y="324" font-size="11" fill="#2c3e50">32ch carrier: 1 slot (J1), SPI_DIN</text>
+  <text x="394" y="339" font-size="11" fill="#2c3e50">128ch carrier-128: 4 slots (J1..J4),</text>
+  <text x="394" y="354" font-size="11" fill="#2c3e50">   supports 1, 2, 3, or 4 populated modules</text>
+  <text x="394" y="369" font-size="11" fill="#2c3e50">Per-slot: DOUT0..7, CS, DRDY, SDA, CLK_EN#</text>
+  <text x="394" y="384" font-size="11" fill="#2c3e50">TE 1827341-4 8 mm socket (FPGA facing lid)</text>
+  <rect x="384" y="444" width="258" height="118" rx="8" fill="#ffffff" stroke="#b35c00" stroke-width="1.8"/>
+  <text x="394" y="464" font-size="13" font-weight="bold" fill="#1a252f">64 MB HyperRAM + I2C Sensors</text>
+  <text x="394" y="482" font-size="11" fill="#2c3e50">U20/U21: 2×32 MB IS66WVH32M8DBLL (CS0/1)</text>
+  <text x="394" y="497" font-size="11" fill="#2c3e50">U50: ICM-42688-P IMU (0x68, 32.768 kHz)</text>
+  <text x="394" y="512" font-size="11" fill="#2c3e50">U51: MMC5983MA Mag (0x30) · U52: ADS1115</text>
+  <text x="394" y="527" font-size="11" fill="#2c3e50">U60: MCP4725 HV DAC (0x60) · U54: HDC2080</text>
+  <rect x="384" y="588" width="258" height="178" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="1.8"/>
+  <text x="394" y="608" font-size="13" font-weight="bold" fill="#1a252f">50–200 Vpp CHIRP TX Pulser (HV_BOX)</text>
+  <text x="394" y="626" font-size="11" fill="#2c3e50">LM5001 75 V flyback + DA2032 -&gt; ±25..±100 V</text>
+  <text x="394" y="641" font-size="11" fill="#2c3e50">30 µF/rail (&gt;=22 µF) + 99.8 kΩ &lt;3.6 s bleed</text>
+  <text x="394" y="656" font-size="11" fill="#2c3e50">MD1213 + Q1/Q2 250 V FETs + 880 µH + 240 Ω</text>
+  <text x="394" y="671" font-size="11" fill="#2c3e50">U62 LM393B independent ±110 V HW OVP</text>
+  <text x="394" y="686" font-size="11" fill="#2c3e50">   trips HV_TRIP_N &amp; cuts HV_HW_EN w/o FW</text>
+  <text x="394" y="701" font-size="11" fill="#2c3e50">RT1 pulser NTC -&gt; ADS1115 over-temp trip</text>
+  <rect x="384" y="792" width="258" height="118" rx="8" fill="#f5effa" stroke="#6c3483" stroke-width="1.8"/>
+  <text x="394" y="812" font-size="13" font-weight="bold" fill="#1a252f">Ethernet Magnetics &amp; Passive PoE</text>
+  <text x="394" y="830" font-size="11" fill="#2c3e50">T1 G2474CE 1.5 kVrms 1000BASE-T xfmr</text>
+  <text x="394" y="845" font-size="11" fill="#2c3e50">J5 even pins 16..36 -&gt; Colorlight ETH2</text>
+  <text x="394" y="860" font-size="11" fill="#2c3e50">D400..403 bridge + SMBJ28A -&gt; +12V_POE</text>
+  <text x="394" y="875" font-size="11" fill="#2c3e50">FTP shield FLOATING in wet head!</text>
+  <rect x="694" y="110" width="282" height="118" rx="8" fill="#f8eefc" stroke="#8e44ad" stroke-width="1.8"/>
+  <text x="704" y="130" font-size="13" font-weight="bold" fill="#1a252f">ClockTree &amp; ClockGatePolicy</text>
+  <text x="704" y="148" font-size="11" fill="#2c3e50">16.384 MHz (J20 PCLKT2_0) single clock</text>
+  <text x="704" y="163" font-size="11" fill="#2c3e50">BUCK_SYNC_2M (2.048 MHz) · IMU (32.768 kHz)</text>
+  <text x="704" y="178" font-size="11" fill="#2c3e50">512 kHz Gray LO_S0/S1 · 1 MHz timestamp_us</text>
+  <text x="704" y="193" font-size="11" fill="#2c3e50">32ch StaticClockGate / 128ch PerSlotClockGate</text>
+  <rect x="996" y="110" width="282" height="118" rx="8" fill="#ffffff" stroke="#1f6e45" stroke-width="1.8"/>
+  <text x="1006" y="130" font-size="13" font-weight="bold" fill="#1a252f">SensorHub &amp; PingScheduler FSM</text>
+  <text x="1006" y="148" font-size="11" fill="#2c3e50">I2cMaster probes S1..S4_SDA 24LC02B (0x50)</text>
+  <text x="1006" y="163" font-size="11" fill="#2c3e50">Auto-detects 1..4 slots -&gt; slot_present_mask</text>
+  <text x="1006" y="178" font-size="11" fill="#2c3e50">FSM: BOOT_PROBE -&gt; INIT_ADCS -&gt; HV_CHARGE</text>
+  <text x="1006" y="193" font-size="11" fill="#2c3e50">  -&gt; JITTER -&gt; TX -&gt; BLANK -&gt; RX -&gt; STREAM</text>
+  <rect x="694" y="254" width="282" height="146" rx="8" fill="#e8f4fd" stroke="#1f5fbf" stroke-width="1.8"/>
+  <text x="704" y="274" font-size="13" font-weight="bold" fill="#1a252f">RxSlotBank (1..4 × Ads131m08Slot)</text>
+  <text x="704" y="292" font-size="11" fill="#2c3e50">Boot WREG: CFG=0x0600 (Global-Chop OFF)</text>
+  <text x="704" y="307" font-size="11" fill="#2c3e50">DRDY↓ clocks 8 parallel DOUT lanes / slot</text>
+  <text x="704" y="322" font-size="11" fill="#2c3e50">Captures 32×(I,Q) Q15/slot in 14.6 µs</text>
+  <text x="704" y="337" font-size="11" fill="#2c3e50">Skips empty slots (idle-high DRDY ignored)</text>
+  <text x="704" y="352" font-size="11" fill="#2c3e50">Serializes global ch 0..31 or 0..127 stream</text>
+  <rect x="996" y="254" width="282" height="146" rx="8" fill="#e8f4fd" stroke="#1f5fbf" stroke-width="1.8"/>
+  <text x="1006" y="274" font-size="13" font-weight="bold" fill="#1a252f">Fixed-Point Q15 DSP Pipeline</text>
+  <text x="1006" y="292" font-size="11" fill="#2c3e50">1. DcCalStage: static DC sub + Q15 cal mul</text>
+  <text x="1006" y="307" font-size="11" fill="#2c3e50">2. MatchedFilterFir: CW / LFM CHIRP FIR</text>
+  <text x="1006" y="322" font-size="11" fill="#2c3e50">3. BistaticDasBeamformerRtl (or RawIq)</text>
+  <text x="1006" y="337" font-size="11" fill="#2c3e50">   Complex MAC + Hann + Coherence Factor</text>
+  <text x="1006" y="352" font-size="11" fill="#2c3e50">Bit-exact vs C++20 dsp/ golden vectors!</text>
+  <rect x="694" y="428" width="282" height="152" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="1.8"/>
+  <text x="704" y="448" font-size="13" font-weight="bold" fill="#1a252f">CompositeSafetySupervisor (5 Rules)</text>
+  <text x="704" y="466" font-size="11" fill="#2c3e50">• HardwareOvpInterlock (HV_TRIP_N sticky)</text>
+  <text x="704" y="481" font-size="11" fill="#2c3e50">• SubmersionInterlock (SUB_OSC fail-safe)</text>
+  <text x="704" y="496" font-size="11" fill="#2c3e50">• OverTempInterlock (pulser NTC raw max)</text>
+  <text x="704" y="511" font-size="11" fill="#2c3e50">• LeakHumidityInterlock (HUM_INT latch)</text>
+  <text x="704" y="526" font-size="11" fill="#2c3e50">• OtaActiveInterlock (locks HV/TX on OTA)</text>
+  <text x="704" y="541" font-size="11" fill="#2c3e50">Clamps 50–200 Vpp, ramps ≤ 20 V / ping</text>
+  <rect x="996" y="428" width="282" height="152" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="1.8"/>
+  <text x="1006" y="448" font-size="13" font-weight="bold" fill="#1a252f">TxPulserController (Strategy)</text>
+  <text x="1006" y="466" font-size="11" fill="#2c3e50">CwBurstStrategy (512 kHz short near-field)</text>
+  <text x="1006" y="481" font-size="11" fill="#2c3e50">LfmChirpStrategy (504–520 kHz NCO sweep)</text>
+  <text x="1006" y="496" font-size="11" fill="#2c3e50">Hard dead-time guard (TX_INA &amp; TX_INB = 0)</text>
+  <text x="1006" y="511" font-size="11" fill="#2c3e50">RX blanking window + 16-bit LFSR jitter</text>
+  <text x="1006" y="526" font-size="11" fill="#2c3e50">Immediate cut-off when tx_inhibit == 1</text>
+  <rect x="694" y="608" width="282" height="134" rx="8" fill="#ffffff" stroke="#1f6e45" stroke-width="1.8"/>
+  <text x="704" y="628" font-size="13" font-weight="bold" fill="#1a252f">HyperRamController (64 MB)</text>
+  <text x="704" y="646" font-size="11" fill="#2c3e50">Dual-CS: addr[25] -&gt; HR_CS0_N / HR_CS1_N</text>
+  <text x="704" y="661" font-size="11" fill="#2c3e50">48-bit HyperBus CA + latency + 16-bit burst</text>
+  <text x="704" y="676" font-size="11" fill="#2c3e50">Stores beam frames for 16–32 ping</text>
+  <text x="704" y="691" font-size="11" fill="#2c3e50">Slow-Time Doppler &amp; IMU stabilization</text>
+  <rect x="996" y="608" width="282" height="134" rx="8" fill="#f5effa" stroke="#6c3483" stroke-width="1.8"/>
+  <text x="1006" y="628" font-size="13" font-weight="bold" fill="#1a252f">Fls1Framer + RgmiiUdpTx / Rx</text>
+  <text x="1006" y="646" font-size="11" fill="#2c3e50">TX: FLS1 v1.0 header + payload + IEEE CRC32</text>
+  <text x="1006" y="661" font-size="11" fill="#2c3e50">    wrapped in Eth II + IPv4 + UDP + FCS</text>
+  <text x="1006" y="676" font-size="11" fill="#2c3e50">RX: nibbles -&gt; strip Eth/IP/UDP -&gt; FLS1 CRC32</text>
+  <text x="1006" y="691" font-size="11" fill="#2c3e50">ETH2 PHY1 (B50612D): G1..J3 TX, H2..P1 RX</text>
+  <rect x="694" y="768" width="584" height="142" rx="8" fill="#fff9e6" stroke="#b7950b" stroke-width="1.8"/>
+  <text x="704" y="788" font-size="13" font-weight="bold" fill="#1a252f">Over-FTP Multiboot OTA Updater + W25Q64JVSIQ (8 MB Flash)</text>
+  <text x="704" y="806" font-size="11" fill="#2c3e50">OtaUpdater FSM: BEGIN -&gt; ERASE_BLOCK -&gt; WRITE_PAGE (256 B) -&gt; VERIFY (HW CRC32) -&gt; REBOOT</text>
+  <text x="704" y="821" font-size="11" fill="#2c3e50">W25q64FlashController: CS=R2, MOSI=W2, MISO=V2, SCK=ECP5 USRMCLK primitive</text>
+  <text x="704" y="836" font-size="11" fill="#2c3e50">HARD RTL GUARD: refuses any erase/write at addr &lt; 0x200000 (Golden @ 0x000000 unbrickable!)</text>
+  <text x="704" y="851" font-size="11" fill="#2c3e50">One-time bench bootstrap via MuseLab Ext-Board pogo JTAG -&gt; ecpmulti 64-Mbit multiboot image</text>
+  <rect x="1330" y="140" width="234" height="188" rx="8" fill="#ffffff" stroke="#6c3483" stroke-width="1.8"/>
+  <text x="1340" y="160" font-size="13" font-weight="bold" fill="#1a252f">Potted Cat6 FTP (5–10 m)</text>
+  <text x="1340" y="178" font-size="11" fill="#2c3e50">OBO V-TEC VM12+ / VM16+ IP68</text>
+  <text x="1340" y="193" font-size="11" fill="#2c3e50">TIA/EIA-568B 4-pair 1000BASE-T</text>
+  <text x="1340" y="208" font-size="11" fill="#2c3e50">UP (Head -&gt; Pod): UDP port 5120</text>
+  <text x="1340" y="223" font-size="11" fill="#2c3e50">  • BEAM_FRAME (mag + meta)</text>
+  <text x="1340" y="238" font-size="11" fill="#2c3e50">  • IQ_BLOCK (raw debug)</text>
+  <text x="1340" y="253" font-size="11" fill="#2c3e50">  • STATUS + ACK / ERROR</text>
+  <text x="1340" y="268" font-size="11" fill="#2c3e50">DOWN (Pod -&gt; Head):</text>
+  <text x="1340" y="283" font-size="11" fill="#2c3e50">  • CONTROL + OTA_CMD</text>
+  <text x="1340" y="298" font-size="11" fill="#2c3e50">  • +13–17 V passive PoE (4/5,7/8)</text>
+  <rect x="1330" y="388" width="234" height="210" rx="8" fill="#eef8f0" stroke="#1f6e45" stroke-width="1.8"/>
+  <text x="1340" y="408" font-size="13" font-weight="bold" fill="#1a252f">Wader-Pocket Pod (ASA IP65)</text>
+  <text x="1340" y="426" font-size="11" fill="#2c3e50">pocket-poe PCB + 4S 606090 pack</text>
+  <text x="1340" y="441" font-size="11" fill="#2c3e50">  • BQ25798 5–20 V USB-C charger</text>
+  <text x="1340" y="456" font-size="11" fill="#2c3e50">  • CH224K PD + 4S BMS + 11.5V UVLO</text>
+  <text x="1340" y="471" font-size="11" fill="#2c3e50">  • G2474CE PoE tee (shield -&gt; GND!)</text>
+  <text x="1340" y="486" font-size="11" fill="#2c3e50">Cudy TR3000 (MT7981B OpenWrt)</text>
+  <text x="1340" y="501" font-size="11" fill="#2c3e50">  • AX3000 5 GHz Wi-Fi 6 AP bridge</text>
+  <text x="1340" y="516" font-size="11" fill="#2c3e50">  • 500+ Mbit/s transparent UDP</text>
+  <text x="1340" y="531" font-size="11" fill="#2c3e50">  • Zero custom dry-box firmware</text>
+  <rect x="1330" y="658" width="234" height="230" rx="8" fill="#e8f4fd" stroke="#1f5fbf" stroke-width="1.8"/>
+  <text x="1340" y="678" font-size="13" font-weight="bold" fill="#1a252f">Android App / Dev Laptop</text>
+  <text x="1340" y="696" font-size="11" fill="#2c3e50">5 GHz Wi-Fi 6 (FLS1 UDP / WS)</text>
+  <text x="1340" y="711" font-size="11" fill="#2c3e50">Android App (Capacitor + WASM):</text>
+  <text x="1340" y="726" font-size="11" fill="#2c3e50">  • Same C++20 dsp/ compiled WASM</text>
+  <text x="1340" y="741" font-size="11" fill="#2c3e50">  • TVG, CFAR, tracking, WebGL2</text>
+  <text x="1340" y="756" font-size="11" fill="#2c3e50">  • ±0.1° IMU level + phone GPS</text>
+  <text x="1340" y="771" font-size="11" fill="#2c3e50">Dev PC:</text>
+  <text x="1340" y="786" font-size="11" fill="#2c3e50">  • python3 tools/ota_flash.py</text>
+  <text x="1340" y="801" font-size="11" fill="#2c3e50">  • Flashes .bit over Wi-Fi-&gt;FTP</text>
+  <text x="1340" y="816" font-size="11" fill="#2c3e50">    in ~3–4 s (head stays sealed!)</text>
+  <line x1="185" y1="238" x2="185" y2="268" stroke="#1f5fbf" stroke-width="2" marker-end="url(#arr-1f5fbf)"/>
+  <text x="185.0" y="248.0" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f5fbf">µV echo</text>
+  <line x1="185" y1="416" x2="185" y2="448" stroke="#1f5fbf" stroke-width="2" marker-end="url(#arr-1f5fbf)"/>
+  <text x="185.0" y="427.0" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f5fbf">J2 100P (+40 dB)</text>
+  <line x1="334" y1="515" x2="384" y2="370" stroke="#1f5fbf" stroke-width="2" marker-end="url(#arr-1f5fbf)"/>
+  <text x="356" y="425" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f5fbf">J1 50P</text>
+  <line x1="642" y1="340" x2="694" y2="325" stroke="#1f5fbf" stroke-width="2" marker-end="url(#arr-1f5fbf)"/>
+  <text x="668.0" y="327.5" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f5fbf">DOUT0..7</text>
+  <line x1="976" y1="325" x2="996" y2="325" stroke="#1f5fbf" stroke-width="2" marker-end="url(#arr-1f5fbf)"/>
+  <line x1="1137" y1="400" x2="1137" y2="608" stroke="#1f5fbf" stroke-width="2" marker-end="url(#arr-1f5fbf)"/>
+  <text x="1175" y="595" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f5fbf">Beam / IQ</text>
+  <line x1="996" y1="390" x2="880" y2="608" stroke="#1f6e45" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arr-1f6e45)"/>
+  <text x="910" y="595" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f6e45">Doppler buf</text>
+  <line x1="694" y1="165" x2="642" y2="165" stroke="#8e44ad" stroke-width="2" marker-end="url(#arr-8e44ad)"/>
+  <text x="668.0" y="160.0" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#8e44ad">LO/CLK</text>
+  <line x1="384" y1="195" x2="334" y2="470" stroke="#8e44ad" stroke-width="2" marker-end="url(#arr-8e44ad)"/>
+  <text x="355" y="285" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#8e44ad">Star</text>
+  <line x1="334" y1="835" x2="694" y2="495" stroke="#c0392b" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arr-c0392b)"/>
+  <text x="510" y="780" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#c0392b">SUB_OSC / NTC / HUM</text>
+  <line x1="976" y1="495" x2="996" y2="495" stroke="#c0392b" stroke-width="2" marker-end="url(#arr-c0392b)"/>
+  <text x="986.0" y="490.0" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#c0392b">inhibit</text>
+  <line x1="996" y1="560" x2="642" y2="650" stroke="#c0392b" stroke-width="2" marker-end="url(#arr-c0392b)"/>
+  <text x="666" y="578" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#c0392b">TX_INA/B + HV_EN</text>
+  <line x1="384" y1="690" x2="334" y2="700" stroke="#c0392b" stroke-width="2" marker-end="url(#arr-c0392b)"/>
+  <text x="359.0" y="690.0" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#c0392b">200 Vpp</text>
+  <line x1="1137" y1="742" x2="1137" y2="768" stroke="#b7950b" stroke-width="2" marker-end="url(#arr-b7950b)"/>
+  <text x="1192" y="758" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#b7950b">OTA_CMD / ACK</text>
+  <line x1="835" y1="768" x2="835" y2="580" stroke="#c0392b" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arr-c0392b)"/>
+  <text x="795" y="598" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#c0392b">ota_active</text>
+  <line x1="1278" y1="675" x2="1330" y2="260" stroke="#6c3483" stroke-width="2" marker-end="url(#arr-6c3483)"/>
+  <text x="1304" y="460" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#6c3483">RGMII</text>
+  <line x1="1447" y1="328" x2="1447" y2="388" stroke="#6c3483" stroke-width="2" marker-end="url(#arr-6c3483)"/>
+  <text x="1508" y="362" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#6c3483">Cat6 FTP + PoE</text>
+  <line x1="1447" y1="598" x2="1447" y2="658" stroke="#1f5fbf" stroke-width="2" marker-end="url(#arr-1f5fbf)"/>
+  <text x="1508" y="632" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f5fbf">Wi-Fi 6 (5 GHz)</text>
+</svg>
