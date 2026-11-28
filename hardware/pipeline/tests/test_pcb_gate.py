@@ -147,7 +147,7 @@ def test_circuit_and_snr_architecture(design):
     assert not (forbidden_on_front & set(fc.nets)) and not any(n.startswith("DOUT") for n in fc.nets)
 
 
-def test_drc_keepouts_symmetry_and_mating(design):
+def test_drc_keepouts_symmetry_and_mating(design, tmp_path):
     p, fc, ac, tc, cc, _, boards = design
     # Dowel keep-outs must be completely gone
     ko_f = keepouts(p)
@@ -172,8 +172,8 @@ def test_drc_keepouts_symmetry_and_mating(design):
                for fp in b.GetFootprints() for pad in fp.Pads() if pad.GetNetname()}
         assert exp == got
 
-        # Silk DRC warnings == 0
-        drc_file = _pcb_file(name, "-routed.drc.json")
+        # Silk DRC warnings == 0 (write to tmp_path so tests never dirty tracked *-routed.drc.json files)
+        drc_file = tmp_path / f"{name}-routed.drc.json"
         subprocess.run(["kicad-cli", "pcb", "drc", "--format", "json", "--severity-all",
                         "-o", str(drc_file), str(_pcb_file(name, "-routed.kicad_pcb"))], check=True, capture_output=True)
         drc = json.loads(drc_file.read_text())
