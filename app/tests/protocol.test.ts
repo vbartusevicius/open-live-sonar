@@ -64,10 +64,11 @@ describe('FLS1 protocol codec & StreamTracker (DAT-2)', () => {
     expect(sFrame.header.minorVersion).toBe(3);
     expect(codec.decodePayload(sFrame)).toEqual(statusBase);
 
-    // Additive 22-byte STATUS with IMU telemetry
+    // Additive 26-byte STATUS with IMU + U54 HDC2080 housing humidity/temp telemetry
     const statusImu: StatusPayload = {
       ...statusBase,
       imu: { pitchDeg: -1.25, rollDeg: 0.4, headingDeg: 187.5 },
+      housingEnv: { humidityPct: 34.25, internalTempC: 22.4 },
     };
     const imuRaw = codec.encodeMessage(MessageType.STATUS, 103, 3000n, statusImu);
     expect(codec.decodePayload(codec.decodeFrame(imuRaw))).toEqual(statusImu);
@@ -79,6 +80,12 @@ describe('FLS1 protocol codec & StreamTracker (DAT-2)', () => {
       waveformMode: WaveformMode.LFM_CHIRP,
       rawIqEnable: 0,
       rearmHv: 1,
+      rxPgaCode: 2,
+      burstCycles: 24,
+      blankingDm: 8,
+      cfExponentX10: 10,
+      windowMode: 2,
+      jitterEnable: 1,
     };
     const ctrlRaw = codec.encodeMessage(MessageType.CONTROL, 104, 4000n, ctrl);
     expect(codec.decodePayload(codec.decodeFrame(ctrlRaw))).toEqual(ctrl);

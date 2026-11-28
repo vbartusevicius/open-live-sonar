@@ -1,6 +1,5 @@
 #pragma once
 
-#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <memory>
@@ -13,9 +12,10 @@ namespace fls::dsp {
 
 enum class PaletteId : std::uint8_t {
     AmberGold = 0,
-    CopperIce = 1,
-    HighContrastMono = 2,
-    BlueFire = 3,
+    BlackEmerald = 1,
+    Lava = 2,
+    Aqua = 3,
+    HighContrastMono = 4,
 };
 
 struct Rgba8 {
@@ -28,17 +28,21 @@ struct Rgba8 {
 struct TvgSettings {
     double gain_db{0.0};
     double spreading_factor{20.0};
-    double dynamic_range_db{55.0};
-    double noise_floor_db{18.0};
+    double dynamic_range_db{46.0};
+    double noise_floor_db{62.0};
     double carrier_hz{512000.0};
+    double color_gain{1.0};
+    double color_limit{0.0};
 };
 
 struct ClutterSettings {
-    double clutter_suppression{0.35};
-    double bg_alpha{0.12};
+    double clutter_suppression{0.20};
+    double bg_alpha{0.10};
     bool mti_enabled{false};
-    double mti_threshold_db{6.0};
-    bool mti_highlight{true};
+    double mti_threshold_db{14.0};
+    bool mti_highlight{false};
+    std::uint8_t noise_reject{1};  // 0=Off, 1=Low, 2=Med, 3=High
+    double trails_decay{0.0};      // 0.0=Off, 0.45=Short, 0.72=Med, 0.88=Long
 };
 
 class IColorPalette {
@@ -102,6 +106,7 @@ private:
     bool has_history_{false};
     std::vector<double> prev_db_;
     std::vector<double> bg_db_;
+    std::vector<double> trail_norm_;
 };
 
 }  // namespace fls::dsp

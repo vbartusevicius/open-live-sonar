@@ -65,6 +65,7 @@ class Fls1SimStreamer:
         settings_id: int = 1,
         calibration_id: int = 1,
         imu_deg: tuple[float, float, float] | None = None,
+        housing_env: tuple[float, float] | None = None,
     ) -> int:
         slots = self._cfg.channels // 32
         mask = (1 << slots) - 1
@@ -95,12 +96,15 @@ class Fls1SimStreamer:
             submersion_khz=85,
             trip_flags=0,
         )
-        if imu_deg is not None:
-            # Additive v1.x trailing IMU suffix (pitch, roll i16 x100; heading u16 x100)
-            pitch, roll, hdg = imu_deg
+        if imu_deg is not None or housing_env is not None:
+            # Additive v1.x trailing IMU (6 B) + optional U54 HDC2080 humidity/temp (4 B)
+            pitch, roll, hdg = imu_deg if imu_deg is not None else (0.0, 0.0, 0.0)
             raw_pl = self._codec._registry[MessageType.STATUS].encode(status) + struct.pack(
                 "<hhH", int(round(pitch * 100)), int(round(roll * 100)), int(round((hdg % 360.0) * 100))
             )
+            if housing_env is not None:
+                rh_pct, int_temp_c = housing_env
+                raw_pl += struct.pack("<Hh", int(round(rh_pct * 100)), int(round(int_temp_c * 100)))
             self._sink.send(self._codec.encode_frame(MessageType.STATUS, self._seq, timestamp_us, raw_pl))
         else:
             self._sink.send(self._codec.encode_message(MessageType.STATUS, self._seq, timestamp_us, status))

@@ -34,16 +34,25 @@ int main() {
     std::size_t num_bins = 0;
     std::cin >> num_bins;
 
+    std::uint8_t window_mode = 1;
+    double cf_exponent = 0.0;
+    if (mode == "fresnel_cfg") {
+        int wm = 1;
+        if (!(std::cin >> wm >> cf_exponent)) return 1;
+        window_mode = static_cast<std::uint8_t>(wm & 3);
+    }
+
     const auto geom = fls::dsp::ArrayGeometry::stake_head(channels);
     const fls::dsp::WaterProperties water(temp_c, sal_psu);
     const auto sound_model = std::make_shared<fls::dsp::MarczakSoundSpeedModel>();
     const double c = sound_model->speed_of_sound_mps(water);
 
-    std::unique_ptr<fls::dsp::IBeamformer> bf;
-    if (mode == "fresnel") {
-        bf = std::make_unique<fls::dsp::BistaticFresnelFftBeamformer>(geom, sound_model, 512, true);
+    std::unique_ptr<fls::dsp::BistaticFresnelFftBeamformer> fresnel_bf;
+    std::unique_ptr<fls::dsp::BistaticDasBeamformer> das_bf;
+    if (mode == "fresnel" || mode == "fresnel_cfg") {
+        fresnel_bf = std::make_unique<fls::dsp::BistaticFresnelFftBeamformer>(geom, sound_model, 512, true);
     } else {
-        bf = std::make_unique<fls::dsp::BistaticDasBeamformer>(geom, sound_model, true);
+        das_bf = std::make_unique<fls::dsp::BistaticDasBeamformer>(geom, sound_model, true);
     }
 
     std::vector<double> ranges_m(num_bins);
@@ -57,8 +66,12 @@ int main() {
             std::cin >> iv >> qv;
             row[ch] = fls::dsp::ComplexQ15{static_cast<int16_t>(iv), static_cast<int16_t>(qv)};
         }
-        for (std::size_t a = 0; a < num_angles; ++a) {
-            grid[r][a] = bf->focus_pixel(row, ranges_m[r], angles_rad[a], water).magnitude;
+        if (fresnel_bf) {
+            grid[r] = fresnel_bf->focus_angles(row, ranges_m[r], angles_rad, water, window_mode, cf_exponent);
+        } else {
+            for (std::size_t a = 0; a < num_angles; ++a) {
+                grid[r][a] = das_bf->focus_pixel(row, ranges_m[r], angles_rad[a], water).magnitude;
+            }
         }
     }
 

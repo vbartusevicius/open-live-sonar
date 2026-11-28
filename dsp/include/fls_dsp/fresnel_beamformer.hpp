@@ -37,6 +37,14 @@ public:
         const WaterProperties& water,
         double max_angle_rad = 1.0471975512) const;  // +/-60 deg (120 deg sector)
 
+    [[nodiscard]] std::vector<std::uint32_t> focus_angles(
+        std::span<const ComplexQ15> channel_samples,
+        double range_m,
+        std::span<const double> angles_rad,
+        const WaterProperties& water,
+        std::uint8_t window_mode = 1,
+        double cf_exponent = 0.0) const;
+
     [[nodiscard]] std::size_t fft_size() const noexcept { return fft_size_; }
 
 private:

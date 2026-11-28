@@ -47,35 +47,49 @@ private:
     std::array<ColorStop, N> stops_;
 };
 
-constexpr std::array<ColorStop, 5> kAmberGoldStops{{
-    {0, 6, 10, 18},
-    {64, 58, 22, 6},
-    {135, 196, 84, 8},
-    {205, 255, 196, 36},
-    {255, 255, 255, 232},
+// Authentic marine live-sonar palettes (deep obsidian water -> vibrant midtones -> hot white cores)
+constexpr std::array<ColorStop, 6> kAmberGoldStops{{
+    {0, 3, 6, 12},
+    {38, 28, 12, 4},
+    {98, 128, 44, 6},
+    {165, 232, 124, 14},
+    {220, 255, 214, 72},
+    {255, 255, 253, 236},
 }};
 
-constexpr std::array<ColorStop, 5> kCopperIceStops{{
-    {0, 4, 14, 28},
-    {70, 12, 74, 112},
-    {140, 178, 92, 34},
-    {210, 245, 184, 58},
-    {255, 255, 252, 220},
+constexpr std::array<ColorStop, 6> kBlackEmeraldStops{{
+    {0, 2, 7, 10},
+    {40, 5, 36, 26},
+    {105, 10, 114, 64},
+    {172, 48, 206, 92},
+    {224, 182, 252, 86},
+    {255, 246, 255, 236},
 }};
 
-constexpr std::array<ColorStop, 4> kHighContrastMonoStops{{
+constexpr std::array<ColorStop, 6> kLavaStops{{
+    {0, 4, 4, 14},
+    {42, 44, 8, 38},
+    {108, 152, 18, 24},
+    {176, 238, 92, 14},
+    {226, 255, 206, 52},
+    {255, 255, 254, 232},
+}};
+
+constexpr std::array<ColorStop, 6> kAquaStops{{
+    {0, 3, 8, 18},
+    {44, 10, 42, 102},
+    {112, 14, 128, 186},
+    {178, 56, 216, 224},
+    {226, 246, 234, 92},
+    {255, 255, 255, 244},
+}};
+
+constexpr std::array<ColorStop, 5> kHighContrastMonoStops{{
     {0, 0, 0, 0},
-    {90, 64, 72, 82},
-    {180, 196, 206, 214},
+    {64, 52, 52, 52},
+    {140, 142, 142, 142},
+    {210, 224, 224, 224},
     {255, 255, 255, 255},
-}};
-
-constexpr std::array<ColorStop, 5> kBlueFireStops{{
-    {0, 4, 8, 24},
-    {68, 28, 36, 138},
-    {136, 178, 30, 112},
-    {204, 255, 132, 24},
-    {255, 255, 252, 224},
 }};
 
 constexpr Rgba8 kMissingSliceGap{18, 22, 30, 90};
@@ -94,7 +108,6 @@ double FrancoisGarrisonAbsorptionModel::db_per_meter(const WaterProperties& wate
     }
     const double t = water.temperature_c;
     const double f_khz = freq_hz / 1000.0;
-    // Pure fresh-water viscous absorption (matches sim/fls_sim/acoustics.py: ~0.104 dB/m @ 512 kHz, 4 C)
     const double a3 = 4.937e-4 - 2.59e-5 * t + 9.11e-7 * t * t - 1.50e-8 * t * t * t;
     double alpha = (a3 * f_khz * f_khz) / 1000.0;
     if (water.salinity_psu > 0.0) {
@@ -108,15 +121,17 @@ double FrancoisGarrisonAbsorptionModel::db_per_meter(const WaterProperties& wate
 std::unique_ptr<IColorPalette> make_palette(PaletteId id) {
     switch (id) {
         case PaletteId::AmberGold:
-            return std::make_unique<GradientPalette<5>>(kAmberGoldStops);
-        case PaletteId::CopperIce:
-            return std::make_unique<GradientPalette<5>>(kCopperIceStops);
+            return std::make_unique<GradientPalette<6>>(kAmberGoldStops);
+        case PaletteId::BlackEmerald:
+            return std::make_unique<GradientPalette<6>>(kBlackEmeraldStops);
+        case PaletteId::Lava:
+            return std::make_unique<GradientPalette<6>>(kLavaStops);
+        case PaletteId::Aqua:
+            return std::make_unique<GradientPalette<6>>(kAquaStops);
         case PaletteId::HighContrastMono:
-            return std::make_unique<GradientPalette<4>>(kHighContrastMonoStops);
-        case PaletteId::BlueFire:
-            return std::make_unique<GradientPalette<5>>(kBlueFireStops);
+            return std::make_unique<GradientPalette<5>>(kHighContrastMonoStops);
     }
-    return std::make_unique<GradientPalette<5>>(kAmberGoldStops);
+    return std::make_unique<GradientPalette<6>>(kAmberGoldStops);
 }
 
 DisplayPostProcessor::DisplayPostProcessor(std::shared_ptr<const IAbsorptionModel> absorption)
@@ -132,6 +147,7 @@ void DisplayPostProcessor::reset_history() noexcept {
     last_bins_ = 0;
     prev_db_.clear();
     bg_db_.clear();
+    trail_norm_.clear();
 }
 
 DisplayFrameOutput DisplayPostProcessor::process_frame(const DisplayFrameInput& input) {
@@ -166,6 +182,7 @@ void DisplayPostProcessor::process_into(
     if (!has_history_ || last_beams_ != input.beam_count || last_bins_ != input.range_bins) {
         prev_db_.assign(pixels, 0.0);
         bg_db_.assign(pixels, 0.0);
+        trail_norm_.assign(pixels, 0.0);
         last_beams_ = input.beam_count;
         last_bins_ = input.range_bins;
         has_history_ = false;
@@ -174,8 +191,12 @@ void DisplayPostProcessor::process_into(
     const double alpha_db_m = absorption_->db_per_meter(input.water, input.tvg.carrier_hz);
     const double dyn_range = std::max(6.0, input.tvg.dynamic_range_db);
     const double spreading = std::clamp(input.tvg.spreading_factor, 0.0, 40.0);
+    const double color_gain = std::clamp(input.tvg.color_gain, 0.25, 2.5);
+    const double color_limit = std::clamp(input.tvg.color_limit, 0.0, 0.90);
     const double clutter_k = std::clamp(input.clutter.clutter_suppression, 0.0, 1.0);
     const double bg_alpha = std::clamp(input.clutter.bg_alpha, 0.01, 1.0);
+    const double trail_decay = std::clamp(input.clutter.trails_decay, 0.0, 0.94);
+    const std::uint8_t nr_level = std::min<std::uint8_t>(3, input.clutter.noise_reject);
     const auto palette = make_palette(input.palette);
 
     std::vector<double> tvg_db(bins, 0.0);
@@ -184,25 +205,17 @@ void DisplayPostProcessor::process_into(
         tvg_db[r] = input.tvg.gain_db + spreading * std::log10(range_m) + 2.0 * alpha_db_m * range_m;
     }
 
+    std::vector<double> raw_norm(pixels, 0.0);
     for (std::size_t b = 0; b < beams; ++b) {
         const bool valid = input.beam_valid.empty() || (input.beam_valid[b] != 0);
         for (std::size_t r = 0; r < bins; ++r) {
             const std::size_t idx = b * bins + r;
-            const std::size_t rgba_off = idx * 4;
             if (!valid) {
-                // Missing slices must be shown as gaps, never stale data (docs/protocol.md)
-                out_intensity[idx] = 0;
                 out_mti[idx] = 0;
-                out_rgba[rgba_off + 0] = kMissingSliceGap.r;
-                out_rgba[rgba_off + 1] = kMissingSliceGap.g;
-                out_rgba[rgba_off + 2] = kMissingSliceGap.b;
-                out_rgba[rgba_off + 3] = kMissingSliceGap.a;
                 continue;
             }
-
             const double mag = static_cast<double>(input.magnitudes[idx]);
-            const double raw_db = 20.0 * std::log10(std::max(1.0, mag));
-            const double comp_db = raw_db + tvg_db[r];
+            const double comp_db = 20.0 * std::log10(std::max(1.0, mag)) + tvg_db[r];
 
             double mti_delta_db = 0.0;
             if (has_history_) {
@@ -221,22 +234,76 @@ void DisplayPostProcessor::process_into(
                 comp_db > input.tvg.noise_floor_db + 4.0) {
                 mti_val = clamp_u8((mti_delta_db - input.clutter.mti_threshold_db) * (255.0 / 24.0));
             }
+            out_mti[idx] = mti_val;
             if (input.clutter.mti_enabled) {
                 display_db = input.tvg.noise_floor_db + (mti_delta_db / 24.0) * dyn_range;
             }
 
-            const double norm = (display_db - input.tvg.noise_floor_db) / dyn_range;
+            double norm = std::clamp((display_db - input.tvg.noise_floor_db) / dyn_range, 0.0, 1.0);
+            if (norm <= color_limit) {
+                norm = 0.0;
+            } else if (color_limit > 0.0) {
+                norm = (norm - color_limit) / (1.0 - color_limit);
+            }
+            // Color Gain contrast curve (>1 boosts midtones & separation like Garmin Color Gain)
+            if (norm > 0.0 && color_gain != 1.0) {
+                norm = std::clamp(std::pow(norm, 1.0 / color_gain), 0.0, 1.0);
+            }
+            raw_norm[idx] = norm;
+        }
+    }
+
+    // 3x3 neighborhood Noise Reject despeckle (suppresses isolated single-pixel receiver spikes)
+    const double nr_blend = nr_level == 0 ? 0.0 : (nr_level == 1 ? 0.30 : (nr_level == 2 ? 0.55 : 0.78));
+    const double nr_gate = nr_level == 1 ? 0.06 : (nr_level == 2 ? 0.11 : 0.16);
+
+    for (std::size_t b = 0; b < beams; ++b) {
+        const bool valid = input.beam_valid.empty() || (input.beam_valid[b] != 0);
+        for (std::size_t r = 0; r < bins; ++r) {
+            const std::size_t idx = b * bins + r;
+            const std::size_t rgba_off = idx * 4;
+            if (!valid) {
+                out_intensity[idx] = 0;
+                out_rgba[rgba_off + 0] = kMissingSliceGap.r;
+                out_rgba[rgba_off + 1] = kMissingSliceGap.g;
+                out_rgba[rgba_off + 2] = kMissingSliceGap.b;
+                out_rgba[rgba_off + 3] = kMissingSliceGap.a;
+                continue;
+            }
+
+            double norm = raw_norm[idx];
+            if (nr_level > 0 && beams >= 3 && bins >= 3 && norm > 0.0) {
+                const std::size_t b0 = b > 0 ? b - 1 : 0;
+                const std::size_t b1 = b + 1 < beams ? b + 1 : beams - 1;
+                const std::size_t r0 = r > 0 ? r - 1 : 0;
+                const std::size_t r1 = r + 1 < bins ? r + 1 : bins - 1;
+                const double neigh =
+                    0.25 * (raw_norm[b0 * bins + r] + raw_norm[b1 * bins + r] +
+                            raw_norm[b * bins + r0] + raw_norm[b * bins + r1]);
+                if (neigh < nr_gate && norm < 0.55) {
+                    norm *= (1.0 - nr_blend);
+                }
+            }
+
+            // LiveScope Trails persistence (peak-hold exponential decay for swimming fish & lures)
+            if (trail_decay > 0.0) {
+                const double decayed = trail_norm_[idx] * trail_decay;
+                const double combined = std::max(norm, decayed * 0.85);
+                trail_norm_[idx] = std::max(norm, decayed);
+                norm = combined;
+            } else {
+                trail_norm_[idx] = 0.0;
+            }
+
             const std::uint8_t inten = clamp_u8(norm * 255.0);
             out_intensity[idx] = inten;
-            out_mti[idx] = mti_val;
 
             Rgba8 color = palette->map(inten);
-            if (input.clutter.mti_highlight && mti_val > 0) {
-                // Blend bright cyan highlight on moving targets for sunlight readability
-                const double w = (static_cast<double>(mti_val) / 255.0) * 0.85;
-                color.r = clamp_u8(color.r * (1.0 - w) + 20.0 * w);
-                color.g = clamp_u8(color.g * (1.0 - w) + 255.0 * w);
-                color.b = clamp_u8(color.b * (1.0 - w) + 240.0 * w);
+            if (input.clutter.mti_highlight && out_mti[idx] > 0) {
+                const double w = (static_cast<double>(out_mti[idx]) / 255.0) * 0.72;
+                color.r = clamp_u8(color.r * (1.0 - w) + 28.0 * w);
+                color.g = clamp_u8(color.g * (1.0 - w) + 245.0 * w);
+                color.b = clamp_u8(color.b * (1.0 - w) + 255.0 * w);
             }
             out_rgba[rgba_off + 0] = color.r;
             out_rgba[rgba_off + 1] = color.g;

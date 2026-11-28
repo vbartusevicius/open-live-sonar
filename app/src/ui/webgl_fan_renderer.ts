@@ -15,7 +15,7 @@ export interface FanViewport {
 
 export interface IFanRenderer {
   uploadFrame(frame: ProcessedFanFrame): void;
-  render(mode: SonarOrientationMode, rangeMaxM: number): void;
+  render(mode: SonarOrientationMode, rangeMaxM: number, showGrid?: boolean): void;
   resize(width: number, height: number): void;
   dispose(): void;
 }
@@ -25,16 +25,23 @@ export function computeFanViewport(
   height: number,
   mode: SonarOrientationMode,
 ): FanViewport {
-  const padX = Math.max(24, width * 0.05);
-  const padY = Math.max(28, height * 0.08);
+  const shortScreen = height < 500;
+  const padX = Math.max(24, width * 0.04);
+  const padTop = shortScreen ? 24 : Math.max(44, height * 0.075);
+  const padBottom = shortScreen ? 62 : Math.max(82, height * 0.13);
   const availW = Math.max(64, width - padX * 2);
-  const availH = Math.max(64, height - padY * 2);
-  // For a 120 deg sector (sin 60 = 0.866), full chord width is 2 * R * sin(60) = sqrt(3) * R
+  const availH = Math.max(64, height - padTop - padBottom);
+  // 120 deg sector chord width = 2 * R * sin(60) = sqrt(3) * R
   const maxRByWidth = availW / (2 * Math.sin(FAN_HALF_ANGLE_RAD));
   const radiusPx = Math.max(32, Math.min(availH, maxRByWidth));
   const invertY = mode === 'down';
   const apexX = width * 0.5;
-  const apexY = invertY ? padY : height - padY;
+  const portrait = height > width * 1.15;
+  const apexY = invertY
+    ? padTop
+    : portrait
+      ? Math.round((height + radiusPx) * 0.50)
+      : height - padBottom;
   return { width, height, apexX, apexY, radiusPx, invertY };
 }
 
@@ -76,6 +83,7 @@ uniform float uRadius;
 uniform float uHalfAngleRad;
 uniform float uInvertY;
 uniform float uRangeRings;
+uniform float uGridEnabled;
 out vec4 fragColor;
 
 void main() {
@@ -86,8 +94,8 @@ void main() {
   float rNorm = rPx / max(uRadius, 1.0);
   float theta = atan(dx, max(dy, 0.0001));
 
-  if (dy < 0.0 || rNorm > 1.004 || abs(theta) > uHalfAngleRad + 0.006) {
-    fragColor = vec4(0.02, 0.03, 0.06, 1.0);
+  if (dy < 0.0 || rNorm > 1.003 || abs(theta) > uHalfAngleRad + 0.005) {
+    fragColor = vec4(0.031, 0.035, 0.039, 1.0);
     return;
   }
 
@@ -96,21 +104,26 @@ void main() {
   float vBeam = clamp((theta + uHalfAngleRad) / (2.0 * uHalfAngleRad), 0.0, 1.0);
   vec4 sampleCol = texture(uFanTex, vec2(uRange, vBeam));
 
-  // Blend dropped-slice gap alpha cleanly over high-contrast dark slate
-  vec3 bg = vec3(0.03, 0.05, 0.09);
+  vec3 bg = vec3(0.024, 0.027, 0.031);
   vec3 col = mix(bg, sampleCol.rgb, sampleCol.a);
 
-  // Subtle sunlight-readable range arcs and azimuth ticks
-  float ringPhase = fract(rNorm * uRangeRings);
-  float ringLine = smoothstep(0.985, 0.998, ringPhase) + smoothstep(0.015, 0.002, ringPhase);
-  float azDeg = abs(degrees(theta));
-  float azMod = mod(azDeg, 30.0);
-  float azLine = (azMod < 0.35 || azMod > 29.65) ? 0.32 : 0.0;
-  float grid = max(ringLine * 0.28, azLine);
-  col = mix(col, vec3(0.75, 0.88, 0.96), grid);
+  if (uGridEnabled > 0.5) {
+    float pxPerRing = uRadius / max(uRangeRings, 1.0);
+    float ringDistPx = abs(fract(rNorm * uRangeRings + 0.5) - 0.5) * pxPerRing;
+    float majorRing = 1.0 - smoothstep(0.55, 1.25, ringDistPx);
+    float subRingDistPx = abs(fract(rNorm * uRangeRings * 2.0 + 0.5) - 0.5) * (pxPerRing * 0.5);
+    float dash = step(0.45, fract(theta * 28.0));
+    float minorRing = (1.0 - smoothstep(0.45, 1.0, subRingDistPx)) * dash * 0.30;
 
-  if (borderDist < 1.5) {
-    col = mix(col, vec3(0.85, 0.95, 1.0), 0.75);
+    float azDeg = abs(degrees(theta));
+    float azDistPx = min(mod(azDeg, 30.0), 30.0 - mod(azDeg, 30.0)) * (3.14159265 / 180.0) * rPx;
+    float azLine = (1.0 - smoothstep(0.5, 1.15, azDistPx)) * 0.65;
+    float grid = max(max(majorRing * 0.28, minorRing * 0.16), azLine * 0.26);
+    col = mix(col, vec3(0.72, 0.75, 0.78), grid);
+  }
+
+  if (borderDist < 1.2) {
+    col = mix(col, vec3(0.46, 0.49, 0.53), 0.75);
   }
   fragColor = vec4(col, 1.0);
 }
@@ -174,6 +187,7 @@ export class WebGL2FanRenderer implements IFanRenderer {
       uHalfAngleRad: gl.getUniformLocation(this.program, 'uHalfAngleRad'),
       uInvertY: gl.getUniformLocation(this.program, 'uInvertY'),
       uRangeRings: gl.getUniformLocation(this.program, 'uRangeRings'),
+      uGridEnabled: gl.getUniformLocation(this.program, 'uGridEnabled'),
     };
     this.resize(canvas.width || 640, canvas.height || 400);
   }
@@ -217,7 +231,7 @@ export class WebGL2FanRenderer implements IFanRenderer {
     this.gl.viewport(0, 0, this.width, this.height);
   }
 
-  render(mode: SonarOrientationMode, rangeMaxM: number): void {
+  render(mode: SonarOrientationMode, rangeMaxM: number, showGrid = true): void {
     const gl = this.gl;
     const vp = computeFanViewport(this.width, this.height, mode);
     const rings = rangeMaxM <= 15 ? 3 : rangeMaxM <= 30 ? 4 : 6;
@@ -233,6 +247,7 @@ export class WebGL2FanRenderer implements IFanRenderer {
     gl.uniform1f(this.uniforms.uHalfAngleRad, FAN_HALF_ANGLE_RAD);
     gl.uniform1f(this.uniforms.uInvertY, vp.invertY ? 1.0 : 0.0);
     gl.uniform1f(this.uniforms.uRangeRings, rings);
+    gl.uniform1f(this.uniforms.uGridEnabled, showGrid ? 1.0 : 0.0);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
 

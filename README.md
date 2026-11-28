@@ -49,15 +49,19 @@ Every commit to `main` that passes CI publishes a UTC-timestamped release (`YYYY
 
 ## Live App
 
-One TypeScript + WebGL2 codebase ([`app/`](app/)) runs the **exact C++20 [`dsp/`](dsp/) core compiled to WebAssembly**
-(Marczak speed of sound from water temperature, 4 °C Francois-Garrison TVG, static clutter suppression, moving-target
-MTI highlight, and bit-exact `.fls1` replay) and ships as a sideloadable Android APK via Capacitor (offline, no account,
-sunlight-readable high-contrast palette, wet-finger ≥ 48 px controls):
+One TypeScript + WebGL2 codebase ([`app/`](app/)) runs the **exact C++20 [`dsp/`](dsp/) core compiled to
+WebAssembly** (`161 × 238` polar resolution over `FLS1`, Marczak `c(T)`, 4 °C TVG, Color Gain, Color Limit, 3×3 Noise
+Reject, Fish Trails, MTI Doppler, and 5 palettes) and ships as a sideloadable `sensorLandscape` Android APK via
+Capacitor (full-bleed live fan, bottom quick-bar, non-modal **Tune** rail for `DSP / Color / Carrier`, and full-screen
+**Settings** for `Connection / Recordings / Firmware`):
 
-| Desktop / Tablet (128-ch live `sim/` stream) | Android Phone (Capacitor WebView) |
+| 128-ch Stake Head (`0.74°`, Amber Gold) | 32-ch Stake Head (`2.96°`, identical Neris scene) |
 | :---: | :---: |
-| [<img src="docs/images/app-live-128ch.png" alt="Live 128-ch WebGL2 sonar fan on tablet">](docs/images/app-live-128ch.png) | [<img src="docs/images/app-live-android.png" alt="Android portrait Capacitor WebView" height="390">](docs/images/app-live-android.png) |
-| 120° WebGL2 fan at 60 fps (`0.74°`, 4 °C fresh water, cyan MTI moving salmon/asp, amber boulders), ±0.1° IMU level/heading, `CONTROL` & over-Wi-Fi `OTA_CMD` | Portrait wet-finger touch layout with live `FLS1` UDP→WS bridge, range/TX Vpp/CW-CHIRP controls, and HV re-arm |
+| [<img src="docs/images/app-live-128ch.png" alt="Live 128-ch WebGL2 sonar fan">](docs/images/app-live-128ch.png) | [<img src="docs/images/app-live-32ch.png" alt="Live 32-ch WebGL2 sonar fan">](docs/images/app-live-32ch.png) |
+| Fallen tree limbs, 75 cm salmon & 60 cm asp w/ trails, 18-fish bait school, cast lure & gravel bar | Honest 4× wider beamwidth from the same C++20 `BistaticFresnelFftBeamformer` — auto-adapts from `FLS1` |
+
+[<img src="docs/images/app-live-menu.png" alt="Black Emerald palette with non-modal Tune rail">](docs/images/app-live-menu.png)
+*Black Emerald palette with the non-modal **Tune** rail (`DSP / Color / Carrier`) keeping ~75% of the live sonar visible.*
 
 ---
 

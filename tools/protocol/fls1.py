@@ -128,6 +128,13 @@ class ControlPayload:
     waveform_mode: int  # 0 = CW, 1 = LFM CHIRP
     raw_iq_enable: int
     rearm_hv: int
+    # Additive v1.1 pre-DSP Carrier/FPGA hardware controls (defaults preserve v1.0 compatibility)
+    rx_pga_code: int = 0        # ADS131M08 PGA code 0..7 (1x..128x)
+    burst_cycles: int = 16      # TX burst length in carrier cycles (4..64)
+    blanking_dm: int = 6        # Near-field RX blanking in decimeters (0.6 m)
+    cf_exponent_x10: int = 0    # FPGA Coherence Factor exponent x10 (0=Off, 5=CF^0.5, 10=CF^1.0, 15=CF^1.5)
+    window_mode: int = 1        # Apodization window: 0=Uniform, 1=Hann, 2=Blackman
+    jitter_enable: int = 1      # Per-ping LFSR jitter (IMG-12)
 
 
 @dataclass(frozen=True)
@@ -203,6 +210,8 @@ class StatusCodec(IPayloadCodec):
 class ControlCodec(IPayloadCodec):
     _FMT = "<IHHBBB"
     _SIZE = struct.calcsize(_FMT)
+    _EXT_FMT = "<BBBBBB"
+    _EXT_SIZE = struct.calcsize(_EXT_FMT)
 
     @property
     def msg_type(self) -> MessageType:
@@ -210,7 +219,7 @@ class ControlCodec(IPayloadCodec):
 
     def encode(self, obj: object) -> bytes:
         assert isinstance(obj, ControlPayload)
-        return struct.pack(
+        base = struct.pack(
             self._FMT,
             obj.settings_id,
             obj.range_m_x10,
@@ -219,11 +228,25 @@ class ControlCodec(IPayloadCodec):
             obj.raw_iq_enable,
             obj.rearm_hv,
         )
+        ext = struct.pack(
+            self._EXT_FMT,
+            obj.rx_pga_code & 0x07,
+            max(4, min(64, obj.burst_cycles)),
+            max(0, min(50, obj.blanking_dm)),
+            max(0, min(20, obj.cf_exponent_x10)),
+            obj.window_mode & 0x03,
+            obj.jitter_enable & 0x01,
+        )
+        return base + ext
 
     def decode(self, raw: bytes) -> ControlPayload:
         if len(raw) < self._SIZE:
             raise Fls1Error("CONTROL payload truncated")
-        return ControlPayload(*struct.unpack_from(self._FMT, raw, 0))
+        base = struct.unpack_from(self._FMT, raw, 0)
+        if len(raw) >= self._SIZE + self._EXT_SIZE:
+            ext = struct.unpack_from(self._EXT_FMT, raw, self._SIZE)
+            return ControlPayload(*base, *ext)
+        return ControlPayload(*base)
 
 
 class OtaCommandCodec(IPayloadCodec):

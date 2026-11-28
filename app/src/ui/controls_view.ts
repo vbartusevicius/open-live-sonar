@@ -1,229 +1,240 @@
 import { type AppController } from '../app_controller.js';
-import { OtaUploader } from '../control/ota_uploader.js';
-import { PaletteId } from '../dsp/types.js';
-import { WaveformMode } from '../protocol/types.js';
-import { type WebSocketSonarTransport } from '../transport/ws_transport.js';
+import { PALETTE_CATALOG, type PaletteId } from '../dsp/types.js';
+import { ApodizationWindow, WaveformMode } from '../protocol/types.js';
+import { buildDockHtml, buildTuneDrawerHtml, TRAILS_STEPS } from './controls_template.js';
 import { type TargetWaterLayer } from './imu_guidance.js';
 
 export interface ControlsViewCallbacks {
-  onConnectWs(url: string): void;
-  onDisconnectWs(): void;
-  onToggleDemo(channels: 32 | 128 | null): void;
-  onReplayBlob(blob: Uint8Array): void;
+  onTogglePause(): boolean;
+  onToggleGrid(): boolean;
+  onToggleRecording(): boolean;
+  onOpenSystem(): void;
 }
 
-// High-contrast wet-finger (>=48px tap targets) UI panel for CONTROL, TVG/MTI, Replay & OTA (UI-3, SW-1).
+// Tier 1 HUD quick-dock + Tier 2 non-modal Live Tuning rail (DSP / COLOR / CARRIER).
 export class ControlsView {
-  private readonly root: HTMLElement;
+  private readonly dockRoot: HTMLElement;
+  private readonly tuneRoot: HTMLElement;
   private readonly controller: AppController;
-  private readonly wsTransport: WebSocketSonarTransport;
   private readonly callbacks: ControlsViewCallbacks;
-  private activeDemo: 32 | 128 | null = null;
+  private trailsIdx = 1;
+  private tuneOpen = false;
+  private boostOn = false;
+  private activeTab: 'dsp' | 'color' | 'carrier' = 'dsp';
 
   constructor(
-    root: HTMLElement,
+    dockRoot: HTMLElement,
+    tuneRoot: HTMLElement,
     controller: AppController,
-    wsTransport: WebSocketSonarTransport,
     callbacks: ControlsViewCallbacks,
   ) {
-    this.root = root;
+    this.dockRoot = dockRoot;
+    this.tuneRoot = tuneRoot;
     this.controller = controller;
-    this.wsTransport = wsTransport;
     this.callbacks = callbacks;
-    this.render();
+    const pal = PALETTE_CATALOG[this.controller.processingOptions.palette] ?? PALETTE_CATALOG[0];
+    this.dockRoot.innerHTML = buildDockHtml(this.controller.control.current.rangeM, pal);
+    this.tuneRoot.innerHTML = buildTuneDrawerHtml(pal, this.trailsIdx);
     this.bindEvents();
   }
 
-  private render(): void {
-    this.root.innerHTML = `
-      <section class="panel-group">
-        <h2>LINK &amp; MODE</h2>
-        <div class="row">
-          <input id="ws-url" type="text" value="ws://127.0.0.1:8080" aria-label="WebSocket URL" />
-          <button id="btn-connect" class="btn primary">CONNECT</button>
-          <button id="btn-disconnect" class="btn">STOP</button>
-        </div>
-        <div class="row">
-          <button id="btn-demo-32" class="btn">DEMO 32CH</button>
-          <button id="btn-demo-128" class="btn">DEMO 128CH</button>
-          <button id="btn-rec" class="btn">REC</button>
-          <button id="btn-save-rec" class="btn">SAVE .FLS1</button>
-        </div>
-        <label class="file-btn btn">LOAD REPLAY (.FLS1)<input id="replay-file" type="file" /></label>
-      </section>
+  setTuneOpen(open: boolean): void {
+    this.tuneOpen = open;
+    this.tuneRoot.classList.toggle('open', open);
+    this.dockRoot.querySelector('#dock-tune')?.classList.toggle('active', open);
+  }
 
-      <section class="panel-group">
-        <h2>HEAD CONTROL (FLS1)</h2>
-        <label class="slider-row"><span>RANGE <strong id="val-range">20 m</strong></span>
-          <input id="ctrl-range" type="range" min="5" max="60" step="1" value="20" />
-        </label>
-        <label class="slider-row"><span>TX DRIVE <strong id="val-vpp">100 Vpp</strong></span>
-          <input id="ctrl-vpp" type="range" min="50" max="200" step="5" value="100" />
-        </label>
-        <div class="row">
-          <button id="btn-wf-chirp" class="btn active">LFM CHIRP</button>
-          <button id="btn-wf-cw" class="btn">CW</button>
-          <button id="btn-rearm" class="btn danger">RE-ARM HV</button>
-        </div>
-      </section>
-
-      <section class="panel-group">
-        <h2>WASM DSP · TVG · MTI</h2>
-        <label class="slider-row"><span>GAIN <strong id="val-gain">0 dB</strong></span>
-          <input id="dsp-gain" type="range" min="-20" max="30" step="1" value="0" />
-        </label>
-        <label class="slider-row"><span>CLUTTER <strong id="val-clutter">35%</strong></span>
-          <input id="dsp-clutter" type="range" min="0" max="100" step="5" value="35" />
-        </label>
-        <div class="row">
-          <select id="dsp-palette" aria-label="Color palette">
-            <option value="${PaletteId.AmberGold}">AMBER GOLD</option>
-            <option value="${PaletteId.CopperIce}">COPPER ICE</option>
-            <option value="${PaletteId.HighContrastMono}">SUNLIGHT MONO</option>
-            <option value="${PaletteId.BlueFire}">BLUE FIRE</option>
-          </select>
-          <button id="btn-mti" class="btn">MTI ONLY: OFF</button>
-        </div>
-        <div class="row">
-          <button data-layer="surface" class="btn layer-btn">SURFACE</button>
-          <button data-layer="mid" class="btn layer-btn active">MID</button>
-          <button data-layer="bottom" class="btn layer-btn">BOTTOM</button>
-        </div>
-      </section>
-
-      <section class="panel-group">
-        <h2>WI-FI OTA FLASH (SW-1 · &ge;0x200000)</h2>
-        <label class="file-btn btn">SELECT .BIT<input id="ota-file" type="file" accept=".bit,.bin" /></label>
-        <button id="btn-ota-flash" class="btn warn">FLASH PRIMARY SLOT</button>
-        <div id="ota-status" class="ota-status">Golden slot 0x000000–0x1FFFFF write-protected</div>
-      </section>
-    `;
+  syncRecordingUi(recording: boolean): void {
+    const recBtn = this.dockRoot.querySelector<HTMLElement>('#dock-rec');
+    const lbl = this.dockRoot.querySelector<HTMLElement>('#dock-rec-lbl');
+    recBtn?.classList.toggle('recording', recording);
+    if (lbl) lbl.textContent = recording ? 'REC ●' : 'REC';
   }
 
   private bindEvents(): void {
-    const q = <T extends HTMLElement>(id: string) => this.root.querySelector(`#${id}`) as T;
+    const qd = <T extends HTMLElement>(id: string) => this.dockRoot.querySelector(`#${id}`) as T;
+    const qt = <T extends HTMLElement>(id: string) => this.tuneRoot.querySelector(`#${id}`) as T;
 
-    q<HTMLButtonElement>('btn-connect').onclick = () => {
-      this.activeDemo = null;
-      this.callbacks.onToggleDemo(null);
-      this.callbacks.onConnectWs(q<HTMLInputElement>('ws-url').value.trim());
+    const updateRange = (delta: number) => {
+      const next = Math.max(5, Math.min(60, this.controller.control.current.rangeM + delta));
+      this.controller.applyControl({ rangeM: next });
+      qd('dock-rng-val').textContent = `${next} m`;
     };
-    q<HTMLButtonElement>('btn-disconnect').onclick = () => {
-      this.activeDemo = null;
-      this.callbacks.onToggleDemo(null);
-      this.callbacks.onDisconnectWs();
-    };
-    q<HTMLButtonElement>('btn-demo-32').onclick = () => {
-      this.activeDemo = this.activeDemo === 32 ? null : 32;
-      this.callbacks.onToggleDemo(this.activeDemo);
-    };
-    q<HTMLButtonElement>('btn-demo-128').onclick = () => {
-      this.activeDemo = this.activeDemo === 128 ? null : 128;
-      this.callbacks.onToggleDemo(this.activeDemo);
-    };
+    qd('dock-rng-dec').onclick = () => updateRange(-5);
+    qd('dock-rng-inc').onclick = () => updateRange(5);
 
-    const recBtn = q<HTMLButtonElement>('btn-rec');
-    recBtn.onclick = () => {
-      if (this.controller.recorder.isRecording) {
-        this.controller.recorder.stop();
-        recBtn.textContent = 'REC';
-        recBtn.classList.remove('danger');
-      } else {
-        this.controller.recorder.start();
-        recBtn.textContent = 'REC ●';
-        recBtn.classList.add('danger');
-      }
+    const setGain = (gainDb: number) => {
+      const clamped = Math.max(-18, Math.min(24, gainDb));
+      this.controller.updateDisplayOptions({ tvg: { gainDb: clamped } });
+      qd('dock-gain-val').textContent = `${clamped >= 0 ? '+' : ''}${clamped} dB`;
+      qt('val-gain').textContent = `${clamped >= 0 ? '+' : ''}${clamped} dB`;
+      qt<HTMLInputElement>('dsp-gain').value = String(clamped);
     };
+    qd('dock-gain-dec').onclick = () => setGain(this.controller.processingOptions.tvg.gainDb - 2);
+    qd('dock-gain-inc').onclick = () => setGain(this.controller.processingOptions.tvg.gainDb + 2);
+    qt<HTMLInputElement>('dsp-gain').oninput = (e) => setGain(Number((e.target as HTMLInputElement).value));
 
-    q<HTMLButtonElement>('btn-save-rec').onclick = () => {
-      const data = this.controller.recorder.exportCapture();
-      const blob = new Blob([data], { type: 'application/octet-stream' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `fls-capture-${Date.now()}.fls1`;
-      a.click();
-      URL.revokeObjectURL(a.href);
+    const selectPalette = (id: PaletteId) => {
+      this.controller.updateDisplayOptions({ palette: id });
+      const meta = PALETTE_CATALOG.find((p) => p.id === id) ?? PALETTE_CATALOG[0];
+      qd('dock-pal-lbl').textContent = meta.shortName;
+      qd('dock-pal-dot').style.background = meta.stops[3];
+      this.tuneRoot.querySelectorAll<HTMLElement>('.palette-card').forEach((el) => {
+        el.classList.toggle('active', Number(el.dataset.pal) === id);
+      });
     };
+    qd('dock-palette').onclick = () => {
+      const next = ((this.controller.processingOptions.palette + 1) % PALETTE_CATALOG.length) as PaletteId;
+      selectPalette(next);
+    };
+    this.tuneRoot.querySelectorAll<HTMLElement>('.palette-card').forEach((el) => {
+      el.onclick = () => selectPalette(Number(el.dataset.pal) as PaletteId);
+    });
 
-    q<HTMLInputElement>('replay-file').onchange = async (ev) => {
-      const file = (ev.target as HTMLInputElement).files?.[0];
-      if (!file) return;
-      this.callbacks.onReplayBlob(new Uint8Array(await file.arrayBuffer()));
+    const toggleBoost = () => {
+      this.boostOn = !this.boostOn;
+      this.controller.updateDisplayOptions({
+        tvg: {
+          colorGain: this.boostOn ? 1.45 : 1.15,
+          colorLimit: this.boostOn ? 0.14 : 0.06,
+        },
+        clutter: {
+          clutterSuppression: this.boostOn ? 0.42 : 0.12,
+          noiseReject: this.boostOn ? 3 : 2,
+        },
+      });
+      this.controller.applyControl({ cfExponent: this.boostOn ? 0.5 : 0.0 });
+      qd('dock-boost').classList.toggle('active', this.boostOn);
+      qt('btn-boost').textContent = this.boostOn ? 'Target boost: On' : 'Target boost: Off';
+      qt('btn-boost').classList.toggle('active', this.boostOn);
     };
+    qd('dock-boost').onclick = toggleBoost;
+    qt('btn-boost').onclick = toggleBoost;
 
-    q<HTMLInputElement>('ctrl-range').oninput = (ev) => {
-      const rangeM = Number((ev.target as HTMLInputElement).value);
-      q<HTMLElement>('val-range').textContent = `${rangeM} m`;
-      this.controller.applyControl({ rangeM });
+    qd('dock-pause').onclick = () => {
+      const paused = this.callbacks.onTogglePause();
+      qd('dock-pause').textContent = paused ? 'Resume' : 'Pause';
+      qd('dock-pause').classList.toggle('active', paused);
     };
-    q<HTMLInputElement>('ctrl-vpp').oninput = (ev) => {
-      const txVpp = Number((ev.target as HTMLInputElement).value);
-      q<HTMLElement>('val-vpp').textContent = `${txVpp} Vpp`;
-      this.controller.applyControl({ txVpp });
+    qd('dock-rec').onclick = () => {
+      const rec = this.callbacks.onToggleRecording();
+      this.syncRecordingUi(rec);
     };
-    const btnChirp = q<HTMLButtonElement>('btn-wf-chirp');
-    const btnCw = q<HTMLButtonElement>('btn-wf-cw');
-    btnChirp.onclick = () => {
-      btnChirp.classList.add('active');
-      btnCw.classList.remove('active');
-      this.controller.applyControl({ waveformMode: WaveformMode.LFM_CHIRP });
-    };
-    btnCw.onclick = () => {
-      btnCw.classList.add('active');
-      btnChirp.classList.remove('active');
-      this.controller.applyControl({ waveformMode: WaveformMode.CW });
-    };
-    q<HTMLButtonElement>('btn-rearm').onclick = () => this.controller.rearmHv();
-
-    q<HTMLInputElement>('dsp-gain').oninput = (ev) => {
-      const gainDb = Number((ev.target as HTMLInputElement).value);
-      q<HTMLElement>('val-gain').textContent = `${gainDb} dB`;
-      this.controller.updateDisplayOptions({ tvg: { gainDb } });
-    };
-    q<HTMLInputElement>('dsp-clutter').oninput = (ev) => {
-      const pct = Number((ev.target as HTMLInputElement).value);
-      q<HTMLElement>('val-clutter').textContent = `${pct}%`;
-      this.controller.updateDisplayOptions({ clutter: { clutterSuppression: pct / 100 } });
-    };
-    q<HTMLSelectElement>('dsp-palette').onchange = (ev) => {
-      const palette = Number((ev.target as HTMLSelectElement).value) as PaletteId;
-      this.controller.updateDisplayOptions({ palette });
-    };
-    const btnMti = q<HTMLButtonElement>('btn-mti');
-    btnMti.onclick = () => {
-      const next = !this.controller.processingOptions.clutter.mtiEnabled;
-      this.controller.updateDisplayOptions({ clutter: { mtiEnabled: next } });
-      btnMti.textContent = next ? 'MTI ONLY: ON' : 'MTI ONLY: OFF';
-      btnMti.classList.toggle('active', next);
+    qd('dock-tune').onclick = () => this.setTuneOpen(!this.tuneOpen);
+    qt('tune-close').onclick = () => this.setTuneOpen(false);
+    qd('dock-sys').onclick = () => {
+      this.setTuneOpen(false);
+      this.callbacks.onOpenSystem();
     };
 
-    for (const btn of this.root.querySelectorAll<HTMLButtonElement>('.layer-btn')) {
+    // Tier 2 tabs: DSP / COLOR / CARRIER
+    this.tuneRoot.querySelectorAll<HTMLElement>('.tab-btn').forEach((btn) => {
       btn.onclick = () => {
-        for (const other of this.root.querySelectorAll('.layer-btn')) other.classList.remove('active');
-        btn.classList.add('active');
-        this.controller.updateDisplayOptions({
-          targetLayer: btn.dataset.layer as TargetWaterLayer,
+        this.activeTab = btn.dataset.tab as 'dsp' | 'color' | 'carrier';
+        this.tuneRoot.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        this.tuneRoot.querySelectorAll<HTMLElement>('.tab-pane').forEach((p) => {
+          p.classList.toggle('active', p.dataset.pane === this.activeTab);
         });
       };
-    }
+    });
 
-    q<HTMLButtonElement>('btn-ota-flash').onclick = async () => {
-      const file = q<HTMLInputElement>('ota-file').files?.[0];
-      const statusEl = q<HTMLElement>('ota-status');
-      if (!file) {
-        statusEl.textContent = 'Select an ECP5 .bit bitstream first.';
-        return;
-      }
-      try {
-        const bytes = new Uint8Array(await file.arrayBuffer());
-        const uploader = new OtaUploader(this.wsTransport);
-        const res = await this.controller.uploadFirmware(uploader, bytes, (p) => {
-          statusEl.textContent = `OTA ${p.stage.toUpperCase()} ${p.percent}% (${p.completedUnits}/${p.totalUnits})`;
-        });
-        statusEl.textContent = `OTA OK: ${res.bytesWritten} B · CRC 0x${res.crc32.toString(16)}`;
-      } catch (err) {
-        statusEl.textContent = `OTA FAILED: ${(err as Error).message}`;
-      }
+    // DSP tab controls
+    qt<HTMLInputElement>('dsp-cgain').oninput = (e) => {
+      const pct = Number((e.target as HTMLInputElement).value);
+      qt('val-cgain').textContent = `${pct}%`;
+      this.controller.updateDisplayOptions({ tvg: { colorGain: pct / 100 } });
     };
+    qt<HTMLInputElement>('dsp-climit').oninput = (e) => {
+      const pct = Number((e.target as HTMLInputElement).value);
+      qt('val-climit').textContent = `${pct}%`;
+      this.controller.updateDisplayOptions({ tvg: { colorLimit: pct / 100 } });
+    };
+    qt<HTMLInputElement>('dsp-clutter').oninput = (e) => {
+      const pct = Number((e.target as HTMLInputElement).value);
+      qt('val-clutter').textContent = `${pct}%`;
+      this.controller.updateDisplayOptions({ clutter: { clutterSuppression: pct / 100 } });
+    };
+    this.bindSeg('#seg-tvg', (el) => {
+      this.controller.updateDisplayOptions({ tvg: { spreadingFactor: Number(el.dataset.tvg) } });
+    });
+    this.bindSeg('#seg-nr', (el) => {
+      this.controller.updateDisplayOptions({ clutter: { noiseReject: Number(el.dataset.nr) } });
+    });
+    this.bindSeg('#seg-trails', (el) => {
+      this.trailsIdx = Number(el.dataset.tidx) % TRAILS_STEPS.length;
+      this.controller.updateDisplayOptions({ clutter: { trailsDecay: TRAILS_STEPS[this.trailsIdx].decay } });
+    });
+    this.bindSeg('#seg-mti', (el) => {
+      const v = el.dataset.mti;
+      this.controller.updateDisplayOptions({
+        clutter: { mtiHighlight: v === 'overlay', mtiEnabled: v === 'only' },
+      });
+    });
+
+    // COLOR & Depth Ref tab controls
+    this.bindSeg('#seg-layer', (el) => {
+      this.controller.updateDisplayOptions({ targetLayer: el.dataset.layer as TargetWaterLayer });
+    });
+    qt<HTMLInputElement>('view-hdepth').oninput = (e) => {
+      const m = Number((e.target as HTMLInputElement).value) / 10;
+      qt('val-hdepth').textContent = `${m.toFixed(1)} m`;
+      this.controller.updateDisplayOptions({ headDepthM: m });
+    };
+    qt<HTMLInputElement>('view-wdepth').oninput = (e) => {
+      const m = Number((e.target as HTMLInputElement).value) / 10;
+      qt('val-wdepth').textContent = `${m.toFixed(1)} m`;
+      this.controller.updateDisplayOptions({ waterDepthM: m });
+    };
+    qt('btn-grid').onclick = () => {
+      const on = this.callbacks.onToggleGrid();
+      qt('btn-grid').textContent = on ? 'Grid: On' : 'Grid: Off';
+      qt('btn-grid').classList.toggle('active', on);
+    };
+
+    // CARRIER (Pre-DSP FPGA hardware controls via live FLS1 CONTROL v1.1)
+    qt<HTMLInputElement>('ctrl-vpp').oninput = (e) => {
+      const txVpp = Number((e.target as HTMLInputElement).value);
+      qt('val-vpp').textContent = `${txVpp} Vpp`;
+      this.controller.applyControl({ txVpp });
+    };
+    this.bindSeg('#seg-pga', (el) => {
+      this.controller.applyControl({ rxPgaCode: Number(el.dataset.pga) });
+    });
+    this.bindSeg('#seg-cf', (el) => {
+      this.controller.applyControl({ cfExponent: Number(el.dataset.cf) });
+    });
+    this.bindSeg('#seg-win', (el) => {
+      this.controller.applyControl({ windowMode: Number(el.dataset.win) as ApodizationWindow });
+    });
+    qt<HTMLInputElement>('ctrl-burst').oninput = (e) => {
+      const burstCycles = Number((e.target as HTMLInputElement).value);
+      qt('val-burst').textContent = `${burstCycles} cyc`;
+      this.controller.applyControl({ burstCycles });
+    };
+    qt<HTMLInputElement>('ctrl-blank').oninput = (e) => {
+      const blankingM = Number((e.target as HTMLInputElement).value) / 10;
+      qt('val-blank').textContent = `${blankingM.toFixed(1)} m`;
+      this.controller.applyControl({ blankingM });
+    };
+    qt('btn-wf-chirp').onclick = () => {
+      qt('btn-wf-chirp').classList.add('active');
+      qt('btn-wf-cw').classList.remove('active');
+      this.controller.applyControl({ waveformMode: WaveformMode.LFM_CHIRP });
+    };
+    qt('btn-wf-cw').onclick = () => {
+      qt('btn-wf-cw').classList.add('active');
+      qt('btn-wf-chirp').classList.remove('active');
+      this.controller.applyControl({ waveformMode: WaveformMode.CW });
+    };
+  }
+
+  private bindSeg(selector: string, onSelect: (el: HTMLElement) => void): void {
+    const btns = Array.from(this.tuneRoot.querySelectorAll<HTMLElement>(`${selector} .seg-btn`));
+    for (const btn of btns) {
+      btn.onclick = () => {
+        for (const other of btns) other.classList.toggle('active', other === btn);
+        onSelect(btn);
+      };
+    }
   }
 }

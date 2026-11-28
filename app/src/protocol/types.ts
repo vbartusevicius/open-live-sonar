@@ -37,6 +37,12 @@ export enum WaveformMode {
   LFM_CHIRP = 1,
 }
 
+export enum ApodizationWindow {
+  UNIFORM = 0,
+  HANN = 1,
+  BLACKMAN = 2,
+}
+
 export enum TripFlagBit {
   HV_OVP = 1 << 0,
   DRY_SUBMERSION = 1 << 1,
@@ -83,6 +89,11 @@ export interface ImuTelemetry {
   readonly headingDeg: number;
 }
 
+export interface HousingEnvTelemetry {
+  readonly humidityPct: number;   // U54 HDC2080 internal relative humidity (%)
+  readonly internalTempC: number; // U54 HDC2080 internal carrier PCB temp (C)
+}
+
 export interface StatusPayload {
   readonly activeSlotsMask: number;
   readonly channelCount: number;
@@ -93,6 +104,7 @@ export interface StatusPayload {
   readonly submersionKhz: number;
   readonly tripFlags: number;
   readonly imu?: ImuTelemetry;
+  readonly housingEnv?: HousingEnvTelemetry;
 }
 
 export interface ControlPayload {
@@ -102,6 +114,13 @@ export interface ControlPayload {
   readonly waveformMode: WaveformMode;
   readonly rawIqEnable: number;
   readonly rearmHv: number;
+  // Additive v1.1 pre-DSP Carrier/FPGA hardware controls
+  readonly rxPgaCode?: number;       // 0..7 -> ADS131M08 PGA 1x..128x
+  readonly burstCycles?: number;     // 4..64 TX carrier cycles
+  readonly blankingDm?: number;      // near-field blanking in decimeters
+  readonly cfExponentX10?: number;   // 0..20 -> CF^(val/10)
+  readonly windowMode?: ApodizationWindow;
+  readonly jitterEnable?: number;    // 0/1 LFSR ping jitter
 }
 
 export interface OtaCommandPayload {

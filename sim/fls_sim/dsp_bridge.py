@@ -50,18 +50,28 @@ class CppDspBridge(IDspProcessor):
         self._bin = binary_path or (Path(env_bin) if env_bin else (REPO_ROOT / "build" / "dsp" / "fls_dsp_sim"))
 
     def beamform(
-        self, cube: SyntheticEchoCube, water: WaterEnv, angles_deg: list[float], mode: str = "fresnel"
+        self,
+        cube: SyntheticEchoCube,
+        water: WaterEnv,
+        angles_deg: list[float],
+        mode: str = "fresnel",
+        window_mode: int = 1,
+        cf_exponent: float = 0.0,
     ) -> BeamformedFrame:
         if mode not in ("das", "fresnel"):
             raise ValueError("mode must be 'das' or 'fresnel'")
         if not self._bin.exists():
             raise FileNotFoundError(f"Compiled C++20 DSP binary missing: {self._bin}")
 
+        use_cfg = mode == "fresnel" and (window_mode != 1 or cf_exponent > 0.0)
+        cli_mode = "fresnel_cfg" if use_cfg else mode
         lines = [
-            f"{mode} {self._cfg.channels} {water.temperature_c:.4f} {water.salinity_psu:.4f} {len(angles_deg)}",
+            f"{cli_mode} {self._cfg.channels} {water.temperature_c:.4f} {water.salinity_psu:.4f} {len(angles_deg)}",
             " ".join(f"{a:.4f}" for a in angles_deg),
             str(len(cube.ranges_m)),
         ]
+        if use_cfg:
+            lines.append(f"{int(window_mode)} {cf_exponent:.3f}")
         for r_m, row in zip(cube.ranges_m, cube.iq_rows):
             flat = " ".join(f"{iv} {qv}" for iv, qv in row)
             lines.append(f"{r_m:.4f} {flat}")

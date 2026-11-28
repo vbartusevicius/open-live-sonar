@@ -22,6 +22,12 @@ if 'android:usesCleartextTraffic=' not in txt:
         '<application\n        android:usesCleartextTraffic="true"\n',
         1,
     )
+if 'android:screenOrientation=' not in txt:
+    txt = txt.replace(
+        'android:name=".MainActivity"\n',
+        'android:name=".MainActivity"\n            android:screenOrientation="sensorLandscape"\n',
+        1,
+    )
 for perm in (
     "android.permission.ACCESS_NETWORK_STATE",
     "android.permission.WAKE_LOCK",
@@ -33,4 +39,4 @@ p.write_text(txt, encoding="utf-8")
 PY
 
 npx cap sync android
-chmod -R a+rwX android ../build/app
+chmod -R a+rwX android ../build/app node_modules/@capacitor

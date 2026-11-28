@@ -45,6 +45,10 @@ class BistaticEchoSynthesizer:
         water: WaterEnv,
         targets: list[AcousticTarget],
         ping_index: int = 0,
+        rx_pga_gain: float = 1.0,
+        burst_cycles: int = 16,
+        blanking_m: float = 0.0,
+        waveform_chirp: bool = True,
     ) -> SyntheticEchoCube:
         c = sound_speed_mps(water)
         lam = c / self._cfg.carrier_hz
@@ -52,46 +56,67 @@ class BistaticEchoSynthesizer:
         ranges = self._cfg.range_bins()
         rng = random.Random(self._cfg.seed + ping_index * 997)
         two_pi = 2.0 * math.pi
-        pulse_sigma_m = max(0.05, 0.45 * self._cfg.range_step_m)
+        # CHIRP compresses pulse tightly (~0.45*dr); longer CW bursts widen range smear while adding energy
+        burst_scale = max(0.5, min(2.5, burst_cycles / 16.0))
+        pulse_sigma_m = max(0.05, 0.45 * self._cfg.range_step_m * (1.0 if waveform_chirp else 0.7 + 0.6 * burst_scale))
 
-        # Normalize reference amplitude so a -41.5 dB sphere at 15 m lands cleanly in Q15 dynamic range
-        ref_gain = 1.6e6 * (self._cfg.tx_vpp / 100.0)
+        # Reference amplitude scales with TX Vpp, ADC PGA, and sqrt(burst energy)
+        ref_gain = 1.6e6 * (self._cfg.tx_vpp / 100.0) * rx_pga_gain * math.sqrt(burst_scale)
+        n_bins = len(ranges)
+        r0 = self._cfg.range_start_m
+        dr_step = self._cfg.range_step_m
+        elem_xs = [self._cfg.element_x_m(ch) for ch in range(self._cfg.channels)]
+        tx_x = self._cfg.tx_offset_x_m
+        inv_lam = two_pi / lam
 
-        rows: list[list[tuple[int, int]]] = []
-        for r_bin in ranges:
-            acc_i = [rng.gauss(0.0, self._cfg.noise_std_q15) for _ in range(self._cfg.channels)]
-            acc_q = [rng.gauss(0.0, self._cfg.noise_std_q15) for _ in range(self._cfg.channels)]
+        noise_sigma = self._cfg.noise_std_q15 * (0.4 + 0.6 * rx_pga_gain)
+        acc_i_all = [[rng.gauss(0.0, noise_sigma) for _ in range(self._cfg.channels)] for _ in range(n_bins)]
+        acc_q_all = [[rng.gauss(0.0, noise_sigma) for _ in range(self._cfg.channels)] for _ in range(n_bins)]
 
-            for tgt in targets:
-                rays = self._mp.rays(tgt, water) if self._include_mp else [self._mp.rays(tgt, water)[0]]
-                theta = math.radians(tgt.bearing_deg)
-                # Slow-time Doppler shift across consecutive pings (moving fish vs static boulders)
-                doppler_phi = (4.0 * math.pi * tgt.radial_vel_mps * ping_index) / (self._cfg.prf_hz * lam)
+        for tgt in targets:
+            rays = self._mp.rays(tgt, water) if self._include_mp else [self._mp.rays(tgt, water)[0]]
+            theta = math.radians(tgt.bearing_deg)
+            sin_t, cos_t = math.sin(theta), math.cos(theta)
+            doppler_phi = (4.0 * math.pi * tgt.radial_vel_mps * ping_index) / (self._cfg.prf_hz * lam)
 
-                for ray in rays:
-                    dr = r_bin - ray.slant_range_m
-                    if abs(dr) > 4.0 * pulse_sigma_m:
-                        continue
-                    env = math.exp(-0.5 * (dr / pulse_sigma_m) ** 2)
-                    # Two-way vertical beam gain (TX strip + RX 50 mm row) suppresses surface/bottom bounces
-                    v_gain = vertical_beam_gain(self._cfg.element_height_m, lam, ray.elevation_rad) ** 2
-                    tl2_db = 40.0 * math.log10(max(ray.slant_range_m, 0.25)) + 2.0 * alpha_db_m * ray.slant_range_m
-                    amp = ref_gain * env * v_gain * abs(ray.reflection_coeff) * (10.0 ** ((tgt.ts_db - tl2_db) / 20.0))
+            for ray in rays:
+                r_lo = max(0, int(math.floor((ray.slant_range_m - 4.0 * pulse_sigma_m - r0) / dr_step)))
+                r_hi = min(n_bins - 1, int(math.ceil((ray.slant_range_m + 4.0 * pulse_sigma_m - r0) / dr_step)))
+                if r_lo > r_hi:
+                    continue
+                v_gain = vertical_beam_gain(self._cfg.element_height_m, lam, ray.elevation_rad) ** 2
+                tl2_db = 40.0 * math.log10(max(ray.slant_range_m, 0.25)) + 2.0 * alpha_db_m * ray.slant_range_m
+                base_amp = ref_gain * v_gain * abs(ray.reflection_coeff) * (10.0 ** ((tgt.ts_db - tl2_db) / 20.0))
+                if base_amp < 0.05:
+                    continue
+
+                px = ray.slant_range_m * sin_t
+                pz = ray.slant_range_m * cos_t
+                d_tx = math.hypot(px - tx_x, pz)
+                sign_phi = math.pi if ray.reflection_coeff < 0.0 else 0.0
+                cos_phi = []
+                sin_phi = []
+                for xk in elem_xs:
+                    bistatic_diff = (d_tx + math.hypot(px - xk, pz)) - 2.0 * ray.slant_range_m
+                    phi = inv_lam * bistatic_diff + doppler_phi + sign_phi
+                    cos_phi.append(math.cos(phi))
+                    sin_phi.append(math.sin(phi))
+
+                for b_idx in range(r_lo, r_hi + 1):
+                    dr = ranges[b_idx] - ray.slant_range_m
+                    amp = base_amp * math.exp(-0.5 * (dr / pulse_sigma_m) ** 2)
                     if amp < 0.05:
                         continue
-
-                    px = ray.slant_range_m * math.sin(theta)
-                    pz = ray.slant_range_m * math.cos(theta)
-                    d_tx = math.hypot(px - self._cfg.tx_offset_x_m, pz)
-                    sign_phi = math.pi if ray.reflection_coeff < 0.0 else 0.0
-
+                    row_i = acc_i_all[b_idx]
+                    row_q = acc_q_all[b_idx]
                     for ch in range(self._cfg.channels):
-                        d_rx = math.hypot(px - self._cfg.element_x_m(ch), pz)
-                        bistatic_diff = (d_tx + d_rx) - 2.0 * ray.slant_range_m
-                        phi = (two_pi * bistatic_diff / lam) + doppler_phi + sign_phi
-                        acc_i[ch] += amp * math.cos(phi)
-                        acc_q[ch] += amp * math.sin(phi)
+                        row_i[ch] += amp * cos_phi[ch]
+                        row_q[ch] += amp * sin_phi[ch]
 
-            rows.append([(_sat_q15(acc_i[ch]), _sat_q15(acc_q[ch])) for ch in range(self._cfg.channels)])
-
+        rows = [
+            [(0, 0) for _ in range(self._cfg.channels)]
+            if ranges[b] < blanking_m
+            else [(_sat_q15(acc_i_all[b][ch]), _sat_q15(acc_q_all[b][ch])) for ch in range(self._cfg.channels)]
+            for b in range(n_bins)
+        ]
         return SyntheticEchoCube(ranges_m=ranges, iq_rows=rows, sound_speed_mps=c)

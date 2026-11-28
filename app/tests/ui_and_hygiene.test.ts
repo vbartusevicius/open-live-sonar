@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { TargetClassifier } from '../src/dsp/target_classifier.js';
 import { TripFlagBit } from '../src/protocol/types.js';
 import { decodeTripFlags } from '../src/ui/hud_overlay.js';
 import { ImuGuidanceModel } from '../src/ui/imu_guidance.js';
@@ -65,6 +66,13 @@ describe('IMU level/tilt guidance (UI-2), WebGL2 fan geometry (UI-1/3), and AGEN
     // Rotating head 90 deg switches automatically to Forward / Down modes (IMG-9)
     expect(model.detectMode({ pitchDeg: 0, rollDeg: 88, headingDeg: 0 })).toBe('forward');
     expect(model.detectMode({ pitchDeg: -75, rollDeg: 90, headingDeg: 0 })).toBe('down');
+
+    // Beam-depth slice geometry: 2.8 deg vertical slab @ 15 m (head 0.75 m, bed 1.5 m)
+    expect(s1.depthSlice.topDepthM).toBeLessThan(0.5);
+    expect(s1.depthSlice.bottomDepthM).toBeGreaterThan(1.0);
+    const pitchedDown = model.computeDepthSlice(-2.0, cfg);
+    expect(pitchedDown.centerDepthM).toBeGreaterThan(1.1);
+    expect(pitchedDown.hitsBottomAtM).not.toBeNull();
   });
 
   it('computes accurate 120-deg polar fan viewport and valid WebGL2 ES 3.00 shaders', () => {
@@ -168,6 +176,61 @@ describe('IMU level/tilt guidance (UI-2), WebGL2 fan geometry (UI-1/3), and AGEN
     expect(calls.filter((c) => c === 'texSubImage2D').length).toBe(1);
     expect(calls).toContain('drawArrays');
     expect(calls).toContain('deleteProgram');
+  });
+
+  it('classifies static rock, drifting debris, scintillating bubbles, and swimming fish (TRK-1/3)', () => {
+    const clf = new TargetClassifier();
+    const beams = 121;
+    const bins = 120;
+    const makeFrame = (
+      spots: Array<{ x: number; z: number; val: number }>,
+    ) => {
+      const intensity = new Uint8Array(beams * bins);
+      for (const s of spots) {
+        const r = Math.hypot(s.x, s.z);
+        const deg = (Math.atan2(s.x, s.z) * 180) / Math.PI;
+        const bc = Math.round(((deg + 60) / 120) * (beams - 1));
+        const rc = Math.round(((r - 1.0) / 19.0) * (bins - 1));
+        for (let db = -1; db <= 1; db++) {
+          for (let dr = -1; dr <= 1; dr++) {
+            const b = bc + db;
+            const rr = rc + dr;
+            if (b >= 0 && b < beams && rr >= 0 && rr < bins) {
+              intensity[b * bins + rr] = Math.max(intensity[b * bins + rr], s.val);
+            }
+          }
+        }
+      }
+      return {
+        beamCount: beams,
+        rangeBins: bins,
+        channelCount: 128,
+        soundSpeedMps: 1421.6,
+        absorptionDbPerM: 0.105,
+        beamwidthDeg: 0.74,
+        rgba: new Uint8Array(beams * bins * 4),
+        intensity,
+        mti: new Uint8Array(beams * bins),
+      };
+    };
+
+    const cfg = { currentMps: 0.85, rangeStartM: 1.0, rangeMaxM: 20.0, minIntensity: 115 };
+    let out: ReturnType<TargetClassifier['update']> = [];
+    for (let step = 0; step < 5; step++) {
+      const dt = step * 0.25;
+      const f = makeFrame([
+        { x: -3.5, z: 7.0, val: 210 },                                           // static rock
+        { x: -1.5 + 0.85 * dt, z: 6.2, val: 160 },                               // passive debris @ current
+        { x: 1.8 + 0.82 * dt, z: 8.5, val: step % 2 === 0 ? 230 : 120 },         // scintillating bubbles
+        { x: 0.0 - 0.75 * dt, z: 12.0 + 0.45 * dt, val: 245 },                   // fish swimming against current
+      ]);
+      out = clf.update(f, BigInt(Math.round((10 + dt) * 1e6)), cfg);
+    }
+    const kinds = new Set(out.map((t) => t.kind));
+    expect(kinds.has('structure')).toBe(true);
+    expect(kinds.has('debris')).toBe(true);
+    expect(kinds.has('bubbles')).toBe(true);
+    expect(kinds.has('fish')).toBe(true);
   });
 
   it('enforces AGENTS.md file line budgets (<=400 prod / <=600 test) and pinned package versions', () => {

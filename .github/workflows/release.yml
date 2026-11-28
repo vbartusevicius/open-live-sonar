@@ -60,6 +60,7 @@ jobs:
           java-version: "21"
       - name: Assemble sideloadable Android APK
         run: |
+          sudo chown -R "$(id -u):$(id -g)" app/android app/node_modules build/app
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0" > /dev/null
           cd app/android

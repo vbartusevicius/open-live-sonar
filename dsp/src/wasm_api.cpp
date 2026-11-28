@@ -79,11 +79,15 @@ FLS_WASM_EXPORT std::int32_t fls_processor_process(
     double spreading_factor,
     double dynamic_range_db,
     double noise_floor_db,
+    double color_gain,
+    double color_limit,
     double clutter_suppression,
     double bg_alpha,
     std::uint32_t mti_enabled,
     double mti_threshold_db,
     std::uint32_t mti_highlight,
+    std::uint32_t noise_reject,
+    double trails_decay,
     std::uint32_t palette_id,
     std::uint8_t* out_rgba,
     std::uint8_t* out_intensity,
@@ -104,10 +108,12 @@ FLS_WASM_EXPORT std::int32_t fls_processor_process(
             ? std::span<const std::uint8_t>(beam_valid, beam_count)
             : std::span<const std::uint8_t>();
         in.water = fls::dsp::WaterProperties(temp_c, salinity_psu);
-        in.tvg = fls::dsp::TvgSettings{gain_db, spreading_factor, dynamic_range_db, noise_floor_db, 512000.0};
+        in.tvg = fls::dsp::TvgSettings{
+            gain_db, spreading_factor, dynamic_range_db, noise_floor_db, 512000.0, color_gain, color_limit};
         in.clutter = fls::dsp::ClutterSettings{
-            clutter_suppression, bg_alpha, mti_enabled != 0, mti_threshold_db, mti_highlight != 0};
-        in.palette = static_cast<fls::dsp::PaletteId>(palette_id <= 3 ? palette_id : 0);
+            clutter_suppression, bg_alpha, mti_enabled != 0, mti_threshold_db, mti_highlight != 0,
+            static_cast<std::uint8_t>(noise_reject <= 3 ? noise_reject : 1), trails_decay};
+        in.palette = static_cast<fls::dsp::PaletteId>(palette_id <= 4 ? palette_id : 0);
 
         static_cast<fls::dsp::DisplayPostProcessor*>(handle)->process_into(
             in,

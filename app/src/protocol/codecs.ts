@@ -1,5 +1,6 @@
 import { crc32 } from './crc32.js';
 import {
+  ApodizationWindow,
   type BeamFramePayload,
   type ControlPayload,
   type DecodedPayload,
@@ -78,10 +79,15 @@ export class BeamFrameCodec implements IPayloadCodec<BeamFramePayload> {
 export class StatusCodec implements IPayloadCodec<StatusPayload> {
   static readonly BASE_SIZE = 16;
   static readonly IMU_EXT_SIZE = 22;
+  static readonly ENV_EXT_SIZE = 26;
   readonly msgType = MessageType.STATUS;
 
   encode(p: StatusPayload): Uint8Array {
-    const size = p.imu ? StatusCodec.IMU_EXT_SIZE : StatusCodec.BASE_SIZE;
+    const size = p.housingEnv
+      ? StatusCodec.ENV_EXT_SIZE
+      : p.imu
+        ? StatusCodec.IMU_EXT_SIZE
+        : StatusCodec.BASE_SIZE;
     const out = new Uint8Array(size);
     const dv = new DataView(out.buffer, out.byteOffset, out.byteLength);
     dv.setUint8(0, p.activeSlotsMask & 0xff);
@@ -92,10 +98,15 @@ export class StatusCodec implements IPayloadCodec<StatusPayload> {
     dv.setUint16(8, p.hvNegVx10 & 0xffff, true);
     dv.setUint16(10, p.submersionKhz & 0xffff, true);
     dv.setUint32(12, p.tripFlags >>> 0, true);
-    if (p.imu) {
-      dv.setInt16(16, Math.round(p.imu.pitchDeg * 100), true);
-      dv.setInt16(18, Math.round(p.imu.rollDeg * 100), true);
-      dv.setUint16(20, Math.round((((p.imu.headingDeg % 360) + 360) % 360) * 100), true);
+    if (size >= StatusCodec.IMU_EXT_SIZE) {
+      const imu = p.imu ?? { pitchDeg: 0, rollDeg: 0, headingDeg: 0 };
+      dv.setInt16(16, Math.round(imu.pitchDeg * 100), true);
+      dv.setInt16(18, Math.round(imu.rollDeg * 100), true);
+      dv.setUint16(20, Math.round((((imu.headingDeg % 360) + 360) % 360) * 100), true);
+    }
+    if (p.housingEnv) {
+      dv.setUint16(22, Math.round(Math.max(0, Math.min(100, p.housingEnv.humidityPct)) * 100), true);
+      dv.setInt16(24, Math.round(p.housingEnv.internalTempC * 100), true);
     }
     return out;
   }
@@ -105,7 +116,7 @@ export class StatusCodec implements IPayloadCodec<StatusPayload> {
       throw new Fls1Error('STATUS payload truncated');
     }
     const dv = new DataView(raw.buffer, raw.byteOffset, raw.byteLength);
-    const base: StatusPayload = {
+    let out: StatusPayload = {
       activeSlotsMask: dv.getUint8(0),
       channelCount: dv.getUint8(1),
       txVpp: dv.getUint16(2, true),
@@ -115,10 +126,10 @@ export class StatusCodec implements IPayloadCodec<StatusPayload> {
       submersionKhz: dv.getUint16(10, true),
       tripFlags: dv.getUint32(12, true),
     };
-    // Additive v1.x fields: parse optional 6-byte IMU suffix when present, ignore unknown extra bytes
+    // Additive v1.x fields: optional 6-byte IMU + optional 4-byte HDC2080 housing humidity/temp
     if (raw.byteLength >= StatusCodec.IMU_EXT_SIZE) {
-      return {
-        ...base,
+      out = {
+        ...out,
         imu: {
           pitchDeg: dv.getInt16(16, true) / 100,
           rollDeg: dv.getInt16(18, true) / 100,
@@ -126,16 +137,26 @@ export class StatusCodec implements IPayloadCodec<StatusPayload> {
         },
       };
     }
-    return base;
+    if (raw.byteLength >= StatusCodec.ENV_EXT_SIZE) {
+      out = {
+        ...out,
+        housingEnv: {
+          humidityPct: dv.getUint16(22, true) / 100,
+          internalTempC: dv.getInt16(24, true) / 100,
+        },
+      };
+    }
+    return out;
   }
 }
 
 export class ControlCodec implements IPayloadCodec<ControlPayload> {
   static readonly SIZE = 11;
+  static readonly EXT_SIZE = 17;
   readonly msgType = MessageType.CONTROL;
 
   encode(p: ControlPayload): Uint8Array {
-    const out = new Uint8Array(ControlCodec.SIZE);
+    const out = new Uint8Array(ControlCodec.EXT_SIZE);
     const dv = new DataView(out.buffer, out.byteOffset, out.byteLength);
     dv.setUint32(0, p.settingsId >>> 0, true);
     dv.setUint16(4, p.rangeMx10 & 0xffff, true);
@@ -143,6 +164,12 @@ export class ControlCodec implements IPayloadCodec<ControlPayload> {
     dv.setUint8(8, p.waveformMode & 0xff);
     dv.setUint8(9, p.rawIqEnable & 0xff);
     dv.setUint8(10, p.rearmHv & 0xff);
+    dv.setUint8(11, (p.rxPgaCode ?? 0) & 0x07);
+    dv.setUint8(12, Math.max(4, Math.min(64, p.burstCycles ?? 16)));
+    dv.setUint8(13, Math.max(0, Math.min(50, p.blankingDm ?? 6)));
+    dv.setUint8(14, Math.max(0, Math.min(20, p.cfExponentX10 ?? 0)));
+    dv.setUint8(15, (p.windowMode ?? ApodizationWindow.HANN) & 0x03);
+    dv.setUint8(16, (p.jitterEnable ?? 1) & 0x01);
     return out;
   }
 
@@ -152,7 +179,7 @@ export class ControlCodec implements IPayloadCodec<ControlPayload> {
     }
     const dv = new DataView(raw.buffer, raw.byteOffset, raw.byteLength);
     const mode = dv.getUint8(8) === 1 ? WaveformMode.LFM_CHIRP : WaveformMode.CW;
-    return {
+    const base: ControlPayload = {
       settingsId: dv.getUint32(0, true),
       rangeMx10: dv.getUint16(4, true),
       txVpp: dv.getUint16(6, true),
@@ -160,6 +187,18 @@ export class ControlCodec implements IPayloadCodec<ControlPayload> {
       rawIqEnable: dv.getUint8(9),
       rearmHv: dv.getUint8(10),
     };
+    if (raw.byteLength >= ControlCodec.EXT_SIZE) {
+      return {
+        ...base,
+        rxPgaCode: dv.getUint8(11) & 0x07,
+        burstCycles: dv.getUint8(12),
+        blankingDm: dv.getUint8(13),
+        cfExponentX10: dv.getUint8(14),
+        windowMode: (dv.getUint8(15) & 0x03) as ApodizationWindow,
+        jitterEnable: dv.getUint8(16) & 0x01,
+      };
+    }
+    return base;
   }
 }
 

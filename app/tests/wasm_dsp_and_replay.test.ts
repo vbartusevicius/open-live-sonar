@@ -76,8 +76,15 @@ describe('Real C++20 dsp/ WebAssembly engine & bit-exact replay (DAT-3)', () => 
       rangeStartM: 2.0,
       rangeStepM: 4.0,
       water: { temperatureC: 4.0, salinityPsu: 0.0 },
-      tvg: { ...DEFAULT_TVG_SETTINGS, noiseFloorDb: 20.0 },
-      clutter: { ...DEFAULT_CLUTTER_SETTINGS, clutterSuppression: 0.0 },
+      tvg: { ...DEFAULT_TVG_SETTINGS, noiseFloorDb: 20.0, colorLimit: 0.0, colorGain: 1.0 },
+      clutter: {
+        ...DEFAULT_CLUTTER_SETTINGS,
+        clutterSuppression: 0.0,
+        noiseReject: 0,
+        trailsDecay: 0.0,
+        mtiThresholdDb: 6.0,
+        mtiHighlight: true,
+      },
       palette: PaletteId.AmberGold,
     };
 

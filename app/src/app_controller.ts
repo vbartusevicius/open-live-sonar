@@ -1,6 +1,10 @@
 import { ControlService, type SonarControlState } from './control/control_service.js';
 import { type OtaProgress, type OtaUploadResult, OtaUploader } from './control/ota_uploader.js';
 import {
+  type ClassifiedTarget,
+  TargetClassifier,
+} from './dsp/target_classifier.js';
+import {
   DEFAULT_CLUTTER_SETTINGS,
   DEFAULT_TVG_SETTINGS,
   type DisplayProcessingOptions,
@@ -42,6 +46,7 @@ export class AppController {
   readonly recorder: ReplayRecorder;
   readonly control: ControlService;
   readonly imuModel: ImuGuidanceModel;
+  readonly classifier: TargetClassifier;
 
   private readonly dsp: IDspEngine;
   private readonly transport: ISonarTransport;
@@ -60,11 +65,13 @@ export class AppController {
   };
   private waterDepthM = 1.5;
   private headDepthM = 0.75;
+  private currentMps = 0.85;
   private targetLayer: TargetWaterLayer = 'mid';
   private lastStatus: StatusPayload | null = null;
   private lastImu: ImuTelemetry = { pitchDeg: 0.0, rollDeg: 0.0, headingDeg: 0.0 };
   private lastProcessed: ProcessedFanFrame | null = null;
   private lastPing: AssembledPing | null = null;
+  private lastTargets: ClassifiedTarget[] = [];
 
   constructor(
     dsp: IDspEngine,
@@ -78,6 +85,7 @@ export class AppController {
     this.recorder = new ReplayRecorder();
     this.control = new ControlService(transport, this.codec);
     this.imuModel = new ImuGuidanceModel();
+    this.classifier = new TargetClassifier();
     this.dsp = dsp;
     this.transport = transport;
     this.renderer = renderer;
@@ -107,6 +115,18 @@ export class AppController {
 
   get streamHealth(): Readonly<StreamHealth> {
     return this.tracker.health;
+  }
+
+  get classifiedTargets(): readonly ClassifiedTarget[] {
+    return this.lastTargets;
+  }
+
+  get riverCurrentMps(): number {
+    return this.currentMps;
+  }
+
+  setRiverCurrentMps(mps: number): void {
+    this.currentMps = Math.max(0, Math.min(3.0, mps));
   }
 
   get processingOptions(): Readonly<DisplayProcessingOptions> {
@@ -212,8 +232,10 @@ export class AppController {
     this.tracker.reset();
     this.assembler.reset();
     this.dsp.resetHistory();
+    this.classifier.reset();
     this.lastProcessed = null;
     this.lastPing = null;
+    this.lastTargets = [];
   }
 
   dispose(): void {
@@ -240,6 +262,12 @@ export class AppController {
     });
     this.lastPing = ping;
     this.lastProcessed = processed;
+    this.lastTargets = this.classifier.update(processed, ping.timestampUs, {
+      currentMps: this.currentMps,
+      rangeStartM: this.displayOptions.rangeStartM,
+      rangeMaxM: this.control.current.rangeM,
+      minIntensity: 115,
+    });
     this.renderer?.uploadFrame(processed);
     for (const l of this.listeners) l.onFrame?.(processed, ping);
     return processed;

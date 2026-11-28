@@ -1,4 +1,5 @@
 import { AppController } from './app_controller.js';
+import { PaletteId } from './dsp/types.js';
 import { WasmDspEngine } from './dsp/wasm_engine.js';
 import { Fls1Codec } from './protocol/codecs.js';
 import { type BeamFramePayload, MessageType, type StatusPayload } from './protocol/types.js';
@@ -6,10 +7,11 @@ import { ReplayRecorder } from './transport/replay_recorder.js';
 import { WebSocketSonarTransport } from './transport/ws_transport.js';
 import { ControlsView } from './ui/controls_view.js';
 import { HudOverlay } from './ui/hud_overlay.js';
+import { SystemModalView } from './ui/system_modal_view.js';
 import { WebGL2FanRenderer } from './ui/webgl_fan_renderer.js';
 import './ui/styles.css';
 
-// Offline FLS1 frame generator exercising the exact FLS1 -> StreamTracker -> WASM DSP -> WebGL2 path.
+// Offline high-resolution synthetic FLS1 fallback when launched without a live head/bridge.
 function emitSyntheticDemoPing(
   controller: AppController,
   codec: Fls1Codec,
@@ -17,28 +19,33 @@ function emitSyntheticDemoPing(
   pingIndex: number,
   seqStart: number,
 ): number {
-  const beams = channels === 128 ? 121 : 49;
-  const bins = 48;
+  const beams = 121;
+  const bins = 180;
   const tsUs = BigInt(Date.now()) * 1000n + BigInt(pingIndex);
   const mask = channels === 128 ? 0x0f : 0x01;
+  const angBlur = channels === 128 ? 1.15 : 3.8;
+  const gainScale = channels === 128 ? 1.0 : 0.25;
   let seq = seqStart;
 
-  const fishBeam = Math.round(beams * (0.35 + 0.14 * Math.sin(pingIndex * 0.12)));
-  const fishBin = Math.round(bins * (0.52 + 0.06 * Math.cos(pingIndex * 0.08)));
-  const sphereBeam = Math.round(beams * 0.6); // +12 deg in 120 deg sector
-  const sphereBin = Math.round(bins * 0.72); // ~15 m
+  const fishB = beams * (0.44 + 0.14 * Math.sin(pingIndex * 0.08));
+  const fishR = bins * (0.48 + 0.06 * Math.cos(pingIndex * 0.06));
+  const lureR = bins * (0.72 - ((pingIndex * 0.015) % 0.52));
 
   for (let b = 0; b < beams; b++) {
     const mags = new Uint16Array(bins);
     for (let r = 0; r < bins; r++) {
-      let v = 30 + ((b * 13 + r * 7 + pingIndex * 5) % 18);
-      const ds = Math.hypot((b - sphereBeam) * (channels === 128 ? 1.8 : 0.7), (r - sphereBin) * 1.4);
-      const df = Math.hypot((b - fishBeam) * (channels === 128 ? 1.4 : 0.6), (r - fishBin) * 1.1);
-      const db = Math.hypot((b - Math.round(beams * 0.78)) * 0.9, (r - Math.round(bins * 0.36)) * 1.1);
-      v += Math.round(6200 * Math.exp(-ds * ds * 0.45));
-      v += Math.round(4800 * Math.exp(-df * df * 0.35));
-      v += Math.round(3100 * Math.exp(-db * db * 0.35));
-      mags[r] = Math.min(65535, v);
+      let v = (48 + ((b * 37 + r * 19 + pingIndex * 11) % 34)) * gainScale;
+      const treeDist = Math.abs((b - beams * 0.30) * 1.1 - (r - bins * 0.50) * 0.45);
+      if (r > bins * 0.36 && r < bins * 0.66) {
+        v += 1800 * gainScale * Math.exp(-(treeDist * treeDist) / (angBlur * angBlur * 1.4));
+      }
+      const shelfR = bins * (0.82 + 0.04 * Math.sin(b * 0.14));
+      v += 420 * gainScale * Math.exp(-((r - shelfR) ** 2) / 5.0);
+      const df = Math.hypot((b - fishB) / angBlur, (r - fishR) / 2.2);
+      const dl = Math.hypot((b - beams * 0.50) / angBlur, (r - lureR) / 1.4);
+      v += 6400 * gainScale * Math.exp(-df * df * 0.7);
+      v += 2800 * gainScale * Math.exp(-dl * dl * 0.9);
+      mags[r] = Math.min(65535, Math.round(v));
     }
     const pl: BeamFramePayload = {
       settingsId: controller.control.lastSettingsId,
@@ -56,25 +63,39 @@ function emitSyntheticDemoPing(
     activeSlotsMask: mask,
     channelCount: channels,
     txVpp: controller.control.current.txVpp,
-    waterTempCx100: 400, // 4.0 C fresh water
+    waterTempCx100: 400,
     hvPosVx10: controller.control.current.txVpp * 5,
     hvNegVx10: controller.control.current.txVpp * 5,
     submersionKhz: 85,
     tripFlags: 0,
     imu: {
-      pitchDeg: 0.2 * Math.sin(pingIndex * 0.08),
+      pitchDeg: 0.15 * Math.sin(pingIndex * 0.08),
       rollDeg: 0.1 * Math.cos(pingIndex * 0.05),
-      headingDeg: (42.5 + pingIndex * 0.2) % 360,
+      headingDeg: (52.0 + pingIndex * 0.12) % 360,
+    },
+    housingEnv: {
+      humidityPct: 33.4,
+      internalTempC: 21.8,
     },
   };
   controller.ingestRawFrame(codec.encodeMessage(MessageType.STATUS, seq++, tsUs, status));
   return seq;
 }
 
+const PALETTE_QUERY_MAP: Record<string, PaletteId> = {
+  amber: PaletteId.AmberGold,
+  emerald: PaletteId.BlackEmerald,
+  lava: PaletteId.Lava,
+  aqua: PaletteId.Aqua,
+  mono: PaletteId.HighContrastMono,
+};
+
 async function bootstrap(): Promise<void> {
   const glCanvas = document.getElementById('sonar-gl') as HTMLCanvasElement;
   const hudCanvas = document.getElementById('sonar-hud') as HTMLCanvasElement;
-  const controlsRoot = document.getElementById('controls-panel') as HTMLElement;
+  const dockRoot = document.getElementById('quick-dock') as HTMLElement;
+  const tuneRoot = document.getElementById('tune-drawer') as HTMLElement;
+  const sysRoot = document.getElementById('system-modal') as HTMLElement;
 
   const dsp = await WasmDspEngine.createFromUrl('./wasm/fls_dsp.mjs', './wasm/fls_dsp.wasm');
   const transport = new WebSocketSonarTransport();
@@ -82,17 +103,25 @@ async function bootstrap(): Promise<void> {
   const hud = new HudOverlay(hudCanvas);
   const controller = new AppController(dsp, transport, renderer);
 
+  const query = new URLSearchParams(window.location.search);
+  const palName = query.get('palette')?.toLowerCase();
+  if (palName && palName in PALETTE_QUERY_MAP) {
+    controller.updateDisplayOptions({ palette: PALETTE_QUERY_MAP[palName] });
+  }
+
+  let paused = false;
+  let showGrid = true;
+
   const resize = () => {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const rect = glCanvas.getBoundingClientRect();
-    const w = Math.max(320, Math.floor(rect.width * dpr));
-    const h = Math.max(240, Math.floor(rect.height * dpr));
+    const w = Math.max(320, Math.floor(window.innerWidth * dpr));
+    const h = Math.max(240, Math.floor(window.innerHeight * dpr));
     glCanvas.width = w;
     glCanvas.height = h;
-    hudCanvas.width = w;
-    hudCanvas.height = h;
+    hudCanvas.width = Math.max(320, Math.floor(window.innerWidth));
+    hudCanvas.height = Math.max(240, Math.floor(window.innerHeight));
     renderer.resize(w, h);
-    hud.resize(w, h);
+    hud.resize(hudCanvas.width, hudCanvas.height);
   };
   resize();
   window.addEventListener('resize', resize);
@@ -113,12 +142,15 @@ async function bootstrap(): Promise<void> {
       demoSeq = 1;
       demoPing = 0;
       demoTimer = setInterval(() => {
-        demoSeq = emitSyntheticDemoPing(controller, demoCodec, channels, demoPing++, demoSeq);
-      }, 66);
+        if (!paused) {
+          demoSeq = emitSyntheticDemoPing(controller, demoCodec, channels, demoPing++, demoSeq);
+        }
+      }, 90);
     }
   };
 
-  new ControlsView(controlsRoot, controller, transport, {
+  let controlsView!: ControlsView;
+  const systemModal = new SystemModalView(sysRoot, controller, transport, {
     onConnectWs: (url) => transport.connect(url),
     onDisconnectWs: () => transport.disconnect(),
     onToggleDemo: setDemo,
@@ -131,20 +163,44 @@ async function bootstrap(): Promise<void> {
       }
       controller.flushPendingPing();
     },
+    onRecordingToggled: (rec) => controlsView.syncRecordingUi(rec),
+    onClose: () => {},
   });
 
-  // Auto-connect to live simulator / head WebSocket if ?ws=... is passed, otherwise start offline demo (UI-3)
-  const wsParam = new URLSearchParams(window.location.search).get('ws');
-  if (wsParam) {
-    const urlInput = controlsRoot.querySelector<HTMLInputElement>('#ws-url');
-    if (urlInput) urlInput.value = wsParam;
+  controlsView = new ControlsView(dockRoot, tuneRoot, controller, {
+    onTogglePause: () => {
+      paused = !paused;
+      return paused;
+    },
+    onToggleGrid: () => {
+      showGrid = !showGrid;
+      return showGrid;
+    },
+    onToggleRecording: () => {
+      if (controller.recorder.isRecording) controller.recorder.stop();
+      else controller.recorder.start();
+      const rec = controller.recorder.isRecording;
+      systemModal.syncRecordingUi(rec);
+      return rec;
+    },
+    onOpenSystem: () => systemModal.setOpen(true),
+  });
+
+  if (query.get('tune') === 'open' || query.get('menu') === 'open') controlsView.setTuneOpen(true);
+  if (query.get('sys') === 'open') systemModal.setOpen(true);
+
+  const isDev = Boolean((import.meta as { env?: { DEV?: boolean } }).env?.DEV);
+  const wsParam = query.get('ws') ?? (isDev ? 'ws://127.0.0.1:8080' : null);
+  if (wsParam && query.get('demo') === null) {
+    systemModal.setWsUrl(wsParam);
     transport.connect(wsParam);
   } else {
-    setDemo(32);
+    setDemo(128);
   }
 
   let lastTs = performance.now();
   let fps = 60;
+  let frameTick = 0;
   const loop = (now: number) => {
     const dt = Math.max(1, now - lastTs);
     lastTs = now;
@@ -153,24 +209,35 @@ async function bootstrap(): Promise<void> {
     const imu = controller.getImuSnapshot(Date.now());
     const processed = controller.processedFrame;
     const ping = controller.assembledPing;
-    renderer.render(imu.mode, controller.control.current.rangeM);
-    hud.draw({
-      rangeMaxM: controller.control.current.rangeM,
-      channelCount: processed?.channelCount ?? 32,
-      beamwidthDeg: processed?.beamwidthDeg ?? 2.96,
-      soundSpeedMps: processed?.soundSpeedMps ?? dsp.soundSpeedMps(controller.processingOptions.water),
-      fps,
-      missingBeams: ping?.missingBeams ?? 0,
-      status: controller.status,
-      imu,
-      health: controller.streamHealth,
-    });
+    if (!paused && !systemModal.isOpen) {
+      renderer.render(imu.mode, controller.control.current.rangeM, showGrid);
+    }
+    if (!systemModal.isOpen) {
+      hud.draw({
+        rangeMaxM: controller.control.current.rangeM,
+        channelCount: processed?.channelCount ?? 128,
+        beamwidthDeg: processed?.beamwidthDeg ?? 0.74,
+        soundSpeedMps: processed?.soundSpeedMps ?? dsp.soundSpeedMps(controller.processingOptions.water),
+        fps,
+        missingBeams: ping?.missingBeams ?? 0,
+        paused,
+        recording: controller.recorder.isRecording,
+        showGrid,
+        paletteId: controller.processingOptions.palette,
+        colorLimit: controller.processingOptions.tvg.colorLimit,
+        status: controller.status,
+        imu,
+        health: controller.streamHealth,
+      });
+    } else if (++frameTick % 20 === 0) {
+      systemModal.refreshStatus();
+    }
     requestAnimationFrame(loop);
   };
   requestAnimationFrame(loop);
 }
 
 bootstrap().catch((err) => {
-  const el = document.getElementById('controls-panel');
+  const el = document.getElementById('quick-dock');
   if (el) el.textContent = `Init failed: ${(err as Error).message}`;
 });

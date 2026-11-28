@@ -12,6 +12,19 @@ export interface TiltGuidanceConfig {
   readonly levelToleranceDeg?: number;
 }
 
+export const VERTICAL_SLAB_HALF_DEG = 1.4; // 50 mm tall 512 kHz row -> ~2.8 deg vertical slab
+
+export interface BeamDepthSlice {
+  readonly refRangeM: number;
+  readonly headDepthM: number;
+  readonly waterDepthM: number;
+  readonly topDepthM: number;
+  readonly centerDepthM: number;
+  readonly bottomDepthM: number;
+  readonly hitsBottomAtM: number | null;
+  readonly hitsSurfaceAtM: number | null;
+}
+
 export interface ImuGuidanceSnapshot {
   readonly mode: SonarOrientationMode;
   readonly pitchDeg: number;
@@ -22,6 +35,7 @@ export interface ImuGuidanceSnapshot {
   readonly levelState: LevelState;
   readonly instruction: string;
   readonly updateHz: number;
+  readonly depthSlice: BeamDepthSlice;
 }
 
 function roundTenth(v: number): number {
@@ -55,6 +69,40 @@ export class ImuGuidanceModel {
     // Positive pitch tilts beam upward toward surface; negative tilts downward toward riverbed
     const dzUp = headZ - targetZ;
     return roundTenth((Math.atan2(dzUp, range) * 180) / Math.PI);
+  }
+
+  computeDepthSlice(pitchDeg: number, cfg: TiltGuidanceConfig): BeamDepthSlice {
+    const depth = Math.max(0.5, cfg.waterDepthM);
+    const headZ = Math.max(0.1, Math.min(depth - 0.05, cfg.headDepthM));
+    const r = Math.max(1.0, cfg.targetRangeM);
+    const toRad = Math.PI / 180;
+    const clampZ = (z: number) => Math.round(Math.max(0, Math.min(depth, z)) * 100) / 100;
+    // Positive pitch aims upward (shallower depth); negative pitch aims downward (deeper toward bed)
+    const centerDepthM = clampZ(headZ - r * Math.sin(pitchDeg * toRad));
+    const topDepthM = clampZ(headZ - r * Math.sin((pitchDeg + VERTICAL_SLAB_HALF_DEG) * toRad));
+    const bottomDepthM = clampZ(headZ - r * Math.sin((pitchDeg - VERTICAL_SLAB_HALF_DEG) * toRad));
+
+    const lowerEdgeDeg = pitchDeg - VERTICAL_SLAB_HALF_DEG;
+    const upperEdgeDeg = pitchDeg + VERTICAL_SLAB_HALF_DEG;
+    const hitsBottomAtM =
+      lowerEdgeDeg < -0.15
+        ? Math.round(((depth - headZ) / Math.sin(-lowerEdgeDeg * toRad)) * 10) / 10
+        : null;
+    const hitsSurfaceAtM =
+      upperEdgeDeg > 0.15
+        ? Math.round((headZ / Math.sin(upperEdgeDeg * toRad)) * 10) / 10
+        : null;
+
+    return {
+      refRangeM: roundTenth(r),
+      headDepthM: roundTenth(headZ),
+      waterDepthM: roundTenth(depth),
+      topDepthM,
+      centerDepthM,
+      bottomDepthM,
+      hitsBottomAtM,
+      hitsSurfaceAtM,
+    };
   }
 
   evaluate(
@@ -103,6 +151,7 @@ export class ImuGuidanceModel {
       levelState,
       instruction,
       updateHz: roundTenth(this.emaHz),
+      depthSlice: this.computeDepthSlice(imu.pitchDeg, cfg),
     };
   }
 }
