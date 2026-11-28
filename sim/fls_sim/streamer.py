@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import socket
+import struct
 import sys
 from abc import ABC, abstractmethod
 from pathlib import Path
@@ -63,6 +64,7 @@ class Fls1SimStreamer:
         timestamp_us: int,
         settings_id: int = 1,
         calibration_id: int = 1,
+        imu_deg: tuple[float, float, float] | None = None,
     ) -> int:
         slots = self._cfg.channels // 32
         mask = (1 << slots) - 1
@@ -93,6 +95,14 @@ class Fls1SimStreamer:
             submersion_khz=85,
             trip_flags=0,
         )
-        self._sink.send(self._codec.encode_message(MessageType.STATUS, self._seq, timestamp_us, status))
+        if imu_deg is not None:
+            # Additive v1.x trailing IMU suffix (pitch, roll i16 x100; heading u16 x100)
+            pitch, roll, hdg = imu_deg
+            raw_pl = self._codec._registry[MessageType.STATUS].encode(status) + struct.pack(
+                "<hhH", int(round(pitch * 100)), int(round(roll * 100)), int(round((hdg % 360.0) * 100))
+            )
+            self._sink.send(self._codec.encode_frame(MessageType.STATUS, self._seq, timestamp_us, raw_pl))
+        else:
+            self._sink.send(self._codec.encode_message(MessageType.STATUS, self._seq, timestamp_us, status))
         self._seq += 1
         return sent + 1

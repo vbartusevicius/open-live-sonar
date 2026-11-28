@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
@@ -45,7 +46,8 @@ class CppDspBridge(IDspProcessor):
 
     def __init__(self, config: SimConfig, binary_path: Path | None = None) -> None:
         self._cfg = config
-        self._bin = binary_path or (REPO_ROOT / "build" / "dsp" / "fls_dsp_sim")
+        env_bin = os.environ.get("FLS_DSP_SIM_BIN")
+        self._bin = binary_path or (Path(env_bin) if env_bin else (REPO_ROOT / "build" / "dsp" / "fls_dsp_sim"))
 
     def beamform(
         self, cube: SyntheticEchoCube, water: WaterEnv, angles_deg: list[float], mode: str = "fresnel"

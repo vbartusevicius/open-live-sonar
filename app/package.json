@@ -1,0 +1,28 @@
+{
+  "name": "open-live-sonar-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:wasm": "emcmake cmake -S ../dsp -B ../build/dsp-wasm -DCMAKE_BUILD_TYPE=Release && cmake --build ../build/dsp-wasm -j",
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "vite build --outDir ../build/app/dist",
+    "test": "vitest run",
+    "bridge": "node bridge/udp_ws_bridge.mjs",
+    "cap:sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "7.1.0",
+    "@capacitor/core": "7.1.0",
+    "ws": "8.18.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "7.1.0",
+    "@types/node": "22.13.10",
+    "@types/ws": "8.5.14",
+    "typescript": "5.8.2",
+    "vite": "6.2.0",
+    "vitest": "3.0.8"
+  }
+}

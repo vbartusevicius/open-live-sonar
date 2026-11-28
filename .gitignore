@@ -1,8 +1,12 @@
 # Build outputs and caches: never commit (ADR-0006)
 build/dsp/
+build/dsp-app/
+build/dsp-wasm/
 build/fpga/
+build/app/
 build/release/
 build/*.log
+app/android/
 dist/
 .pio/
 __pycache__/

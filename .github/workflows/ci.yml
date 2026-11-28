@@ -133,30 +133,96 @@ jobs:
             set -euo pipefail
             python3 fpga/build_bitstream.py --channels 32 --multiboot
             python3 fpga/build_bitstream.py --channels 128 --multiboot
-            mkdir -p build/release/fpga
+            mkdir -p build/release/fpga/32ch build/release/fpga/128ch
             cp build/fpga/32ch/fls_colorlight_32ch.bit \
                build/fpga/32ch/fls_colorlight_32ch_multiboot.bit \
                build/fpga/32ch/fls_colorlight_32ch.lpf \
                build/fpga/32ch/fls_colorlight_32ch_report.json \
-               build/fpga/128ch/fls_colorlight_128ch.bit \
+               build/release/fpga/32ch/
+            cp build/fpga/128ch/fls_colorlight_128ch.bit \
                build/fpga/128ch/fls_colorlight_128ch_multiboot.bit \
                build/fpga/128ch/fls_colorlight_128ch.lpf \
                build/fpga/128ch/fls_colorlight_128ch_report.json \
-               build/release/fpga/
-            tar -czf build/release/fpga/fls-dsp-linux-x86_64.tar.gz -C build/dsp libfls_dsp.a fls_dsp_golden fls_dsp_sim
+               build/release/fpga/128ch/
           "
 
-      - name: Upload FPGA & DSP artifacts
+      - name: Upload FPGA firmware artifacts
         if: steps.filter.outputs.run == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: fls-fpga-dsp
-          path: build/release/fpga/*
+          name: fls-fpga-fw
+          path: build/release/fpga
+          retention-days: 14
+
+  app:
+    name: App (WASM + WebGL2 + Capacitor)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Check changed paths
+        id: filter
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if git diff --name-only "${{ github.event.pull_request.base.sha }}" HEAD | grep -Eq '^(app/|dsp/|sim/|tools/protocol/|docker/app\.Dockerfile|\.github/workflows/)'; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build App/WASM image
+        if: steps.filter.outputs.run == 'true'
+        run: docker build -f docker/app.Dockerfile -t fls-app:ci .
+
+      - name: Build C++20 DSP WASM, verify app + Gate G0 sim->dsp->app & sync Capacitor Android
+        if: steps.filter.outputs.run == 'true'
+        run: |
+          docker run --rm -v "$PWD:/work" -w /work --entrypoint bash fls-app:ci -c "
+            set -euo pipefail
+            cmake -S dsp -B build/dsp-app -DCMAKE_BUILD_TYPE=Release
+            cmake --build build/dsp-app -j
+            emcmake cmake -S dsp -B build/dsp-wasm -DCMAKE_BUILD_TYPE=Release
+            cmake --build build/dsp-wasm -j
+            cd app
+            npm ci --no-audit --no-fund
+            npm run typecheck
+            FLS_DSP_SIM_BIN=/work/build/dsp-app/fls_dsp_sim npm test
+            npm run build
+            bash scripts/prepare_android.sh
+          "
+
+      - name: Set up JDK 21 for Android APK build
+        if: steps.filter.outputs.run == 'true'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Assemble sideloadable Android APK (Capacitor)
+        if: steps.filter.outputs.run == 'true'
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0" > /dev/null
+          cd app/android
+          ./gradlew assembleDebug --no-daemon
+          mkdir -p ../../build/app
+          cp app/build/outputs/apk/debug/app-debug.apk ../../build/app/open-live-sonar-app.apk
+
+      - name: Upload Android APK artifact
+        if: steps.filter.outputs.run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: fls-app-apk
+          path: build/app/open-live-sonar-app.apk
           retention-days: 14
 
   release:
     name: Release
-    needs: [docs-and-protocol, cad, pcb, fpga-and-dsp]
+    needs: [docs-and-protocol, cad, pcb, fpga-and-dsp, app]
     if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
     runs-on: ubuntu-24.04
     steps:
@@ -169,35 +235,32 @@ jobs:
 
       - uses: actions/download-artifact@v4
         with:
-          name: fls-fpga-dsp
-          path: build/release/assets
+          name: fls-fpga-fw
+          path: build/release/fpga
 
-      - name: Assemble release bundle (STL/STEP, PCB, Firmware, DSP & Drawings)
+      - uses: actions/download-artifact@v4
+        with:
+          name: fls-app-apk
+          path: build/app
+
+      - name: Assemble channel-grouped release archives
         id: pkg
         run: |
           TAG="$(date -u +%Y.%m.%d.%H%M)"
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           python3 tools/drawings/fpga_signal_flow.py
-          mkdir -p build/release/assets build/release/cad_stage
-          cp -r build/mechanical/32ch build/mechanical/128ch build/mechanical/pocket-pod build/release/cad_stage/
-          cp -r build/release/stl build/release/cad_stage/stl
-          tar -czf build/release/assets/fls-cad-step-dxf-stl.tar.gz -C build/release/cad_stage .
-          tar -czf build/release/assets/fls-pcb-v2-1row-120deg.tar.gz -C build/pcb/v2-1row-120deg \
-            order_elsewhere.csv views \
-            rx-front-32/rx-front-32-routed.kicad_pcb rx-front-32/rx-front-32_components.csv rx-front-32/fab \
-            rx-adc-32/rx-adc-32-routed.kicad_pcb rx-adc-32/rx-adc-32_components.csv rx-adc-32/fab \
-            tx-board/tx-board-routed.kicad_pcb tx-board/tx-board_components.csv tx-board/fab \
-            carrier/carrier-routed.kicad_pcb carrier/carrier_components.csv carrier/fab \
-            carrier-128/carrier-128-routed.kicad_pcb carrier-128/carrier-128_components.csv carrier-128/fab \
-            pocket-poe/pocket-poe-routed.kicad_pcb pocket-poe/pocket-poe_components.csv pocket-poe/fab
-          tar -czf build/release/assets/fls-drawings-svg.tar.gz -C build/drawings/v2-1row-120deg .
-          cp tools/ota_flash.py build/release/assets/
-          (cd build/release/assets && sha256sum * > SHA256SUMS.txt)
+          python3 tools/package_release.py \
+            --stl-dir build/release/stl \
+            --fpga-dir build/release/fpga \
+            --app-apk build/app/open-live-sonar-app.apk \
+            --out-dir build/release/assets \
+            --notes-out build/release/RELEASE_NOTES.md
 
       - name: Publish GitHub Release (YYYY.MM.DD.HHMM)
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.pkg.outputs.tag }}
           name: ${{ steps.pkg.outputs.tag }}
+          body_path: build/release/RELEASE_NOTES.md
           generate_release_notes: true
           files: build/release/assets/*

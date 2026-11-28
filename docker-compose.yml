@@ -39,3 +39,12 @@ services:
       - .:/work
     working_dir: /work
     entrypoint: ["python3"]
+  app:
+    build:
+      context: .
+      dockerfile: docker/app.Dockerfile
+    image: fls-app:wasm-1
+    volumes:
+      - .:/work
+    working_dir: /work
+    entrypoint: ["bash", "-c"]

@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Open Live Sonar — Studio PBR Renderer</title>
+  <style>
+    html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
+    canvas { display: block; width: 100vw; height: 100vh; background: transparent; }
+  </style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+const VS = `#version 300 es
+precision highp float;
+layout(location=0) in vec3 aPos;
+layout(location=1) in vec3 aNorm;
+uniform mat4 uMvp;
+uniform mat4 uModel;
+out vec3 vWorldPos;
+out vec3 vNormal;
+void main() {
+  vec4 wp = uModel * vec4(aPos, 1.0);
+  vWorldPos = wp.xyz;
+  vNormal = normalize(mat3(uModel) * aNorm);
+  gl_Position = uMvp * wp;
+}`;
+
+const FS = `#version 300 es
+precision highp float;
+in vec3 vWorldPos;
+in vec3 vNormal;
+uniform vec3 uCamPos;
+uniform vec4 uBaseColor;
+uniform float uMetallic;
+uniform float uRoughness;
+uniform vec3 uFloorY;
+out vec4 fragColor;
+
+const float PI = 3.14159265359;
+
+float distGGX(vec3 N, vec3 H, float rough) {
+  float a = rough * rough;
+  float a2 = a * a;
+  float ndh = max(dot(N, H), 0.0);
+  float d = (ndh * ndh * (a2 - 1.0) + 1.0);
+  return a2 / max(PI * d * d, 1e-5);
+}
+
+float geomSmith(vec3 N, vec3 V, vec3 L, float rough) {
+  float k = (rough + 1.0);
+  k = (k * k) / 8.0;
+  float ndv = max(dot(N, V), 0.0);
+  float ndl = max(dot(N, L), 0.0);
+  return (ndv / (ndv * (1.0 - k) + k)) * (ndl / (ndl * (1.0 - k) + k));
+}
+
+vec3 fresnelSchlick(float cosT, vec3 F0) {
+  return F0 + (1.0 - F0) * pow(clamp(1.0 - cosT, 0.0, 1.0), 5.0);
+}
+
+vec3 evalLight(vec3 N, vec3 V, vec3 L, vec3 lightCol, vec3 albedo, float metallic, float rough, vec3 F0) {
+  vec3 H = normalize(V + L);
+  float ndl = max(dot(N, L), 0.0);
+  if (ndl <= 0.0) return vec3(0.0);
+  float D = distGGX(N, H, rough);
+  float G = geomSmith(N, V, L, rough);
+  vec3 F = fresnelSchlick(max(dot(H, V), 0.0), F0);
+  vec3 spec = (D * G * F) / max(4.0 * max(dot(N, V), 0.0) * ndl, 1e-4);
+  vec3 kD = (vec3(1.0) - F) * (1.0 - metallic);
+  return (kD * albedo / PI + spec) * lightCol * ndl;
+}
+
+// Procedural studio softbox environment reflection (key overhead, warm right, cool left, ground bounce)
+vec3 sampleStudioEnv(vec3 R, float rough) {
+  float y = R.y;
+  vec3 sky = mix(vec3(0.45, 0.49, 0.56), vec3(0.92, 0.95, 1.0), smoothstep(-0.1, 0.75, y));
+  vec3 ground = mix(vec3(0.26, 0.29, 0.34), vec3(0.55, 0.58, 0.62), smoothstep(-0.8, 0.0, y));
+  vec3 base = y >= 0.0 ? sky : ground;
+  float sharp = mix(22.0, 2.5, rough);
+  float box1 = pow(max(dot(R, normalize(vec3(0.55, 0.78, 0.45))), 0.0), sharp);
+  float box2 = pow(max(dot(R, normalize(vec3(-0.75, 0.50, 0.35))), 0.0), sharp * 0.8);
+  float rim  = pow(max(dot(R, normalize(vec3(0.05, 0.35, -0.92))), 0.0), sharp * 0.7);
+  return base + vec3(1.35, 1.32, 1.26) * box1 + vec3(0.85, 0.94, 1.12) * box2 + vec3(0.75, 0.82, 0.95) * rim;
+}
+
+void main() {
+  vec3 N = normalize(vNormal);
+  if (!gl_FrontFacing) N = -N;
+  vec3 V = normalize(uCamPos - vWorldPos);
+  vec3 albedo = uBaseColor.rgb;
+  float rough = clamp(uRoughness, 0.08, 0.96);
+  vec3 F0 = mix(vec3(0.04), albedo, uMetallic);
+
+  vec3 Lo = vec3(0.0);
+  // 3-point studio lighting: key softbox, cool fill, crisp rim
+  Lo += evalLight(N, V, normalize(vec3(0.60, 0.85, 0.65)), vec3(2.35, 2.30, 2.22), albedo, uMetallic, rough, F0);
+  Lo += evalLight(N, V, normalize(vec3(-0.80, 0.45, 0.40)), vec3(0.95, 1.06, 1.25), albedo, uMetallic, rough, F0);
+  Lo += evalLight(N, V, normalize(vec3(0.10, 0.45, -0.90)), vec3(1.15, 1.20, 1.32), albedo, uMetallic, rough, F0);
+  Lo += evalLight(N, V, normalize(vec3(0.0, -1.0, 0.25)), vec3(0.35, 0.37, 0.40), albedo, uMetallic, rough, F0);
+
+  // Image-based studio reflections + hemisphere AO
+  vec3 R = reflect(-V, N);
+  vec3 F = fresnelSchlick(max(dot(N, V), 0.0), F0);
+  vec3 envSpec = sampleStudioEnv(R, rough) * F * mix(1.0, 0.42, rough);
+  vec3 hemi = mix(vec3(0.24, 0.26, 0.30), vec3(0.55, 0.59, 0.65), N.y * 0.5 + 0.5);
+  vec3 envDiff = hemi * albedo * (1.0 - uMetallic) * 0.68;
+
+  // Soft height-based floor ambient occlusion
+  float hAboveFloor = max(0.0, vWorldPos.y - uFloorY.x);
+  float ao = mix(0.76, 1.0, smoothstep(0.0, 0.04, hAboveFloor));
+
+  vec3 color = (Lo + envDiff + envSpec) * ao;
+  // Subtle edge highlight for machined CAD readability
+  float fresRim = pow(1.0 - max(dot(N, V), 0.0), 3.2);
+  color += mix(vec3(0.06), vec3(0.18), uMetallic) * fresRim;
+
+  // ACES Filmic tone mapping + sRGB gamma
+  color = (color * (2.51 * color + 0.03)) / (color * (2.43 * color + 0.59) + 0.14);
+  color = pow(clamp(color, 0.0, 1.0), vec3(1.0 / 2.2));
+  fragColor = vec4(color, 1.0);
+}`;
+
+const BG_VS = `#version 300 es
+precision highp float;
+const vec2 P[4] = vec2[4](vec2(-1,-1), vec2(1,-1), vec2(-1,1), vec2(1,1));
+out vec2 vUv;
+void main() { vUv = P[gl_VertexID] * 0.5 + 0.5; gl_Position = vec4(P[gl_VertexID], 0.999, 1.0); }`;
+
+const BG_FS = `#version 300 es
+precision highp float;
+in vec2 vUv;
+out vec4 fragColor;
+void main() {
+  vec2 d = vUv - vec2(0.5, 0.46);
+  float r = length(d * vec2(1.0, 1.25));
+  vec3 center = vec3(0.965, 0.973, 0.985);
+  vec3 edge   = vec3(0.845, 0.875, 0.918);
+  vec3 col = mix(center, edge, smoothstep(0.08, 0.92, r));
+  // Soft studio floor horizon glow
+  col *= mix(0.955, 1.0, smoothstep(0.0, 0.35, vUv.y));
+  fragColor = vec4(col, 1.0);
+}`;
+
+function mat4Perspective(fovy, aspect, near, far) {
+  const f = 1 / Math.tan(fovy / 2);
+  const nf = 1 / (near - far);
+  return new Float32Array([
+    f / aspect, 0, 0, 0,
+    0, f, 0, 0,
+    0, 0, (far + near) * nf, -1,
+    0, 0, (2 * far * near) * nf, 0,
+  ]);
+}
+
+function mat4LookAt(eye, target, up) {
+  const z = norm3(sub3(eye, target));
+  const x = norm3(cross3(up, z));
+  const y = cross3(z, x);
+  return new Float32Array([
+    x[0], y[0], z[0], 0,
+    x[1], y[1], z[1], 0,
+    x[2], y[2], z[2], 0,
+    -dot3(x, eye), -dot3(y, eye), -dot3(z, eye), 1,
+  ]);
+}
+
+function mat4Mul(a, b) {
+  const o = new Float32Array(16);
+  for (let c = 0; c < 4; c++) {
+    for (let r = 0; r < 4; r++) {
+      o[c * 4 + r] =
+        a[0 * 4 + r] * b[c * 4 + 0] +
+        a[1 * 4 + r] * b[c * 4 + 1] +
+        a[2 * 4 + r] * b[c * 4 + 2] +
+        a[3 * 4 + r] * b[c * 4 + 3];
+    }
+  }
+  return o;
+}
+
+function sub3(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }
+function cross3(a, b) { return [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]]; }
+function dot3(a, b) { return a[0]*b[0] + a[1]*b[1] + a[2]*b[2]; }
+function norm3(a) { const l = Math.hypot(...a) || 1; return [a[0]/l, a[1]/l, a[2]/l]; }
+
+function parseGlb(buf) {
+  const dv = new DataView(buf);
+  const jsonLen = dv.getUint32(12, true);
+  const gltf = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 20, jsonLen)));
+  const binOff = 20 + jsonLen + 8;
+  const parts = [];
+  for (const prim of gltf.meshes[0].primitives) {
+    const posAcc = gltf.accessors[prim.attributes.POSITION];
+    const idxAcc = gltf.accessors[prim.indices];
+    const posBv = gltf.bufferViews[posAcc.bufferView];
+    const idxBv = gltf.bufferViews[idxAcc.bufferView];
+    const pos = new Float32Array(buf, binOff + posBv.byteOffset, posAcc.count * 3);
+    const idx = new Uint32Array(buf, binOff + idxBv.byteOffset, idxAcc.count);
+    const mat = gltf.materials[prim.material].pbrMetallicRoughness;
+    // Compute crisp flat/faceted normals per triangle so CAD chamfers & fillets look razor-sharp
+    const triVerts = new Float32Array(idx.length * 3);
+    const triNorms = new Float32Array(idx.length * 3);
+    for (let i = 0; i < idx.length; i += 3) {
+      const i0 = idx[i] * 3, i1 = idx[i + 1] * 3, i2 = idx[i + 2] * 3;
+      const a = [pos[i0], pos[i0 + 1], pos[i0 + 2]];
+      const b = [pos[i1], pos[i1 + 1], pos[i1 + 2]];
+      const c = [pos[i2], pos[i2 + 1], pos[i2 + 2]];
+      const n = norm3(cross3(sub3(b, a), sub3(c, a)));
+      for (let k = 0; k < 3; k++) {
+        const p = k === 0 ? a : (k === 1 ? b : c);
+        triVerts[(i + k) * 3] = p[0];
+        triVerts[(i + k) * 3 + 1] = p[1];
+        triVerts[(i + k) * 3 + 2] = p[2];
+        triNorms[(i + k) * 3] = n[0];
+        triNorms[(i + k) * 3 + 1] = n[1];
+        triNorms[(i + k) * 3 + 2] = n[2];
+      }
+    }
+    parts.push({
+      verts: triVerts,
+      norms: triNorms,
+      count: idx.length,
+      color: mat.baseColorFactor,
+      metallic: mat.metallicFactor,
+      roughness: mat.roughnessFactor,
+    });
+  }
+  return parts;
+}
+
+function compile(gl, type, src) {
+  const s = gl.createShader(type);
+  gl.shaderSource(s, src);
+  gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+  return s;
+}
+function link(gl, vs, fs) {
+  const p = gl.createProgram();
+  gl.attachShader(p, compile(gl, gl.VERTEX_SHADER, vs));
+  gl.attachShader(p, compile(gl, gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+  return p;
+}
+
+window.renderGlbScene = async function(items, camAngles, width, height) {
+  const canvas = document.getElementById('c');
+  canvas.width = width;
+  canvas.height = height;
+  const gl = canvas.getContext('webgl2', { alpha: true, antialias: true, preserveDrawingBuffer: true });
+  const bgProg = link(gl, BG_VS, BG_FS);
+  const pbrProg = link(gl, VS, FS);
+  const bgVao = gl.createVertexArray();
+
+  // Load all GLBs and compute combined world bounding box (Z-up -> Y-up optional per item)
+  const loaded = [];
+  let min = [Infinity, Infinity, Infinity];
+  let max = [-Infinity, -Infinity, -Infinity];
+  for (const item of items) {
+    const buf = await (await fetch(item.url)).arrayBuffer();
+    const parts = parseGlb(buf);
+    const ox = item.offset ? item.offset[0] : 0;
+    const oy = item.offset ? item.offset[1] : 0;
+    const oz = item.offset ? item.offset[2] : 0;
+    const zUp = item.zUp !== false;
+    const gpuParts = [];
+    for (const part of parts) {
+      const v = part.verts;
+      const n = part.norms;
+      for (let i = 0; i < v.length; i += 3) {
+        let x = v[i], y = v[i + 1], z = v[i + 2];
+        let nx = n[i], ny = n[i + 1], nz = n[i + 2];
+        if (zUp) {
+          // Rotate CAD Z-up into studio Y-up: (x, z, -y)
+          [y, z] = [z, -y];
+          [ny, nz] = [nz, -ny];
+        }
+        v[i] = x + ox; v[i + 1] = y + oy; v[i + 2] = z + oz;
+        n[i] = nx; n[i + 1] = ny; n[i + 2] = nz;
+        if (v[i] < min[0]) min[0] = v[i];
+        if (v[i + 1] < min[1]) min[1] = v[i + 1];
+        if (v[i + 2] < min[2]) min[2] = v[i + 2];
+        if (v[i] > max[0]) max[0] = v[i];
+        if (v[i + 1] > max[1]) max[1] = v[i + 1];
+        if (v[i + 2] > max[2]) max[2] = v[i + 2];
+      }
+      const vao = gl.createVertexArray();
+      gl.bindVertexArray(vao);
+      const vb = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, vb);
+      gl.bufferData(gl.ARRAY_BUFFER, v, gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0);
+      gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+      const nb = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, nb);
+      gl.bufferData(gl.ARRAY_BUFFER, n, gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(1);
+      gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 0, 0);
+      gpuParts.push({ vao, count: part.count, color: part.color, metallic: part.metallic, roughness: part.roughness });
+    }
+    loaded.push(...gpuParts);
+  }
+
+  const center = [(min[0]+max[0])/2, (min[1]+max[1])/2, (min[2]+max[2])/2];
+  const ext = [max[0]-min[0], max[1]-min[1], max[2]-min[2]];
+  const radius = Math.hypot(ext[0], ext[1], ext[2]) * 0.5;
+  const az = camAngles.azDeg * Math.PI / 180;
+  const el = camAngles.elDeg * Math.PI / 180;
+  const dist = (radius / Math.sin((camAngles.fovDeg || 30) * Math.PI / 360)) * (camAngles.distMul || 1.06);
+  const eye = [
+    center[0] + dist * Math.cos(el) * Math.sin(az),
+    center[1] + dist * Math.sin(el),
+    center[2] + dist * Math.cos(el) * Math.cos(az),
+  ];
+
+  gl.viewport(0, 0, width, height);
+  gl.clearColor(0, 0, 0, 0);
+  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  if (!camAngles.transparent) {
+    gl.disable(gl.DEPTH_TEST);
+    gl.useProgram(bgProg);
+    gl.bindVertexArray(bgVao);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+
+  gl.enable(gl.DEPTH_TEST);
+  gl.useProgram(pbrProg);
+  const proj = mat4Perspective((camAngles.fovDeg || 30) * Math.PI / 180, width / height, dist * 0.05, dist * 6.0);
+  const view = mat4LookAt(eye, center, [0, 1, 0]);
+  const mvp = mat4Mul(proj, view);
+  const ident = new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]);
+
+  gl.uniformMatrix4fv(gl.getUniformLocation(pbrProg, 'uMvp'), false, mvp);
+  gl.uniformMatrix4fv(gl.getUniformLocation(pbrProg, 'uModel'), false, ident);
+  gl.uniform3fv(gl.getUniformLocation(pbrProg, 'uCamPos'), eye);
+  gl.uniform3fv(gl.getUniformLocation(pbrProg, 'uFloorY'), [min[1], 0, 0]);
+
+  const uBase = gl.getUniformLocation(pbrProg, 'uBaseColor');
+  const uMet = gl.getUniformLocation(pbrProg, 'uMetallic');
+  const uRough = gl.getUniformLocation(pbrProg, 'uRoughness');
+  for (const p of loaded) {
+    gl.bindVertexArray(p.vao);
+    gl.uniform4fv(uBase, p.color);
+    gl.uniform1f(uMet, p.metallic);
+    gl.uniform1f(uRough, p.roughness);
+    gl.drawArrays(gl.TRIANGLES, 0, p.count);
+  }
+  return { center, ext, parts: loaded.length };
+};
+</script>
+</body>
+</html>

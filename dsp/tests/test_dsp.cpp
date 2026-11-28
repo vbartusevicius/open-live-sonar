@@ -10,6 +10,7 @@
 #include "fls_dsp/beamformer.hpp"
 #include "fls_dsp/chirp_filter.hpp"
 #include "fls_dsp/dc_blocker.hpp"
+#include "fls_dsp/display_processor.hpp"
 #include "fls_dsp/fresnel_beamformer.hpp"
 
 #define FLS_CHECK(expr)                                                                         \
@@ -178,6 +179,59 @@ void test_fresnel_fft_matches_das_within_gate_g0_spec() {
     }
 }
 
+void test_display_processor_tvg_palettes_mti_and_gaps() {
+    FrancoisGarrisonAbsorptionModel abs_model;
+    const double alpha_4c = abs_model.db_per_meter(WaterProperties(4.0, 0.0), 512000.0);
+    const double alpha_20c = abs_model.db_per_meter(WaterProperties(20.0, 0.0), 512000.0);
+    // 4 C fresh water worst-case viscous absorption ~0.104 dB/m @ 512 kHz (higher than warm water)
+    FLS_CHECK(alpha_4c > 0.095 && alpha_4c < 0.115);
+    FLS_CHECK(alpha_4c > alpha_20c);
+
+    DisplayPostProcessor proc;
+    std::vector<std::uint16_t> ping1 = {
+        100, 100, 100, 100,
+        100, 2000, 100, 100,
+        100, 100, 100, 100,
+    };
+    std::vector<std::uint8_t> valid = {1, 1, 0};  // Beam 2 dropped -> explicit gap
+    DisplayFrameInput in;
+    in.beam_count = 3;
+    in.range_bins = 4;
+    in.range_start_m = 2.0;
+    in.range_step_m = 4.0;
+    in.magnitudes = ping1;
+    in.beam_valid = valid;
+    in.water = WaterProperties(4.0, 0.0);
+    in.tvg = TvgSettings{0.0, 20.0, 55.0, 20.0, 512000.0};
+    in.clutter = ClutterSettings{0.0, 0.15, false, 6.0, true};
+    in.palette = PaletteId::AmberGold;
+
+    const auto out1 = proc.process_frame(in);
+    // TVG boosts farther equal-magnitude bin (bin 3 @ 14 m > bin 0 @ 2 m)
+    FLS_CHECK(out1.intensity_u8[3] > out1.intensity_u8[0]);
+    // Missing beam 2 must render as gap (alpha == 90, intensity == 0)
+    FLS_CHECK(out1.intensity_u8[2 * 4 + 1] == 0);
+    FLS_CHECK(out1.rgba[(2 * 4 + 1) * 4 + 3] == 90);
+
+    // Second ping: static target at (beam 1, bin 1) stays 2000; moving fish appears at (beam 0, bin 2)
+    std::vector<std::uint16_t> ping2 = ping1;
+    std::vector<std::uint8_t> valid_all = {1, 1, 1};
+    ping2[0 * 4 + 2] = 5000;
+    in.magnitudes = ping2;
+    in.beam_valid = valid_all;
+    const auto out2 = proc.process_frame(in);
+    FLS_CHECK(out2.mti_u8[1 * 4 + 1] == 0);
+    FLS_CHECK(out2.mti_u8[0 * 4 + 2] > 100);
+
+    // Bit-exact repeatability after reset (DAT-3)
+    proc.reset_history();
+    in.magnitudes = ping1;
+    in.beam_valid = valid;
+    const auto out1_replay = proc.process_frame(in);
+    FLS_CHECK(out1_replay.rgba == out1.rgba);
+    FLS_CHECK(out1_replay.intensity_u8 == out1.intensity_u8);
+}
+
 }  // namespace
 
 int main() {
@@ -187,6 +241,7 @@ int main() {
     test_bistatic_beamformer_32_and_128_focus_and_coherence();
     test_128ch_sharper_than_32ch();
     test_fresnel_fft_matches_das_within_gate_g0_spec();
+    test_display_processor_tvg_palettes_mti_and_gaps();
     std::cout << "All fls_dsp C++20 tests passed.\n";
     return 0;
 }
