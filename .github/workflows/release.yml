@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   build-and-release:
-    name: Build, Verify & Publish Colorlight i9 (32ch & 128ch) + DSP Binaries
+    name: Build & Release
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
