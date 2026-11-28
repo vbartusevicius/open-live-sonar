@@ -20,14 +20,17 @@ from fls_fpga.platform.lpf_generator import LpfGenerator
 
 def test_file_line_budgets_enforced():
     """Enforce AGENTS.md rule: <= 400 lines per production file, <= 600 lines per test file."""
-    prod_roots = [ROOT / "fpga" / "fls_fpga", ROOT / "dsp" / "include", ROOT / "dsp" / "src", ROOT / "tools" / "protocol"]
+    prod_roots = [
+        ROOT / "fpga" / "fls_fpga", ROOT / "dsp" / "include", ROOT / "dsp" / "src",
+        ROOT / "tools" / "protocol", ROOT / "sim" / "fls_sim",
+    ]
     for base in prod_roots:
         for path in base.rglob("*"):
             if path.is_file() and path.suffix in (".py", ".hpp", ".cpp") and "tests" not in path.parts:
                 lines = len(path.read_text(encoding="utf-8").splitlines())
                 assert lines <= 400, f"{path.relative_to(ROOT)} has {lines} lines (> 400)"
 
-    test_roots = [ROOT / "fpga" / "tests", ROOT / "dsp" / "tests", ROOT / "tools" / "protocol" / "tests"]
+    test_roots = [ROOT / "fpga" / "tests", ROOT / "dsp" / "tests", ROOT / "tools" / "protocol" / "tests", ROOT / "sim" / "tests"]
     for base in test_roots:
         for path in base.rglob("*"):
             if path.is_file() and path.suffix in (".py", ".cpp"):

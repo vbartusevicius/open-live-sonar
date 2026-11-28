@@ -103,7 +103,7 @@ jobs:
             echo "run=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          if git diff --name-only "${{ github.event.pull_request.base.sha }}" HEAD | grep -Eq '^(dsp/|fpga/|tools/protocol/|tools/ota_flash\.py|hardware/pipeline/fls_pcb/carrier\.py|mechanical/fls_mech/params\.py|docker/fpga\.Dockerfile|\.github/workflows/)'; then
+          if git diff --name-only "${{ github.event.pull_request.base.sha }}" HEAD | grep -Eq '^(dsp/|fpga/|sim/|tools/protocol/|tools/ota_flash\.py|hardware/pipeline/fls_pcb/carrier\.py|mechanical/fls_mech/params\.py|docker/fpga\.Dockerfile|\.github/workflows/)'; then
             echo "run=true" >> "$GITHUB_OUTPUT"
           else
             echo "run=false" >> "$GITHUB_OUTPUT"
@@ -122,6 +122,7 @@ jobs:
             cmake --build build/dsp -j
             ctest --test-dir build/dsp --output-on-failure
             python3 -m pytest tools/protocol/tests -q
+            python3 -m pytest -c sim/pytest.ini sim/tests -q
             python3 -m pytest -c fpga/pytest.ini fpga/tests -q
           "
 
@@ -142,7 +143,7 @@ jobs:
                build/fpga/128ch/fls_colorlight_128ch.lpf \
                build/fpga/128ch/fls_colorlight_128ch_report.json \
                build/release/fpga/
-            tar -czf build/release/fpga/fls-dsp-linux-x86_64.tar.gz -C build/dsp libfls_dsp.a fls_dsp_golden
+            tar -czf build/release/fpga/fls-dsp-linux-x86_64.tar.gz -C build/dsp libfls_dsp.a fls_dsp_golden fls_dsp_sim
           "
 
       - name: Upload FPGA & DSP artifacts

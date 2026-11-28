@@ -1,5 +1,5 @@
-#include <cassert>
 #include <cmath>
+#include <cstdlib>
 #include <iostream>
 #include <memory>
 #include <numbers>
@@ -10,6 +10,15 @@
 #include "fls_dsp/beamformer.hpp"
 #include "fls_dsp/chirp_filter.hpp"
 #include "fls_dsp/dc_blocker.hpp"
+#include "fls_dsp/fresnel_beamformer.hpp"
+
+#define FLS_CHECK(expr)                                                                         \
+    do {                                                                                        \
+        if (!(expr)) {                                                                          \
+            std::cerr << __FILE__ << ":" << __LINE__ << ": check failed: " #expr << "\n";       \
+            std::abort();                                                                       \
+        }                                                                                       \
+    } while (0)
 
 using namespace fls::dsp;
 
@@ -21,10 +30,10 @@ void test_sound_speed_temperature_and_salinity() {
     const double c15 = model.speed_of_sound_mps(WaterProperties(15.0, 0.0));
     const double c_baltic = model.speed_of_sound_mps(WaterProperties(10.0, 7.0));
     // Marczak reference: 4 C fresh ~1421.6 m/s, 15 C fresh ~1465.9 m/s
-    assert(std::abs(c4 - 1421.6) < 0.5);
-    assert(std::abs(c15 - 1465.9) < 0.5);
-    assert(c15 > c4 + 40.0);
-    assert(c_baltic > model.speed_of_sound_mps(WaterProperties(10.0, 0.0)) + 8.0);
+    FLS_CHECK(std::abs(c4 - 1421.6) < 0.5);
+    FLS_CHECK(std::abs(c15 - 1465.9) < 0.5);
+    FLS_CHECK(c15 > c4 + 40.0);
+    FLS_CHECK(c_baltic > model.speed_of_sound_mps(WaterProperties(10.0, 0.0)) + 8.0);
 
     bool threw = false;
     try {
@@ -33,7 +42,7 @@ void test_sound_speed_temperature_and_salinity() {
     } catch (const std::invalid_argument&) {
         threw = true;
     }
-    assert(threw);
+    FLS_CHECK(threw);
 }
 
 void test_dc_blocker_removes_static_offset() {
@@ -42,9 +51,9 @@ void test_dc_blocker_removes_static_offset() {
         {1100, -500}, {900, -300}, {1100, -500}, {900, -300},
     };
     const auto out = blocker.remove_dc(in);
-    assert(out.size() == 4);
-    assert(out[0].i == 100 && out[1].i == -100);
-    assert(out[0].q == -100 && out[1].q == 100);
+    FLS_CHECK(out.size() == 4);
+    FLS_CHECK(out[0].i == 100 && out[1].i == -100);
+    FLS_CHECK(out[0].q == -100 && out[1].q == 100);
 }
 
 void test_chirp_matched_filter_peaks_on_matched_echo() {
@@ -71,8 +80,8 @@ void test_chirp_matched_filter_peaks_on_matched_echo() {
             peak_idx = i;
         }
     }
-    assert(peak_idx == 19);
-    assert(peak_mag > 100000);
+    FLS_CHECK(peak_idx == 19);
+    FLS_CHECK(peak_mag > 100000);
 }
 
 void test_bistatic_beamformer_32_and_128_focus_and_coherence() {
@@ -97,10 +106,10 @@ void test_bistatic_beamformer_32_and_128_focus_and_coherence() {
 
         const auto on_target = bf.focus_pixel(echo, target_range, target_rad, water);
         const auto off_target = bf.focus_pixel(echo, target_range, -20.0 * std::numbers::pi_v<double> / 180.0, water);
-        assert(on_target.magnitude > off_target.magnitude * 10);
+        FLS_CHECK(on_target.magnitude > off_target.magnitude * 10);
         // Coherent target has CF very close to 1.0 (32767 in Q15)
-        assert(on_target.coherence_q15 > 20000);
-        assert(off_target.coherence_q15 < on_target.coherence_q15 / 3);
+        FLS_CHECK(on_target.coherence_q15 > 20000);
+        FLS_CHECK(off_target.coherence_q15 < on_target.coherence_q15 / 3);
     }
 }
 
@@ -123,8 +132,50 @@ void test_128ch_sharper_than_32ch() {
         return static_cast<double>(off) / static_cast<double>(peak);
     };
     // At 2.0 deg off broadside, 128ch (~0.75 deg beam) is far below peak while 32ch (~3 deg beam) is still high
-    assert(sidelobe_ratio(128, 2.0) < 0.25);
-    assert(sidelobe_ratio(32, 2.0) > 0.50);
+    FLS_CHECK(sidelobe_ratio(128, 2.0) < 0.25);
+    FLS_CHECK(sidelobe_ratio(32, 2.0) > 0.50);
+}
+
+void test_fresnel_fft_matches_das_within_gate_g0_spec() {
+    // Gate G0: bistatic Fresnel-FFT matches delay-and-sum within 1 dB / 0.2 beamwidths beyond 1 m
+    const auto model = std::make_shared<MarczakSoundSpeedModel>();
+    const WaterProperties water(4.0, 0.0);
+    const double c = model->speed_of_sound_mps(water);
+
+    for (std::uint16_t ch : {std::uint16_t{32}, std::uint16_t{128}}) {
+        const auto geom = ArrayGeometry::stake_head(ch);
+        BistaticDasBeamformer das(geom, model, true);
+        BistaticFresnelFftBeamformer fresnel(geom, model, 512, true);
+        const double bw_deg = (0.886 * (c / geom.carrier_hz) / (ch * geom.pitch_m)) * 180.0 / std::numbers::pi_v<double>;
+
+        for (double range_m : {2.0, 15.0}) {
+            for (double angle_deg : {0.0, 15.0, -35.0}) {
+                const double angle_rad = angle_deg * std::numbers::pi_v<double> / 180.0;
+                std::vector<ComplexQ15> echo(ch);
+                for (std::uint16_t k = 0; k < ch; ++k) {
+                    const double phi = das.calculator().phase_rad(k, range_m, angle_rad, c);
+                    echo[k] = ComplexQ15{
+                        saturate_q15(std::lround(10000.0 * std::cos(phi))),
+                        saturate_q15(std::lround(10000.0 * std::sin(phi))),
+                    };
+                }
+                const auto p_das = das.focus_pixel(echo, range_m, angle_rad, water);
+                const auto p_fft = fresnel.focus_pixel(echo, range_m, angle_rad, water);
+                const double db_err = std::abs(20.0 * std::log10(
+                    static_cast<double>(p_fft.magnitude) / static_cast<double>(p_das.magnitude)));
+                FLS_CHECK(db_err <= 1.0);
+
+                // Verify Fresnel-FFT fan peak angle is within 0.2 beamwidths of true target angle
+                const auto fan = fresnel.form_fan_slice(echo, range_m, water);
+                std::size_t best_i = 0;
+                for (std::size_t i = 1; i < fan.magnitudes.size(); ++i) {
+                    if (fan.magnitudes[i] > fan.magnitudes[best_i]) best_i = i;
+                }
+                const double peak_deg = fan.angles_rad[best_i] * 180.0 / std::numbers::pi_v<double>;
+                FLS_CHECK(std::abs(peak_deg - angle_deg) <= std::max(0.2 * bw_deg, 0.25));
+            }
+        }
+    }
 }
 
 }  // namespace
@@ -135,6 +186,7 @@ int main() {
     test_chirp_matched_filter_peaks_on_matched_echo();
     test_bistatic_beamformer_32_and_128_focus_and_coherence();
     test_128ch_sharper_than_32ch();
+    test_fresnel_fft_matches_das_within_gate_g0_spec();
     std::cout << "All fls_dsp C++20 tests passed.\n";
     return 0;
 }

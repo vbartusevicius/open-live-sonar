@@ -53,6 +53,7 @@ jobs:
             cmake --build build/dsp -j
             ctest --test-dir build/dsp --output-on-failure
             python3 -m pytest tools/protocol/tests -q
+            python3 -m pytest -c sim/pytest.ini sim/tests -q
             python3 -m pytest -c fpga/pytest.ini fpga/tests -q
             python3 fpga/build_bitstream.py --channels 32 --multiboot
             python3 fpga/build_bitstream.py --channels 128 --multiboot
@@ -85,7 +86,7 @@ jobs:
              build/fpga/128ch/fls_colorlight_128ch.lpf \
              build/fpga/128ch/fls_colorlight_128ch_report.json \
              build/release/assets/
-          tar -czf build/release/assets/fls-dsp-linux-x86_64.tar.gz -C build/dsp libfls_dsp.a fls_dsp_golden
+          tar -czf build/release/assets/fls-dsp-linux-x86_64.tar.gz -C build/dsp libfls_dsp.a fls_dsp_golden fls_dsp_sim
           tar -czf build/release/assets/fls-drawings-svg.tar.gz -C build/drawings/v2-1row-120deg .
           cp tools/ota_flash.py build/release/assets/
           (cd build/release/assets && sha256sum * > SHA256SUMS.txt)

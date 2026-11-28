@@ -10,6 +10,7 @@ add_library(fls_dsp STATIC
     src/dc_blocker.cpp
     src/chirp_filter.cpp
     src/beamformer.cpp
+    src/fresnel_beamformer.cpp
 )
 target_include_directories(fls_dsp PUBLIC include)
 target_compile_options(fls_dsp PRIVATE -Wall -Wextra -Wpedantic -Werror)
@@ -17,6 +18,10 @@ target_compile_options(fls_dsp PRIVATE -Wall -Wextra -Wpedantic -Werror)
 add_executable(fls_dsp_golden src/golden_cli.cpp)
 target_link_libraries(fls_dsp_golden PRIVATE fls_dsp)
 target_compile_options(fls_dsp_golden PRIVATE -Wall -Wextra -Wpedantic -Werror)
+
+add_executable(fls_dsp_sim src/sim_cli.cpp)
+target_link_libraries(fls_dsp_sim PRIVATE fls_dsp)
+target_compile_options(fls_dsp_sim PRIVATE -Wall -Wextra -Wpedantic -Werror)
 
 enable_testing()
 add_executable(test_dsp tests/test_dsp.cpp)
