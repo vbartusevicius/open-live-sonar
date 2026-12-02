@@ -19,7 +19,10 @@ This file holds only current rules, structure and pointers. Keep it under 12 KB 
 
 | File | What it holds |
 | --- | --- |
-| `docs/market/competitive-analysis.md` | competitor specs, features (M-*), gaps (G-*), components (C1–C13) |
+| `docs/market/competitive-analysis.md` | competitor specs, LT/EU prices, features (M-*), gaps (G-*), components |
+| `docs/redesign-trade-study.md` | commercial resolution, wading readiness, SpaceX ranking, rejected options |
+| `docs/mimo-virtual-array.md` | **ACTIVE TRY-NOW: `4×64` 3-D Wideband FDM-MIMO** (`ADS7046` + PVDF + ECP5) |
+| `docs/medical-asic-64ch.md` | **Medical ASIC 64-ch**: `AFE5832LP`/`TX7332` vs Zero-BGA & BGA mitigation |
 | `docs/feasibility.md` | **plain-language limits**: castable (§1–7), stake head in the Neris (§8), decisions |
 | `docs/cad.md` | Docker CAD & PCB pipeline commands and `build/` layout |
 | `docs/mechanical-fixing.md` | 5 m cartridge load path, Z-axis clearance stack, budgets, assembly (ADR-0023/0035) |

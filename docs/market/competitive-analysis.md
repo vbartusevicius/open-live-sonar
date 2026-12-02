@@ -1,8 +1,9 @@
 # Live sonar market: competitive analysis
 
-Researched 2026-11-15. Specs are taken from manufacturer pages, manuals and dealer spec sheets (sources at the end).
-Anything marked **(est.)** is our inference from published numbers via `tools/acoustics/array_budget.py`, not a
-teardown. Re-check before relying on it.
+Researched 2026-11-15; market prices & 2026 models updated 2026-12-02 (LT/EU retail checks incl. VAT). Specs are
+taken from manufacturer pages, manuals and dealer spec sheets (sources at the end). Anything marked **(est.)** is our
+inference from published numbers via `tools/acoustics/array_budget.py`, not a teardown. Re-check before relying on it.
+For shallow-river wading readiness and architecture redesign trade-offs, see `docs/redesign-trade-study.md`.
 
 ## 1. What "live sonar" actually is
 
@@ -24,24 +25,44 @@ useful", and it is the gap this project closes.
 
 ## 2. Spec comparison
 
-| | Garmin LiveScope Plus (LVS34 + GLS 10) | Garmin LiveScope XR (LVS62 + GLS 10) | Lowrance ActiveTarget 2 | Humminbird MEGA Live 2 | Deeper CHIRP+ 2 |
-| --- | --- | --- | --- | --- | --- |
-| Type | live phased array | live phased array | live phased array | live phased array | single-element echosounder |
-| Frequency | 530–1,100 kHz | 265–550 kHz | not published | 1.05 MHz CHIRP | 100 / 240 / 675 kHz CHIRP |
-| Fan (along × across) | 135° × 20° | 135° × 20° | not published ("widest") | 120° × 20° | cones 47° / 20° / 7° |
-| Max range | 61 m (200 ft) | 152 m fresh / 106 m salt | not published (verify) | 45 m (150 ft) | 100 m depth |
-| Target separation | 14″ (36 cm) @ 100 ft | 22″ (56 cm) @ 100 ft | not published | not published | 1–2.4 cm in *range* only |
-| Implied aperture (est.) | ~102 mm at 1.1 MHz | ~130 mm at 550 kHz | — | — | — |
-| Implied elements (est.) | ~140 at λ/2 | ~90 at λ/2 | — | — | 1 per frequency |
-| Transmit power | 500 W | 500 W | — | — | — |
-| Power | 10–32 V, 21 W typ / 58 W max | same | 10.8–31.2 V, 1.5 A max @ 13.8 V | 10–20 V, 0.93 A nom / 2.5 A inrush | 850 mAh internal LiPo |
-| Electronics | separate GLS 10 black box (2.0 kg, 24.5 × 14.9 × 6.5 cm) | same box | separate module (1.86 kg, IP67) | processor integrated in transducer (16 GB NAND, DDR3 listed) | integrated, castable ball |
-| Transducer | 162 × 78 × 48 mm, 1.02 kg, 21-pin, 6 m cable | 208 × 101 × 70 mm, 1.21 kg, 21-pin, 6 m | 1.21 kg, 7.6 m cable | — | 90 g |
-| Operating temp (wet end) | −10…40 °C (manual) / 0…40 °C (web) | 0…40 °C | water 0…35 °C | 0…70 °C | −20…40 °C |
-| Stabilisation | built-in AHRS, beam compensation | built-in | "image stabilisation" | "TargetBoost", stability | none |
-| Display | Garmin MFD only | Garmin MFD only | HDS Pro/Live/Carbon, Elite FS only | APEX / SOLIX / XPLORE only | phone app (Wi-Fi) |
-| Multi-unit | two systems, ping sync | — | two systems, ping sync, "Forward + Back", "Scout Wide 180°" (HDS Pro) | — | — |
-| Ecosystem lock-in | total | total | total | total | app + cloud account |
+| | Garmin LiveScope 2 (LVS44, no box) | Garmin LiveScope Plus (LVS34 + GLS 10) | Garmin LiveScope XR (LVS62 + GLS 10) | Lowrance ActiveTarget 2 / 2 XL | Humminbird MEGA Live 2 | Accuphy PingLive *(Mini)* | Lowrance Eagle Eye 9 Live | Deeper CHIRP+ 4 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Type | live phased array | live phased array | live phased array | live phased array (3-array) | live phased array | live phased array (Wi-Fi) | single-array live + CHIRP/DS | single-element echosounder |
+| Frequency | 600–1,050 kHz *(LVS42HD: 850–1,600)* | 530–1,100 kHz | 265–550 kHz | 650–1,300 kHz *(XL)* | 1.05 MHz CHIRP | 450–1,100 kHz | AT2 tech + 200/455/800 | 100 / 240 / 675 kHz CHIRP |
+| Fan (along × across) | 165° (Fwd) / 180° (Down/Persp) × 20° | 135° × 20° | 135° × 20° | 135° *(XL: 180°)* × 20° | 120° × 20° | 135° × 20° *(Mini: 39° / 78°)* | Focused Fwd/Down (~18° wide) | cones 47° / 20° / 7° |
+| Max range | 76 m (250 ft) fresh | 61 m (200 ft) | 152 m fresh / 106 m salt | 61 m (200 ft) | 45 m (150 ft) | 70–91 m *(Mini: 70 m)* | 61 m (200 ft) | 100 m depth *(120 m Wi-Fi)* |
+| Target separation | 14.5 cm @ 9.1 m / 32 cm @ 30.5 m | 36 cm (14″) @ 30.5 m | 56 cm (22″) @ 30.5 m | not published | not published | not published | AT2-class inside narrow beam | 1–2.4 cm in *range* only |
+| Transmit power | 392 W | 500 W | 500 W | — | — | 500 W | — | — |
+| Power | 10–35 V, 32 W max | 10–32 V, 21 W typ / 58 W max | same | 10.8–31.2 V, 1.5 A max @ 13.8 V | 10–20 V, 0.93 A nom / 2.5 A inrush | 11–18 V, 22–40 W *(Mini: 12–25 W)* + router 2.5–5 W | 12 V, **7.8–10 W incl. 9″ screen** | 1300 mAh Li-ion (9–15 h) |
+| Electronics | processor in transducer (no box) | separate GLS 10 box (2.0 kg) | same box | separate AT2 box (1.86 kg, IP67) | processor in transducer | processor in head + 120 g 5 GHz Wi-Fi router | direct to 9″ IPS (no box) | integrated, castable ball |
+| Transducer | 160 × 142 × 48 mm, 1.79 kg, 5.5 m cable | 162 × 78 × 48 mm, 1.02 kg, 6 m | 208 × 101 × 70 mm, 1.21 kg, 6 m | XL: 180 × 114 × 68 mm, ~1.2 kg, 7.6 m | ~1.1 kg | 160 × 105 × 48 mm, 1.08 kg *(Mini: 125×100×23, 0.6 kg)* | compact single-array | Ø 65 mm, 94 g |
+| Operating temp (wet) | 0…40 °C | −10…40 °C (manual) / 0…40 °C (web) | 0…40 °C | water 0…35 °C | 0…70 °C | 0…40 °C *(router −20…40 °C)* | −15…55 °C (display) | −20…40 °C |
+| Water shutoff / AHRS | auto water shutoff + AHRS | built-in AHRS | built-in | "image stabilisation" | "TargetBoost" | built-in | autotune, **no Perspective/Scout** | none |
+| Display & lock-in | Garmin MFD only (total) | Garmin MFD only (total) | Garmin MFD only (total) | HDS Pro/Live/Carbon, Elite FS (total) | APEX / SOLIX G3 / XPLORE only (total) | **Any iOS/Android** (free app, Wi-Fi) | Built-in 9″ 1000-nit IPS (non-touch, closed) | phone app (Wi-Fi) |
+
+### 2.0 Lithuanian & EU marketplace prices (checked 2026-12-02, incl. VAT)
+
+Boat live transducers require a proprietary MFD, 12 V battery, and pole/mount to operate. "Ready-to-Fish Total" adds
+the cheapest compatible LT/EU MFD + basic battery/pole. Open Live Sonar figures are hardware BOM estimates (**est.**,
+excluding DIY labor; bench tools add ~€390–€520 once, `docs/modular-design.md`).
+
+| Product | Sensor / Kit (LT) | Sensor / Kit (EU) | Required Extras to Fish | Ready-to-Fish Total (EUR) | Checked LT / EU Retailers |
+| --- | --- | --- | --- | ---: | --- |
+| **Garmin LiveScope 2 (LVS44)** | **€1,850–€1,930** | €1,969–€2,200 | ECHOMAP UHD2 92sv (€990–€1,150; combo €2,779) + battery + pole | **€3,000–€3,500** | laivynas.lt, zvejokpigiau.lt, kainos.lt, wtackle.eu |
+| **Garmin LiveScope Plus (LVS34 + GLS 10)** | **€1,390–€1,799** | €1,450–€1,800 | UHD2 72sv/92sv (€895–€999; EU combo €2,450–€2,999) + bat + pole | **€2,500–€3,200** | laivynas.lt, lizard.lt, jurai.lt, decathlon.lt, boat-service.ee |
+| **Garmin LiveScope XR (LVS62 + GLS 10)** | **€2,139–€2,999** | €2,599–€3,199 | Garmin MFD (€990+) + battery + pole | **€3,300–€4,400** | laivynas.lt, lizard.lt, marinekauppa.com, underwaterstore.eu |
+| **Lowrance ActiveTarget 2** | **€1,548–€1,899** | €1,550–€2,074 | Elite FS 9 (€1,120–€1,196) + battery + pole | **€2,900–€3,500** | zukles-ekspertai.lt, boatshop.lt, kaina24.lt, svb24.lt |
+| **Lowrance ActiveTarget 2 XL** | **€1,899** | €1,884–€2,402 | Elite FS 9 (€1,120–€1,196) + battery + pole | **€3,250–€3,800** | zukles-ekspertai.lt, marine.ee, marinea.fi |
+| **Humminbird MEGA Live 2** | **€1,795–€1,995** | €1,730–€1,995 | XPLORE 9 (€1,779–€1,995 LT / €1,609 EE) + battery + pole | **€3,800–€4,250** | fishon.lt, spiningavimas.lt, auviras.lt, marinespot.eu, nauticgear.nl |
+| **Accuphy PingLive** *(Wi-Fi)* | EU ship to LT | **€1,499–€1,549** *(kit €1,739)* | Own phone/tablet + ≥ 6 A 12 V battery + pole | **€1,740–€1,900** | echolotzentrum.de, pecheur.com, pechextreme.com |
+| **Accuphy PingLive Mini** *(Wi-Fi)* | EU/Baltics ship | **€699–€750** | Own phone/tablet + 12 V battery + pole | **€850–€1,000** | shop.accuphy.com, echolotzentrum.de, dulkan.ee |
+| **Lowrance Eagle Eye 9 Live** | **€1,155–€1,449** *(winter kit €1,469)* | €1,287–€1,300 | 9″ display included; needs 12 V battery + pole | **€1,300–€1,550** | gpro.lt, boatshop.lt, kaina24.lt, lizard.lt, fishdeal.ie |
+| **Deeper CHIRP+ 4** *(+3 / +2)* | **€462** *(€358 / €290)* | €430 *(€300 / €240)* | Own phone + rod (single-beam, not live) | **€430–€462** | vakasport.lt, priesendvario.lt, comptoirnautique.com |
+| **Garmin STRIKER Cast GPS** | **€188–€209** *(no-GPS €139–€159)* | €185–€205 | Own phone + rod (single-beam, not live) | **€188–€209** | kaina24.lt, garminshop.lt, marsietis.lt |
+| **Open Live Sonar 32-ch Stake (P0)** | ~€655–€935 *(ex-VAT est.)* | ~€800–€1,150 *(w/ VAT est.)* | Own Android phone/tablet + pole *(+€390–€520 tools)* | **~€850–€1,200** *(est.)* | `docs/modular-design.md` |
+| **Open Live Sonar 4×32 MIMO (Study)** | ~€780–€1,100 *(TDM)* / ~€1,100–€1,600 *(FDM est.)* | ~€950–€1,950 *(w/ VAT est.)* | Own Android phone/tablet + pole / 12 V LiFePO4 | **~€1,000–€2,000** *(est.)* | `docs/mimo-virtual-array.md` |
+| **Open Live Sonar Med-ASIC 64-ch (Study)** | ~€1,525–€2,100 *(BGA)* / ~€1,785–€2,735 *(Zero-BGA est.)* | ~€1,850–€3,300 *(w/ VAT est.)* | Own Android phone/tablet + pole + 12 V LiFePO4 | **~€1,900–€3,350** *(est.)* | `docs/medical-asic-64ch.md` |
+| **Open Live Sonar 128-ch Stake (P1/P2)** | ~€1,650–€2,300 *(ex-VAT est.)* | ~€2,000–€2,800 *(w/ VAT est.)* | Own Android phone/tablet + pole *(+€390–€520 tools)* | **~€2,050–€2,850** *(est.)* | `docs/modular-design.md`, `docs/feasibility.md` |
 
 Takeaways (numbers from `tools/acoustics/array_budget.py`):
 
@@ -188,4 +209,10 @@ knowledge (medical ultrasound, multibeam echosounders), but specific UI/mount/st
 - Cerulean Omniscan: https://docs.ceruleansonar.com/c/omniscan-450/specifications
 - LeSonar2: https://github.com/tornyol/lesonar2 · muddUltrasound: https://github.com/HMC-ACE/muddUltrasound
 - TI AFE5832LP: https://www.ti.com/product/AFE5832LP · TX7332: https://www.ti.com/product/TX7332 · TI SBOA361: https://www.ti.com/lit/an/sboa361/sboa361.pdf
+- Garmin LiveScope 2 (LVS44 / LVS42HD): https://www.garmin.com.sg/products/onthewater/livescope-2/ and https://www8.garmin.com/manuals/webhelp/GUID-9C83E43A-D15D-4D48-9AF6-AF0CBFA49D98/EN-US/GUID-1BE78674-AC8C-4306-9602-29041A1F82C4.html
+- Lowrance ActiveTarget 2 XL: https://www.lowrance.com/products/transducers/activetarget-2-xl/specs/
+- Lowrance Eagle Eye 9 Live: https://www.lowrance.com/products/fish-finders/eagle/eagle-eye-9-live-amer-97845b5f/
+- Accuphy PingLive & PingLive Mini: https://shop.accuphy.com/en-de/products/pinglive-sonar and https://shop.accuphy.com/en-de/products/pinglive-mini
+- Deeper CHIRP+ 4 specs: https://deepersonar.com/en-us/pages/deeper-chirp-4-tech-specs
+- LT/EU pricing checks (2026-12-02): laivynas.lt, lizard.lt, jurai.lt, zvejokpigiau.lt, zukles-ekspertai.lt, boatshop.lt, gpro.lt, fishon.lt, auviras.lt, marinespot.eu, spiningavimas.lt, vakasport.lt, kaina24.lt, kainos.lt, echolotzentrum.de, marine.ee, marinea.fi, wtackle.eu
 - Navico v. Garmin: https://www.cafc.uscourts.gov/opinions-orders/16-1572.opinion.6-8-2017.1.pdf and https://www.prnewswire.com/news-releases/unanimous-jury-verdict-rules-in-favor-of-navico-awards-38-million-in-damages-300517105.html
