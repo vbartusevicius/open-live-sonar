@@ -9,13 +9,14 @@ physical_units_built: 0
 units_sold: 0
 last_pulse_date: "2026-12-03"
 
-next_action: "Close Gate G0 (ECP5 timing + vendor piezo RFQ quotes from docs/rfq-array-plate.md) and execute Phase 1 2-4 ch bench proof (Gate G1 in bench/results/) BEFORE spending on full 32/128-ch boards"
+next_action: "STOP digital-twin expansion (DRIFTING): lock ONE Gate-G1 bench architecture (legacy v2 32-ch PZT vs ADR-0039 4x64 PVDF FDM-MIMO), obtain real transducer/piezo quotes (docs/rfq-array-plate.md or TE PVDF + stock PZT-4), close ECP5 timing, and log 2-4 ch bench measurements in bench/results/ BEFORE ordering full arrays"
 
 open_blockers:
-  - "GATE G0/G1 HARD RULE (ADR-0005): 0 physical transducer or 2-ch AFE/pulser bench measurements exist in bench/results/"
-  - "Vendor RFQ quotes for finished 32x1 PZT plate + PZT-4 TX strip (docs/rfq-array-plate.md) not yet received"
-  - "LFE5U-45F FPGA synthesis/timing closure for 128 ch @ >= 20 fps + cocotb/Verilator golden-vector verification pending"
-  - "Commercial FTO / patent risk (Garmin LiveScope, Lowrance ActiveTarget, Humminbird MEGA Live) & RED/LVD/IP68 compliance not yet assessed"
+  - "GATE G0/G1 HARD RULE (ADR-0005): 0 physical transducer or 2-ch AFE/pulser bench measurements exist in bench/results/ (directory not yet created)"
+  - "ARCHITECTURE FORK DRIFT: commit 4b35b2d added a parallel 4x64 FDM-MIMO digital twin (ADR-0039) while state.yaml/economics.yaml still track v2-1row-120deg-32ch; freeze one branch for G1 bench proof"
+  - "Vendor RFQ quotes for finished 32x1 PZT plate + PZT-4 TX strip (docs/rfq-array-plate.md) or stock PZT-4 + 110 um PVDF bench kit (docs/rfq-mimo-4x64-front.md) not yet received"
+  - "LFE5U-45F FPGA synthesis/timing closure for 128 ch @ >= 20 fps (or 64 ch @ 2.4 MSPS DDC) + cocotb/Verilator golden-vector verification pending"
+  - "Commercial economics & FTO risk: qty_50 GM is 41.3% (<50% target, 110 per-board BOM lines / 73 on carrier, ~48% hand-fit/labor/scrap) and patent FTO (Garmin/Lowrance/Humminbird) + RED/LVD/IP68 compliance not yet assessed"
 
 gates:
   G0_DESK_SIM_AND_RFQ:
@@ -65,5 +66,13 @@ gates:
         evidence: null
 
 reviews: []
-orders: []
+orders:
+  - date: "2026-12-03"
+    qty: 1
+    status: G0_G1_RFQ_AND_BENCH_PACK
+    file: "product/orders/rfq-and-g1-bench-pack-2026-12-03.md"
+compliance_dossiers:
+  - "product/compliance/dossier-2026-12-03.md"
+bench_plans:
+  - "bench/bringup-g1.md"
 bench_results: []
