@@ -1,0 +1,4072 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-03T07:08:41",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [],
+    "source": "mimo-rx-32-routed.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U204",
+                    "pos": {
+                        "x": 11.775,
+                        "y": 36.475
+                    },
+                    "uuid": "47e2faf8-12fc-4141-bb0e-d313e732ae3b"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U111",
+                    "pos": {
+                        "x": 42.75,
+                        "y": 46.775
+                    },
+                    "uuid": "d5fe3d40-da53-4a4b-9612-3baa2c94a9c5"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U210",
+                    "pos": {
+                        "x": 37.25,
+                        "y": 35.0
+                    },
+                    "uuid": "be11c2d9-ecee-4224-8c22-ac761c6b7a03"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U206",
+                    "pos": {
+                        "x": 42.65,
+                        "y": 23.35
+                    },
+                    "uuid": "5d204900-fb78-476f-8508-fe3cf1e47d41"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U201",
+                    "pos": {
+                        "x": 25.5,
+                        "y": 25.35
+                    },
+                    "uuid": "10a28567-1bb8-463e-8527-afd91503936e"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U102",
+                    "pos": {
+                        "x": 29.0,
+                        "y": 17.375
+                    },
+                    "uuid": "0a5e27e9-fbfc-4aaa-b389-0aea37b2162a"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U101",
+                    "pos": {
+                        "x": 20.5,
+                        "y": 17.375
+                    },
+                    "uuid": "e2aa94d4-74ca-4672-bc54-b7b49f215c10"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U208",
+                    "pos": {
+                        "x": 20.7,
+                        "y": 38.8
+                    },
+                    "uuid": "596dd9b0-b2a4-4435-899a-8d525b3b6005"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U215",
+                    "pos": {
+                        "x": 50.25,
+                        "y": 46.5
+                    },
+                    "uuid": "1ed88bdd-6670-4e4d-a44b-4602e8fb5b49"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U_VCM",
+                    "pos": {
+                        "x": 14.075,
+                        "y": 6.3
+                    },
+                    "uuid": "54bc1b0a-549b-432f-9182-cfdbd2cf2adb"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U100",
+                    "pos": {
+                        "x": 9.25,
+                        "y": 17.375
+                    },
+                    "uuid": "89d21ece-5fd5-4ea5-96cf-0aae06b9ff3f"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U214",
+                    "pos": {
+                        "x": 42.95,
+                        "y": 44.55
+                    },
+                    "uuid": "d9ea5194-33e8-47db-b877-7abb9e7925e8"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U114",
+                    "pos": {
+                        "x": 31.5,
+                        "y": 56.375
+                    },
+                    "uuid": "3ea1479e-efb9-4652-abe9-97911f6222d8"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U209",
+                    "pos": {
+                        "x": 25.5,
+                        "y": 47.85
+                    },
+                    "uuid": "9f5cee78-e205-47cd-a88f-e2eb27ce59b3"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U106",
+                    "pos": {
+                        "x": 29.0,
+                        "y": 28.625
+                    },
+                    "uuid": "94367465-1b07-46e9-ba02-160da9005654"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U213",
+                    "pos": {
+                        "x": 28.5,
+                        "y": 48.4
+                    },
+                    "uuid": "aa729c77-bca4-4684-b2fc-f04f92d561b5"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U105",
+                    "pos": {
+                        "x": 20.5,
+                        "y": 28.625
+                    },
+                    "uuid": "e17978e3-bed7-400d-be01-8ba910e0bc19"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U203",
+                    "pos": {
+                        "x": 45.75,
+                        "y": 20.1
+                    },
+                    "uuid": "e6ab33cd-5086-4972-a3bd-4a2495e45e79"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U103",
+                    "pos": {
+                        "x": 42.75,
+                        "y": 12.125
+                    },
+                    "uuid": "d5882c58-ebb9-4826-99bf-872b01ba9d7d"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U207",
+                    "pos": {
+                        "x": 45.75,
+                        "y": 33.75
+                    },
+                    "uuid": "d54099f3-87cb-421d-978d-9ed85e3c9a6b"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U109",
+                    "pos": {
+                        "x": 20.5,
+                        "y": 41.275
+                    },
+                    "uuid": "05245ed6-6913-45ee-9c7a-0f0aa943ddad"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U205",
+                    "pos": {
+                        "x": 25.5,
+                        "y": 36.6
+                    },
+                    "uuid": "6c927443-0a23-465e-b5e3-9de8cf35c5a1"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U110",
+                    "pos": {
+                        "x": 29.0,
+                        "y": 39.875
+                    },
+                    "uuid": "36acdbb5-1a78-45e6-921d-36e8ffa41901"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U108",
+                    "pos": {
+                        "x": 9.25,
+                        "y": 39.875
+                    },
+                    "uuid": "8f4ca1a4-fc37-4f19-994e-5c805918f7fc"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U212",
+                    "pos": {
+                        "x": 17.325,
+                        "y": 59.325
+                    },
+                    "uuid": "edb6866e-2c15-40e6-82fa-072b526ba872"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of J_PVDF",
+                    "pos": {
+                        "x": 22.7,
+                        "y": 8.5
+                    },
+                    "uuid": "30bc05b5-dcc5-4193-8548-6ba8f7c2f52a"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U113",
+                    "pos": {
+                        "x": 20.25,
+                        "y": 50.875
+                    },
+                    "uuid": "60f02fdb-b1ba-4981-a3fa-c92b7831579e"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U202",
+                    "pos": {
+                        "x": 37.25,
+                        "y": 20.1
+                    },
+                    "uuid": "6647f37c-5b0c-4259-aab2-d611a5454501"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U107",
+                    "pos": {
+                        "x": 42.75,
+                        "y": 21.975
+                    },
+                    "uuid": "5eba2879-6593-4af0-9b29-cf0369be2742"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U112",
+                    "pos": {
+                        "x": 9.25,
+                        "y": 50.875
+                    },
+                    "uuid": "7e11cc7d-db02-4139-95ba-4066738c8f8d"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U115",
+                    "pos": {
+                        "x": 42.75,
+                        "y": 56.375
+                    },
+                    "uuid": "84611566-ebee-48b8-9c16-0dc8d8563a94"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U211",
+                    "pos": {
+                        "x": 41.25,
+                        "y": 35.5
+                    },
+                    "uuid": "f551a7aa-4188-4b63-ae8f-04c7c16ebcd2"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U104",
+                    "pos": {
+                        "x": 9.25,
+                        "y": 28.625
+                    },
+                    "uuid": "25259e2a-80ca-4c80-8547-991f0d1ae0a2"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U200",
+                    "pos": {
+                        "x": 11.775,
+                        "y": 25.225
+                    },
+                    "uuid": "f502a419-2add-472e-bc0d-cc4f3c762ad4"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U307",
+                    "pos": {
+                        "x": 47.8,
+                        "y": 17.5
+                    },
+                    "uuid": "43a81009-af3d-48a8-8753-5e76e1f7ee3b"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U315",
+                    "pos": {
+                        "x": 47.8,
+                        "y": 28.75
+                    },
+                    "uuid": "5033fb6e-306b-4ea3-9eba-106daf8f995e"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U_LDO5",
+                    "pos": {
+                        "x": 11.0,
+                        "y": 59.075
+                    },
+                    "uuid": "583a6b8d-dcb4-4196-940d-722ec153302d"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of J1",
+                    "pos": {
+                        "x": 22.7,
+                        "y": 63.5
+                    },
+                    "uuid": "5c11ae95-5a1d-440b-a39f-924daa239233"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U314",
+                    "pos": {
+                        "x": 37.7,
+                        "y": 28.75
+                    },
+                    "uuid": "778aa16f-9b70-4e3c-8782-e8977fe7b93f"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U326",
+                    "pos": {
+                        "x": 15.2,
+                        "y": 51.0
+                    },
+                    "uuid": "2d1c70f3-ffd5-49c8-bfa7-75d2fd2ea731"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U330",
+                    "pos": {
+                        "x": 37.95,
+                        "y": 51.0
+                    },
+                    "uuid": "97c13813-69df-4cba-91d9-dd0403b4bc48"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U313",
+                    "pos": {
+                        "x": 33.25,
+                        "y": 26.15
+                    },
+                    "uuid": "f1c626f4-8afc-4daa-9c23-1719127e318d"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U306",
+                    "pos": {
+                        "x": 37.7,
+                        "y": 17.5
+                    },
+                    "uuid": "1c29b74a-54ec-4a10-a598-6cb0986d88f3"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U323",
+                    "pos": {
+                        "x": 47.8,
+                        "y": 40.0
+                    },
+                    "uuid": "cf794a4e-a534-4b2e-bd69-1176524eacb5"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U316",
+                    "pos": {
+                        "x": 3.95,
+                        "y": 40.0
+                    },
+                    "uuid": "df40bab0-c81a-49d7-91ea-73623b323a49"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U318",
+                    "pos": {
+                        "x": 15.2,
+                        "y": 40.0
+                    },
+                    "uuid": "57cd64f6-93e5-4515-a2dc-872d54de61af"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U305",
+                    "pos": {
+                        "x": 35.725,
+                        "y": 15.025
+                    },
+                    "uuid": "40fdb5e5-eacf-4226-9bea-fc050cb4531f"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U319",
+                    "pos": {
+                        "x": 24.475,
+                        "y": 37.525
+                    },
+                    "uuid": "4f2a2483-f6ca-49f0-806a-78c3f259a703"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U310",
+                    "pos": {
+                        "x": 15.2,
+                        "y": 28.75
+                    },
+                    "uuid": "e0ec77eb-edc3-4fa7-9eba-76f7433defd6"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U327",
+                    "pos": {
+                        "x": 24.475,
+                        "y": 48.525
+                    },
+                    "uuid": "2220a2dd-11e9-4801-98af-0edae5953eee"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U_LDO3",
+                    "pos": {
+                        "x": 41.0,
+                        "y": 59.075
+                    },
+                    "uuid": "d3b19445-f4af-41dc-be4d-57b61da8f6c3"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U300",
+                    "pos": {
+                        "x": 3.95,
+                        "y": 17.5
+                    },
+                    "uuid": "f3bf9145-b5e7-47e4-b8fe-fb20bfbaa550"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U322",
+                    "pos": {
+                        "x": 37.7,
+                        "y": 40.0
+                    },
+                    "uuid": "b5e34a5a-69e5-4df5-8e4f-40aeee33d4ae"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U324",
+                    "pos": {
+                        "x": 3.95,
+                        "y": 51.0
+                    },
+                    "uuid": "51297c4a-ae72-45d3-a0b0-ab3606f91723"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U308",
+                    "pos": {
+                        "x": 3.95,
+                        "y": 28.75
+                    },
+                    "uuid": "2559a698-4970-46c6-b11e-8c288ae7abc7"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U321",
+                    "pos": {
+                        "x": 33.5,
+                        "y": 37.4
+                    },
+                    "uuid": "027c2fb5-4d59-4e16-90f7-05575c1399bc"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U331",
+                    "pos": {
+                        "x": 48.05,
+                        "y": 51.0
+                    },
+                    "uuid": "203046b8-8490-4e7c-b541-14df95effe28"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U301",
+                    "pos": {
+                        "x": 13.225,
+                        "y": 19.975
+                    },
+                    "uuid": "ab795ded-3e72-49a7-84dc-90fab09d25f5"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U303",
+                    "pos": {
+                        "x": 24.475,
+                        "y": 15.025
+                    },
+                    "uuid": "2455c616-b6ca-4aab-9e6a-6b0837490b67"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U_CLK",
+                    "pos": {
+                        "x": 26.0,
+                        "y": 56.0
+                    },
+                    "uuid": "86a3b284-a258-49d2-b432-37579ac6edf6"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U304",
+                    "pos": {
+                        "x": 26.45,
+                        "y": 17.5
+                    },
+                    "uuid": "a2f0ffdc-8f4e-4a88-8284-4df75a7effe1"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U312",
+                    "pos": {
+                        "x": 27.275,
+                        "y": 26.275
+                    },
+                    "uuid": "0e22b795-5266-4d99-9568-86afbbd98ac0"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U320",
+                    "pos": {
+                        "x": 27.525,
+                        "y": 37.525
+                    },
+                    "uuid": "a598f24f-fbb6-49d7-9b33-03c0c8671ba1"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U309",
+                    "pos": {
+                        "x": 13.225,
+                        "y": 26.275
+                    },
+                    "uuid": "23cd4cb2-3bf6-402a-b17c-7259094ff801"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U325",
+                    "pos": {
+                        "x": 13.225,
+                        "y": 48.525
+                    },
+                    "uuid": "c2392f20-cc44-44fc-8d4e-38533dcb08fb"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U329",
+                    "pos": {
+                        "x": 34.54,
+                        "y": 53.6
+                    },
+                    "uuid": "cecf320b-cddb-43f6-b91e-7c5e12f1d559"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U328",
+                    "pos": {
+                        "x": 30.0,
+                        "y": 46.9
+                    },
+                    "uuid": "d315a064-89aa-4dbd-b760-9f7e4b5a3e50"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U311",
+                    "pos": {
+                        "x": 24.475,
+                        "y": 26.275
+                    },
+                    "uuid": "44772a14-00c0-4387-a3b7-1e81262efef0"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U302",
+                    "pos": {
+                        "x": 15.2,
+                        "y": 17.5
+                    },
+                    "uuid": "d939e14a-b79d-4779-a757-e17fe6f38109"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U317",
+                    "pos": {
+                        "x": 13.225,
+                        "y": 37.525
+                    },
+                    "uuid": "847105ed-3867-4671-a734-ab0d94dda4e5"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R206",
+                    "pos": {
+                        "x": 43.625,
+                        "y": 8.125
+                    },
+                    "uuid": "0023b773-e215-4bb8-b368-a5ddaf017ea5"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R302",
+                    "pos": {
+                        "x": 24.875,
+                        "y": 4.375
+                    },
+                    "uuid": "0076ea9e-fbb0-4926-8e50-e6127832603d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint U204",
+                    "pos": {
+                        "x": 14.25,
+                        "y": 34.0
+                    },
+                    "uuid": "00ba2377-b38c-4933-bf51-fafa2f6b37da"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R125",
+                    "pos": {
+                        "x": 17.375,
+                        "y": 4.625
+                    },
+                    "uuid": "0198d946-98fc-4b4b-ad50-e8068fabf234"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R419",
+                    "pos": {
+                        "x": 25.375,
+                        "y": 59.375
+                    },
+                    "uuid": "02f390d4-93ed-4ef1-a1fd-8fc3bc1a642e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R114",
+                    "pos": {
+                        "x": 34.375,
+                        "y": 21.375
+                    },
+                    "uuid": "05e2b450-363e-4040-89c8-c91fce2415de"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R131",
+                    "pos": {
+                        "x": 39.125,
+                        "y": 33.625
+                    },
+                    "uuid": "07af33c6-7c4a-4b4a-9590-a449f63c9426"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R327",
+                    "pos": {
+                        "x": 25.875,
+                        "y": 55.875
+                    },
+                    "uuid": "07e2b4bd-987b-4109-bbcc-7befd1db182d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint U111",
+                    "pos": {
+                        "x": 42.75,
+                        "y": 45.375
+                    },
+                    "uuid": "08cbb236-c751-4276-ba70-87048582fe05"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R210",
+                    "pos": {
+                        "x": 14.875,
+                        "y": 30.625
+                    },
+                    "uuid": "08d4fd71-31b3-4d7a-90e8-c4b988f95c71"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint U210",
+                    "pos": {
+                        "x": 37.25,
+                        "y": 40.0
+                    },
+                    "uuid": "08dbcd72-f621-4651-8a16-419771f3ab07"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R117",
+                    "pos": {
+                        "x": 8.875,
+                        "y": 24.375
+                    },
+                    "uuid": "0a1c8e4f-79ce-40fb-8655-8fc94e90ccd9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint C106",
+                    "pos": {
+                        "x": 6.375,
+                        "y": 12.375
+                    },
+                    "uuid": "0de24e53-2c05-4c4b-aa4e-5aecd62d530e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R218",
+                    "pos": {
+                        "x": 33.625,
+                        "y": 45.625
+                    },
+                    "uuid": "0f31dbaf-32f7-4839-8998-f78a8b2049ac"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint U206",
+                    "pos": {
+                        "x": 37.25,
+                        "y": 28.75
+                    },
+                    "uuid": "0fb31f07-b6c9-43e7-8707-3e6d341ecb9c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint U201",
+                    "pos": {
+                        "x": 25.5,
+                        "y": 22.75
+                    },
+                    "uuid": "0fd81a7d-799f-4b90-a7a4-744b88458d5a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint U102",
+                    "pos": {
+                        "x": 29.0,
+                        "y": 17.375
+                    },
+                    "uuid": "10282818-7d82-4c69-8039-a32408de9fc2"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint C102",
+                    "pos": {
+                        "x": 3.625,
+                        "y": 10.625
+                    },
+                    "uuid": "10ece465-ff37-473a-94a8-ac2194ec3025"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R223",
+                    "pos": {
+                        "x": 48.375,
+                        "y": 44.875
+                    },
+                    "uuid": "11e2c8e5-a38b-4a63-a499-86d6398a71b1"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint U101",
+                    "pos": {
+                        "x": 20.5,
+                        "y": 17.375
+                    },
+                    "uuid": "1227323f-68c0-4a46-a57f-bccdc7733bd8"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint U208",
+                    "pos": {
+                        "x": 14.25,
+                        "y": 45.25
+                    },
+                    "uuid": "1241fcd2-affa-40ca-bec5-c514f13bdae5"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint U215",
+                    "pos": {
+                        "x": 45.75,
+                        "y": 51.0
+                    },
+                    "uuid": "126f2f46-4a15-4c2d-9542-d98dae33f564"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R402",
+                    "pos": {
+                        "x": 34.375,
+                        "y": 23.125
+                    },
+                    "uuid": "128e2f5d-4d94-445a-8695-1b74332c7f6e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R328",
+                    "pos": {
+                        "x": 37.125,
+                        "y": 47.875
+                    },
+                    "uuid": "143785b3-4c5c-4429-a944-7a90b70a3496"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint U_VCM",
+                    "pos": {
+                        "x": 11.0,
+                        "y": 9.375
+                    },
+                    "uuid": "18790494-37fb-4574-ad77-c22942ebb164"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R401",
+                    "pos": {
+                        "x": 14.875,
+                        "y": 27.625
+                    },
+                    "uuid": "18df289e-40a7-490f-ae6e-d5fc3ef5fa39"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R221",
+                    "pos": {
+                        "x": 31.625,
+                        "y": 43.875
+                    },
+                    "uuid": "1a3e2b7e-e574-4a12-87f5-dbfe6a82af9c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R426",
+                    "pos": {
+                        "x": 25.875,
+                        "y": 57.625
+                    },
+                    "uuid": "1bb201d6-dd99-44ef-be54-654d16d52620"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint C104",
+                    "pos": {
+                        "x": 3.625,
+                        "y": 14.125
+                    },
+                    "uuid": "1d0ab6cc-9ee5-4a91-9bc1-935706aaf01a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R205",
+                    "pos": {
+                        "x": 33.125,
+                        "y": 4.375
+                    },
+                    "uuid": "1de1f9d8-b990-48b8-8a4d-d506c65974e0"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R212",
+                    "pos": {
+                        "x": 31.625,
+                        "y": 24.625
+                    },
+                    "uuid": "1e1455ef-deb5-45a5-9303-0bfb19911513"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R122",
+                    "pos": {
+                        "x": 37.375,
+                        "y": 31.875
+                    },
+                    "uuid": "1ef02ed3-4132-46e0-9675-21389150c14c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R420",
+                    "pos": {
+                        "x": 37.125,
+                        "y": 43.125
+                    },
+                    "uuid": "1f7091aa-aa2e-4961-bc40-9f102275fe11"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R226",
+                    "pos": {
+                        "x": 23.125,
+                        "y": 56.625
+                    },
+                    "uuid": "20833ae1-f46d-47db-b012-78fe16593938"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R227",
+                    "pos": {
+                        "x": 23.125,
+                        "y": 54.875
+                    },
+                    "uuid": "21fdb9bf-b94e-4d97-95c0-a0bd0148146e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R116",
+                    "pos": {
+                        "x": 17.375,
+                        "y": 11.625
+                    },
+                    "uuid": "24b1408f-4281-437d-aea1-2121cd02b261"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint U100",
+                    "pos": {
+                        "x": 9.25,
+                        "y": 17.375
+                    },
+                    "uuid": "26abdc3d-5d5a-48ed-af5a-9a4095c7ac21"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R428",
+                    "pos": {
+                        "x": 37.125,
+                        "y": 54.125
+                    },
+                    "uuid": "2d557955-3a3f-471e-8d18-3ccb5189086b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint U214",
+                    "pos": {
+                        "x": 36.5,
+                        "y": 51.0
+                    },
+                    "uuid": "2e7a52e6-cd5c-411e-b943-dca87dc701e6"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint U114",
+                    "pos": {
+                        "x": 31.5,
+                        "y": 56.375
+                    },
+                    "uuid": "2ecc6d02-1087-49fc-ab82-3e026f59d720"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint U209",
+                    "pos": {
+                        "x": 25.5,
+                        "y": 45.25
+                    },
+                    "uuid": "31025f0b-129a-4e71-9abc-950c59955da9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R201",
+                    "pos": {
+                        "x": 14.875,
+                        "y": 17.875
+                    },
+                    "uuid": "31825ccb-a94d-4137-9578-837797ec459f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R331",
+                    "pos": {
+                        "x": 48.375,
+                        "y": 55.875
+                    },
+                    "uuid": "327fab60-5be8-4fdb-9a36-2d14e1617420"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint U106",
+                    "pos": {
+                        "x": 29.0,
+                        "y": 28.625
+                    },
+                    "uuid": "3677a5b4-c234-4af7-8809-b122fb7657a1"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R305",
+                    "pos": {
+                        "x": 37.125,
+                        "y": 12.625
+                    },
+                    "uuid": "3728e721-c7e5-4ee3-9937-fd636f7fb23e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R430",
+                    "pos": {
+                        "x": 48.375,
+                        "y": 57.625
+                    },
+                    "uuid": "38c0cea4-32c0-4e1f-9dbd-aacfdef17316"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R112",
+                    "pos": {
+                        "x": 30.375,
+                        "y": 4.375
+                    },
+                    "uuid": "3b4832a4-f4cb-4c08-8549-e0ac19793cb4"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint C108",
+                    "pos": {
+                        "x": 3.625,
+                        "y": 26.375
+                    },
+                    "uuid": "3bb85c12-5004-4140-8af5-0ea361a6eacc"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R422",
+                    "pos": {
+                        "x": 48.375,
+                        "y": 36.875
+                    },
+                    "uuid": "3e2bf5fd-9b48-43f7-a424-412e95e93d5d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R219",
+                    "pos": {
+                        "x": 20.375,
+                        "y": 54.875
+                    },
+                    "uuid": "3ec5e2ca-caec-4d1a-8916-e454131714b4"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R403",
+                    "pos": {
+                        "x": 20.375,
+                        "y": 13.375
+                    },
+                    "uuid": "41028077-f66e-4df9-a118-c97a990da597"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R231",
+                    "pos": {
+                        "x": 43.625,
+                        "y": 60.375
+                    },
+                    "uuid": "41855ec1-8b1d-48c9-b70e-ea2bb022181a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R304",
+                    "pos": {
+                        "x": 37.125,
+                        "y": 14.375
+                    },
+                    "uuid": "4330d9bc-fc9b-4ef8-8344-8657f724cc18"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R400",
+                    "pos": {
+                        "x": 8.875,
+                        "y": 22.625
+                    },
+                    "uuid": "458165d4-8936-49b5-9dee-ec1c6817b9c7"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R330",
+                    "pos": {
+                        "x": 48.375,
+                        "y": 47.875
+                    },
+                    "uuid": "46c8580d-70a0-4433-aad9-7d53c170934d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R129",
+                    "pos": {
+                        "x": 34.375,
+                        "y": 43.875
+                    },
+                    "uuid": "47656fa1-b98e-4639-a1a5-e9f48bca1cae"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R307",
+                    "pos": {
+                        "x": 46.375,
+                        "y": 8.125
+                    },
+                    "uuid": "4aa1cd72-8b12-401a-89c8-39d75aa061ed"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R405",
+                    "pos": {
+                        "x": 37.375,
+                        "y": 8.125
+                    },
+                    "uuid": "4aae5c69-215d-4fed-9687-31cb147867a8"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint U213",
+                    "pos": {
+                        "x": 28.5,
+                        "y": 51.0
+                    },
+                    "uuid": "4bd615a2-4f65-462c-9672-8d20149d0565"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R324",
+                    "pos": {
+                        "x": 14.375,
+                        "y": 59.375
+                    },
+                    "uuid": "4c0529eb-1ae5-4a19-a488-6d1c64f1f9a6"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R130",
+                    "pos": {
+                        "x": 36.375,
+                        "y": 33.625
+                    },
+                    "uuid": "4c5de593-3185-40ac-9ddb-efc39ce14ce8"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R127",
+                    "pos": {
+                        "x": 20.125,
+                        "y": 32.625
+                    },
+                    "uuid": "4ce6087a-165d-40b2-b614-fcc6c0960132"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R421",
+                    "pos": {
+                        "x": 37.125,
+                        "y": 44.875
+                    },
+                    "uuid": "4d304397-ad04-43b9-a9e5-f572d85d92a2"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R230",
+                    "pos": {
+                        "x": 43.625,
+                        "y": 62.125
+                    },
+                    "uuid": "5072cb49-99fc-4dd2-a1c0-db65e26f9bce"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R207",
+                    "pos": {
+                        "x": 48.375,
+                        "y": 14.375
+                    },
+                    "uuid": "51fbf169-71b8-40e0-a58c-9e594750472c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R220",
+                    "pos": {
+                        "x": 30.875,
+                        "y": 35.875
+                    },
+                    "uuid": "52371967-f285-4d2e-b63b-50dde9e4c099"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R408",
+                    "pos": {
+                        "x": 14.875,
+                        "y": 37.125
+                    },
+                    "uuid": "52eba2a1-846d-4998-a8dc-f9c1b86a2259"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint C101",
+                    "pos": {
+                        "x": 3.625,
+                        "y": 8.875
+                    },
+                    "uuid": "5538810a-dfb2-4d18-a637-2ecbfcd2b039"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint C115",
+                    "pos": {
+                        "x": 3.625,
+                        "y": 41.375
+                    },
+                    "uuid": "55d1cebc-bdc8-4118-b789-1d3dd1564fc3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R431",
+                    "pos": {
+                        "x": 48.375,
+                        "y": 54.125
+                    },
+                    "uuid": "561d44d3-3984-4952-b83c-ef6a05508d24"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R110",
+                    "pos": {
+                        "x": 23.125,
+                        "y": 13.375
+                    },
+                    "uuid": "5634830e-0652-4f6e-953b-bb6ad502ce1f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R313",
+                    "pos": {
+                        "x": 37.125,
+                        "y": 23.875
+                    },
+                    "uuid": "5665e474-dfb2-4858-8d40-e413fa422215"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint C105",
+                    "pos": {
+                        "x": 3.625,
+                        "y": 15.875
+                    },
+                    "uuid": "5771a631-3d78-4b14-b1f6-a6aefc52677a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R425",
+                    "pos": {
+                        "x": 14.375,
+                        "y": 62.875
+                    },
+                    "uuid": "5b57913b-c42e-4188-ab01-12367c7bdd09"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R128",
+                    "pos": {
+                        "x": 33.625,
+                        "y": 33.625
+                    },
+                    "uuid": "5ca85e43-4244-4510-ba88-2ad0215e2c2f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R329",
+                    "pos": {
+                        "x": 34.375,
+                        "y": 47.875
+                    },
+                    "uuid": "5db9d7bd-0581-4188-b71d-09bca4bf62b8"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint U105",
+                    "pos": {
+                        "x": 20.5,
+                        "y": 28.625
+                    },
+                    "uuid": "5df5b05e-a10a-45d3-bd75-ba96fdb3b2d4"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R107",
+                    "pos": {
+                        "x": 34.625,
+                        "y": 9.125
+                    },
+                    "uuid": "5f1cdd63-24dd-4cbc-981f-cedaf1dde8b2"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R111",
+                    "pos": {
+                        "x": 17.625,
+                        "y": 13.375
+                    },
+                    "uuid": "60fa326c-376b-45ec-a927-10c22dea2998"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R407",
+                    "pos": {
+                        "x": 48.375,
+                        "y": 12.625
+                    },
+                    "uuid": "62a32b55-b04c-4a83-88a2-d798306d9da5"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R229",
+                    "pos": {
+                        "x": 37.125,
+                        "y": 55.875
+                    },
+                    "uuid": "6317dcf8-02a8-43e9-8238-32da224fffa0"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R301",
+                    "pos": {
+                        "x": 14.125,
+                        "y": 13.375
+                    },
+                    "uuid": "6397e2bf-1813-4474-9ecc-02d328b2dc4e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R409",
+                    "pos": {
+                        "x": 14.875,
+                        "y": 38.875
+                    },
+                    "uuid": "63fe6f73-285b-464a-93c2-5cf462bc9ba8"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R215",
+                    "pos": {
+                        "x": 48.375,
+                        "y": 23.875
+                    },
+                    "uuid": "64170da6-24ae-4696-88fe-aa09ab99d22f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint U203",
+                    "pos": {
+                        "x": 45.75,
+                        "y": 17.5
+                    },
+                    "uuid": "65e9a9b5-2c40-4bd9-ba7e-6d71b264e542"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R412",
+                    "pos": {
+                        "x": 37.125,
+                        "y": 22.125
+                    },
+                    "uuid": "67e27fde-00d4-41f3-aa18-334ac4c5f5b7"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint U103",
+                    "pos": {
+                        "x": 42.75,
+                        "y": 12.125
+                    },
+                    "uuid": "69672518-3c0b-42c8-a139-971faf724b97"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint U207",
+                    "pos": {
+                        "x": 45.75,
+                        "y": 28.75
+                    },
+                    "uuid": "69a8d371-6957-4966-95f2-3ea52628369e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint C111",
+                    "pos": {
+                        "x": 3.625,
+                        "y": 28.125
+                    },
+                    "uuid": "69be9df6-9d89-49ac-8dfb-ae8c674b705a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint C113",
+                    "pos": {
+                        "x": 6.375,
+                        "y": 7.125
+                    },
+                    "uuid": "6aa26f30-06bb-4e1d-ade6-aad00a7b16e0"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R318",
+                    "pos": {
+                        "x": 20.125,
+                        "y": 46.875
+                    },
+                    "uuid": "6b50d6c7-8aac-4e4d-afd5-0c755c2ac4e8"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R_VCM2",
+                    "pos": {
+                        "x": 10.875,
+                        "y": 5.875
+                    },
+                    "uuid": "6b913bd3-66b9-4b4d-83ae-736d4d46f014"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint C107",
+                    "pos": {
+                        "x": 3.625,
+                        "y": 19.375
+                    },
+                    "uuid": "6e87ca8d-f5cb-4817-9d32-517bcb56c2dc"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R204",
+                    "pos": {
+                        "x": 34.125,
+                        "y": 13.375
+                    },
+                    "uuid": "72c61a99-0c04-4c39-92fe-f8e83cf584fd"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R228",
+                    "pos": {
+                        "x": 33.375,
+                        "y": 60.375
+                    },
+                    "uuid": "746e5f65-4cec-4f8c-b771-505cfe8689ef"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R203",
+                    "pos": {
+                        "x": 14.625,
+                        "y": 8.125
+                    },
+                    "uuid": "77a8191d-9363-449e-957e-447db878e49b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R315",
+                    "pos": {
+                        "x": 48.375,
+                        "y": 31.875
+                    },
+                    "uuid": "77bb13a8-0166-4ce2-9b09-b3e0c48ae989"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R417",
+                    "pos": {
+                        "x": 14.875,
+                        "y": 42.125
+                    },
+                    "uuid": "784a04ab-927d-4a94-b1f7-f5ce2fc67cf0"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint U109",
+                    "pos": {
+                        "x": 20.5,
+                        "y": 39.875
+                    },
+                    "uuid": "79c8f2ad-975d-466b-b299-7beb4a6da2b7"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R414",
+                    "pos": {
+                        "x": 45.625,
+                        "y": 31.875
+                    },
+                    "uuid": "8328b839-7ea3-40f1-8b64-7ea27bfaf990"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R118",
+                    "pos": {
+                        "x": 20.125,
+                        "y": 24.375
+                    },
+                    "uuid": "850a0cec-ae9c-4913-8397-23ab2e79b989"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R202",
+                    "pos": {
+                        "x": 14.875,
+                        "y": 19.625
+                    },
+                    "uuid": "859f7642-6df3-49ab-99d1-adc6aebfac61"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint U205",
+                    "pos": {
+                        "x": 25.5,
+                        "y": 34.0
+                    },
+                    "uuid": "8706199c-4e98-4f7b-a3be-bffa1a85c771"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R321",
+                    "pos": {
+                        "x": 36.375,
+                        "y": 36.875
+                    },
+                    "uuid": "8764e3b4-49e3-4e1a-b372-e404c5c1ece3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R413",
+                    "pos": {
+                        "x": 40.125,
+                        "y": 31.875
+                    },
+                    "uuid": "8792d6de-f145-44de-8482-1b3844b7d1a6"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R119",
+                    "pos": {
+                        "x": 14.875,
+                        "y": 25.875
+                    },
+                    "uuid": "8b460e43-66f1-4493-b039-3b81a972bbdb"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R429",
+                    "pos": {
+                        "x": 37.125,
+                        "y": 57.625
+                    },
+                    "uuid": "8bd8d108-46ce-41e3-b683-af011d00ea50"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R323",
+                    "pos": {
+                        "x": 48.375,
+                        "y": 43.125
+                    },
+                    "uuid": "8ec15304-ab31-458e-a2d1-04b80a9cee1d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R213",
+                    "pos": {
+                        "x": 31.625,
+                        "y": 22.875
+                    },
+                    "uuid": "8ee465dd-c909-4cee-872b-0e90fd0694ef"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R121",
+                    "pos": {
+                        "x": 28.625,
+                        "y": 13.375
+                    },
+                    "uuid": "90bcb81f-0fde-4922-8c0a-7635f170f865"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R126",
+                    "pos": {
+                        "x": 20.125,
+                        "y": 34.375
+                    },
+                    "uuid": "915ecab2-3c7e-4be1-8fa2-ed391d9cdfc5"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R404",
+                    "pos": {
+                        "x": 37.375,
+                        "y": 6.375
+                    },
+                    "uuid": "9313a1e4-9780-44bc-a774-c464fad3ecc4"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R310",
+                    "pos": {
+                        "x": 30.875,
+                        "y": 33.875
+                    },
+                    "uuid": "93de021a-9ece-46bb-898d-38b96b4682c1"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint U110",
+                    "pos": {
+                        "x": 29.0,
+                        "y": 39.875
+                    },
+                    "uuid": "95558508-d4b9-4980-95e2-3ec759f206ed"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R427",
+                    "pos": {
+                        "x": 28.625,
+                        "y": 60.375
+                    },
+                    "uuid": "96b687f1-2da9-4d22-8813-3880eb7249e8"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R322",
+                    "pos": {
+                        "x": 45.625,
+                        "y": 36.875
+                    },
+                    "uuid": "97376b1a-bc82-49dc-8405-e521b98ab4aa"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint U108",
+                    "pos": {
+                        "x": 9.25,
+                        "y": 39.875
+                    },
+                    "uuid": "9738b52b-29d0-4c52-ac7f-cc7d83969b7d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R314",
+                    "pos": {
+                        "x": 48.375,
+                        "y": 25.625
+                    },
+                    "uuid": "9770cb5a-f1ba-4188-8f64-7e611281a1ec"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R102",
+                    "pos": {
+                        "x": 14.625,
+                        "y": 11.625
+                    },
+                    "uuid": "98c9b3e4-1b7a-425c-87af-e02daa651654"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R424",
+                    "pos": {
+                        "x": 14.125,
+                        "y": 61.125
+                    },
+                    "uuid": "997a089c-de50-44eb-8a53-ba2707deda20"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R309",
+                    "pos": {
+                        "x": 6.125,
+                        "y": 34.375
+                    },
+                    "uuid": "9fe5ba13-c697-465b-972a-6f5f635840b8"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint C112",
+                    "pos": {
+                        "x": 3.625,
+                        "y": 37.875
+                    },
+                    "uuid": "a3f6ce3e-df49-4956-8168-77e7f61a067d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R109",
+                    "pos": {
+                        "x": 14.875,
+                        "y": 16.125
+                    },
+                    "uuid": "a40aeded-5a52-4c87-95ad-b2d15995a49c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R115",
+                    "pos": {
+                        "x": 34.625,
+                        "y": 10.875
+                    },
+                    "uuid": "a4f09c75-da1c-452f-a761-5db017d80e55"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R211",
+                    "pos": {
+                        "x": 3.625,
+                        "y": 30.375
+                    },
+                    "uuid": "a70c89d4-c43f-4a22-b63c-81cc2f31d3ef"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R300",
+                    "pos": {
+                        "x": 6.125,
+                        "y": 22.875
+                    },
+                    "uuid": "ab384e7e-5890-415c-bd0f-f33bf2923eb6"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R120",
+                    "pos": {
+                        "x": 6.125,
+                        "y": 24.625
+                    },
+                    "uuid": "ac9fab7f-a39f-4aad-bad8-a74a69269297"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R208",
+                    "pos": {
+                        "x": 6.125,
+                        "y": 32.625
+                    },
+                    "uuid": "ad688e0a-89bb-4907-957b-5656f9e7c877"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint C_VCM",
+                    "pos": {
+                        "x": 3.625,
+                        "y": 47.375
+                    },
+                    "uuid": "af2fd643-df15-48b8-8dd9-6afb534df79a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R415",
+                    "pos": {
+                        "x": 42.875,
+                        "y": 31.875
+                    },
+                    "uuid": "b3097219-f165-473d-82d4-68ccceffedeb"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R406",
+                    "pos": {
+                        "x": 48.375,
+                        "y": 10.875
+                    },
+                    "uuid": "b39e33d0-a5f5-4464-8596-230d3e3dac9a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R200",
+                    "pos": {
+                        "x": 10.875,
+                        "y": 13.375
+                    },
+                    "uuid": "b3a592d1-7b3c-424e-a6dd-adc01fff4989"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R222",
+                    "pos": {
+                        "x": 42.875,
+                        "y": 36.875
+                    },
+                    "uuid": "b3d3fb1a-ed1f-4194-b54e-6fd8a7de0340"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint U212",
+                    "pos": {
+                        "x": 14.25,
+                        "y": 56.25
+                    },
+                    "uuid": "b5f7c11f-9ff1-42b1-be03-c74669c582de"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint J_PVDF",
+                    "pos": {
+                        "x": 26.0,
+                        "y": 8.5
+                    },
+                    "uuid": "bcc52ac6-32ab-444d-9e12-506b42fb61d1"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint U113",
+                    "pos": {
+                        "x": 20.25,
+                        "y": 50.875
+                    },
+                    "uuid": "bce4f0b1-fcaf-455a-85a4-15149db20edc"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint C100",
+                    "pos": {
+                        "x": 3.625,
+                        "y": 7.125
+                    },
+                    "uuid": "bcfba11b-bc9e-41a2-bc12-69e220e1b400"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint U202",
+                    "pos": {
+                        "x": 37.25,
+                        "y": 17.5
+                    },
+                    "uuid": "bda75af3-1f0d-4165-869b-3512fee284b0"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R104",
+                    "pos": {
+                        "x": 31.375,
+                        "y": 12.875
+                    },
+                    "uuid": "bff1e647-32ae-455b-8711-80e8121b1c90"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R312",
+                    "pos": {
+                        "x": 37.125,
+                        "y": 25.625
+                    },
+                    "uuid": "c042a031-644d-452e-9ca6-b7de16c53206"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint U107",
+                    "pos": {
+                        "x": 42.75,
+                        "y": 23.375
+                    },
+                    "uuid": "c16b8471-b0c6-414d-bc2b-e0ec1359da79"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R320",
+                    "pos": {
+                        "x": 39.125,
+                        "y": 36.875
+                    },
+                    "uuid": "c1867c63-ebb1-4ccc-ac49-ad81aae5d0dc"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R410",
+                    "pos": {
+                        "x": 3.625,
+                        "y": 36.125
+                    },
+                    "uuid": "c1b3ce7e-64eb-4f94-b4a0-cce829a2cf57"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R326",
+                    "pos": {
+                        "x": 25.875,
+                        "y": 54.125
+                    },
+                    "uuid": "c2d77ca6-50a1-433d-a4c4-2b953ae6bf1b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R225",
+                    "pos": {
+                        "x": 8.875,
+                        "y": 56.625
+                    },
+                    "uuid": "c3001d33-8fd0-4065-9336-c4e9aa5168fd"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint U112",
+                    "pos": {
+                        "x": 9.25,
+                        "y": 50.875
+                    },
+                    "uuid": "c73b43ae-684f-41f5-986e-ada8da982bd8"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint U115",
+                    "pos": {
+                        "x": 42.75,
+                        "y": 56.375
+                    },
+                    "uuid": "c7e01598-97e8-465b-a53d-f4cefaf97fb0"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R124",
+                    "pos": {
+                        "x": 17.375,
+                        "y": 6.375
+                    },
+                    "uuid": "c8c7051f-f953-4791-bb03-30c998e382d3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint C103",
+                    "pos": {
+                        "x": 3.625,
+                        "y": 12.375
+                    },
+                    "uuid": "cc158534-8eab-418b-bb84-e57f3eb30021"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R108",
+                    "pos": {
+                        "x": 17.375,
+                        "y": 9.875
+                    },
+                    "uuid": "cd443099-6077-4f00-ba27-55eb7c2fb184"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R316",
+                    "pos": {
+                        "x": 19.625,
+                        "y": 45.125
+                    },
+                    "uuid": "cd571b51-35b4-404f-b3eb-bf8c7cc96524"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R101",
+                    "pos": {
+                        "x": 17.375,
+                        "y": 8.125
+                    },
+                    "uuid": "ce034a83-2d02-4529-99e9-806b3922637a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R306",
+                    "pos": {
+                        "x": 48.375,
+                        "y": 20.625
+                    },
+                    "uuid": "ce25457a-e0e0-452d-99a2-e08625be0cd1"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R418",
+                    "pos": {
+                        "x": 30.875,
+                        "y": 45.625
+                    },
+                    "uuid": "cea634cf-9f56-41a7-b588-6eb4b77d58f1"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint C110",
+                    "pos": {
+                        "x": 3.625,
+                        "y": 17.625
+                    },
+                    "uuid": "d08722b2-e693-442f-a5cc-3015e6c4f023"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R308",
+                    "pos": {
+                        "x": 8.875,
+                        "y": 34.375
+                    },
+                    "uuid": "d0af9876-6043-40cd-8e23-35a566c9b8c7"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R123",
+                    "pos": {
+                        "x": 34.625,
+                        "y": 31.875
+                    },
+                    "uuid": "d3cdbba0-3508-4d82-bba6-15803b0ef23c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R325",
+                    "pos": {
+                        "x": 11.625,
+                        "y": 59.375
+                    },
+                    "uuid": "d522eb6c-536d-42e6-ab92-a868422b424b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R_VCM1",
+                    "pos": {
+                        "x": 7.375,
+                        "y": 9.625
+                    },
+                    "uuid": "d7fe62b5-c3b0-4fa8-ae49-3d62e3fd07ef"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R411",
+                    "pos": {
+                        "x": 33.625,
+                        "y": 35.375
+                    },
+                    "uuid": "d841ad24-a144-4b33-9afc-88adf941c672"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint C109",
+                    "pos": {
+                        "x": 3.625,
+                        "y": 21.125
+                    },
+                    "uuid": "d962f8db-d604-4932-8e04-765d76f66413"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R113",
+                    "pos": {
+                        "x": 25.875,
+                        "y": 13.375
+                    },
+                    "uuid": "dbcd187c-ec77-4705-9806-30938f8857bf"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R103",
+                    "pos": {
+                        "x": 22.125,
+                        "y": 4.375
+                    },
+                    "uuid": "de342a36-d3ef-43cf-89b6-e017dfdbacc4"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R317",
+                    "pos": {
+                        "x": 8.875,
+                        "y": 45.625
+                    },
+                    "uuid": "df356b6e-90f9-46db-9dbb-d7982d8ff903"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R100",
+                    "pos": {
+                        "x": 14.625,
+                        "y": 9.875
+                    },
+                    "uuid": "e2ea7443-8496-488c-bec8-760632620f8a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R214",
+                    "pos": {
+                        "x": 43.625,
+                        "y": 6.375
+                    },
+                    "uuid": "e5b801a1-387e-4fbe-b74c-fd9c128bc263"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R303",
+                    "pos": {
+                        "x": 20.125,
+                        "y": 22.625
+                    },
+                    "uuid": "e62d61b0-a330-4fe9-8398-c9cc53f1ae40"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R224",
+                    "pos": {
+                        "x": 8.875,
+                        "y": 54.875
+                    },
+                    "uuid": "e648f500-3910-47a9-8ef3-3f6b6475848c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint U211",
+                    "pos": {
+                        "x": 45.75,
+                        "y": 40.0
+                    },
+                    "uuid": "e9d38ba4-2f98-4783-bae1-6285ff33c4d9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R217",
+                    "pos": {
+                        "x": 6.125,
+                        "y": 43.875
+                    },
+                    "uuid": "eae7b94f-b4f6-4767-9cf0-95e52868f6ca"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R319",
+                    "pos": {
+                        "x": 30.875,
+                        "y": 47.375
+                    },
+                    "uuid": "ec21441e-f5e8-4a4f-bb5f-bc92d31da94e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R423",
+                    "pos": {
+                        "x": 46.625,
+                        "y": 35.125
+                    },
+                    "uuid": "eda25c73-617b-4971-9455-d92ccf80d9b8"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R216",
+                    "pos": {
+                        "x": 8.875,
+                        "y": 43.875
+                    },
+                    "uuid": "ee65f1a3-4935-4ae2-bdfa-fdae71674405"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint U104",
+                    "pos": {
+                        "x": 9.25,
+                        "y": 28.625
+                    },
+                    "uuid": "efdc2597-a5ea-4fa1-ac81-4e0265a6e73d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R106",
+                    "pos": {
+                        "x": 34.625,
+                        "y": 7.375
+                    },
+                    "uuid": "f240f633-7939-4e63-967e-0944a3dbef30"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint U200",
+                    "pos": {
+                        "x": 14.25,
+                        "y": 22.75
+                    },
+                    "uuid": "f2b53420-023c-4756-bdfa-72b7a83c512b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R105",
+                    "pos": {
+                        "x": 27.625,
+                        "y": 4.375
+                    },
+                    "uuid": "f2e2abf6-b588-4b53-b7a0-832ae1859d3b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint C114",
+                    "pos": {
+                        "x": 3.625,
+                        "y": 39.625
+                    },
+                    "uuid": "f46185ac-2572-4b4b-941a-de431dc2699e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R416",
+                    "pos": {
+                        "x": 6.125,
+                        "y": 45.625
+                    },
+                    "uuid": "f5edea5c-cf8e-4fde-9e09-aa854f833fc2"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R311",
+                    "pos": {
+                        "x": 41.875,
+                        "y": 34.125
+                    },
+                    "uuid": "fc89c965-baac-4e25-ba7e-35e4fca287b5"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R209",
+                    "pos": {
+                        "x": 8.875,
+                        "y": 32.625
+                    },
+                    "uuid": "ffaf30a4-4b04-44c5-84e3-088f337ef055"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint C226",
+                    "pos": {
+                        "x": 18.375,
+                        "y": 48.375
+                    },
+                    "uuid": "02861bac-0634-4166-bcbe-8d214065d20f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R501",
+                    "pos": {
+                        "x": 9.875,
+                        "y": 20.125
+                    },
+                    "uuid": "0357a0b3-8dc0-4337-aeff-43b67e71eab0"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint C223",
+                    "pos": {
+                        "x": 44.375,
+                        "y": 37.375
+                    },
+                    "uuid": "037fc179-900c-48ab-bd10-d814c750a5b9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint C219",
+                    "pos": {
+                        "x": 22.125,
+                        "y": 42.625
+                    },
+                    "uuid": "04525994-fde1-43c6-8ade-2788bb206223"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R509",
+                    "pos": {
+                        "x": 10.125,
+                        "y": 31.375
+                    },
+                    "uuid": "058229c0-63db-461b-9aee-6bc1cc7913eb"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint C202",
+                    "pos": {
+                        "x": 18.375,
+                        "y": 14.875
+                    },
+                    "uuid": "09101e36-0024-4a6d-8b82-4f3bf9709cb8"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint U307",
+                    "pos": {
+                        "x": 44.5,
+                        "y": 17.5
+                    },
+                    "uuid": "0c406ce5-c5e6-4d88-9da3-040dc9f20dcb"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R523",
+                    "pos": {
+                        "x": 44.625,
+                        "y": 42.625
+                    },
+                    "uuid": "11d09d87-e8d3-4539-978c-fa9a4369f33c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint U315",
+                    "pos": {
+                        "x": 44.5,
+                        "y": 28.75
+                    },
+                    "uuid": "125887f7-aa81-4586-bc5f-7202b205481c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R510",
+                    "pos": {
+                        "x": 19.375,
+                        "y": 31.375
+                    },
+                    "uuid": "127c9be5-1496-4c76-837b-33bcedd62a06"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R527",
+                    "pos": {
+                        "x": 21.125,
+                        "y": 48.375
+                    },
+                    "uuid": "12b5878e-4f8e-47bf-a709-48e1bf333dff"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint U_LDO5",
+                    "pos": {
+                        "x": 11.0,
+                        "y": 62.375
+                    },
+                    "uuid": "14af4d3d-6927-4861-8f0b-9946eccbe20a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint C222",
+                    "pos": {
+                        "x": 40.875,
+                        "y": 37.375
+                    },
+                    "uuid": "15ca5f33-173d-4cb4-a046-5e236aa0f854"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint C225",
+                    "pos": {
+                        "x": 10.875,
+                        "y": 53.625
+                    },
+                    "uuid": "1918c342-0cd5-4777-8f2e-a8e1f411badd"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint J1",
+                    "pos": {
+                        "x": 26.0,
+                        "y": 63.5
+                    },
+                    "uuid": "1b615857-baa3-4676-be2c-d3ec1b43c491"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R518",
+                    "pos": {
+                        "x": 19.375,
+                        "y": 42.625
+                    },
+                    "uuid": "1e54c522-ab01-4560-9d99-d45c5329b7ab"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint C218",
+                    "pos": {
+                        "x": 18.375,
+                        "y": 37.375
+                    },
+                    "uuid": "1ea44e9e-054e-4423-94f1-94b70e0ab55b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R505",
+                    "pos": {
+                        "x": 32.125,
+                        "y": 20.125
+                    },
+                    "uuid": "1ede3a04-ca95-4def-8e99-d3d1ec29b55e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        }
+    ]
+}

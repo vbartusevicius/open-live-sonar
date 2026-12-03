@@ -1,0 +1,46 @@
+    0.000 INFO  fastroute 0.1.14
+    0.002 INFO  parsed 'build/pcb/mimo-4x64/mimo-rx-32/mimo-rx-32.dsn' in 1.1 ms: 4 layers, 286 components, 239 nets, 192 wires
+    0.030 INFO  built board in 26.2 ms: 2545 items (1105 pins, 166 vias, 192 traces)
+    0.031 INFO  threads: autorouting passes run on router.autorouter.max_threads threads (1 = sequential); the optimizer uses router.optimizer.max_threads
+    0.031 INFO  optimizer mode: Parallel { threads: 14 }, board time limits: WallClock, stage wall clock limits: enabled
+    0.032 INFO  Pipeline thread limits: autorouter.max_threads=15, optimizer.max_threads=14.
+    0.053 INFO  checkpoint: best board so far (679 unrouted, 0 violations) written to 'build/pcb/mimo-4x64/mimo-rx-32/mimo-rx-32.ses'
+    0.054 INFO  Auto-routing stage started with baseline score 143.35 for 679 unrouted items.
+   18.077 INFO  Auto-routing pass #1 was completed in 18.02 seconds with score 654.72 (224 unrouted and 0 violations) (routed 717, failed 27, ripped 261).
+   18.081 INFO  checkpoint: best board so far (224 unrouted, 0 violations) written to 'build/pcb/mimo-4x64/mimo-rx-32/mimo-rx-32.ses'
+   47.860 INFO  Auto-routing pass #2 was completed in 29.78 seconds with score 810.40 (123 unrouted and 0 violations) (routed 222, failed 25, ripped 132).
+   47.865 INFO  checkpoint: best board so far (123 unrouted, 0 violations) written to 'build/pcb/mimo-4x64/mimo-rx-32/mimo-rx-32.ses'
+   67.588 INFO  Auto-routing pass #3 was completed in 19.72 seconds with score 841.23 (103 unrouted and 0 violations) (routed 124, failed 15, ripped 75).
+   67.592 INFO  checkpoint: best board so far (103 unrouted, 0 violations) written to 'build/pcb/mimo-4x64/mimo-rx-32/mimo-rx-32.ses'
+   87.184 INFO  Auto-routing pass #4 was completed in 19.59 seconds with score 926.01 (48 unrouted and 0 violations) (routed 103, failed 9, ripped 38).
+   87.189 INFO  checkpoint: best board so far (48 unrouted, 0 violations) written to 'build/pcb/mimo-4x64/mimo-rx-32/mimo-rx-32.ses'
+   96.084 INFO  Auto-routing pass #5 was completed in 8.89 seconds with score 964.55 (23 unrouted and 0 violations) (routed 48, failed 3, ripped 22).
+   96.090 INFO  checkpoint: best board so far (23 unrouted, 0 violations) written to 'build/pcb/mimo-4x64/mimo-rx-32/mimo-rx-32.ses'
+  105.714 INFO  Auto-routing pass #6 was completed in 9.62 seconds with score 835.07 (107 unrouted and 0 violations) (routed 23, failed 5, ripped 13).
+  105.767 INFO  Auto-routing pass #6 left 107 items unrouted (best so far 23): continuing from the best board (23 unrouted); failing connections no longer rip their whole net.
+  112.346 INFO  Auto-routing pass #7 was completed in 6.58 seconds with score 986.13 (9 unrouted and 0 violations) (routed 21, failed 6, ripped 10).
+  112.351 INFO  checkpoint: best board so far (9 unrouted, 0 violations) written to 'build/pcb/mimo-4x64/mimo-rx-32/mimo-rx-32.ses'
+  115.044 INFO  Auto-routing pass #8 was completed in 2.69 seconds with score 998.46 (1 unrouted and 0 violations) (routed 9, failed 2, ripped 3).
+  115.048 INFO  checkpoint: best board so far (1 unrouted, 0 violations) written to 'build/pcb/mimo-4x64/mimo-rx-32/mimo-rx-32.ses'
+  115.495 INFO  Auto-routing pass #9 was completed in 0.45 seconds with score 1000.00 (0 unrouted and 0 violations) (routed 2, failed 0, ripped 0).
+  115.499 INFO  checkpoint: best board so far (0 unrouted, 0 violations) written to 'build/pcb/mimo-4x64/mimo-rx-32/mimo-rx-32.ses'
+  115.503 INFO  Auto-routing pass #10 was completed in 0.00 seconds with score 1000.00 (0 unrouted and 0 violations) (routed 0, failed 0, ripped 0).
+  115.506 INFO  Auto-routing stage completed: started with 679 unrouted nets, completed in 115.45 seconds, final score: 1000.00 (0 unrouted and 0 violations).
+  115.583 INFO  Optimization stage started. Baseline router score: 1000.00, optimizer score: 210.88, incomplete connections: 0, clearance violations: 0.
+  115.584 INFO  Optimizer time budget: 116 s (as long as routing took; set router.optimizer.timeout to change).
+  136.359 INFO  Stopping optimization pass #1 early after 12 consecutive items could not be improved.
+  145.230 INFO  Optimizer greedy phase stopped after 68 of 260 candidates (7.8 s, no further improvements).
+  145.231 INFO  Optimizer pass #1: applied 18 more improving candidate(s).
+  145.266 INFO  Optimizer pass #1 was completed in 29.68 seconds (536 of 1026 candidates) with the score of 239.12 (0 unrouted and 0 violations).
+  145.273 INFO  checkpoint: best board so far (0 unrouted, 0 violations) written to 'build/pcb/mimo-4x64/mimo-rx-32/mimo-rx-32.ses'
+  145.273 INFO  Optimizer pass #1: optimizer score 210.88 -> 239.12 (IMPROVED, 13.3922%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.
+  179.178 INFO  Optimizer pass #2: 695 of 1005 candidates after 34 s (316 improving so far).
+  180.037 WARN  --max-time (180 s) reached: finishing with the best result so far
+  180.089 INFO  Optimizer pass #2 was completed in 34.82 seconds (1005 of 1005 candidates) with the score of 241.24 (0 unrouted and 0 violations).
+  180.095 INFO  checkpoint: best board so far (0 unrouted, 0 violations) written to 'build/pcb/mimo-4x64/mimo-rx-32/mimo-rx-32.ses'
+  180.096 INFO  Optimizer pass #2: optimizer score 239.12 -> 241.24 (IMPROVED, 0.8861%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.
+  180.096 INFO  Stopping optimizer because the improvement in this pass (0.8861%) is below the threshold (2.50%).
+  180.097 INFO  Optimization stage interrupted: Baseline router score: 1000.00, baseline optimizer score: 210.88, final router score: 1000.00, final optimizer score: 241.24, completed in 64.51 seconds.
+  180.100 INFO  routing finished in 180.07 s
+  180.102 INFO  note: a board time limit fired (WallClock)
+  180.122 INFO  saved 'build/pcb/mimo-4x64/mimo-rx-32/mimo-rx-32.ses' (331488 bytes)

@@ -11,6 +11,7 @@ add_library(fls_dsp STATIC
     src/chirp_filter.cpp
     src/beamformer.cpp
     src/fresnel_beamformer.cpp
+    src/mimo_fdm.cpp
     src/display_processor.cpp
 )
 target_include_directories(fls_dsp PUBLIC include)
@@ -42,9 +43,18 @@ else()
     target_link_libraries(fls_dsp_sim PRIVATE fls_dsp)
     target_compile_options(fls_dsp_sim PRIVATE -Wall -Wextra -Wpedantic -Werror)
 
+    add_executable(fls_dsp_mimo_sim src/mimo_cli.cpp)
+    target_link_libraries(fls_dsp_mimo_sim PRIVATE fls_dsp)
+    target_compile_options(fls_dsp_mimo_sim PRIVATE -Wall -Wextra -Wpedantic -Werror)
+
     enable_testing()
     add_executable(test_dsp tests/test_dsp.cpp)
     target_link_libraries(test_dsp PRIVATE fls_dsp)
     target_compile_options(test_dsp PRIVATE -Wall -Wextra -Wpedantic -Werror)
     add_test(NAME test_dsp COMMAND test_dsp)
+
+    add_executable(test_mimo_fdm tests/test_mimo_fdm.cpp)
+    target_link_libraries(test_mimo_fdm PRIVATE fls_dsp)
+    target_compile_options(test_mimo_fdm PRIVATE -Wall -Wextra -Wpedantic -Werror)
+    add_test(NAME test_mimo_fdm COMMAND test_mimo_fdm)
 endif()

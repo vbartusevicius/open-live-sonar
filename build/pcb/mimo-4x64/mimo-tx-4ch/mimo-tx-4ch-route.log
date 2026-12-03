@@ -1,0 +1,26 @@
+    0.000 INFO  fastroute 0.1.14
+    0.002 INFO  parsed 'build/pcb/mimo-4x64/mimo-tx-4ch/mimo-tx-4ch.dsn' in 1.4 ms: 4 layers, 40 components, 32 nets, 0 wires
+    0.006 INFO  built board in 2.9 ms: 417 items (195 pins, 0 vias, 0 traces)
+    0.009 INFO  threads: autorouting passes run on router.autorouter.max_threads threads (1 = sequential); the optimizer uses router.optimizer.max_threads
+    0.010 INFO  optimizer mode: Parallel { threads: 14 }, board time limits: WallClock, stage wall clock limits: enabled
+    0.012 INFO  Pipeline thread limits: autorouter.max_threads=15, optimizer.max_threads=14.
+    0.014 INFO  checkpoint: best board so far (139 unrouted, 0 violations) written to 'build/pcb/mimo-4x64/mimo-tx-4ch/mimo-tx-4ch.ses'
+    0.014 INFO  Auto-routing stage started with baseline score 0.00 for 139 unrouted items.
+    0.428 INFO  Auto-routing pass #1 was completed in 0.41 seconds with score 990.41 (1 unrouted and 0 violations) (routed 140, failed 1, ripped 2).
+    0.430 INFO  checkpoint: best board so far (1 unrouted, 0 violations) written to 'build/pcb/mimo-4x64/mimo-tx-4ch/mimo-tx-4ch.ses'
+    0.439 INFO  Auto-routing pass #2 was completed in 0.01 seconds with score 1000.00 (0 unrouted and 0 violations) (routed 1, failed 0, ripped 0).
+    0.441 INFO  checkpoint: best board so far (0 unrouted, 0 violations) written to 'build/pcb/mimo-4x64/mimo-tx-4ch/mimo-tx-4ch.ses'
+    0.442 INFO  Auto-routing pass #3 was completed in 0.00 seconds with score 1000.00 (0 unrouted and 0 violations) (routed 0, failed 0, ripped 0).
+    0.443 INFO  Auto-routing stage completed: started with 139 unrouted nets, completed in 0.43 seconds, final score: 1000.00 (0 unrouted and 0 violations).
+    0.450 INFO  Optimization stage started. Baseline router score: 1000.00, optimizer score: 764.74, incomplete connections: 0, clearance violations: 0.
+    0.452 INFO  Optimizer time budget: 60 s (as long as routing took; set router.optimizer.timeout to change).
+    2.331 INFO  Optimizer greedy phase stopped after 17 of 59 candidates (1.4 s, no further improvements).
+    2.332 INFO  Optimizer pass #1: applied 4 more improving candidate(s).
+    2.335 INFO  Optimizer pass #1 was completed in 1.88 seconds (168 of 168 candidates) with the score of 781.41 (0 unrouted and 0 violations).
+    2.340 INFO  checkpoint: best board so far (0 unrouted, 0 violations) written to 'build/pcb/mimo-4x64/mimo-tx-4ch/mimo-tx-4ch.ses'
+    2.341 INFO  Optimizer pass #1: optimizer score 764.74 -> 781.41 (IMPROVED, 2.1794%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.
+    2.341 INFO  Stopping optimizer because the improvement in this pass (2.1794%) is below the threshold (2.50%).
+    2.342 INFO  Optimization stage completed: Baseline router score: 1000.00, baseline optimizer score: 764.74, final router score: 1000.00, final optimizer score: 781.41, completed in 1.89 seconds.
+    2.343 INFO  routing finished in 2.33 s
+    2.344 INFO  note: a board time limit fired (WallClock)
+    2.346 INFO  saved 'build/pcb/mimo-4x64/mimo-tx-4ch/mimo-tx-4ch.ses' (40055 bytes)

@@ -7,6 +7,7 @@ import pcbnew
 
 from .carrier import HV_NETS, QUIET_NETS
 from .clean_tracks import _pt_seg_proj, has_same_layer_issue, seg_pair_min_dist
+from .mimo_4x64 import MIMO_HV_NETS
 
 QUIET_VICTIMS = {"TCXO_16M", "FPGA_CLK16M", "S1_CLK_IN", "S1_LO_S0", "S1_LO_S1", "VCM_OUT", "VREF_FILT",
                  "CLKIN", "CLK_IN", "CLKIN_DRV", "SCLK", "SCLK_IN", "SCLK_DRV",
@@ -67,7 +68,7 @@ def _seg_ok(a: tuple, b: tuple, net: str, w: float, clr: float,
             continue
         if px + hw < min_x or px - hw > max_x or py + hh < min_y or py - hh > max_y:
             continue
-        p_req = max(clr, 1.06 if pnet in HV_NETS else 0.145)
+        p_req = max(clr, 1.06 if pnet in HV_NETS else (0.50 if pnet in MIMO_HV_NETS else 0.145))
         dist = (_pt_seg_proj((px, py), a, b)[2] - hw) if is_circ else _seg_box_dist(a, b, px, py, hw, hh)
         if dist < w / 2 + p_req:
             return False
@@ -76,7 +77,7 @@ def _seg_ok(a: tuple, b: tuple, net: str, w: float, clr: float,
             continue
         if vx + vr < min_x or vx - vr > max_x or vy + vr < min_y or vy - vr > max_y:
             continue
-        v_req = max(clr, 1.06 if vnet in HV_NETS else 0.145)
+        v_req = max(clr, 1.06 if vnet in HV_NETS else (0.50 if vnet in MIMO_HV_NETS else 0.145))
         if _pt_seg_proj((vx, vy), a, b)[2] < vr + w / 2 + v_req:
             return False
     for c, d, ow, onet in other_segs:
@@ -84,7 +85,7 @@ def _seg_ok(a: tuple, b: tuple, net: str, w: float, clr: float,
             continue
         if max(c[0], d[0]) < min_x or min(c[0], d[0]) > max_x or max(c[1], d[1]) < min_y or min(c[1], d[1]) > max_y:
             continue
-        req = max(clr, 1.06 if onet in HV_NETS else (0.37 if onet in QUIET_VICTIMS else 0.135))
+        req = max(clr, 1.06 if onet in HV_NETS else (0.50 if onet in MIMO_HV_NETS else (0.37 if onet in QUIET_VICTIMS else 0.135)))
         if seg_pair_min_dist(a, b, c, d)[0] < (w + ow) / 2 + req:
             return False
     for c, d, sw in same_net_other:

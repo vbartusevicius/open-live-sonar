@@ -43,7 +43,12 @@ MODELS = {                         # official KiCad models; parts without one re
     "c0805": "Capacitor_SMD.3dshapes/C_0805_2012Metric.step",
     "qfn10_2x2": "Package_DFN_QFN.3dshapes/QFN-16-1EP_3x3mm_P0.5mm_EP1.7x1.7mm.step",
     "vssop10": "Package_SO.3dshapes/VSSOP-10_3x3mm_P0.5mm.step",
+    "soic8": "Package_SO.3dshapes/SOIC-8_3.9x4.9mm_P1.27mm.step",
+    "soic8_ep": "Package_SO.3dshapes/SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.29x3mm.step",
     "sot23_3": "Package_TO_SOT_SMD.3dshapes/SOT-23.step",
+    "sot23_6": "Package_TO_SOT_SMD.3dshapes/SOT-23-6.step",
+    "qfn12_4x4": "Package_DFN_QFN.3dshapes/QFN-12-1EP_4x4mm_P0.8mm_EP2.65x2.65mm.step",
+    "x2qfn8_15x15": "Package_DFN_QFN.3dshapes/UQFN-8_1.5x1.5mm_P0.5mm.step",
     "qfn16_2x2": "Package_DFN_QFN.3dshapes/QFN-16-1EP_3x3mm_P0.5mm_EP1.7x1.7mm.step",
     "qfn16_35x4": "Package_DFN_QFN.3dshapes/QFN-16-1EP_3x3mm_P0.5mm_EP1.7x1.7mm.step",
     "tssop14": "Package_SO.3dshapes/TSSOP-14_4.4x5mm_P0.65mm.step",
@@ -320,7 +325,10 @@ def render_svgs(board, pcb_path: Path, name: str, out: Path, p) -> None:
 
 
 def model(kind: str):
-    return f"{LIB3D}/{MODELS[kind]}" if kind in MODELS else None
+    if kind not in MODELS:
+        return None
+    p = f"{LIB3D}/{MODELS[kind]}"
+    return p if Path(p).exists() else None
 
 
 def cli(*args) -> None:
@@ -328,7 +336,8 @@ def cli(*args) -> None:
 
 
 def main() -> None:
-    pcb = ROOT / "build" / "pcb" / "v2-1row-120deg"
+    variant = sys.argv[1] if len(sys.argv) > 1 else "v2-1row-120deg"
+    pcb = ROOT / "build" / "pcb" / variant
     views_root = pcb / "views"
     p = for_channels(32)
     for routed in sorted(pcb.glob("*/*-routed.kicad_pcb")):

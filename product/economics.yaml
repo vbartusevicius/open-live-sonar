@@ -1,0 +1,65 @@
+# Commercial & prototype unit-economics ledger for Open Live Sonar (32-ch Stake head baseline)
+# Sources: docs/modular-design.md & docs/market/competitive-analysis.md (2026-12-02 LT/EU retail checks).
+# All commercial volume figures marked (est.) until piezo vendor quotes & Gate G1 pass.
+currency: EUR
+vat_rate_lt: 0.21
+last_updated: "2026-12-03"
+confidence: estimated
+
+bom_snapshot:
+  source_files:
+    - "docs/modular-design.md"
+    - "docs/build-plan-32ch.md"
+    - "docs/market/competitive-analysis.md"
+  boards_per_unit: 4 # rx-front-32, rx-adc-32, tx-board, carrier (+ Colorlight i9 v7.2 SOM)
+  key_cost_drivers: "32x OPA2836 (~$118), 8x ADS131M08 (~$85), vendor 32x1 PZT plate (EUR 110-250 quote), SUS304 CNC bezels, Wi-Fi 6 PoE pod"
+  enclosure_process: "Own FDM ASA + JLCCNC SUS304 bezels (prototype); cast/machined aluminum or injection-molded + potted PU for commercial volume"
+
+target_retail_ex_vat_eur: 1150.00 # ~EUR 1,391.50 incl. 21% LT VAT (vs Accuphy PingLive EUR 1,740-1,900 & Garmin LiveScope EUR 2,500-3,500, est.)
+target_channel: "Stage 1: Personal R&D -> Stage 2: Open-source kit / CrowdSupply / direct EU anglers"
+platform_fee_pct: 7.0 # (est.)
+
+fixed_nre_est_eur:
+  bench_instruments_and_g1_proto: 550 # AD2/AD3, NanoVNA, WC sphere, bench PZT discs (docs/modular-design.md)
+  g2_32ch_prototype_and_potting: 1100
+  patent_fto_legal_screening: 3500 # Mandatory before commercial sales
+  accredited_red_emc_safety_ip68: 9500 # High due to 200 Vpp HV + Wi-Fi + marine/wet product
+
+tiers:
+  qty_5:
+    pcb_smt_parts_eur: 350.00 # rx-front/adc + tx + carrier + Colorlight i9 (est.)
+    jlc_setup_and_feeders_amortized_eur: 45.00 # (est.)
+    hand_fit_parts_eur: 290.00 # 32x1 PZT plate (~180) + Wi-Fi 6 PoE pod (~110) (est.)
+    enclosure_eur: 120.00 # JLCCNC SUS304 bezels + ASA + Hard PU + WetLink (est.)
+    packaging_and_freight_eur: 35.00 # (est.)
+    assembly_and_test_labor_eur: 120.00 # 4 hr potting/curing/tank calibration (est.)
+    yield_scrap_eur: 95.00 # ~10% potting/piezo yield risk (est.)
+    landed_cogs_eur: 1055.00
+    gross_margin_pct: 8.3 # Prototype R&D only — not commercially sellable at qty 5
+
+  qty_50:
+    pcb_smt_parts_eur: 245.00 # (est. incl. Stage-2 op-amp cost-down)
+    jlc_setup_and_feeders_amortized_eur: 8.00 # (est.)
+    hand_fit_parts_eur: 205.00 # Volume PZT plate + custom PoE/Wi-Fi PCB (est.)
+    enclosure_eur: 75.00 # Batch CNC + urethane casting (est.)
+    packaging_and_freight_eur: 25.00 # (est.)
+    assembly_and_test_labor_eur: 65.00 # 2.2 hr w/ automated tank cal fixture (est.)
+    yield_scrap_eur: 52.00 # (est.)
+    landed_cogs_eur: 675.00
+    gross_margin_pct: 41.3 # Still below 55% target; needs ASIC/MIMO or higher price tier
+
+  qty_500:
+    pcb_smt_parts_eur: 175.00 # (est. integrated ECP5 + optimized AFE)
+    jlc_setup_and_feeders_amortized_eur: 1.50 # (est.)
+    hand_fit_parts_eur: 130.00 # Contract PZT array + integrated dry pod (est.)
+    enclosure_eur: 35.00 # Tooling amortized (est.)
+    packaging_and_freight_eur: 18.00 # (est.)
+    assembly_and_test_labor_eur: 35.00 # (est.)
+    yield_scrap_eur: 25.50 # (est.)
+    landed_cogs_eur: 420.00
+    gross_margin_pct: 63.5 # Attractive once volume piezo & AFE architecture are proven
+
+cost_down_levers:
+  - "DO NOT spend on 128-ch or commercial tooling until Gate G1 bench SNR & crosstalk pass"
+  - "Stage-2 dual op-amp swap saves ~EUR 40/module after G1 phase-stability test (docs/modular-design.md)"
+  - "Evaluate 4x64 FDM-MIMO (docs/mimo-virtual-array.md) or medical ASIC (AFE5832LP) vs discrete 32-ch once G1 confirms acoustic SNR"

@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="680" viewBox="0 0 1120 680">
+<title>4x64 Corner-Symmetric FDM-MIMO Acoustic Front (ADR-0039)</title>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>
+text{font-family:DejaVu Sans,Arial,sans-serif;fill:#111}
+.t{font-size:16px;font-weight:700}.s{font-size:11px;fill:#444}
+.d{font-size:10.5px;fill:#0b4f6c;font-weight:700}.m{font-size:10px;fill:#222}
+</style>
+<text x="24" y="30" class="t">4×64 Corner-Symmetric Wideband FDM-MIMO Acoustic Front (ADR-0039)</text>
+<text x="24" y="48" class="s">Scale 3.5 px/mm · 64×1 110 µm PVDF-on-PCB (95.4×50 mm) + 4× PZT-4 corner TX strips (B_y = 80 mm) + reserved 5th y=0 Vernier TX</text>
+<polygon points="186.0,90.5 634.0,90.5 739.0,248.0 739.0,402.0 634.0,559.5 186.0,559.5 81.0,402.0 81.0,248.0" fill="#eef3f7" stroke="#2c3e50" stroke-width="2"/>
+<rect x="203.5" y="136.0" width="413.0" height="378.0" rx="12" fill="#d8e2ea" stroke="#4a6073" stroke-width="1.5"/>
+<rect x="232.5" y="227.0" width="354.9" height="196.0" rx="4" fill="#c7e8d8" stroke="#166b4c" stroke-width="1.5"/>
+<rect x="243.1" y="237.5" width="333.8" height="175.0" fill="#dff4ea" stroke="#166b4c" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="245.7" y1="237.5" x2="245.7" y2="412.5" stroke="#2f8f6a" stroke-width="0.6" opacity="0.65"/>
+<line x1="256.2" y1="237.5" x2="256.2" y2="412.5" stroke="#2f8f6a" stroke-width="0.6" opacity="0.65"/>
+<line x1="266.6" y1="237.5" x2="266.6" y2="412.5" stroke="#2f8f6a" stroke-width="0.6" opacity="0.65"/>
+<line x1="277.0" y1="237.5" x2="277.0" y2="412.5" stroke="#2f8f6a" stroke-width="0.6" opacity="0.65"/>
+<line x1="287.4" y1="237.5" x2="287.4" y2="412.5" stroke="#2f8f6a" stroke-width="0.6" opacity="0.65"/>
+<line x1="297.9" y1="237.5" x2="297.9" y2="412.5" stroke="#2f8f6a" stroke-width="0.6" opacity="0.65"/>
+<line x1="308.3" y1="237.5" x2="308.3" y2="412.5" stroke="#2f8f6a" stroke-width="0.6" opacity="0.65"/>
+<line x1="318.7" y1="237.5" x2="318.7" y2="412.5" stroke="#2f8f6a" stroke-width="0.6" opacity="0.65"/>
+<line x1="329.2" y1="237.5" x2="329.2" y2="412.5" stroke="#2f8f6a" stroke-width="0.6" opacity="0.65"/>
+<line x1="339.6" y1="237.5" x2="339.6" y2="412.5" stroke="#2f8f6a" stroke-width="0.6" opacity="0.65"/>
+<line x1="350.0" y1="237.5" x2="350.0" y2="412.5" stroke="#2f8f6a" stroke-width="0.6" opacity="0.65"/>
+<line x1="360.5" y1="237.5" x2="360.5" y2="412.5" stroke="#2f8f6a" stroke-width="0.6" opacity="0.65"/>
+<line x1="370.9" y1="237.5" x2="370.9" y2="412.5" stroke="#2f8f6a" stroke-width="0.6" opacity="0.65"/>
+<line x1="381.3" y1="237.5" x2="381.3" y2="412.5" stroke="#2f8f6a" stroke-width="0.6" opacity="0.65"/>
+<line x1="391.7" y1="237.5" x2="391.7" y2="412.5" stroke="#2f8f6a" stroke-width="0.6" opacity="0.65"/>
+<line x1="402.2" y1="237.5" x2="402.2" y2="412.5" stroke="#2f8f6a" stroke-width="0.6" opacity="0.65"/>
+<line x1="412.6" y1="237.5" x2="412.6" y2="412.5" stroke="#2f8f6a" stroke-width="0.6" opacity="0.65"/>
+<line x1="423.0" y1="237.5" x2="423.0" y2="412.5" stroke="#2f8f6a" stroke-width="0.6" opacity="0.65"/>
+<line x1="433.5" y1="237.5" x2="433.5" y2="412.5" stroke="#2f8f6a" stroke-width="0.6" opacity="0.65"/>
+<line x1="443.9" y1="237.5" x2="443.9" y2="412.5" stroke="#2f8f6a" stroke-width="0.6" opacity="0.65"/>
+<line x1="454.3" y1="237.5" x2="454.3" y2="412.5" stroke="#2f8f6a" stroke-width="0.6" opacity="0.65"/>
+<line x1="464.8" y1="237.5" x2="464.8" y2="412.5" stroke="#2f8f6a" stroke-width="0.6" opacity="0.65"/>
+<line x1="475.2" y1="237.5" x2="475.2" y2="412.5" stroke="#2f8f6a" stroke-width="0.6" opacity="0.65"/>
+<line x1="485.6" y1="237.5" x2="485.6" y2="412.5" stroke="#2f8f6a" stroke-width="0.6" opacity="0.65"/>
+<line x1="496.0" y1="237.5" x2="496.0" y2="412.5" stroke="#2f8f6a" stroke-width="0.6" opacity="0.65"/>
+<line x1="506.5" y1="237.5" x2="506.5" y2="412.5" stroke="#2f8f6a" stroke-width="0.6" opacity="0.65"/>
+<line x1="516.9" y1="237.5" x2="516.9" y2="412.5" stroke="#2f8f6a" stroke-width="0.6" opacity="0.65"/>
+<line x1="527.3" y1="237.5" x2="527.3" y2="412.5" stroke="#2f8f6a" stroke-width="0.6" opacity="0.65"/>
+<line x1="537.8" y1="237.5" x2="537.8" y2="412.5" stroke="#2f8f6a" stroke-width="0.6" opacity="0.65"/>
+<line x1="548.2" y1="237.5" x2="548.2" y2="412.5" stroke="#2f8f6a" stroke-width="0.6" opacity="0.65"/>
+<line x1="558.6" y1="237.5" x2="558.6" y2="412.5" stroke="#2f8f6a" stroke-width="0.6" opacity="0.65"/>
+<line x1="569.1" y1="237.5" x2="569.1" y2="412.5" stroke="#2f8f6a" stroke-width="0.6" opacity="0.65"/>
+<text x="410.0" y="319.0" text-anchor="middle" class="d">64×1 110 µm PVDF-on-PCB RX</text>
+<text x="410.0" y="335.0" text-anchor="middle" class="m">95.36 × 50.0 mm · 1.49 mm pitch · ~2.4–3.2° vertical slab</text>
+<rect x="222.1" y="139.5" width="42.0" height="91.0" rx="4" fill="#fff3cd" stroke="#b38600" stroke-width="1" stroke-dasharray="3 2"/>
+<rect x="238.6" y="150.0" width="9.1" height="70.0" fill="#d95f02" stroke="#111" stroke-width="1"/>
+<text x="217.1" y="181.0" text-anchor="end" class="d" fill="#d95f02">TX_TL (400–495 kHz)</text>
+<text x="217.1" y="195.0" text-anchor="end" class="m">x=-47.68, y=+40.0 mm</text>
+<rect x="222.1" y="419.5" width="42.0" height="91.0" rx="4" fill="#fff3cd" stroke="#b38600" stroke-width="1" stroke-dasharray="3 2"/>
+<rect x="238.6" y="430.0" width="9.1" height="70.0" fill="#e7298a" stroke="#111" stroke-width="1"/>
+<text x="217.1" y="461.0" text-anchor="end" class="d" fill="#e7298a">TX_BL (700–795 kHz)</text>
+<text x="217.1" y="475.0" text-anchor="end" class="m">x=-47.68, y=-40.0 mm</text>
+<rect x="555.9" y="419.5" width="42.0" height="91.0" rx="4" fill="#fff3cd" stroke="#b38600" stroke-width="1" stroke-dasharray="3 2"/>
+<rect x="572.3" y="430.0" width="9.1" height="70.0" fill="#7570b3" stroke="#111" stroke-width="1"/>
+<text x="602.9" y="461.0" text-anchor="start" class="d" fill="#7570b3">TX_BR (500–595 kHz)</text>
+<text x="602.9" y="475.0" text-anchor="start" class="m">x=+47.68, y=-40.0 mm</text>
+<rect x="555.9" y="139.5" width="42.0" height="91.0" rx="4" fill="#fff3cd" stroke="#b38600" stroke-width="1" stroke-dasharray="3 2"/>
+<rect x="572.3" y="150.0" width="9.1" height="70.0" fill="#1b9e77" stroke="#111" stroke-width="1"/>
+<text x="602.9" y="181.0" text-anchor="start" class="d" fill="#1b9e77">TX_TR (600–695 kHz)</text>
+<text x="602.9" y="195.0" text-anchor="start" class="m">x=+47.68, y=+40.0 mm</text>
+<rect x="576.2" y="286.5" width="31.5" height="77.0" rx="3" fill="none" stroke="#666" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="613.0" y="323.0" class="m">TX_V0 (Reserved)</text>
+<text x="613.0" y="335.0" class="m">y=0 Vernier (+52mm)</text>
+<line x1="243.1" y1="114.0" x2="576.9" y2="114.0" stroke="#0b4f6c" stroke-width="1.2"/>
+<line x1="243.1" y1="109.0" x2="243.1" y2="119.0" stroke="#0b4f6c" stroke-width="1.2"/>
+<line x1="576.9" y1="109.0" x2="576.9" y2="119.0" stroke="#0b4f6c" stroke-width="1.2"/>
+<text x="410.0" y="110.0" text-anchor="middle" class="d">TX X-span = 95.36 mm (±47.68 mm = ±32d -> 128 virtual ch)</text>
+<line x1="81.0" y1="585.5" x2="739.0" y2="585.5" stroke="#0b4f6c" stroke-width="1.2"/>
+<line x1="81.0" y1="580.5" x2="81.0" y2="590.5" stroke="#0b4f6c" stroke-width="1.2"/>
+<line x1="739.0" y1="580.5" x2="739.0" y2="590.5" stroke="#0b4f6c" stroke-width="1.2"/>
+<text x="410.0" y="581.5" text-anchor="middle" class="d">Streamlined ASA Hydrofoil Shell: 188 mm tip-to-tip (128 mm core)</text>
+<line x1="179.5" y1="185.0" x2="179.5" y2="465.0" stroke="#0b4f6c" stroke-width="1.2"/>
+<line x1="174.5" y1="185.0" x2="184.5" y2="185.0" stroke="#0b4f6c" stroke-width="1.2"/>
+<line x1="174.5" y1="465.0" x2="184.5" y2="465.0" stroke="#0b4f6c" stroke-width="1.2"/>
+<text x="173.5" y="329.0" text-anchor="end" class="d">B_y = 80.0 mm</text>
+<line x1="63.0" y1="90.5" x2="63.0" y2="559.5" stroke="#0b4f6c" stroke-width="1.2"/>
+<line x1="58.0" y1="90.5" x2="68.0" y2="90.5" stroke="#0b4f6c" stroke-width="1.2"/>
+<line x1="58.0" y1="559.5" x2="68.0" y2="559.5" stroke="#0b4f6c" stroke-width="1.2"/>
+<text x="57.0" y="329.0" text-anchor="end" class="d">134.0 mm</text>
+<rect x="770" y="80" width="325" height="520" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="784" y="106" class="d">L/R Frequency-Balanced Band Plan</text>
+<text x="784" y="125" class="m">Left mean  = (447.5 + 747.5)/2 = 597.5 kHz</text>
+<text x="784" y="144" class="m">Right mean = (547.5 + 647.5)/2 = 597.5 kHz</text>
+<text x="784" y="163" class="m">Removes x=0 spatial-freq jump -&gt; -31.1 dB PSL!</text>
+<text x="784" y="201" class="d">Synthesized 128-Element Virtual Array</text>
+<text x="784" y="220" class="m">Virtual width: 190.7 mm (128 @ 1.49 mm)</text>
+<text x="784" y="239" class="m">-3 dB BW @ 4 C: 0.70 deg Uniform / 1.10 deg Hann</text>
+<text x="784" y="258" class="m">Range detail (95 kHz CHIRP): 0.68 cm (-3 dB)</text>
+<text x="784" y="277" class="m">3-D Depth (B_y=80 mm, 20 m): sigma_z = 0.28-0.68 cm</text>
+<text x="784" y="296" class="m">Forward L/R crosshair: +-0.3-0.7 cm @ 20 m</text>
+<text x="784" y="315" class="m">Unwrapped velocity: +-1.50 m/s (sigma_v 0.3 mm/s)</text>
+<text x="784" y="353" class="d">Zero-RFQ Acoustic Stack</text>
+<text x="784" y="372" class="m">RX: 110 um TE PVDF on JLCPCB FR4 (~EUR 40)</text>
+<text x="784" y="391" class="m">TX: 4x Steminc/Yuhai PZT-4 strips (~EUR 100)</text>
+<text x="784" y="410" class="m">Moat: 5 mm Shore-A 40 PU (&gt;50 dB isolation)</text>
+<text x="784" y="429" class="m">Backing: 4 mm syntactic glass-microsphere PU</text>
+<text x="784" y="448" class="m">Window: 1.0 mm continuous Rho-c soft PU</text>
+<text x="784" y="486" class="d">Electronics (0 BGA, 0 LVDS, 4-layer JLCPCB)</text>
+<text x="784" y="505" class="m">2x mimo-rx-32: 16x OPA2810 + 32x ADS7046</text>
+<text x="784" y="524" class="m">  + 1-bit +20/+40 dB stepped analog TGC</text>
+<text x="784" y="543" class="m">1x mimo-tx-4ch: 4x(+1) MD1213 + TC6320</text>
+<text x="784" y="562" class="m">1x mimo-carrier: Colorlight i9 ECP5 + GbE</text>
+<text x="784" y="581" class="m">  fs=2.40 MSPS -&gt; fs/4 DDC -&gt; 480 kSPS (77.7% 1G)</text>
+</svg>

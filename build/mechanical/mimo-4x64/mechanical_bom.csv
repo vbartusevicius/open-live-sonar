@@ -1,0 +1,8 @@
+Part,Material/Process,Qty,Est_Mass_g,Notes
+shell-mimo-4x64,"Own FDM ASA (100% infill, 5 perims)",1,460,184x134x44.5 mm hydrofoil shell
+lid-al-mimo-4x64,JLCCNC 6061-T6 Al anodized,1,260,Flat 5.5 mm cooling lid + axial O-ring groove
+datum-plate-mimo-4x64,JLCCNC laser-cut 3.0 mm 6061-T6 Al,1,59,Aligns PVDF RX + 4(+1) PZT-4 TX strips
+Axial O-ring,NBR70 2.50 mm cord x ~430 mm perimeter,1,4,24% squeeze IP68 5-10 m face seal
+Cable gland,OBO Bettermann V-TEC VM12+ (M12x1.5),1,14,IP68 5 bar Cat6 FTP rear lid entry
+Thermal pad,3.0 mm 5 W/mK silicone gap pad (72x42 mm),1,18,Couples Colorlight i9 & TX heat to Al lid
+Fasteners & inserts,8x M3x12 A4 + 8x M3 & 4x M2.5 + 1x M6 brass,1,24,Stainless A4 + heat-set brass inserts

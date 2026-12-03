@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bench_score import score  # noqa: E402
 from fls_pcb import ses as ses_io  # noqa: E402
 from fls_pcb.carrier import CARRIER_PWR_NETS, HV_NETS, QUIET_NETS  # noqa: E402
+from fls_pcb.mimo_4x64 import MIMO_HV_NETS  # noqa: E402
 
 
 def _write_tune(tune: Path, net_names: set) -> None:
@@ -55,6 +56,7 @@ def main() -> None:
         txt = txt.replace("(clearance 100)", "(clearance 103)").replace("(clearance 1000)", "(clearance 1030)")
         net_names = {n.GetNetname() for n in board.GetNetsByName().values()}
         hv = [n for n in HV_NETS if n in net_names]
+        mimo_hv = [n for n in MIMO_HV_NETS if n in net_names]
         mclk = [n for n in ("TCXO_16M", "FPGA_CLK16M", "VREF_FILT")
                 if n in net_names] if "S4_CLK_IN" not in net_names else []
         sclk = [n for n in ("S1_CLK_IN", "S1_LO_S0", "S1_LO_S1", "VCM_OUT")
@@ -68,16 +70,21 @@ def main() -> None:
         poe_pair = [n for n in ("CAT_D2_P", "CAT_D2_N", "CAT_D3_P", "CAT_D3_N") if n in net_names]
         pwr = [n for n in ("+5VA", "+5V_IN", "+3V3", "+3V3_IN", "AVDD", "DVDD", "VCM", "VCM_IN", *CARRIER_PWR_NETS)
                if n in net_names and n not in quiet and n not in mclk and n not in hi_cur and n not in qfn_cur]
-        special = set(hv + hi_cur + qfn_cur + poe_pair + pwr + quiet + mclk)
+        special = set(hv + mimo_hv + hi_cur + qfn_cur + poe_pair + pwr + quiet + mclk)
         if special:
             def _strip(m):
                 toks = [t for t in m.group(1).split() if t not in special and t.strip('"') not in special]
                 return f"(class kicad_default {' '.join(toks)}\n      (circuit"
             txt = re.sub(r"\(class kicad_default\s+([\s\S]*?)\n\s*\(circuit", _strip, txt, count=1)
+        if mimo_hv:
+            txt = re.sub(r"\s*\(class HV,Default[\s\S]*?\)\)\n", "\n", txt)
         cls = ""
         if hv:
             q_hv = " ".join(f'"{n}"' if any(c in n for c in "+-") else n for n in hv)
             cls += f'    (class HV {q_hv}\n      (circuit (use_via "Via[0-3]_400:200_um"))\n      (rule (width 250) (clearance 1045)))\n'
+        if mimo_hv:
+            q_mhv = " ".join(mimo_hv)
+            cls += f'    (class MIMO_HV {q_mhv}\n      (circuit (use_via "Via[0-3]_400:200_um"))\n      (rule (width 200) (clearance 480)))\n'
         if hi_cur:
             q_hc = " ".join(f'"{n}"' if any(c in n for c in "+-") else n for n in hi_cur)
             cls += (f'    (class HighCurrent {q_hc}\n      (circuit (use_via "Via[0-3]_400:200_um"))\n'
