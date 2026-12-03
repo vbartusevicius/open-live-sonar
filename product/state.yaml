@@ -1,22 +1,21 @@
 product_name: Open Live Sonar
 repo: fishing-live-scanner
-active_variant: v2-1row-120deg-32ch
+active_variant: mimo-4x64-adr0039
 portfolio_priority: 4
-commercial_role: "High-upside R&D moonshot (EUR 1,740-3,800+ market umbrella; highest physics, acoustic, HV, IP68 & patent risk)"
+commercial_role: "High-upside R&D moonshot (EUR 1,740-3,800+ market umbrella; owner locked Branch B ADR-0039 4x64 off-the-shelf PVDF + stock PZT-4 for Gate G1, plus parallel custom PZT plate RFQ quote)"
 
 stage: P0_GATE_G0_TO_G1_BENCH_REQUIRED
 physical_units_built: 0
 units_sold: 0
 last_pulse_date: "2026-12-03"
 
-next_action: "STOP digital-twin expansion (DRIFTING): lock ONE Gate-G1 bench architecture (legacy v2 32-ch PZT vs ADR-0039 4x64 PVDF FDM-MIMO), obtain real transducer/piezo quotes (docs/rfq-array-plate.md or TE PVDF + stock PZT-4), close ECP5 timing, and log 2-4 ch bench measurements in bench/results/ BEFORE ordering full arrays"
+next_action: "Send custom 32x1 PZT plate RFQ (docs/rfq-array-plate.md) in parallel, order minimal Branch B bench kit (TE 11031469-00 PVDF + stock PZT-4 + NanoVNA/AD2), and log Gate-G1 physical measurements in bench/results/; defer Branch B 64ch@2.4MSPS DDC & 98.304 MHz PLL / 125 MHz RGMII RTL until post-G1"
 
 open_blockers:
   - "GATE G0/G1 HARD RULE (ADR-0005): 0 physical transducer or 2-ch AFE/pulser bench measurements exist in bench/results/ (directory not yet created)"
-  - "ARCHITECTURE FORK DRIFT: commit 4b35b2d added a parallel 4x64 FDM-MIMO digital twin (ADR-0039) while state.yaml/economics.yaml still track v2-1row-120deg-32ch; freeze one branch for G1 bench proof"
-  - "Vendor RFQ quotes for finished 32x1 PZT plate + PZT-4 TX strip (docs/rfq-array-plate.md) or stock PZT-4 + 110 um PVDF bench kit (docs/rfq-mimo-4x64-front.md) not yet received"
-  - "LFE5U-45F FPGA synthesis/timing closure for 128 ch @ >= 20 fps (or 64 ch @ 2.4 MSPS DDC) + cocotb/Verilator golden-vector verification pending"
-  - "Commercial economics & FTO risk: qty_50 GM is 41.3% (<50% target, 110 per-board BOM lines / 73 on carrier, ~48% hand-fit/labor/scrap) and patent FTO (Garmin/Lowrance/Humminbird) + RED/LVD/IP68 compliance not yet assessed"
+  - "Owner decision locked (2026-12-03): Branch B (ADR-0039 4x64 off-the-shelf PVDF + stock PZT-4) is primary Gate-G1 bench path; send custom 32x1 PZT plate RFQ (docs/rfq-array-plate.md) in parallel for cost/performance comparison"
+  - "FPGA Gate G0 partial: baseline 32ch/128ch LFE5U-45F (ADS131M08) closes @ 16.384 MHz (48.55/41.79 MHz Fmax, 27/27 pytest + 4/4 cocotb/Verilator golden runs PASS); however 98.304 MHz PLL (use_hard_pll=False, needed for 128ch >=20 fps full scan), 125 MHz RGMII clock domain, and Branch B 64ch @ 2.4 MSPS ADS7046 DDC RTL do not exist yet (defer to Phase 2 post-G1)"
+  - "Commercial economics & FTO risk: patent FTO (Garmin/Lowrance/Humminbird) + RED/LVD/IP68 compliance required only if commercializing post-Gate G2"
 
 gates:
   G0_DESK_SIM_AND_RFQ:
@@ -34,9 +33,9 @@ gates:
       - item: "Vendor quotes for 32x1 PZT plate + TX strip received and logged"
         status: OPEN
         evidence: "docs/rfq-array-plate.md"
-      - item: "LFE5U-45F FPGA synthesis & timing closes for 128 ch @ >= 20 fps against dsp/ golden vectors"
-        status: OPEN
-        evidence: null
+      - item: "LFE5U-45F FPGA synthesis & timing closes for 128 ch @ >= 20 fps (and Branch B 64 ch @ 2.4 MSPS DDC) against dsp/ golden vectors"
+        status: PARTIAL
+        evidence: "Docker fls-fpga:ecp5-1 (2026-12-03): dsp ctest 2/2, protocol 4/4, sim 9/9, fpga 27/27 (incl. 4/4 Verilator+cocotb golden-vector runs). LFE5U-45F-6BG381C synth+P&R PASS @ 16.384 MHz: 32ch 8,272/43,848 LUT4 (18.9%), 4,995 FF, 8/72 DSP (11.1%), 0/108 EBR, Fmax 48.55 MHz; 128ch 16,171/43,848 LUT4 (36.9%), 8,777 FF, 8/72 DSP (11.1%), 1/108 EBR (0.9%), Fmax 41.79 MHz. OPEN for Phase 2: 98.304 MHz EHXPLLL (currently passthrough, needed for >=20 fps 64-beam scan + BRAM->MULT pipeline reg), 125 MHz RGMII TX/RX domain, and Branch B 64ch @ 2.4 MSPS ADS7046 DDC RTL."
 
   G1_BENCH_ACOUSTIC_PROOF:
     status: OPEN
