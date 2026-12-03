@@ -64,7 +64,8 @@ gates:
         status: OPEN
         evidence: null
 
-reviews: []
+reviews:
+  - "product/reviews/waterproofing-audit-2026-12-03.md"
 orders:
   - date: "2026-12-03"
     qty: 1

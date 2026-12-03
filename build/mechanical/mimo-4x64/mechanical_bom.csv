@@ -1,8 +1,10 @@
 Part,Material/Process,Qty,Est_Mass_g,Notes
-shell-mimo-4x64,"Own FDM ASA (100% infill, 5 perims)",1,460,184x134x44.5 mm hydrofoil shell
-lid-al-mimo-4x64,JLCCNC 6061-T6 Al anodized,1,260,Flat 5.5 mm cooling lid + axial O-ring groove
-datum-plate-mimo-4x64,JLCCNC laser-cut 3.0 mm 6061-T6 Al,1,59,Aligns PVDF RX + 4(+1) PZT-4 TX strips
-Axial O-ring,NBR70 2.50 mm cord x ~430 mm perimeter,1,4,24% squeeze IP68 5-10 m face seal
-Cable gland,OBO Bettermann V-TEC VM12+ (M12x1.5),1,14,IP68 5 bar Cat6 FTP rear lid entry
+shell-mimo-4x64,"Own FDM ASA (100% infill, 5 perims, epoxy-sealed)",1,331,136x134x44.5 mm compact shell; identical M8+2xM5 bottom & side ports
+lid-al-mimo-4x64,JLCCNC 6061-T6 Al anodized,1,284,CNC cooling lid + 4x full-length Ø5.0 mm through-PCB pressure posts
+datum-plate-mimo-4x64,JLCCNC laser-cut 3.0 mm 6061-T6 Al,1,61,Aligns PVDF RX + 4(+1) PZT-4 TX strips (unbroken wet face)
+tx-retainer-g10-mimo-4x64,JLCPCB unclad 1.5 mm FR-4/G10 routed plate,1,20,Rear 5 m pressure retainer & moisture cap behind 4 TX moats (Ø3 mm potted wire exits)
+clamp-10mm-base + cap,Own FDM ASA-CF or JLCCNC 6061-T6 Al,1,19,2-piece Ø10.0 mm pole-hugging clamp (bolts to side or bottom port)
+Axial O-ring,NBR70/EPDM 2.50 mm cord x ~445 mm perimeter,1,4,"24% squeeze IP68 face seal (2.4 mm bay land, clear of all 8 screws)"
+Cable gland,OBO Bettermann V-TEC VM12+ (M12x1.5),1,14,IP68 5 bar Cat6 FTP rear lid entry (+ 15 mm potted water-block)
 Thermal pad,3.0 mm 5 W/mK silicone gap pad (72x42 mm),1,18,Couples Colorlight i9 & TX heat to Al lid
-Fasteners & inserts,8x M3x12 A4 + 8x M3 & 4x M2.5 + 1x M6 brass,1,24,Stainless A4 + heat-set brass inserts
+Fasteners & inserts,"8x M3x12 A4 + 8x M3, 2x M8 & 4x M5 brass inserts + 2x M5x25 clamp bolts",1,32,Stainless A4 + blind heat-set brass inserts

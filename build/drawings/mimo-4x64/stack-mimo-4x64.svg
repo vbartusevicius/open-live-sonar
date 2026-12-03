@@ -1,37 +1,139 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="980" height="440" viewBox="0 0 980 440">
-<title>4x64 FDM-MIMO Z-Axis Cross-Section &amp; Cooling Stack (ADR-0039)</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="760" viewBox="0 0 1320 760">
+<title>4x64 FDM-MIMO Z-Axis Cross-Section — 5 m Waterproofing &amp; M2.5 Pressure Support Columns</title>
 <rect width="100%" height="100%" fill="#ffffff"/>
 <style>
 text{font-family:DejaVu Sans,Arial,sans-serif;fill:#111}
-.t{font-size:16px;font-weight:700}.s{font-size:11px;fill:#444}
-.d{font-size:10.5px;fill:#0b4f6c;font-weight:700}.m{font-size:10px;fill:#222}
+.t{font-size:17px;font-weight:700}.s{font-size:11.5px;fill:#444}
+.d{font-size:11px;fill:#0b4f6c;font-weight:700}.m{font-size:10.5px;fill:#222}
+.w{font-size:10.5px;fill:#0369a1;font-weight:700}.r{font-size:10.5px;fill:#b91c1c;font-weight:700}
 </style>
-<text x="24" y="30" class="t">4×64 Corner-Symmetric FDM-MIMO Z-Axis Cross-Section (Hybrid ASA + CNC 6061-T6 Al Lid)</text>
-<text x="24" y="48" class="s">Z = 0.0 mm water face -> Z = 50.0 mm rear CNC aluminum cooling lid (dissipates 8-15 W into 4 C river water)</text>
-<rect x="90.0" y="85.0" width="630.0" height="290" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="2.5"/>
-<rect x="90.0" y="120.0" width="14.0" height="220.0" fill="#bfe8ff" stroke="#333" stroke-width="1"/>
-<text x="97.0" y="110.0" text-anchor="middle" class="m">1.0 mm Rho-c PU Window</text>
-<rect x="104.0" y="132.0" width="23.8" height="196.0" fill="#8fd6b4" stroke="#333" stroke-width="1"/>
-<text x="115.9" y="344.0" text-anchor="middle" class="m">110 µm PVDF + 1.6 mm RX Pad PCB</text>
-<rect x="127.8" y="114.0" width="42.0" height="232.0" fill="#b8c7d4" stroke="#333" stroke-width="1"/>
-<text x="148.8" y="104.0" text-anchor="middle" class="m">3.0 mm Datum Plate + 4 mm Backing</text>
-<rect x="183.8" y="132.0" width="95.2" height="196.0" fill="#d5e8d4" stroke="#333" stroke-width="1"/>
-<text x="231.4" y="122.0" text-anchor="middle" class="m">2× mimo-rx-32 (4L, ADS7046 + OPA2810)</text>
-<rect x="307.0" y="134.0" width="140.0" height="192.0" fill="#ffe6cc" stroke="#333" stroke-width="1"/>
-<text x="377.0" y="342.0" text-anchor="middle" class="m">mimo-tx-4ch (4× MD1213 + TC6320, ±100V)</text>
-<rect x="475.0" y="128.0" width="196.0" height="204.0" fill="#dae8fc" stroke="#333" stroke-width="1"/>
-<text x="573.0" y="348.0" text-anchor="middle" class="m">mimo-carrier + Colorlight i9 ECP5</text>
-<rect x="671.0" y="154.0" width="42.0" height="152.0" fill="#f8cecc" stroke="#333" stroke-width="1"/>
-<text x="692.0" y="322.0" text-anchor="middle" class="m">3.0 mm 5 W/mK Thermal Pad</text>
-<rect x="713.0" y="104.0" width="77.0" height="252.0" fill="#a8b4c0" stroke="#333" stroke-width="1"/>
-<text x="751.5" y="94.0" text-anchor="middle" class="m">Flat CNC 6061-T6 Al Cooling Lid + Axial O-Ring</text>
-<circle cx="713.0" cy="96.0" r="5.5" fill="#111"/>
-<circle cx="713.0" cy="364.0" r="5.5" fill="#111"/>
-<text x="725.0" y="100.0" class="d">2.5 mm Axial O-Ring (IP68 5 m)</text>
-<rect x="790.0" y="210.0" width="70" height="40" rx="4" fill="#64748b" stroke="#1e293b"/>
-<text x="825.0" y="234.0" text-anchor="middle" class="m" fill="#fff">M12 Cat6</text>
-<line x1="90.0" y1="405.0" x2="790.0" y2="405.0" stroke="#0b4f6c" stroke-width="1.2"/>
-<line x1="90.0" y1="400.0" x2="90.0" y2="410.0" stroke="#0b4f6c" stroke-width="1.2"/>
-<line x1="790.0" y1="400.0" x2="790.0" y2="410.0" stroke="#0b4f6c" stroke-width="1.2"/>
-<text x="440.0" y="401.0" text-anchor="middle" class="d">Total Head Depth Z = 50.0 mm (Water Face -> Rear CNC Al Lid)</text>
+<text x="24" y="30" class="t">4×64 FDM-MIMO Z-Axis Cross-Section — Dual-Barrier 5 m Waterproofing &amp; Rigid M2.5 Pressure Columns</text>
+<text x="24" y="50" class="s">4 continuous rigid M2.5 standoff columns pass through Ø2.7 mm PCB holes from CNC Al rear lid directly into blind M2.5 taps on the Al datum plate behind TX &amp; RX.</text>
+<rect x="20" y="187.0" width="128" height="336.0" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="84" y="219.0" text-anchor="middle" class="w">RIVER WATER</text>
+<text x="84" y="237.0" text-anchor="middle" class="w">5 m = 0.5 bar</text>
+<text x="84" y="255.0" text-anchor="middle" class="m">(1.5 bar proof)</text>
+<line x1="42" y1="287.0" x2="146" y2="287.0" stroke="#0284c7" stroke-width="2.4"/>
+<polygon points="154,287.0 142,282.0 142,292.0" fill="#0284c7"/>
+<line x1="42" y1="335.0" x2="146" y2="335.0" stroke="#0284c7" stroke-width="2.4"/>
+<polygon points="154,335.0 142,330.0 142,340.0" fill="#0284c7"/>
+<line x1="42" y1="375.0" x2="146" y2="375.0" stroke="#0284c7" stroke-width="2.4"/>
+<polygon points="154,375.0 142,370.0 142,380.0" fill="#0284c7"/>
+<line x1="42" y1="423.0" x2="146" y2="423.0" stroke="#0284c7" stroke-width="2.4"/>
+<polygon points="154,423.0 142,418.0 142,428.0" fill="#0284c7"/>
+<rect x="165.0" y="187.0" width="667.5" height="336.0" rx="8" fill="#cbd5e1" stroke="#334155" stroke-width="2.2"/>
+<rect x="250.5" y="241.0" width="582.0" height="228.0" fill="#ffffff" stroke="#0ea5e9" stroke-width="2.0"/>
+<rect x="375.0" y="199.0" width="300.0" height="43.0" fill="#ffffff" stroke="#c2410c" stroke-width="1.4"/>
+<rect x="379.5" y="199.0" width="291.0" height="6" fill="#ea580c"/>
+<rect x="255.0" y="523.0" width="510.0" height="24" rx="3" fill="#dbe4ee" stroke="#334155" stroke-width="1.8"/>
+<rect x="435.0" y="513.0" width="150.0" height="34" fill="#f59e0b" fill-opacity="0.6" stroke="#92400e" stroke-width="1.2"/>
+<rect x="165.0" y="223.0" width="85.5" height="264.0" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.3"/>
+<rect x="180.0" y="223.0" width="70.5" height="10" fill="#0284c7" fill-opacity="0.8"/>
+<rect x="180.0" y="477.0" width="70.5" height="10" fill="#0284c7" fill-opacity="0.8"/>
+<rect x="165.0" y="223.0" width="15.0" height="264.0" fill="#7dd3fc" stroke="#0369a1" stroke-width="1.2"/>
+<rect x="205.5" y="233.0" width="45.0" height="244.0" fill="#94a3b8" stroke="#334155" stroke-width="1.3"/>
+<rect x="205.5" y="307.0" width="45.0" height="96" fill="#ffffff" stroke="#475569" stroke-width="1"/>
+<rect x="180.0" y="287.0" width="25.5" height="136" fill="#34d399" stroke="#065f46" stroke-width="1.3"/>
+<rect x="180.0" y="241.0" width="70.5" height="32" fill="#fef08a" stroke="#a16207" stroke-width="1"/>
+<rect x="181.5" y="248.0" width="48.0" height="18" fill="#ea580c" stroke="#7c2d12" stroke-width="1.1"/>
+<rect x="229.5" y="244.0" width="21.0" height="26" fill="#fdba74" stroke="#9a3412" stroke-width="0.9"/>
+<rect x="180.0" y="437.0" width="70.5" height="32" fill="#fef08a" stroke="#a16207" stroke-width="1"/>
+<rect x="181.5" y="444.0" width="48.0" height="18" fill="#ea580c" stroke="#7c2d12" stroke-width="1.1"/>
+<rect x="229.5" y="440.0" width="21.0" height="26" fill="#fdba74" stroke="#9a3412" stroke-width="0.9"/>
+<rect x="250.5" y="243.0" width="22.5" height="64.0" fill="#a16207" stroke="#422006" stroke-width="1.2"/>
+<rect x="250.5" y="403.0" width="22.5" height="64.0" fill="#a16207" stroke="#422006" stroke-width="1.2"/>
+<rect x="303.0" y="275.0" width="24.0" height="160.0" fill="#bbf7d0" stroke="#1e293b" stroke-width="1.2"/>
+<rect x="412.5" y="281.0" width="24.0" height="148.0" fill="#fed7aa" stroke="#1e293b" stroke-width="1.2"/>
+<rect x="585.0" y="269.0" width="24.0" height="172.0" fill="#bfdbfe" stroke="#1e293b" stroke-width="1.2"/>
+<rect x="669.0" y="315.0" width="78.0" height="80" fill="#1d4ed8" fill-opacity="0.25" stroke="#1e3a8a" stroke-width="1.2"/>
+<rect x="747.0" y="321.0" width="55.5" height="68" fill="#fca5a5" stroke="#991b1b" stroke-width="1"/>
+<rect x="832.5" y="187.0" width="82.5" height="336.0" rx="4" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/>
+<rect x="802.5" y="317.0" width="33.0" height="76" fill="#94a3b8" stroke="#1e293b" stroke-width="1.2"/>
+<rect x="273.0" y="291.0" width="559.5" height="12" fill="#64748b" stroke="#0f172a" stroke-width="1.2"/>
+<rect x="303.0" y="288.5" width="24.0" height="2.5" fill="#ffffff"/>
+<rect x="303.0" y="303.0" width="24.0" height="2.5" fill="#ffffff"/>
+<rect x="412.5" y="288.5" width="24.0" height="2.5" fill="#ffffff"/>
+<rect x="412.5" y="303.0" width="24.0" height="2.5" fill="#ffffff"/>
+<rect x="585.0" y="288.5" width="24.0" height="2.5" fill="#ffffff"/>
+<rect x="585.0" y="303.0" width="24.0" height="2.5" fill="#ffffff"/>
+<rect x="273.0" y="407.0" width="559.5" height="12" fill="#64748b" stroke="#0f172a" stroke-width="1.2"/>
+<rect x="303.0" y="404.5" width="24.0" height="2.5" fill="#ffffff"/>
+<rect x="303.0" y="419.0" width="24.0" height="2.5" fill="#ffffff"/>
+<rect x="412.5" y="404.5" width="24.0" height="2.5" fill="#ffffff"/>
+<rect x="412.5" y="419.0" width="24.0" height="2.5" fill="#ffffff"/>
+<rect x="585.0" y="404.5" width="24.0" height="2.5" fill="#ffffff"/>
+<rect x="585.0" y="419.0" width="24.0" height="2.5" fill="#ffffff"/>
+<polyline points="229.5,257.0 352.5,257.0 412.5,283.0" fill="none" stroke="#dc2626" stroke-width="2.0" stroke-dasharray="5 3"/>
+<polyline points="229.5,453.0 352.5,453.0 412.5,427.0" fill="none" stroke="#dc2626" stroke-width="2.0" stroke-dasharray="5 3"/>
+<circle cx="832.5" cy="223.0" r="6" fill="#0284c7" stroke="#0f172a" stroke-width="1.2"/>
+<circle cx="832.5" cy="487.0" r="6" fill="#0284c7" stroke="#0f172a" stroke-width="1.2"/>
+<rect x="742.5" y="199.5" width="172.5" height="7" fill="#475569" stroke="#0f172a" stroke-width="1"/>
+<rect x="742.5" y="503.5" width="172.5" height="7" fill="#475569" stroke="#0f172a" stroke-width="1"/>
+<rect x="915.0" y="427.0" width="58" height="28" rx="4" fill="#475569" stroke="#0f172a"/>
+<rect x="787.5" y="431.0" width="127.5" height="20" rx="2" fill="#0284c7" fill-opacity="0.75" stroke="#0c4a6e"/>
+<circle cx="172.5" cy="237.0" r="2.6" fill="#0b4f6c"/>
+<line x1="172.5" y1="237.0" x2="172.5" y2="119.0" stroke="#64748b" stroke-width="1.1"/>
+<text x="178.5" y="123.0" text-anchor="start" class="w">1.0 mm Rho-c PU front skin (Barrier 1)</text>
+<circle cx="228.0" cy="237.0" r="2.6" fill="#0b4f6c"/>
+<line x1="228.0" y1="237.0" x2="435.0" y2="145.0" stroke="#64748b" stroke-width="1.1"/>
+<text x="441.0" y="149.0" text-anchor="start" class="d">3.0 mm Al datum plate + 1.5 mm G10 rear TX retainer (Barrier 2)</text>
+<circle cx="525.0" cy="199.0" r="2.6" fill="#0b4f6c"/>
+<line x1="525.0" y1="199.0" x2="525.0" y2="171.0" stroke="#64748b" stroke-width="1.1"/>
+<text x="531.0" y="175.0" text-anchor="start" class="r">Top (+Y): 3.0 mm thin ASA wall + 20×40 mm Cu foil (PWR-3)</text>
+<circle cx="315.0" cy="435.0" r="2.6" fill="#0b4f6c"/>
+<line x1="315.0" y1="435.0" x2="180.0" y2="573.0" stroke="#64748b" stroke-width="1.1"/>
+<text x="186.0" y="577.0" text-anchor="start" class="m">PCBs have Ø5.6 mm clearance holes so Ø5.0 mm Al lid posts pass right through (0 PCB load)</text>
+<circle cx="510.0" cy="537.0" r="2.6" fill="#0b4f6c"/>
+<line x1="510.0" y1="537.0" x2="180.0" y2="597.0" stroke="#64748b" stroke-width="1.1"/>
+<text x="186.0" y="601.0" text-anchor="start" class="d">Bottom (-Y) &amp; Side (+X) identical blind M8 female + 2×M5 fixing ports (10-14 mm to bay)</text>
+<circle cx="352.5" cy="453.0" r="2.6" fill="#0b4f6c"/>
+<line x1="352.5" y1="453.0" x2="180.0" y2="621.0" stroke="#64748b" stroke-width="1.1"/>
+<text x="186.0" y="625.0" text-anchor="start" class="r">Red dashed: TX wires exit Ø3 mm G10 holes into wide-open 20.8 mm bay (Z=7.2..28, y=±40)</text>
+<line x1="165.0" y1="725.0" x2="915.0" y2="725.0" stroke="#0b4f6c" stroke-width="1.2"/>
+<line x1="165.0" y1="720.0" x2="165.0" y2="730.0" stroke="#0b4f6c" stroke-width="1.2"/>
+<line x1="915.0" y1="720.0" x2="915.0" y2="730.0" stroke="#0b4f6c" stroke-width="1.2"/>
+<text x="540.0" y="718.0" text-anchor="middle" class="d">Total Head Depth Z = 50.0 mm (Water Face Z=0.0 -&gt; Rear CNC 6061-T6 Al Lid Z=50.0)</text>
+<rect x="995" y="76" width="305" height="645" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="1009" y="102" class="t" style="font-size:14px">Cross-Section Legend</text>
+<rect x="1009" y="117" width="16" height="13" rx="2" fill="#7dd3fc" stroke="#0369a1" stroke-width="1.3"/>
+<text x="1033" y="128" class="m">1.0 mm seamless Rho-c PU skin</text>
+<rect x="1009" y="142" width="16" height="13" rx="2" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.3"/>
+<text x="1033" y="153" class="m">1.3 mm marine PU trough / O-ring</text>
+<rect x="1009" y="167" width="16" height="13" rx="2" fill="#34d399" stroke="#065f46" stroke-width="1.3"/>
+<text x="1033" y="178" class="m">110 µm PVDF + 1.6 mm FR-4 RX</text>
+<rect x="1009" y="192" width="16" height="13" rx="2" fill="#ea580c" stroke="#7c2d12" stroke-width="1.3"/>
+<text x="1033" y="203" class="m">4× PZT-4 TX strip (2.6×20 mm)</text>
+<rect x="1009" y="217" width="16" height="13" rx="2" fill="#fef08a" stroke="#a16207" stroke-width="1.3"/>
+<text x="1033" y="228" class="m">Shore-A 40 soft PU TX moat</text>
+<rect x="1009" y="242" width="16" height="13" rx="2" fill="#fdba74" stroke="#9a3412" stroke-width="1.3"/>
+<text x="1033" y="253" class="m">4.0 mm syntactic foam backing</text>
+<rect x="1009" y="267" width="16" height="13" rx="2" fill="#94a3b8" stroke="#334155" stroke-width="1.3"/>
+<text x="1033" y="278" class="m">3.0 mm Al datum / 5.5 mm Al lid</text>
+<rect x="1009" y="292" width="16" height="13" rx="2" fill="#a16207" stroke="#422006" stroke-width="1.3"/>
+<text x="1033" y="303" class="m">1.5 mm G10 TX pressure retainer</text>
+<rect x="1009" y="317" width="16" height="13" rx="2" fill="#64748b" stroke="#0f172a" stroke-width="1.3"/>
+<text x="1033" y="328" class="m">4× full-length Ø5.0 mm Al lid posts</text>
+<rect x="1009" y="342" width="16" height="13" rx="2" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.3"/>
+<text x="1033" y="353" class="m">TX wires in open 20.8 mm bay</text>
+<rect x="1009" y="367" width="16" height="13" rx="2" fill="#bbf7d0" stroke="#1e293b" stroke-width="1.3"/>
+<text x="1033" y="378" class="m">2× mimo-rx-32 PCBs (Ø5.6 holes)</text>
+<rect x="1009" y="392" width="16" height="13" rx="2" fill="#fed7aa" stroke="#1e293b" stroke-width="1.3"/>
+<text x="1033" y="403" class="m">mimo-tx-4ch PCB (Ø5.6 holes)</text>
+<rect x="1009" y="417" width="16" height="13" rx="2" fill="#bfdbfe" stroke="#1e293b" stroke-width="1.3"/>
+<text x="1033" y="428" class="m">mimo-carrier + i9 + thermal pad</text>
+<rect x="1009" y="442" width="16" height="13" rx="2" fill="#cbd5e1" stroke="#334155" stroke-width="1.3"/>
+<text x="1033" y="453" class="m">FDM ASA shell (epoxy-lined bay)</text>
+<rect x="1009" y="467" width="16" height="13" rx="2" fill="#475569" stroke="#0f172a" stroke-width="1.3"/>
+<text x="1033" y="478" class="m">8× M3 screws (outside O-ring)</text>
+<rect x="1009" y="492" width="16" height="13" rx="2" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.3"/>
+<text x="1033" y="503" class="m">M12 gland + 15 mm potted block</text>
+<line x1="1009" y1="524" x2="1286" y2="524" stroke="#cbd5e1"/>
+<text x="1009" y="538" class="d">Key Seals &amp; Clearances</text>
+<text x="1009" y="558" class="m">• O-ring: 2.50 mm, 24% squeeze</text>
+<text x="1009" y="578" class="m">• Bay land: &gt;= 2.4 mm all 4 sides</text>
+<text x="1009" y="598" class="m">• Rear ASA face: epoxy-lapped flat</text>
+<text x="1009" y="618" class="m">• Datum M2.5 taps: 2 mm blind rear</text>
+<text x="1009" y="638" class="m">• Top foil wall: 3.0 mm ASA</text>
+<text x="1009" y="658" class="m">• Qualification: 0.6/1.5 bar pot</text>
+<text x="1009" y="678" class="m">  + 20× cycles + &gt;=100 MΩ @ 500V</text>
 </svg>
