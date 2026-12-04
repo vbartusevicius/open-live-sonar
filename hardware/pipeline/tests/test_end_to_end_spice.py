@@ -207,7 +207,7 @@ def test_spice_hv_chirp_pulser_across_j10_into_tx_board_and_pzt4():
         f"VPHV {n_phv} 0 100.0", f"VMHV {n_mhv} 0 -100.0",
         f"VINA {n_ina} 0 PWL({' '.join(pwl_a)})",
         f"VINB {n_inb} 0 PWL({' '.join(pwl_b)})",
-        ".options reltol=1e-3 method=trap",
+        ".options reltol=1e-3 method=gear",
         ".tran 15n 32u", ".end",
     ])
     cols, _ = run_spice(deck, [f"v({tx_sig})", f"v({tx_rtn})", f"v({n_gp})", f"v({n_gn})", f"v({ntc_mid})"])
