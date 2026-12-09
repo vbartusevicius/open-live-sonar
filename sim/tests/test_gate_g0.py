@@ -14,6 +14,7 @@ from fls_sim.acoustics import ShallowRiverMultipathModel, sound_speed_mps, verti
 from fls_sim.domain import SimConfig, WaterEnv, boulder_target, fish_target, wc_sphere_38mm
 from fls_sim.dsp_bridge import CppDspBridge
 from fls_sim.echo_synth import BistaticEchoSynthesizer
+from fls_sim.river_scene import build_neris_river_targets
 from fls_sim.streamer import Fls1SimStreamer, MemoryFrameSink
 from tools.protocol.fls1 import BeamFramePayload, Fls1Codec, MessageType, StatusPayload, StreamTracker
 
@@ -144,3 +145,37 @@ def test_sim_to_dsp_to_fls1_protocol_stream_roundtrip():
     assert status_seen is not None and status_seen.water_temp_c_x100 == 400 and status_seen.channel_count == 128
     # Beam index 2 (+12 deg) at range index 2 (15.0 m) must dominate all other beams
     assert beams[2].magnitudes[2] > max(beams[0].magnitudes[2], beams[1].magnitudes[2], beams[3].magnitudes[2]) * 5
+
+
+def test_neris_scene_has_multi_depth_fish_and_pitch_selects_depth_stratum():
+    """Verify emulator fish move vertically across shallow/mid/deep strata and pitch selects each layer."""
+    water = WaterEnv(temperature_c=4.0, depth_m=1.8, head_depth_m=0.80)
+    salmon_depths = [
+        next(t.depth_m for t in build_neris_river_targets(ping_index=p, water=water) if t.name == "salmon_2")
+        for p in range(0, 120, 4)
+    ]
+    assert min(salmon_depths) <= 0.45 and max(salmon_depths) >= 1.20, "Salmon must rise shallow and dive deep"
+    all_depths = [
+        t.depth_m
+        for p in (0, 20, 40)
+        for t in build_neris_river_targets(ping_index=p, water=water)
+        if any(k in t.name for k in ("salmon", "asp", "chub", "barbel"))
+    ]
+    assert any(d <= 0.35 for d in all_depths) and any(d >= 1.45 for d in all_depths)
+
+    cfg = SimConfig(channels=32, range_start_m=9.5, range_end_m=10.5, range_step_m=0.5, noise_std_q15=0.0)
+    synth = BistaticEchoSynthesizer(cfg, include_multipath=False)
+    shallow = fish_target("shallow_test", range_m=10.0, bearing_deg=0.0, depth_m=0.25, length_cm=60.0)
+    deep = fish_target("deep_test", range_m=10.0, bearing_deg=0.0, depth_m=1.55, length_cm=60.0)
+
+    def energy(cube):
+        row = cube.iq_rows[1]  # 10.0 m bin
+        return sum(i * i + q * q for i, q in row)
+
+    e_shallow_up = energy(synth.synthesize_ping(water, [shallow], head_pitch_deg=2.8))
+    e_shallow_down = energy(synth.synthesize_ping(water, [shallow], head_pitch_deg=-3.5))
+    e_deep_down = energy(synth.synthesize_ping(water, [deep], head_pitch_deg=-4.5))
+    e_deep_up = energy(synth.synthesize_ping(water, [deep], head_pitch_deg=2.8))
+
+    assert e_shallow_up > e_shallow_down * 10
+    assert e_deep_down > e_deep_up * 10

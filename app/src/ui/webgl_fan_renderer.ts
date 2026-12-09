@@ -1,8 +1,14 @@
 import { type ProcessedFanFrame } from '../dsp/types.js';
+import { type TargetDepthTelemetry } from '../protocol/types.js';
+import { FAN_FRAGMENT_SHADER, FAN_VERTEX_SHADER } from './fan_shaders.js';
 import { type SonarOrientationMode } from './imu_guidance.js';
+import { NORDIC_THEMES, type UiThemeMode } from './theme.js';
+
+export { FAN_FRAGMENT_SHADER, FAN_VERTEX_SHADER };
 
 export const FAN_HALF_ANGLE_DEG = 60.0; // 120 deg total Stake head sector (ADR-0034)
 export const FAN_HALF_ANGLE_RAD = (FAN_HALF_ANGLE_DEG * Math.PI) / 180.0;
+export const MAX_SHADER_FISH = 16;
 
 export interface FanViewport {
   readonly width: number;
@@ -13,9 +19,25 @@ export interface FanViewport {
   readonly invertY: boolean;
 }
 
+export interface FanRenderOptions {
+  readonly showGrid?: boolean;
+  readonly themeMode?: UiThemeMode;
+  readonly sunContrast?: boolean;
+  readonly depthShade?: boolean;
+  readonly paletteId?: number;
+  readonly sizeGrayCutoff?: number;
+  readonly waterDepthM?: number;
+  readonly targets?: readonly TargetDepthTelemetry[];
+}
+
 export interface IFanRenderer {
   uploadFrame(frame: ProcessedFanFrame): void;
-  render(mode: SonarOrientationMode, rangeMaxM: number, showGrid?: boolean): void;
+  render(
+    mode: SonarOrientationMode,
+    rangeMaxM: number,
+    showGrid?: boolean,
+    opts?: FanRenderOptions,
+  ): void;
   resize(width: number, height: number): void;
   dispose(): void;
 }
@@ -25,10 +47,10 @@ export function computeFanViewport(
   height: number,
   mode: SonarOrientationMode,
 ): FanViewport {
-  const shortScreen = height < 500;
-  const padX = Math.max(24, width * 0.04);
-  const padTop = shortScreen ? 24 : Math.max(44, height * 0.075);
-  const padBottom = shortScreen ? 62 : Math.max(82, height * 0.13);
+  const shortScreen = height < 520;
+  const padX = Math.max(36, width * 0.055);
+  const padTop = shortScreen ? 26 : Math.max(46, height * 0.075);
+  const padBottom = shortScreen ? 68 : Math.max(88, height * 0.135);
   const availW = Math.max(64, width - padX * 2);
   const availH = Math.max(64, height - padTop - padBottom);
   // 120 deg sector chord width = 2 * R * sin(60) = sqrt(3) * R
@@ -57,78 +79,6 @@ export function polarToCanvas(
   return { x, y };
 }
 
-export const FAN_VERTEX_SHADER = `#version 300 es
-precision highp float;
-const vec2 POS[4] = vec2[4](
-  vec2(-1.0, -1.0),
-  vec2( 1.0, -1.0),
-  vec2(-1.0,  1.0),
-  vec2( 1.0,  1.0)
-);
-out vec2 vUv;
-void main() {
-  vec2 p = POS[gl_VertexID];
-  vUv = p * 0.5 + 0.5;
-  gl_Position = vec4(p, 0.0, 1.0);
-}
-`;
-
-export const FAN_FRAGMENT_SHADER = `#version 300 es
-precision highp float;
-in vec2 vUv;
-uniform sampler2D uFanTex;
-uniform vec2 uResolution;
-uniform vec2 uApex;
-uniform float uRadius;
-uniform float uHalfAngleRad;
-uniform float uInvertY;
-uniform float uRangeRings;
-uniform float uGridEnabled;
-out vec4 fragColor;
-
-void main() {
-  vec2 px = vec2(vUv.x * uResolution.x, (1.0 - vUv.y) * uResolution.y);
-  float dx = px.x - uApex.x;
-  float dy = uInvertY > 0.5 ? (px.y - uApex.y) : (uApex.y - px.y);
-  float rPx = length(vec2(dx, dy));
-  float rNorm = rPx / max(uRadius, 1.0);
-  float theta = atan(dx, max(dy, 0.0001));
-
-  if (dy < 0.0 || rNorm > 1.003 || abs(theta) > uHalfAngleRad + 0.005) {
-    fragColor = vec4(0.031, 0.035, 0.039, 1.0);
-    return;
-  }
-
-  float borderDist = min(abs(rNorm - 1.0) * uRadius, abs(abs(theta) - uHalfAngleRad) * rPx);
-  float uRange = clamp(rNorm, 0.0, 1.0);
-  float vBeam = clamp((theta + uHalfAngleRad) / (2.0 * uHalfAngleRad), 0.0, 1.0);
-  vec4 sampleCol = texture(uFanTex, vec2(uRange, vBeam));
-
-  vec3 bg = vec3(0.024, 0.027, 0.031);
-  vec3 col = mix(bg, sampleCol.rgb, sampleCol.a);
-
-  if (uGridEnabled > 0.5) {
-    float pxPerRing = uRadius / max(uRangeRings, 1.0);
-    float ringDistPx = abs(fract(rNorm * uRangeRings + 0.5) - 0.5) * pxPerRing;
-    float majorRing = 1.0 - smoothstep(0.55, 1.25, ringDistPx);
-    float subRingDistPx = abs(fract(rNorm * uRangeRings * 2.0 + 0.5) - 0.5) * (pxPerRing * 0.5);
-    float dash = step(0.45, fract(theta * 28.0));
-    float minorRing = (1.0 - smoothstep(0.45, 1.0, subRingDistPx)) * dash * 0.30;
-
-    float azDeg = abs(degrees(theta));
-    float azDistPx = min(mod(azDeg, 30.0), 30.0 - mod(azDeg, 30.0)) * (3.14159265 / 180.0) * rPx;
-    float azLine = (1.0 - smoothstep(0.5, 1.15, azDistPx)) * 0.65;
-    float grid = max(max(majorRing * 0.28, minorRing * 0.16), azLine * 0.26);
-    col = mix(col, vec3(0.72, 0.75, 0.78), grid);
-  }
-
-  if (borderDist < 1.2) {
-    col = mix(col, vec3(0.46, 0.49, 0.53), 0.75);
-  }
-  fragColor = vec4(col, 1.0);
-}
-`;
-
 // High-contrast WebGL2 120-degree live sonar fan renderer (UI-1 >=30 fps, UI-3 sunlight usable).
 export class WebGL2FanRenderer implements IFanRenderer {
   private readonly gl: WebGL2RenderingContext;
@@ -136,6 +86,7 @@ export class WebGL2FanRenderer implements IFanRenderer {
   private readonly texture: WebGLTexture;
   private readonly vao: WebGLVertexArrayObject;
   private readonly uniforms: Record<string, WebGLUniformLocation | null>;
+  private readonly fishBuf = new Float32Array(MAX_SHADER_FISH * 4);
   private width = 1;
   private height = 1;
   private texW = 0;
@@ -147,17 +98,13 @@ export class WebGL2FanRenderer implements IFanRenderer {
       antialias: true,
       powerPreference: 'high-performance',
     });
-    if (!gl) {
-      throw new Error('WebGL2 context unavailable');
-    }
+    if (!gl) throw new Error('WebGL2 context unavailable');
     this.gl = gl;
     this.program = this.linkProgram(FAN_VERTEX_SHADER, FAN_FRAGMENT_SHADER);
 
     const vao = gl.createVertexArray();
     const tex = gl.createTexture();
-    if (!vao || !tex) {
-      throw new Error('Failed to allocate WebGL2 VAO or fan texture');
-    }
+    if (!vao || !tex) throw new Error('Failed to allocate WebGL2 VAO or fan texture');
     this.vao = vao;
     this.texture = tex;
 
@@ -166,18 +113,7 @@ export class WebGL2FanRenderer implements IFanRenderer {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    // Seed 1x1 dark pixel until first FLS1 ping arrives
-    gl.texImage2D(
-      gl.TEXTURE_2D,
-      0,
-      gl.RGBA,
-      1,
-      1,
-      0,
-      gl.RGBA,
-      gl.UNSIGNED_BYTE,
-      new Uint8Array([8, 12, 20, 255]),
-    );
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([4, 8, 14, 255]));
 
     this.uniforms = {
       uFanTex: gl.getUniformLocation(this.program, 'uFanTex'),
@@ -188,6 +124,20 @@ export class WebGL2FanRenderer implements IFanRenderer {
       uInvertY: gl.getUniformLocation(this.program, 'uInvertY'),
       uRangeRings: gl.getUniformLocation(this.program, 'uRangeRings'),
       uGridEnabled: gl.getUniformLocation(this.program, 'uGridEnabled'),
+      uOuterBg: gl.getUniformLocation(this.program, 'uOuterBg'),
+      uFanBg: gl.getUniformLocation(this.program, 'uFanBg'),
+      uGridCol: gl.getUniformLocation(this.program, 'uGridCol'),
+      uBorderCol: gl.getUniformLocation(this.program, 'uBorderCol'),
+      uGridStrength: gl.getUniformLocation(this.program, 'uGridStrength'),
+      uContrastBoost: gl.getUniformLocation(this.program, 'uContrastBoost'),
+      uLightMode: gl.getUniformLocation(this.program, 'uLightMode'),
+      uDepthShade: gl.getUniformLocation(this.program, 'uDepthShade'),
+      uPaletteId: gl.getUniformLocation(this.program, 'uPaletteId'),
+      uSizeGrayCutoff: gl.getUniformLocation(this.program, 'uSizeGrayCutoff'),
+      uGrayFloor: gl.getUniformLocation(this.program, 'uGrayFloor'),
+      uGrayGain: gl.getUniformLocation(this.program, 'uGrayGain'),
+      uFishCount: gl.getUniformLocation(this.program, 'uFishCount'),
+      uFishData: gl.getUniformLocation(this.program, 'uFishData'),
     };
     this.resize(canvas.width || 640, canvas.height || 400);
   }
@@ -197,31 +147,11 @@ export class WebGL2FanRenderer implements IFanRenderer {
     gl.bindTexture(gl.TEXTURE_2D, this.texture);
     gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
     if (frame.rangeBins !== this.texW || frame.beamCount !== this.texH) {
-      gl.texImage2D(
-        gl.TEXTURE_2D,
-        0,
-        gl.RGBA,
-        frame.rangeBins,
-        frame.beamCount,
-        0,
-        gl.RGBA,
-        gl.UNSIGNED_BYTE,
-        frame.rgba,
-      );
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, frame.rangeBins, frame.beamCount, 0, gl.RGBA, gl.UNSIGNED_BYTE, frame.rgba);
       this.texW = frame.rangeBins;
       this.texH = frame.beamCount;
     } else {
-      gl.texSubImage2D(
-        gl.TEXTURE_2D,
-        0,
-        0,
-        0,
-        frame.rangeBins,
-        frame.beamCount,
-        gl.RGBA,
-        gl.UNSIGNED_BYTE,
-        frame.rgba,
-      );
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, frame.rangeBins, frame.beamCount, gl.RGBA, gl.UNSIGNED_BYTE, frame.rgba);
     }
   }
 
@@ -231,10 +161,28 @@ export class WebGL2FanRenderer implements IFanRenderer {
     this.gl.viewport(0, 0, this.width, this.height);
   }
 
-  render(mode: SonarOrientationMode, rangeMaxM: number, showGrid = true): void {
+  render(
+    mode: SonarOrientationMode,
+    rangeMaxM: number,
+    showGrid = true,
+    opts: FanRenderOptions = {},
+  ): void {
     const gl = this.gl;
+    const themeMode = opts.themeMode ?? 'dark';
     const vp = computeFanViewport(this.width, this.height, mode);
     const rings = rangeMaxM <= 15 ? 3 : rangeMaxM <= 30 ? 4 : 6;
+    const t = NORDIC_THEMES[themeMode];
+    const contrast = t.contrastBoost + (opts.sunContrast ? 0.22 : 0.0);
+    const waterD = Math.max(0.5, opts.waterDepthM ?? 1.5);
+    const targets = opts.targets ?? [];
+    const nFish = Math.min(MAX_SHADER_FISH, targets.length);
+    for (let i = 0; i < nFish; i++) {
+      const f = targets[i];
+      this.fishBuf[i * 4 + 0] = Math.max(0, Math.min(1, f.rangeM / Math.max(1, rangeMaxM)));
+      this.fishBuf[i * 4 + 1] = Math.max(0, Math.min(1, (f.bearingDeg + 60) / 120));
+      this.fishBuf[i * 4 + 2] = Math.max(0, Math.min(1, f.depthM / waterD));
+      this.fishBuf[i * 4 + 3] = Math.max(0.032, Math.min(0.075, 0.026 + (f.sizeCm / 100) * 0.042));
+    }
 
     gl.useProgram(this.program);
     gl.bindVertexArray(this.vao);
@@ -248,6 +196,20 @@ export class WebGL2FanRenderer implements IFanRenderer {
     gl.uniform1f(this.uniforms.uInvertY, vp.invertY ? 1.0 : 0.0);
     gl.uniform1f(this.uniforms.uRangeRings, rings);
     gl.uniform1f(this.uniforms.uGridEnabled, showGrid ? 1.0 : 0.0);
+    gl.uniform3f(this.uniforms.uOuterBg, t.outerBg.r, t.outerBg.g, t.outerBg.b);
+    gl.uniform3f(this.uniforms.uFanBg, t.fanBg.r, t.fanBg.g, t.fanBg.b);
+    gl.uniform3f(this.uniforms.uGridCol, t.gridCol.r, t.gridCol.g, t.gridCol.b);
+    gl.uniform3f(this.uniforms.uBorderCol, t.borderCol.r, t.borderCol.g, t.borderCol.b);
+    gl.uniform1f(this.uniforms.uGridStrength, t.gridStrength);
+    gl.uniform1f(this.uniforms.uContrastBoost, contrast);
+    gl.uniform1f(this.uniforms.uLightMode, themeMode === 'light' ? 1.0 : 0.0);
+    gl.uniform1f(this.uniforms.uDepthShade, opts.depthShade ? 1.0 : 0.0);
+    gl.uniform1i(this.uniforms.uPaletteId, opts.paletteId ?? 0);
+    gl.uniform1f(this.uniforms.uSizeGrayCutoff, opts.sizeGrayCutoff ?? 0.0);
+    gl.uniform1f(this.uniforms.uGrayFloor, t.grayFloor);
+    gl.uniform1f(this.uniforms.uGrayGain, t.grayGain);
+    gl.uniform1i(this.uniforms.uFishCount, nFish);
+    gl.uniform4fv(this.uniforms.uFishData, this.fishBuf);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
 

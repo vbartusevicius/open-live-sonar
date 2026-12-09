@@ -75,6 +75,8 @@ def main() -> int:
         step = max(0.06, (range_end_m - 1.0) / 237.0) if hd else 0.5
         return SimConfig(
             channels=args.channels,
+            # Wide 3-D vertical fan (~12 deg) in neris-fish so surface-to-bed fish stay visible on radar
+            element_height_m=0.012 if hd else 0.050,
             range_start_m=1.0,
             range_end_m=range_end_m,
             range_step_m=round(step, 4),
@@ -122,6 +124,17 @@ def main() -> int:
                         flush=True,
                     )
 
+            if hd:
+                # Stake head planted firmly in riverbed: steady level/heading with <=0.1 deg current tremor (MEC-3)
+                water = WaterEnv(temperature_c=4.0, salinity_psu=0.0, depth_m=1.7, head_depth_m=0.80)
+                imu = (
+                    0.08 * math.sin(ping * 0.21),
+                    0.06 * math.cos(ping * 0.17),
+                    52.0,
+                )
+            else:
+                imu = (0.18 * math.sin(ping * 0.22), 0.12 * math.cos(ping * 0.17), (52.0 + ping * 0.15) % 360.0)
+
             targets = _targets_for_ping(args.scenario, ping, water)
             pga_gain = float(1 << min(4, rx_pga_code))
             cube = synth.synthesize_ping(
@@ -132,12 +145,32 @@ def main() -> int:
                 burst_cycles=burst_cycles,
                 blanking_m=blanking_m,
                 waveform_chirp=waveform_chirp,
+                head_pitch_deg=imu[0] if hd else 0.0,
             )
             frame = dsp.beamform(
                 cube, water, angles, mode=args.mode, window_mode=window_mode, cf_exponent=cf_exponent
             )
             r_pk, a_pk, mag_pk = frame.peak_range_bearing()
-            imu = (0.18 * math.sin(ping * 0.22), 0.12 * math.cos(ping * 0.17), (52.0 + ping * 0.15) % 360.0)
+            # Extract individual fish, baitfish cluster, and lure centers with live depth & size
+            fish_sizes = {
+                "salmon_2": 85,
+                "asp_2": 68,
+                "shallow_asp_2": 62,
+                "shallow_chub_a_2": 42,
+                "shallow_chub_b_2": 38,
+                "deep_barbel_a_2": 66,
+                "deep_barbel_b_2": 58,
+                "deep_salmon_2": 74,
+                "lure": 30,
+                "bait_0": 55,
+                "bait_6": 55,
+                "bait_12": 55,
+            }
+            target_depths = [
+                (t_obj.range_m, t_obj.bearing_deg, t_obj.depth_m, fish_sizes[t_obj.name])
+                for t_obj in targets
+                if t_obj.name in fish_sizes
+            ]
             # U54 HDC2080 internal housing telemetry (desiccant-dried ~33% RH, ~22 C carrier PCB temp)
             housing_env = (33.2 + 0.3 * math.sin(ping * 0.05), 21.8 + 0.2 * math.cos(ping * 0.03))
             n_pkts = streamer.emit_ping(
@@ -147,6 +180,7 @@ def main() -> int:
                 settings_id=settings_id,
                 imu_deg=imu,
                 housing_env=housing_env,
+                target_depths=target_depths,
             )
             print(
                 f"ping={ping} ch={args.channels} mode={args.mode} c={frame.sound_speed_mps:.1f}m/s "

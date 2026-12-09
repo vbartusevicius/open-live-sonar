@@ -94,6 +94,18 @@ export interface HousingEnvTelemetry {
   readonly internalTempC: number; // U54 HDC2080 internal carrier PCB temp (C)
 }
 
+export interface DepthTelemetry {
+  readonly waterDepthM: number;
+  readonly headDepthM: number;
+}
+
+export interface TargetDepthTelemetry {
+  readonly rangeM: number;
+  readonly bearingDeg: number;
+  readonly depthM: number;
+  readonly sizeCm: number;
+}
+
 export interface StatusPayload {
   readonly activeSlotsMask: number;
   readonly channelCount: number;
@@ -105,6 +117,8 @@ export interface StatusPayload {
   readonly tripFlags: number;
   readonly imu?: ImuTelemetry;
   readonly housingEnv?: HousingEnvTelemetry;
+  readonly depth?: DepthTelemetry;
+  readonly targets?: readonly TargetDepthTelemetry[];
 }
 
 export interface ControlPayload {

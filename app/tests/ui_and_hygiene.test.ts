@@ -3,8 +3,20 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { TargetClassifier } from '../src/dsp/target_classifier.js';
 import { TripFlagBit } from '../src/protocol/types.js';
+import { FishPathTracker } from '../src/ui/fish_path_tracker.js';
 import { decodeTripFlags } from '../src/ui/hud_overlay.js';
 import { ImuGuidanceModel } from '../src/ui/imu_guidance.js';
+import {
+  DEPTH_BANDS,
+  depthToColor,
+  depthZoneLabel,
+  NORDIC_THEMES,
+  quantizeDepthBandIndex,
+  quantizeSizeBandIndex,
+  sampleDepthRgb,
+  SIZE_BANDS,
+  sizeCmToCutoffNorm,
+} from '../src/ui/theme.js';
 import {
   computeFanViewport,
   FAN_FRAGMENT_SHADER,
@@ -93,10 +105,53 @@ describe('IMU level/tilt guidance (UI-2), WebGL2 fan geometry (UI-1/3), and AGEN
     expect(FAN_VERTEX_SHADER).toContain('#version 300 es');
     expect(FAN_FRAGMENT_SHADER).toContain('#version 300 es');
     expect(FAN_FRAGMENT_SHADER).toContain('uHalfAngleRad');
+    expect(FAN_FRAGMENT_SHADER).toContain('uContrastBoost');
+    expect(FAN_FRAGMENT_SHADER).toContain('uOuterBg');
+    expect(FAN_FRAGMENT_SHADER).toContain('uDepthShade');
+    expect(FAN_FRAGMENT_SHADER).toContain('uLightMode');
+    expect(FAN_FRAGMENT_SHADER).toContain('uPaletteId');
+    expect(FAN_FRAGMENT_SHADER).toContain('uSizeGrayCutoff');
+    expect(FAN_FRAGMENT_SHADER).toContain('uGrayFloor');
+    expect(FAN_FRAGMENT_SHADER).toContain('peakLuma');
     expect(decodeTripFlags(TripFlagBit.HV_OVP | TripFlagBit.DRY_SUBMERSION)).toEqual([
       'HV OVP TRIP',
       'DRY INHIBIT',
     ]);
+
+    // 5x5 discrete depth & size quantization + true white-canvas Day mode inversion
+    expect(DEPTH_BANDS).toBe(5);
+    expect(SIZE_BANDS).toBe(5);
+    expect(quantizeDepthBandIndex(0.0)).toBe(0);
+    expect(quantizeDepthBandIndex(0.5)).toBe(2);
+    expect(quantizeDepthBandIndex(1.0)).toBe(4);
+    expect(quantizeSizeBandIndex(0.05)).toBe(0);
+    expect(quantizeSizeBandIndex(0.55)).toBe(2);
+    expect(quantizeSizeBandIndex(0.95)).toBe(4);
+    expect(sampleDepthRgb(0.0, 0, 'dark')).not.toEqual(sampleDepthRgb(0.0, 3, 'dark'));
+    expect(sampleDepthRgb(0.0, 0, 'light')).not.toEqual(sampleDepthRgb(0.0, 0, 'dark'));
+    expect(NORDIC_THEMES.light.fanBg).toEqual({ r: 1, g: 1, b: 1 });
+    expect(NORDIC_THEMES.light.contrastBoost).toBeGreaterThan(NORDIC_THEMES.dark.contrastBoost);
+    expect(NORDIC_THEMES.light.grayFloor).toBeGreaterThan(NORDIC_THEMES.dark.grayFloor);
+    expect(depthZoneLabel(0.2, 1.5)).toBe('Surface');
+    expect(depthZoneLabel(0.75, 1.5)).toBe('Mid');
+    expect(depthZoneLabel(1.3, 1.5)).toBe('Bottom');
+    expect(depthToColor(0.0, 1.5, 'dark')).toBe('rgb(40, 208, 255)');
+    expect(depthToColor(0.75, 1.5, 'dark')).toBe('rgb(220, 234, 244)');
+    expect(depthToColor(1.5, 1.5, 'dark')).toBe('rgb(255, 152, 36)');
+    expect(sampleDepthRgb(0.0, 0, 'dark')[2]).toBeGreaterThan(240);
+    expect(sampleDepthRgb(1.0, 0, 'dark')[0]).toBeGreaterThan(240);
+    expect(sizeCmToCutoffNorm(15)).toBe(0);
+    expect(sizeCmToCutoffNorm(45)).toBe(0.42);
+    expect(sizeCmToCutoffNorm(80)).toBe(0.80);
+
+    // Multi-frame fish path tracker continuity & rising/diving vertical trend
+    const pt = new FishPathTracker();
+    pt.update([{ rangeM: 9.0, bearingDeg: -5.0, depthM: 1.4, sizeCm: 75 }], 1000);
+    pt.update([{ rangeM: 9.1, bearingDeg: -4.2, depthM: 1.0, sizeCm: 75 }], 1500);
+    const tracks = pt.update([{ rangeM: 9.2, bearingDeg: -3.5, depthM: 0.6, sizeCm: 75 }], 2000);
+    expect(tracks.length).toBe(1);
+    expect(tracks[0].points.length).toBe(3);
+    expect(tracks[0].verticalTrendMps).toBeLessThan(-0.5);
   });
 
   it('uploads 32ch->128ch polar textures, draws 120-deg fan, and disposes WebGL2 resources cleanly', () => {
@@ -141,6 +196,8 @@ describe('IMU level/tilt guidance (UI-2), WebGL2 fan geometry (UI-1/3), and AGEN
       activeTexture: () => {},
       uniform1i: () => {},
       uniform2f: () => {},
+      uniform3f: () => {},
+      uniform4fv: () => {},
       uniform1f: () => {},
       drawArrays: () => calls.push('drawArrays'),
       deleteTexture: () => calls.push('deleteTexture'),
@@ -168,7 +225,14 @@ describe('IMU level/tilt guidance (UI-2), WebGL2 fan geometry (UI-1/3), and AGEN
     renderer.uploadFrame(frame32);
     renderer.uploadFrame(frame32); // same dimensions -> fast texSubImage2D
     renderer.uploadFrame({ ...frame32, beamCount: 121, channelCount: 128, rgba: new Uint8Array(121 * 39 * 4) });
-    renderer.render('perspective', 20);
+    renderer.render('perspective', 20, true, { themeMode: 'dark', sunContrast: false });
+    renderer.render('perspective', 20, true, {
+      themeMode: 'light',
+      sunContrast: true,
+      depthShade: true,
+      waterDepthM: 1.7,
+      targets: [{ rangeM: 9.5, bearingDeg: -8, depthM: 0.4, sizeCm: 75 }],
+    });
     renderer.dispose();
 
     // Seed 1x1 + 32ch alloc + 128ch realloc = 3 texImage2D; second 32ch upload = 1 texSubImage2D

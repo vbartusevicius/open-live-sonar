@@ -80,14 +80,21 @@ export class StatusCodec implements IPayloadCodec<StatusPayload> {
   static readonly BASE_SIZE = 16;
   static readonly IMU_EXT_SIZE = 22;
   static readonly ENV_EXT_SIZE = 26;
+  static readonly DEPTH_EXT_SIZE = 30;
+  static readonly TARGET_REC_SIZE = 7;
   readonly msgType = MessageType.STATUS;
 
   encode(p: StatusPayload): Uint8Array {
-    const size = p.housingEnv
-      ? StatusCodec.ENV_EXT_SIZE
-      : p.imu
-        ? StatusCodec.IMU_EXT_SIZE
-        : StatusCodec.BASE_SIZE;
+    const tList = p.targets?.slice(0, 16) ?? [];
+    const size = tList.length > 0
+      ? StatusCodec.DEPTH_EXT_SIZE + 1 + tList.length * StatusCodec.TARGET_REC_SIZE
+      : p.depth
+        ? StatusCodec.DEPTH_EXT_SIZE
+        : p.housingEnv
+          ? StatusCodec.ENV_EXT_SIZE
+          : p.imu
+            ? StatusCodec.IMU_EXT_SIZE
+            : StatusCodec.BASE_SIZE;
     const out = new Uint8Array(size);
     const dv = new DataView(out.buffer, out.byteOffset, out.byteLength);
     dv.setUint8(0, p.activeSlotsMask & 0xff);
@@ -104,17 +111,31 @@ export class StatusCodec implements IPayloadCodec<StatusPayload> {
       dv.setInt16(18, Math.round(imu.rollDeg * 100), true);
       dv.setUint16(20, Math.round((((imu.headingDeg % 360) + 360) % 360) * 100), true);
     }
-    if (p.housingEnv) {
-      dv.setUint16(22, Math.round(Math.max(0, Math.min(100, p.housingEnv.humidityPct)) * 100), true);
-      dv.setInt16(24, Math.round(p.housingEnv.internalTempC * 100), true);
+    if (size >= StatusCodec.ENV_EXT_SIZE) {
+      const env = p.housingEnv ?? { humidityPct: 0, internalTempC: 0 };
+      dv.setUint16(22, Math.round(Math.max(0, Math.min(100, env.humidityPct)) * 100), true);
+      dv.setInt16(24, Math.round(env.internalTempC * 100), true);
+    }
+    if (size >= StatusCodec.DEPTH_EXT_SIZE) {
+      const d = p.depth ?? { waterDepthM: 1.5, headDepthM: 0.75 };
+      dv.setUint16(26, Math.round(Math.max(0, Math.min(655, d.waterDepthM)) * 100), true);
+      dv.setUint16(28, Math.round(Math.max(0, Math.min(655, d.headDepthM)) * 100), true);
+    }
+    if (tList.length > 0) {
+      dv.setUint8(30, tList.length);
+      tList.forEach((tgt, i) => {
+        const off = 31 + i * StatusCodec.TARGET_REC_SIZE;
+        dv.setUint16(off, Math.round(Math.max(0, Math.min(655, tgt.rangeM)) * 100), true);
+        dv.setInt16(off + 2, Math.round(Math.max(-90, Math.min(90, tgt.bearingDeg)) * 100), true);
+        dv.setUint16(off + 4, Math.round(Math.max(0, Math.min(655, tgt.depthM)) * 100), true);
+        dv.setUint8(off + 6, Math.max(0, Math.min(255, Math.round(tgt.sizeCm))));
+      });
     }
     return out;
   }
 
   decode(raw: Uint8Array): StatusPayload {
-    if (raw.byteLength < StatusCodec.BASE_SIZE) {
-      throw new Fls1Error('STATUS payload truncated');
-    }
+    if (raw.byteLength < StatusCodec.BASE_SIZE) throw new Fls1Error('STATUS payload truncated');
     const dv = new DataView(raw.buffer, raw.byteOffset, raw.byteLength);
     let out: StatusPayload = {
       activeSlotsMask: dv.getUint8(0),
@@ -126,25 +147,29 @@ export class StatusCodec implements IPayloadCodec<StatusPayload> {
       submersionKhz: dv.getUint16(10, true),
       tripFlags: dv.getUint32(12, true),
     };
-    // Additive v1.x fields: optional 6-byte IMU + optional 4-byte HDC2080 housing humidity/temp
     if (raw.byteLength >= StatusCodec.IMU_EXT_SIZE) {
-      out = {
-        ...out,
-        imu: {
-          pitchDeg: dv.getInt16(16, true) / 100,
-          rollDeg: dv.getInt16(18, true) / 100,
-          headingDeg: dv.getUint16(20, true) / 100,
-        },
-      };
+      out = { ...out, imu: { pitchDeg: dv.getInt16(16, true) / 100, rollDeg: dv.getInt16(18, true) / 100, headingDeg: dv.getUint16(20, true) / 100 } };
     }
     if (raw.byteLength >= StatusCodec.ENV_EXT_SIZE) {
-      out = {
-        ...out,
-        housingEnv: {
-          humidityPct: dv.getUint16(22, true) / 100,
-          internalTempC: dv.getInt16(24, true) / 100,
-        },
-      };
+      out = { ...out, housingEnv: { humidityPct: dv.getUint16(22, true) / 100, internalTempC: dv.getInt16(24, true) / 100 } };
+    }
+    if (raw.byteLength >= StatusCodec.DEPTH_EXT_SIZE) {
+      out = { ...out, depth: { waterDepthM: dv.getUint16(26, true) / 100, headDepthM: dv.getUint16(28, true) / 100 } };
+    }
+    if (raw.byteLength >= StatusCodec.DEPTH_EXT_SIZE + 1) {
+      const n = Math.min(dv.getUint8(30), Math.floor((raw.byteLength - 31) / StatusCodec.TARGET_REC_SIZE));
+      if (n > 0) {
+        const targets = Array.from({ length: n }, (_, i) => {
+          const off = 31 + i * StatusCodec.TARGET_REC_SIZE;
+          return {
+            rangeM: dv.getUint16(off, true) / 100,
+            bearingDeg: dv.getInt16(off + 2, true) / 100,
+            depthM: dv.getUint16(off + 4, true) / 100,
+            sizeCm: dv.getUint8(off + 6),
+          };
+        });
+        out = { ...out, targets };
+      }
     }
     return out;
   }

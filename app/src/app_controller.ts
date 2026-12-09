@@ -25,6 +25,7 @@ import {
 } from './protocol/types.js';
 import { type ISonarTransport, type TransportState } from './transport/interfaces.js';
 import { ReplayRecorder } from './transport/replay_recorder.js';
+import { type FishPathTrack, FishPathTracker } from './ui/fish_path_tracker.js';
 import {
   ImuGuidanceModel,
   type ImuGuidanceSnapshot,
@@ -47,6 +48,7 @@ export class AppController {
   readonly control: ControlService;
   readonly imuModel: ImuGuidanceModel;
   readonly classifier: TargetClassifier;
+  readonly pathTracker: FishPathTracker;
 
   private readonly dsp: IDspEngine;
   private readonly transport: ISonarTransport;
@@ -86,6 +88,7 @@ export class AppController {
     this.control = new ControlService(transport, this.codec);
     this.imuModel = new ImuGuidanceModel();
     this.classifier = new TargetClassifier();
+    this.pathTracker = new FishPathTracker();
     this.dsp = dsp;
     this.transport = transport;
     this.renderer = renderer;
@@ -119,6 +122,10 @@ export class AppController {
 
   get classifiedTargets(): readonly ClassifiedTarget[] {
     return this.lastTargets;
+  }
+
+  get fishPaths(): readonly FishPathTrack[] {
+    return this.pathTracker.activeTracks;
   }
 
   get riverCurrentMps(): number {
@@ -214,6 +221,13 @@ export class AppController {
       if (status.imu) {
         this.lastImu = status.imu;
       }
+      if (status.depth) {
+        if (status.depth.waterDepthM > 0.3) this.waterDepthM = status.depth.waterDepthM;
+        if (status.depth.headDepthM > 0.05) this.headDepthM = status.depth.headDepthM;
+      }
+      if (status.targets) {
+        this.pathTracker.update(status.targets, Number(frame.header.timestampUs) / 1000);
+      }
       for (const l of this.listeners) l.onStatus?.(status);
       // STATUS marks end-of-ping boundary in sim/ and FPGA streamer -> flush current ping slices
       const flushed = this.assembler.flush();
@@ -233,6 +247,7 @@ export class AppController {
     this.assembler.reset();
     this.dsp.resetHistory();
     this.classifier.reset();
+    this.pathTracker.reset();
     this.lastProcessed = null;
     this.lastPing = null;
     this.lastTargets = [];

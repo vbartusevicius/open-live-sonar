@@ -49,6 +49,7 @@ class BistaticEchoSynthesizer:
         burst_cycles: int = 16,
         blanking_m: float = 0.0,
         waveform_chirp: bool = True,
+        head_pitch_deg: float = 0.0,
     ) -> SyntheticEchoCube:
         c = sound_speed_mps(water)
         lam = c / self._cfg.carrier_hz
@@ -73,6 +74,7 @@ class BistaticEchoSynthesizer:
         acc_i_all = [[rng.gauss(0.0, noise_sigma) for _ in range(self._cfg.channels)] for _ in range(n_bins)]
         acc_q_all = [[rng.gauss(0.0, noise_sigma) for _ in range(self._cfg.channels)] for _ in range(n_bins)]
 
+        pitch_rad = math.radians(head_pitch_deg)
         for tgt in targets:
             rays = self._mp.rays(tgt, water) if self._include_mp else [self._mp.rays(tgt, water)[0]]
             theta = math.radians(tgt.bearing_deg)
@@ -84,7 +86,8 @@ class BistaticEchoSynthesizer:
                 r_hi = min(n_bins - 1, int(math.ceil((ray.slant_range_m + 4.0 * pulse_sigma_m - r0) / dr_step)))
                 if r_lo > r_hi:
                     continue
-                v_gain = vertical_beam_gain(self._cfg.element_height_m, lam, ray.elevation_rad) ** 2
+                # Positive head_pitch_deg tilts upward (shallower, negative ray.elevation_rad)
+                v_gain = vertical_beam_gain(self._cfg.element_height_m, lam, ray.elevation_rad + pitch_rad) ** 2
                 tl2_db = 40.0 * math.log10(max(ray.slant_range_m, 0.25)) + 2.0 * alpha_db_m * ray.slant_range_m
                 base_amp = ref_gain * v_gain * abs(ray.reflection_coeff) * (10.0 ** ((tgt.ts_db - tl2_db) / 20.0))
                 if base_amp < 0.05:

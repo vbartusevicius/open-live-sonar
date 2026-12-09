@@ -13,7 +13,22 @@ export interface SystemModalCallbacks {
   onClose(): void;
 }
 
-// Tier 3 full-screen System modal (Wi-Fi/Link, HV Safety, Recordings, Firmware OTA) — no live scan needed.
+function formatLinkState(raw: string): string {
+  if (raw === 'connected') return 'Connected';
+  if (raw === 'connecting') return 'Connecting...';
+  if (raw === 'error') return 'Link error';
+  return 'Offline (Demo)';
+}
+
+function formatSlotList(mask: number): string {
+  const slots: number[] = [];
+  for (let i = 0; i < 4; i++) {
+    if (mask & (1 << i)) slots.push(i + 1);
+  }
+  return slots.length > 0 ? `Slots ${slots.join('+')}` : 'None';
+}
+
+// Tier 3 full-screen System & Safety view (Pocket Pod link, HV preconditions, capture, OTA).
 export class SystemModalView {
   private readonly root: HTMLElement;
   private readonly controller: AppController;
@@ -53,15 +68,15 @@ export class SystemModalView {
   syncRecordingUi(recording: boolean): void {
     const btn = this.root.querySelector<HTMLElement>('#btn-rec-sys');
     if (btn) {
-      btn.textContent = recording ? 'STOP RECORDING ●' : 'START RECORDING';
+      btn.textContent = recording ? 'Stop recording' : 'Start recording';
       btn.classList.toggle('danger', recording);
     }
     const st = this.root.querySelector<HTMLElement>('#sys-rec-stats');
     if (st) {
       const n = this.controller.recorder.frameCount;
       st.textContent = recording
-        ? `Recording active — ${n} FLS1 frames captured.`
-        : `Recorder idle — ${n} FLS1 frames buffered.`;
+        ? `Recording active — ${n} pings captured.`
+        : `Idle — ${n} pings buffered.`;
     }
   }
 
@@ -70,34 +85,38 @@ export class SystemModalView {
     if (diag) {
       const h = this.controller.streamHealth;
       const st = this.controller.status;
-      const trips = st && st.tripFlags ? decodeTripFlags(st.tripFlags).join(', ') : 'NONE (OK)';
+      const tripped = Boolean(st && st.tripFlags !== 0);
+      const trips = st && st.tripFlags ? decodeTripFlags(st.tripFlags).join(', ') : 'All clear';
       const temp = st ? `${(st.waterTempCx100 / 100).toFixed(1)} °C` : '--';
       const hv = st ? `+${(st.hvPosVx10 / 10).toFixed(1)}V / -${(st.hvNegVx10 / 10).toFixed(1)}V` : '--';
-      const sub = st ? `${st.submersionKhz} kHz` : '--';
+      const wet = st ? (st.submersionKhz > 10 ? `Submerged (${st.submersionKhz} kHz)` : 'Out of water') : '--';
       const env = st?.housingEnv;
       const humState = !env
         ? '--'
         : env.humidityPct >= 80
-          ? `${env.humidityPct.toFixed(1)}% RH · ${env.internalTempC.toFixed(1)} °C (LEAK!)`
+          ? `${env.humidityPct.toFixed(1)}% RH · ${env.internalTempC.toFixed(1)} °C — Leak detected`
           : env.humidityPct >= 65
-            ? `${env.humidityPct.toFixed(1)}% RH · ${env.internalTempC.toFixed(1)} °C (WARN)`
-            : `${env.humidityPct.toFixed(1)}% RH · ${env.internalTempC.toFixed(1)} °C (DRY)`;
-      const humCol = !env
-        ? '#e5e7eb'
-        : env.humidityPct >= 80
-          ? '#ef4444'
-          : env.humidityPct >= 65
-            ? '#f59e0b'
-            : '#e5e7eb';
+            ? `${env.humidityPct.toFixed(1)}% RH · ${env.internalTempC.toFixed(1)} °C — Elevated`
+            : `${env.humidityPct.toFixed(1)}% RH · ${env.internalTempC.toFixed(1)} °C — Dry`;
+      const humClass = !env ? '' : env.humidityPct >= 80 ? 'diag-bad' : env.humidityPct >= 65 ? 'diag-warn' : 'diag-ok';
+      const tripClass = tripped ? 'diag-bad' : 'diag-ok';
+
       diag.innerHTML = `
-        <div class="diag-row"><span>Connection</span><strong>${this.wsTransport.state}</strong></div>
-        <div class="diag-row"><span>Head array</span><strong>${st ? `${st.channelCount}ch (slots 0x${st.activeSlotsMask.toString(16)})` : '--'}</strong></div>
-        <div class="diag-row"><span>Stream</span><strong>${h.received} rx · ${h.lost} lost · ${h.malformed} bad</strong></div>
-        <div class="diag-row"><span>HV rails</span><strong>${hv}</strong></div>
-        <div class="diag-row"><span>Water &amp; submersion</span><strong>${temp} · ${sub}</strong></div>
-        <div class="diag-row"><span>Housing (HDC2080)</span><strong style="color:${humCol}">${humState}</strong></div>
-        <div class="diag-row"><span>Safety interlocks</span><strong>${trips}</strong></div>
+        <div class="diag-row"><span>Link status</span><strong>${formatLinkState(this.wsTransport.state)}</strong></div>
+        <div class="diag-row"><span>Transducer array</span><strong>${st ? `${st.channelCount}ch (${formatSlotList(st.activeSlotsMask)})` : '--'}</strong></div>
+        <div class="diag-row"><span>Stream packets</span><strong>${h.received} rx · ${h.lost} lost · ${h.malformed} bad</strong></div>
+        <div class="diag-row"><span>High-voltage rails</span><strong>${hv}</strong></div>
+        <div class="diag-row"><span>Water &amp; submersion</span><strong>${temp} · ${wet}</strong></div>
+        <div class="diag-row"><span>Housing seal</span><strong class="${humClass}">${humState}</strong></div>
+        <div class="diag-row"><span>Safety interlocks</span><strong class="${tripClass}">${trips}</strong></div>
       `;
+
+      const note = this.root.querySelector<HTMLElement>('#sys-rearm-note');
+      if (note) {
+        note.textContent = tripped
+          ? 'Transmit is locked. Confirm the transducer is submerged and internal humidity is below 65% before re-arming.'
+          : 'All safety preconditions clear. High-voltage transmit is armed.';
+      }
     }
     this.syncRecordingUi(this.controller.recorder.isRecording);
   }
@@ -182,7 +201,7 @@ export class SystemModalView {
       const st = q('ota-status');
       const bar = q('ota-bar');
       if (!f) {
-        st.textContent = 'Select an ECP5 .bit bitstream first.';
+        st.textContent = 'Select a head FPGA bitstream (.bit) first.';
         return;
       }
       try {
@@ -191,13 +210,13 @@ export class SystemModalView {
           new Uint8Array(await f.arrayBuffer()),
           (p) => {
             bar.style.width = `${p.percent}%`;
-            st.textContent = `OTA ${p.stage.toUpperCase()} ${p.percent}% (${p.completedUnits}/${p.totalUnits})`;
+            st.textContent = `Updating (${p.stage}) ${p.percent}% — ${p.completedUnits}/${p.totalUnits}`;
           },
         );
         bar.style.width = '100%';
-        st.textContent = `OTA OK: ${res.bytesWritten} B · CRC 0x${res.crc32.toString(16)} · rebooting head`;
+        st.textContent = `Update complete: ${res.bytesWritten} B verified (CRC 0x${res.crc32.toString(16)}) — rebooting head.`;
       } catch (err) {
-        st.textContent = `OTA FAILED: ${(err as Error).message}`;
+        st.textContent = `Update failed: ${(err as Error).message}`;
       }
     };
   }

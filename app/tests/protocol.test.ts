@@ -64,11 +64,16 @@ describe('FLS1 protocol codec & StreamTracker (DAT-2)', () => {
     expect(sFrame.header.minorVersion).toBe(3);
     expect(codec.decodePayload(sFrame)).toEqual(statusBase);
 
-    // Additive 26-byte STATUS with IMU + U54 HDC2080 housing humidity/temp telemetry
+    // Additive STATUS with IMU + housing env + water/head depth + per-fish depth markers
     const statusImu: StatusPayload = {
       ...statusBase,
       imu: { pitchDeg: -1.25, rollDeg: 0.4, headingDeg: 187.5 },
       housingEnv: { humidityPct: 34.25, internalTempC: 22.4 },
+      depth: { waterDepthM: 1.85, headDepthM: 0.75 },
+      targets: [
+        { rangeM: 9.4, bearingDeg: -12.5, depthM: 0.25, sizeCm: 62 },
+        { rangeM: 11.8, bearingDeg: 18.0, depthM: 1.55, sizeCm: 74 },
+      ],
     };
     const imuRaw = codec.encodeMessage(MessageType.STATUS, 103, 3000n, statusImu);
     expect(codec.decodePayload(codec.decodeFrame(imuRaw))).toEqual(statusImu);

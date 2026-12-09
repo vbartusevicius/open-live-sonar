@@ -3,15 +3,21 @@ import { PALETTE_CATALOG, type PaletteId } from '../dsp/types.js';
 import { ApodizationWindow, WaveformMode } from '../protocol/types.js';
 import { buildDockHtml, buildTuneDrawerHtml, TRAILS_STEPS } from './controls_template.js';
 import { type TargetWaterLayer } from './imu_guidance.js';
+import { type UiThemeMode } from './theme.js';
 
 export interface ControlsViewCallbacks {
   onTogglePause(): boolean;
   onToggleGrid(): boolean;
   onToggleRecording(): boolean;
+  onSetTheme(mode: UiThemeMode): void;
+  onSetMinSizeCm(minSizeCm: number): void;
+  onToggleSunContrast(): boolean;
+  onToggleDepthShade(): boolean;
+  onToggleLegend(): boolean;
   onOpenSystem(): void;
 }
 
-// Tier 1 HUD quick-dock + Tier 2 non-modal Live Tuning rail (DSP / COLOR / CARRIER).
+// Tier 1 slim quick-dock (distance, gain dB, boost, depth, scale, rec, menu) + Tier 2 slide-over drawer.
 export class ControlsView {
   private readonly dockRoot: HTMLElement;
   private readonly tuneRoot: HTMLElement;
@@ -27,15 +33,21 @@ export class ControlsView {
     tuneRoot: HTMLElement,
     controller: AppController,
     callbacks: ControlsViewCallbacks,
+    initialTheme: UiThemeMode = 'dark',
+    initialMinSizeCm = 30,
   ) {
     this.dockRoot = dockRoot;
     this.tuneRoot = tuneRoot;
     this.controller = controller;
     this.callbacks = callbacks;
     const pal = PALETTE_CATALOG[this.controller.processingOptions.palette] ?? PALETTE_CATALOG[0];
-    this.dockRoot.innerHTML = buildDockHtml(this.controller.control.current.rangeM, pal);
-    this.tuneRoot.innerHTML = buildTuneDrawerHtml(pal, this.trailsIdx);
+    this.dockRoot.innerHTML = buildDockHtml(this.controller.control.current.rangeM);
+    this.tuneRoot.innerHTML = buildTuneDrawerHtml(pal, this.trailsIdx, initialTheme, initialMinSizeCm);
     this.bindEvents();
+  }
+
+  get isBoostOn(): boolean {
+    return this.boostOn;
   }
 
   setTuneOpen(open: boolean): void {
@@ -48,7 +60,27 @@ export class ControlsView {
     const recBtn = this.dockRoot.querySelector<HTMLElement>('#dock-rec');
     const lbl = this.dockRoot.querySelector<HTMLElement>('#dock-rec-lbl');
     recBtn?.classList.toggle('recording', recording);
-    if (lbl) lbl.textContent = recording ? 'REC ●' : 'REC';
+    if (lbl) lbl.textContent = recording ? 'Stop' : 'Rec';
+  }
+
+  syncThemeUi(mode: UiThemeMode): void {
+    this.tuneRoot.querySelectorAll<HTMLElement>('#seg-theme .seg-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.theme === mode);
+    });
+  }
+
+  syncDepthUi(on: boolean): void {
+    this.dockRoot.querySelector('#dock-depth-shade')?.classList.toggle('active', on);
+  }
+
+  syncLegendUi(open: boolean): void {
+    this.dockRoot.querySelector('#dock-legend')?.classList.toggle('active', open);
+  }
+
+  syncMinSizeUi(minSizeCm: number): void {
+    this.tuneRoot.querySelectorAll<HTMLElement>('#seg-minsize .seg-btn').forEach((btn) => {
+      btn.classList.toggle('active', Number(btn.dataset.mincm) === minSizeCm);
+    });
   }
 
   private bindEvents(): void {
@@ -66,36 +98,30 @@ export class ControlsView {
     const setGain = (gainDb: number) => {
       const clamped = Math.max(-18, Math.min(24, gainDb));
       this.controller.updateDisplayOptions({ tvg: { gainDb: clamped } });
-      qd('dock-gain-val').textContent = `${clamped >= 0 ? '+' : ''}${clamped} dB`;
-      qt('val-gain').textContent = `${clamped >= 0 ? '+' : ''}${clamped} dB`;
+      const formatted = `${clamped >= 0 ? '+' : ''}${clamped} dB`;
+      qd('dock-gain-val').textContent = formatted;
+      qt('val-gain').textContent = formatted;
       qt<HTMLInputElement>('dsp-gain').value = String(clamped);
     };
     qd('dock-gain-dec').onclick = () => setGain(this.controller.processingOptions.tvg.gainDb - 2);
     qd('dock-gain-inc').onclick = () => setGain(this.controller.processingOptions.tvg.gainDb + 2);
     qt<HTMLInputElement>('dsp-gain').oninput = (e) => setGain(Number((e.target as HTMLInputElement).value));
 
-    const selectPalette = (id: PaletteId) => {
-      this.controller.updateDisplayOptions({ palette: id });
-      const meta = PALETTE_CATALOG.find((p) => p.id === id) ?? PALETTE_CATALOG[0];
-      qd('dock-pal-lbl').textContent = meta.shortName;
-      qd('dock-pal-dot').style.background = meta.stops[3];
-      this.tuneRoot.querySelectorAll<HTMLElement>('.palette-card').forEach((el) => {
-        el.classList.toggle('active', Number(el.dataset.pal) === id);
-      });
-    };
-    qd('dock-palette').onclick = () => {
-      const next = ((this.controller.processingOptions.palette + 1) % PALETTE_CATALOG.length) as PaletteId;
-      selectPalette(next);
-    };
     this.tuneRoot.querySelectorAll<HTMLElement>('.palette-card').forEach((el) => {
-      el.onclick = () => selectPalette(Number(el.dataset.pal) as PaletteId);
+      el.onclick = () => {
+        const id = Number(el.dataset.pal) as PaletteId;
+        this.controller.updateDisplayOptions({ palette: id });
+        this.tuneRoot.querySelectorAll<HTMLElement>('.palette-card').forEach((card) => {
+          card.classList.toggle('active', Number(card.dataset.pal) === id);
+        });
+      };
     });
 
-    const toggleBoost = () => {
+    qd('dock-boost').onclick = () => {
       this.boostOn = !this.boostOn;
       this.controller.updateDisplayOptions({
         tvg: {
-          colorGain: this.boostOn ? 1.45 : 1.15,
+          colorGain: this.boostOn ? 1.50 : 1.15,
           colorLimit: this.boostOn ? 0.14 : 0.06,
         },
         clutter: {
@@ -105,16 +131,14 @@ export class ControlsView {
       });
       this.controller.applyControl({ cfExponent: this.boostOn ? 0.5 : 0.0 });
       qd('dock-boost').classList.toggle('active', this.boostOn);
-      qt('btn-boost').textContent = this.boostOn ? 'Target boost: On' : 'Target boost: Off';
-      qt('btn-boost').classList.toggle('active', this.boostOn);
     };
-    qd('dock-boost').onclick = toggleBoost;
-    qt('btn-boost').onclick = toggleBoost;
-
-    qd('dock-pause').onclick = () => {
-      const paused = this.callbacks.onTogglePause();
-      qd('dock-pause').textContent = paused ? 'Resume' : 'Pause';
-      qd('dock-pause').classList.toggle('active', paused);
+    qd('dock-depth-shade').onclick = () => {
+      const on = this.callbacks.onToggleDepthShade();
+      this.syncDepthUi(on);
+    };
+    qd('dock-legend').onclick = () => {
+      const open = this.callbacks.onToggleLegend();
+      this.syncLegendUi(open);
     };
     qd('dock-rec').onclick = () => {
       const rec = this.callbacks.onToggleRecording();
@@ -122,12 +146,20 @@ export class ControlsView {
     };
     qd('dock-tune').onclick = () => this.setTuneOpen(!this.tuneOpen);
     qt('tune-close').onclick = () => this.setTuneOpen(false);
-    qd('dock-sys').onclick = () => {
+    const openSys = () => {
       this.setTuneOpen(false);
       this.callbacks.onOpenSystem();
     };
+    qd('dock-sys').onclick = openSys;
+    qt('drawer-sys').onclick = openSys;
 
-    // Tier 2 tabs: DSP / COLOR / CARRIER
+    qt('dock-pause').onclick = () => {
+      const paused = this.callbacks.onTogglePause();
+      qt('dock-pause').textContent = paused ? 'Resume Scan' : 'Pause Scan';
+      qt('dock-pause').classList.toggle('active', paused);
+    };
+
+    // Drawer tabs: DSP / Display / Transmitter
     this.tuneRoot.querySelectorAll<HTMLElement>('.tab-btn').forEach((btn) => {
       btn.onclick = () => {
         this.activeTab = btn.dataset.tab as 'dsp' | 'color' | 'carrier';
@@ -138,7 +170,6 @@ export class ControlsView {
       };
     });
 
-    // DSP tab controls
     qt<HTMLInputElement>('dsp-cgain').oninput = (e) => {
       const pct = Number((e.target as HTMLInputElement).value);
       qt('val-cgain').textContent = `${pct}%`;
@@ -171,7 +202,13 @@ export class ControlsView {
       });
     });
 
-    // COLOR & Depth Ref tab controls
+    // Display tab (Night/Day, Palette, Min Fish Size, IMU Tilt Target, Grid, Sun Punch)
+    this.bindSeg('#seg-theme', (el) => {
+      this.callbacks.onSetTheme(el.dataset.theme as UiThemeMode);
+    });
+    this.bindSeg('#seg-minsize', (el) => {
+      this.callbacks.onSetMinSizeCm(Number(el.dataset.mincm));
+    });
     this.bindSeg('#seg-layer', (el) => {
       this.controller.updateDisplayOptions({ targetLayer: el.dataset.layer as TargetWaterLayer });
     });
@@ -190,8 +227,13 @@ export class ControlsView {
       qt('btn-grid').textContent = on ? 'Grid: On' : 'Grid: Off';
       qt('btn-grid').classList.toggle('active', on);
     };
+    qt('btn-sun-contrast').onclick = () => {
+      const on = this.callbacks.onToggleSunContrast();
+      qt('btn-sun-contrast').textContent = on ? 'Sun Punch: On' : 'Sun Punch';
+      qt('btn-sun-contrast').classList.toggle('active', on);
+    };
 
-    // CARRIER (Pre-DSP FPGA hardware controls via live FLS1 CONTROL v1.1)
+    // Transmitter (FPGA hardware controls via FLS1 CONTROL v1.1)
     qt<HTMLInputElement>('ctrl-vpp').oninput = (e) => {
       const txVpp = Number((e.target as HTMLInputElement).value);
       qt('val-vpp').textContent = `${txVpp} Vpp`;

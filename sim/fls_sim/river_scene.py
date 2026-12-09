@@ -98,27 +98,62 @@ def build_neris_river_targets(ping_index: int, water: WaterEnv | None = None) ->
         ts_bar = -45.5 + 2.2 * math.sin(i * 1.7)
         targets.append(AcousticTarget(f"bar_{i}", r_bar, az_deg, depth - 0.10, ts_bar, 0.0))
 
-    # 4. Shimmering school of 18 baitfish near the drop-off & boulders
+    # 4. Shimmering school of 18 baitfish rising and dipping vertically (0.30..1.25 m)
     for i in range(18):
         phase = i * 1.37
         bx = 3.2 + 1.45 * math.cos(phase + t * 0.28) + 0.35 * math.sin(t * 0.6 + i)
         bz = 11.9 + 1.10 * math.sin(phase * 1.1 - t * 0.24)
+        b_depth = max(0.25, min(depth - 0.20, 0.78 + 0.42 * math.sin(t * 0.35 + phase * 0.5)))
         r, az = _polar(bx, bz)
-        targets.append(AcousticTarget(f"bait_{i}", r, az, 0.65, -46.5 - (i % 4) * 1.1, 0.20))
+        targets.append(AcousticTarget(f"bait_{i}", r, az, b_depth, -46.5 - (i % 4) * 1.1, 0.20))
 
-    # 5. Trophy 75 cm Neris Salmon cruising from left-center toward the baitfish school
+    # 5. Surface-cruising Asp & Chub pair diving down into mid-water and rising back to the surface
+    s_asp_x = 4.2 + 2.4 * math.sin(t * 0.38 + 0.8)
+    s_asp_z = 9.8 + 1.5 * math.cos(t * 0.31)
+    s_asp_hdg = math.atan2(2.4 * 0.38 * math.cos(t * 0.38 + 0.8), -1.5 * 0.31 * math.sin(t * 0.31))
+    s_asp_d = 0.52 - 0.32 * math.cos(t * 0.42)  # 0.20 m surface slash -> 0.84 m dive
+    targets += _fish_body("shallow_asp", s_asp_x, s_asp_z, s_asp_hdg, 0.62, s_asp_d, -31.0, 0.72)
+
+    chub1_x = -2.2 + 1.1 * math.cos(t * 0.27)
+    chub1_z = 6.9 + 0.7 * math.sin(t * 0.33)
+    chub_a_d = 0.55 - 0.30 * math.sin(t * 0.36)        # 0.25..0.85 m
+    chub_b_d = 0.60 + 0.28 * math.cos(t * 0.33 + 0.9)  # 0.32..0.88 m
+    targets += _fish_body("shallow_chub_a", chub1_x, chub1_z, 0.4, 0.42, chub_a_d, -34.5, 0.35)
+    targets += _fish_body("shallow_chub_b", chub1_x + 0.9, chub1_z + 0.6, 0.5, 0.38, chub_b_d, -35.5, 0.32)
+
+    # 6. Trophy 80 cm Neris Salmon & patrolling Asp migrating vertically across the water column
     sal_x = -1.6 + 2.9 * math.sin(t * 0.32)
     sal_z = 9.4 + 1.3 * math.cos(t * 0.24)
     sal_hdg = math.atan2(2.9 * 0.32 * math.cos(t * 0.32), -1.3 * 0.24 * math.sin(t * 0.24))
-    targets += _fish_body("salmon", sal_x, sal_z, sal_hdg, 0.85, 0.72, -29.5, 0.55)
+    sal_d = max(0.28, min(depth - 0.22, 0.82 + 0.48 * math.sin(t * 0.28)))  # 0.34..1.30 m
+    targets += _fish_body("salmon", sal_x, sal_z, sal_hdg, 0.85, sal_d, -29.5, 0.55)
 
-    # 6. 60 cm Asp patrolling the fallen tree edge
     asp_x = 0.8 - 2.3 * math.cos(t * 0.29)
     asp_z = 13.0 + 1.2 * math.sin(t * 0.34)
     asp_hdg = math.atan2(2.3 * 0.29 * math.sin(t * 0.29), 1.2 * 0.34 * math.cos(t * 0.34))
-    targets += _fish_body("asp", asp_x, asp_z, asp_hdg, 0.68, 0.58, -32.0, 0.65)
+    asp_d = max(0.24, min(depth - 0.30, 0.72 - 0.42 * math.sin(t * 0.39 + 1.1)))  # 0.30..1.14 m
+    targets += _fish_body("asp", asp_x, asp_z, asp_hdg, 0.68, asp_d, -32.0, 0.65)
 
-    # 7. Angler's cast lure / jig swimming smoothly back toward the bank
+    # 7. Bottom Barbels & deep Salmon lifting off the riverbed into mid-water and returning to the bed
+    bed_d = max(1.0, depth - 0.16)
+    barbel1_x = 2.6 + 1.6 * math.sin(t * 0.21)
+    barbel1_z = 8.4 + 0.9 * math.cos(t * 0.19)
+    b1_hdg = math.atan2(1.6 * 0.21 * math.cos(t * 0.21), -0.9 * 0.19 * math.sin(t * 0.19))
+    b1_d = bed_d - 0.38 * (0.5 + 0.5 * math.sin(t * 0.31))  # rises from bed up into mid-water
+    targets += _fish_body("deep_barbel_a", barbel1_x, barbel1_z, b1_hdg, 0.66, b1_d, -30.5, 0.28)
+
+    barbel2_x = -3.8 + 1.9 * math.cos(t * 0.18 + 1.2)
+    barbel2_z = 14.2 + 0.8 * math.sin(t * 0.22)
+    b2_hdg = math.atan2(-1.9 * 0.18 * math.sin(t * 0.18 + 1.2), 0.8 * 0.22 * math.cos(t * 0.22))
+    b2_d = bed_d - 0.48 * (0.5 + 0.5 * math.cos(t * 0.26 + 0.7))
+    targets += _fish_body("deep_barbel_b", barbel2_x, barbel2_z, b2_hdg, 0.58, b2_d, -31.8, 0.25)
+
+    deep_sal_x = 1.4 + 1.2 * math.sin(t * 0.16 + 2.4)
+    deep_sal_z = 12.2 + 0.6 * math.cos(t * 0.15)
+    deep_sal_d = bed_d - 0.55 * (0.5 + 0.5 * math.sin(t * 0.24 + 2.0))
+    targets += _fish_body("deep_salmon", deep_sal_x, deep_sal_z, 0.2, 0.74, deep_sal_d, -30.0, 0.30)
+
+    # 8. Angler's cast lure / jig swimming smoothly back toward the bank
     lure_prog = (t * 0.22) % 1.0
     lure_z = 14.4 - 10.2 * lure_prog
     lure_x = -0.35 + 0.35 * math.sin(t * 1.8)
