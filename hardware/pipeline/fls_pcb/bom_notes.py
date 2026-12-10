@@ -225,7 +225,11 @@ EXTERNAL_BOM = {
 }
 
 
-def write_order_elsewhere_csv(out_csv: Path, mech_bom_csv: Path | None = None) -> int:
+def write_order_elsewhere_csv(
+    out_csv: Path,
+    mech_bom_csv: Path | None = None,
+    non_lcsc_smd: list[tuple] | None = None,
+) -> int:
     """Write one unified order_elsewhere.csv matching: Item,Quantity,Part,Mouser,Digi-Key,TME,Other sources."""
     seen = {}
     order = []
@@ -241,6 +245,10 @@ def write_order_elsewhere_csv(out_csv: Path, mech_bom_csv: Path | None = None) -
             # Skip items whose primary source is LCSC (already in per-board order_lcsc.csv) unless off-board/pigtail
             part_desc = f"{mfr} {mpn} ({sz}) — {notes}" if mpn else f"{sz} — {notes}"
             add_row((bname, item), f"{bname}:{item} ({mates})", qty, part_desc, mouser, digikey, tme, other)
+
+    for bname, mpn, qty, part_desc, mouser, digikey, tme, refs in (non_lcsc_smd or []):
+        add_row(("smd", bname, mpn), f"{bname}:SMD:{mpn} ({refs})", str(qty), part_desc,
+                mouser, digikey, tme, "Non-LCSC SMT — procure from Mouser/DigiKey/TME")
 
     if mech_bom_csv and mech_bom_csv.exists():
         with open(mech_bom_csv, encoding="utf-8") as fh:

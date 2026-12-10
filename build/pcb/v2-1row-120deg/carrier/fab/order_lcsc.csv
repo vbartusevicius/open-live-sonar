@@ -30,7 +30,7 @@ C190095,1,RT0402BRD0710KL,10.0kR +-0.1% 50V 25ppm/C Thin-Film 0402,r0402,carrier
 C192576,1,62000821121,2x4 2.0mm Straight THT Header,hdr_2x4,carrier:J6
 C19666,5,CL10X475KA8NQNC,4.7uF +-10% 25V X6S/X7R 0603,c0603,carrier:C202 carrier:C204 carrier:C332 carrier:C413 carrier:C611
 C19702,5,CL10A106KP8NNNC,10uF +-10% 10V X5R 0603,c0603,carrier:C412 carrier:C414 carrier:C415 carrier:C500 carrier:C511
-C19829430,1,BSP92P,-240V 260mA P-Ch HV MOSFET SOT-223,sot223_hv,carrier:Q1
+C19829430,1,BSP92P,-250V 260mA P-Ch HV MOSFET SOT-223,sot223_hv,carrier:Q1
 C2500,1,"BAV99,215",75V 1.5pF Dual Series Clamp Diode SOT-23-3,sot23_3,carrier:D50
 C25077,1,0402WGF100JTCE,10R +-1% 50V 62.5mW 0402,r0402,carrier:R330
 C25092,1,0402WGF220JTCE,22R +-1% 50V 62.5mW 0402,r0402,carrier:R203
@@ -61,5 +61,4 @@ C7813,2,SN74LVC125APWR,Quad 3-State Clock Buffer TSSOP-14,tssop14,carrier:U33 ca
 C7835,1,SN74LVC1G14DBVR,Single Schmitt-Trigger Inverter SOT-23-5,sot23_5,carrier:U53
 C8598,5,B5819W-7-F,40V 1A Schottky Barrier Diode SOD-123,sod123,carrier:D400 carrier:D401 carrier:D402 carrier:D403 carrier:D606
 C918141,1,HDC2080DMBR,14-Bit +-2%RH Digital Humidity/Leak & Temp Sensor WSON-6,wson6_3x3,carrier:U54
-C9194,2,1206B103K102NT,10nF +-10% 1000V X7R 1206,c1206,carrier:C620 carrier:C621
 C92494,1,OPA320AIDBVR,20MHz Zero-Crossover Low-Noise Buffer SOT-23-5,sot23_5,carrier:U39

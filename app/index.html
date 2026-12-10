@@ -3,19 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <meta name="theme-color" content="#0b0f14" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230b0f14' stroke='%2338bdf8' stroke-width='3'/%3E%3Cpath d='M16 26 L4 10 A16 16 0 0 1 28 10 Z' fill='%2338bdf8'/%3E%3C/svg%3E" />
+    <meta name="theme-color" content="#0d0e11" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230d0e11' stroke='%23c98828' stroke-width='3'/%3E%3Cpath d='M16 26 L4 10 A16 16 0 0 1 28 10 Z' fill='%23c98828'/%3E%3C/svg%3E" />
     <title>Open Live Sonar</title>
   </head>
   <body>
     <main class="mfd-root">
       <canvas id="sonar-gl"></canvas>
       <canvas id="sonar-hud"></canvas>
-      <aside id="sonar-legend" class="legend-card" aria-label="Depth and fish size scale"></aside>
-      <aside id="size-rail" class="size-rail" aria-label="Minimum colored fish size"></aside>
-      <nav id="quick-dock" class="quick-dock" aria-label="Quick sonar controls"></nav>
-      <aside id="tune-drawer" class="menu-drawer" aria-label="Sonar settings drawer"></aside>
-      <div id="system-modal" class="sys-modal" role="dialog" aria-modal="true" aria-label="System and safety"></div>
+      <button id="fault-banner" class="u-fault-pill hidden" type="button" aria-live="assertive"></button>
+      <aside id="sonar-legend" class="scale-2in1" aria-label="Depth and fish size scale"></aside>
+      <nav id="quick-dock" class="split-dock" aria-label="Quick sonar controls"></nav>
+      <aside id="tune-drawer" class="d2-drawer" aria-label="Live sonar tuning drawer"></aside>
+      <div id="system-modal" class="setup-fullscreen" role="dialog" aria-modal="true" aria-label="Setup and system"></div>
     </main>
     <script type="module" src="/src/main.ts"></script>
   </body>

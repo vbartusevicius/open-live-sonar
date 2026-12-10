@@ -96,9 +96,21 @@ def export_board(tag: str, name: str, pcb_path: Path, circ: circuit.Circuit, out
             mpn, spec, fp = lcsc_meta[lcsc]
             w.writerow([lcsc, len(refs), mpn, spec, fp, " ".join(f"{name}:{r}" for r in refs)])
 
+    non_lcsc_smd = []
+    for (spec, mpn, mfr, fp, lcsc, mouser, digikey, tme), refs in sorted(groups.items()):
+        if not lcsc:
+            non_lcsc_smd.append((name, mpn, len(refs), f"{mfr} {mpn} ({spec}, {fp})",
+                                 mouser, digikey, tme, ",".join(refs)))
+
     write_components_csv(name, pcb_path, circ, pcb_path.parent / f"{name}_components.csv")
     write_external_bom_csv(name, out_dir / f"{name}_external_bom.csv")
-    return {"smd_parts": len(smd_refs), "bom_lines": len(groups), "lcsc_lines": len(lcsc_groups), "gerbers": zpath.name}
+    return {
+        "smd_parts": len(smd_refs),
+        "bom_lines": len(groups),
+        "lcsc_lines": len(lcsc_groups),
+        "non_lcsc_smd": non_lcsc_smd,
+        "gerbers": zpath.name,
+    }
 
 
 def main() -> None:
@@ -123,14 +135,16 @@ def main() -> None:
         ("pocket-poe", "pocket-poe", v2 / "pocket-poe" / "pocket-poe-routed.kicad_pcb",
          pocket_poe_circuit(), v2 / "pocket-poe" / "fab"),
     ]
+    all_non_lcsc = []
     for tag, name, kpath, circ, fab_dir in targets:
         if not kpath.exists():
             print(f"SKIP {tag}/{name}: missing {kpath.relative_to(ROOT)}")
             continue
         info = export_board(tag, name, kpath, circ, fab_dir)
+        all_non_lcsc.extend(info.pop("non_lcsc_smd"))
         print(f"{tag}/{name}: {info}")
     mech_csv = ROOT / "build" / "mechanical" / "32ch" / "mechanical_bom.csv"
-    n_else = write_order_elsewhere_csv(v2 / "order_elsewhere.csv", mech_csv)
+    n_else = write_order_elsewhere_csv(v2 / "order_elsewhere.csv", mech_csv, all_non_lcsc)
     print(f"order_elsewhere.csv: {n_else} consolidated non-LCSC items")
 
 

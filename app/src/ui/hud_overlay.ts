@@ -1,25 +1,21 @@
 import { type PaletteId } from '../dsp/types.js';
 import { type StreamHealth } from '../protocol/stream_tracker.js';
 import { type StatusPayload, TripFlagBit } from '../protocol/types.js';
-import { type ImuGuidanceSnapshot } from './imu_guidance.js';
+import { type ImuGuidanceSnapshot, type SonarOrientationMode } from './imu_guidance.js';
 import { NORDIC_THEMES, type NordicThemeTokens, type UiThemeMode } from './theme.js';
 import { computeFanViewport, polarToCanvas } from './webgl_fan_renderer.js';
 
 export interface HudRenderState {
   readonly rangeMaxM: number;
-  readonly gainDb: number;
-  readonly boostOn: boolean;
-  readonly depthShade: boolean;
+  readonly activeMode: SonarOrientationMode;
+  readonly manualMode: boolean;
   readonly channelCount: number;
-  readonly beamwidthDeg: number;
-  readonly soundSpeedMps: number;
   readonly fps: number;
-  readonly missingBeams: number;
   readonly paused: boolean;
   readonly recording: boolean;
+  readonly recElapsedSec: number;
   readonly showGrid: boolean;
   readonly paletteId: PaletteId;
-  readonly colorLimit: number;
   readonly themeMode: UiThemeMode;
   readonly status: StatusPayload | null;
   readonly imu: ImuGuidanceSnapshot;
@@ -36,13 +32,36 @@ export function decodeTripFlags(flags: number): string[] {
   return labels;
 }
 
+export function formatTripAlarmPlain(status: StatusPayload | null): string | null {
+  if (!status) return null;
+  const parts: string[] = [];
+  if (status.tripFlags & TripFlagBit.DRY_SUBMERSION) parts.push('Transmit locked — head out of water');
+  if (status.tripFlags & TripFlagBit.HV_OVP) parts.push('HV over-voltage trip');
+  if (status.tripFlags & TripFlagBit.OVER_TEMP) parts.push('Head over-temperature');
+  const rh = status.housingEnv?.humidityPct ?? 0;
+  if (status.tripFlags & TripFlagBit.LEAK_HUMIDITY || rh >= 80) {
+    parts.push(`Seal leak (${rh.toFixed(0)}% RH)`);
+  } else if (rh >= 65) {
+    parts.push(`Seal humidity elevated (${rh.toFixed(0)}% RH)`);
+  }
+  if (status.tripFlags & TripFlagBit.CAVITATION) parts.push('Cavitation detected');
+  return parts.length > 0 ? parts.join(' · ') : null;
+}
+
 const CARDINALS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'] as const;
 
 function cardinalOf(deg: number): string {
   return CARDINALS[Math.round((((deg % 360) + 360) % 360) / 45) % 8];
 }
 
-// Centered Nordic Blue marine HUD: pure unobstructed 120 deg radar + single 2-D Depth x Size scale legend.
+function formatTimer(sec: number): string {
+  const s = Math.max(0, Math.floor(sec));
+  const mm = String(Math.floor(s / 60)).padStart(2, '0');
+  const ss = String(s % 60).padStart(2, '0');
+  return `${mm}:${ss}`;
+}
+
+// Alpine Tactical marine HUD: clean 120-deg polar ticks + enriched low-noise top corners.
 export class HudOverlay {
   private readonly ctx: CanvasRenderingContext2D;
   private width = 1;
@@ -64,15 +83,14 @@ export class HudOverlay {
     const ctx = this.ctx;
     const t = NORDIC_THEMES[state.themeMode];
     ctx.clearRect(0, 0, this.width, this.height);
-    const vp = computeFanViewport(this.width, this.height, state.imu.mode);
+    const vp = computeFanViewport(this.width, this.height, state.activeMode);
 
     if (state.showGrid) {
       this.drawGridLabels(vp, state.rangeMaxM, t);
     }
     this.drawTransducerApex(vp, t);
     this.drawTopLeftReadout(state, t);
-    this.drawTopRightCompass(state.imu, t);
-    this.drawTripAlarms(state.status, t);
+    this.drawTopRightCompass(state, t);
   }
 
   private drawHaloText(text: string, x: number, y: number, fill: string, halo: string): void {
@@ -98,18 +116,31 @@ export class HudOverlay {
     for (const deg of [-60, -30, 0, 30, 60]) {
       const pt = polarToCanvas(vp, 1.045, deg);
       const x = Math.max(22, Math.min(this.width - 28, pt.x));
-      this.drawHaloText(`${deg > 0 ? '+' : ''}${deg}°`, x, pt.y, t.inkSecondary, t.textHalo);
+      const y = Math.max(14, Math.min(this.height - 14, pt.y));
+      const lbl =
+        vp.mode === 'forward'
+          ? deg === 60
+            ? '0° Surf'
+            : deg === -30
+              ? '90° Dn'
+              : `${60 - deg}°`
+          : `${deg > 0 ? '+' : ''}${deg}°`;
+      this.drawHaloText(lbl, x, y, t.inkSecondary, t.textHalo);
     }
 
     const rings = rangeMaxM <= 15 ? 3 : rangeMaxM <= 30 ? 4 : 6;
-    ctx.textAlign = 'left';
+    ctx.textAlign = vp.mode === 'forward' ? 'center' : 'left';
     for (let i = 1; i <= rings; i++) {
       const norm = i / rings;
       const dist = (rangeMaxM * norm).toFixed(0);
       const pt = polarToCanvas(vp, norm, 60);
-      const dy = i === rings ? 14 : 4;
-      const lx = Math.min(this.width - 36, pt.x + 8);
-      this.drawHaloText(`${dist}m`, lx, pt.y + dy, t.inkPrimary, t.textHalo);
+      if (vp.mode === 'forward') {
+        this.drawHaloText(`${dist}m`, pt.x, Math.max(14, pt.y - 12), t.inkPrimary, t.textHalo);
+      } else {
+        const dy = i === rings ? 14 : 4;
+        const lx = Math.min(this.width - 36, pt.x + 8);
+        this.drawHaloText(`${dist}m`, lx, pt.y + dy, t.inkPrimary, t.textHalo);
+      }
     }
   }
 
@@ -131,78 +162,80 @@ export class HudOverlay {
     const ctx = this.ctx;
     const compact = this.width < 560 || this.height < 480;
     const tempC = state.status ? (state.status.waterTempCx100 / 100).toFixed(1) : '4.0';
-    const x = 16;
-    const y = compact ? 12 : 16;
+    const waterD = state.imu.depthSlice.waterDepthM.toFixed(1);
+    const x = 14;
+    const y = compact ? 10 : 14;
 
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
 
     const rangeTxt = `${state.rangeMaxM.toFixed(0)} m`;
     ctx.font = compact
-      ? '700 26px -apple-system, BlinkMacSystemFont, Roboto, sans-serif'
-      : '700 32px -apple-system, BlinkMacSystemFont, Roboto, sans-serif';
+      ? '700 24px -apple-system, BlinkMacSystemFont, Roboto, sans-serif'
+      : '700 30px -apple-system, BlinkMacSystemFont, Roboto, sans-serif';
     ctx.fillStyle = t.inkPrimary;
     ctx.fillText(rangeTxt, x, y);
 
     const rangeW = ctx.measureText(rangeTxt).width;
-    const modeTxt = state.imu.mode.toUpperCase();
-    ctx.font = '700 10px -apple-system, BlinkMacSystemFont, Roboto, sans-serif';
-    const pillW = ctx.measureText(modeTxt).width + 14;
+    const modeTxt = state.manualMode ? `${state.activeMode.toUpperCase()} · MAN` : state.activeMode.toUpperCase();
+    ctx.font = '700 9.5px -apple-system, BlinkMacSystemFont, Roboto, sans-serif';
+    const pillW = ctx.measureText(modeTxt).width + 12;
     const pillX = x + rangeW + 10;
     const pillY = y + (compact ? 4 : 7);
-    ctx.fillStyle = t.accentSoft;
-    ctx.strokeStyle = t.accent;
+    ctx.fillStyle = state.manualMode ? t.accentSoft : t.mode === 'light' ? 'rgba(28,25,23,0.08)' : 'rgba(255,255,255,0.08)';
+    ctx.strokeStyle = state.manualMode ? t.accent : t.cardBorder;
     ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.roundRect(pillX, pillY, pillW, 20, 5);
+    ctx.roundRect(pillX, pillY, pillW, 18, 4);
     ctx.fill();
     ctx.stroke();
-    ctx.fillStyle = t.accent;
+    ctx.fillStyle = state.manualMode ? t.accent : t.inkSecondary;
     ctx.textBaseline = 'middle';
-    ctx.fillText(modeTxt, pillX + 7, pillY + 10);
+    ctx.fillText(modeTxt, pillX + 6, pillY + 9);
 
     ctx.textBaseline = 'top';
-    const y2 = y + (compact ? 30 : 38);
-    const liveOk = !state.paused && state.health.lost === 0 && (state.status?.tripFlags ?? 0) === 0;
-    ctx.fillStyle = state.paused ? t.warn : liveOk ? t.ok : t.warn;
-    ctx.beginPath();
-    ctx.arc(x + 4, y2 + 6, 3.5, 0, Math.PI * 2);
-    ctx.fill();
-
+    const y2 = y + (compact ? 28 : 35);
     ctx.font = '600 12px -apple-system, BlinkMacSystemFont, Roboto, sans-serif';
     ctx.fillStyle = t.inkSecondary;
-    const statusSuffix = state.paused ? '  ·  PAUSED' : '';
-    ctx.fillText(`${tempC}°C${statusSuffix}`, x + 13, y2);
+    const pausePrefix = state.paused ? 'PAUSED · ' : '';
+    ctx.fillText(`${pausePrefix}${tempC}°C  ·  Depth ${waterD} m`, x, y2);
 
-    const y3 = y2 + 18;
-    const gainSign = state.gainDb >= 0 ? '+' : '';
-    const boostTag = state.boostOn ? '  ·  BOOST' : '';
-    ctx.font = '600 11px ui-monospace, SFMono-Regular, Menlo, monospace';
-    ctx.fillStyle = state.boostOn ? t.accent : t.inkMuted;
-    ctx.fillText(`Gain ${gainSign}${state.gainDb} dB${boostTag}`, x, y3);
+    let nextY = y2 + 17;
+    if (state.activeMode === 'perspective') {
+      const ds = state.imu.depthSlice;
+      const hitsBed = ds.hitsBottomAtM !== null && ds.hitsBottomAtM < state.rangeMaxM;
+      const sliceTxt = hitsBed
+        ? `Scan ${ds.topDepthM.toFixed(1)}–${ds.bottomDepthM.toFixed(1)} m · Hits bottom @ ${ds.hitsBottomAtM?.toFixed(0)} m`
+        : `Scan ${ds.topDepthM.toFixed(1)}–${ds.bottomDepthM.toFixed(1)} m`;
+      ctx.font = '600 11px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.fillStyle = hitsBed ? t.warn : t.accent;
+      ctx.fillText(sliceTxt, x, nextY);
+      nextY += 16;
+    }
 
     if (state.recording) {
-      const y4 = y3 + 18;
       ctx.fillStyle = t.fault;
       ctx.beginPath();
-      ctx.arc(x + 5, y4 + 6, 4, 0, Math.PI * 2);
+      ctx.arc(x + 4, nextY + 6, 3.8, 0, Math.PI * 2);
       ctx.fill();
-      ctx.font = '700 11px -apple-system, BlinkMacSystemFont, Roboto, sans-serif';
+      ctx.font = '700 11px ui-monospace, SFMono-Regular, Menlo, monospace';
       ctx.fillStyle = t.inkPrimary;
-      ctx.fillText('RECORDING', x + 14, y4);
+      ctx.fillText(`REC ${formatTimer(state.recElapsedSec)}`, x + 13, nextY);
     }
   }
 
-  private drawTopRightCompass(imu: ImuGuidanceSnapshot, t: NordicThemeTokens): void {
+  private drawTopRightCompass(state: HudRenderState, t: NordicThemeTokens): void {
     const ctx = this.ctx;
+    const imu = state.imu;
     const compact = this.width < 560 || this.height < 480;
-    const r = compact ? 18 : 22;
-    const cx = this.width - (compact ? 30 : 38);
-    const cy = compact ? 28 : 36;
+    const r = compact ? 15 : 18;
+    const rightX = this.width - 14;
+    const cx = rightX - r;
+    const cy = (compact ? 12 : 16) + r;
 
     ctx.fillStyle = t.cardBg;
     ctx.strokeStyle = t.cardBorder;
-    ctx.lineWidth = 1.25;
+    ctx.lineWidth = 1.2;
     ctx.beginPath();
     ctx.arc(cx, cy, r, 0, Math.PI * 2);
     ctx.fill();
@@ -216,31 +249,25 @@ export class HudOverlay {
     ctx.closePath();
     ctx.fill();
 
-    ctx.fillStyle = t.inkSecondary;
-    ctx.font = '700 9px ui-monospace, SFMono-Regular, monospace';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('N', cx, cy - r - 6);
-
     const offLevel = imu.levelState !== 'level';
     ctx.save();
     ctx.translate(cx, cy);
     ctx.rotate((imu.rollDeg * Math.PI) / 180);
-    const pitchPx = Math.max(-8, Math.min(8, -imu.pitchDeg * 2.2));
+    const pitchPx = Math.max(-7, Math.min(7, -imu.pitchDeg * 2.0));
     ctx.strokeStyle = offLevel ? t.warn : t.ok;
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo(-8, pitchPx);
-    ctx.lineTo(8, pitchPx);
+    ctx.moveTo(-7, pitchPx);
+    ctx.lineTo(7, pitchPx);
     ctx.stroke();
     ctx.restore();
 
-    const tx = cx - r - 10;
+    const tx = cx - r - 9;
     ctx.textAlign = 'right';
     ctx.textBaseline = 'top';
-    ctx.font = '700 12px -apple-system, BlinkMacSystemFont, Roboto, sans-serif';
+    ctx.font = '700 12px ui-monospace, SFMono-Regular, Menlo, monospace';
     ctx.fillStyle = t.inkPrimary;
-    ctx.fillText(`${Math.round(imu.headingDeg)}° ${cardinalOf(imu.headingDeg)}`, tx, cy - 14);
+    ctx.fillText(`${Math.round(imu.headingDeg)}° ${cardinalOf(imu.headingDeg)}`, tx, cy - 13);
 
     ctx.font = '600 11px -apple-system, BlinkMacSystemFont, Roboto, sans-serif';
     ctx.fillStyle = offLevel ? t.warn : t.ok;
@@ -248,42 +275,17 @@ export class HudOverlay {
       ? `${imu.pitchErrorDeg > 0 ? 'Tilt Up' : 'Tilt Down'} ${Math.abs(imu.pitchErrorDeg).toFixed(1)}°`
       : `Level ${imu.pitchDeg >= 0 ? '+' : ''}${imu.pitchDeg.toFixed(1)}°`;
     ctx.fillText(tiltTxt, tx, cy + 2);
-  }
 
-  private drawTripAlarms(status: StatusPayload | null, t: NordicThemeTokens): void {
-    if (!status) return;
-    const alarms = decodeTripFlags(status.tripFlags);
-    const rh = status.housingEnv?.humidityPct ?? 0;
-    if (rh >= 65 && !(status.tripFlags & TripFlagBit.LEAK_HUMIDITY)) {
-      alarms.push(`Housing humidity ${rh.toFixed(0)}%`);
+    // Quiet hardware/link telemetry directly beneath compass (channel count, fps, 3-bar signal health)
+    const py = cy + r + 7;
+    ctx.font = '600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.fillStyle = t.inkSecondary;
+    ctx.fillText(`${state.channelCount}ch · ${Math.round(state.fps)} fps`, rightX - 20, py);
+    const bars = state.health.lost === 0 ? 3 : state.health.lost < 10 ? 2 : 1;
+    for (let b = 0; b < 3; b++) {
+      ctx.fillStyle = b < bars ? t.ok : t.inkMuted;
+      const bh = 4 + b * 3;
+      ctx.fillRect(rightX - 14 + b * 5, py + 11 - bh, 3, bh);
     }
-    if (alarms.length === 0) return;
-
-    const ctx = this.ctx;
-    const critical = status.tripFlags !== 0 || rh >= 80;
-    const accent = critical ? t.fault : t.warn;
-    const label = alarms.join(' · ');
-    ctx.font = '600 12px -apple-system, BlinkMacSystemFont, Roboto, sans-serif';
-    const textW = ctx.measureText(label).width;
-    const bw = Math.min(this.width - 36, Math.max(180, textW + 40));
-    const bx = this.width * 0.5 - bw / 2;
-
-    ctx.fillStyle = t.cardBg;
-    ctx.strokeStyle = accent;
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.roundRect(bx, 14, bw, 32, 8);
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.fillStyle = accent;
-    ctx.beginPath();
-    ctx.arc(bx + 15, 30, 4, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-    ctx.fillStyle = t.inkPrimary;
-    ctx.fillText(label, bx + 26, 30, bw - 34);
   }
 }

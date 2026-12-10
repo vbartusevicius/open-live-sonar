@@ -87,7 +87,7 @@ LIB = {
                          "C2865059", "595-LM393BIDR", "296-LM393BIDRCT-ND", "LM393BIDR"),
     "MD1213": PartSpec("Dual High-Speed 2A Ultrasound Gate Driver QFN-12", "MD1213K6-G", "Microchip",
                        "", "579-MD1213K6-G", "MD1213K6-GCT-ND", "MD1213K6-G"),
-    "PFET_250V": PartSpec("-240V 260mA P-Ch HV MOSFET SOT-223", "BSP92P", "Infineon",
+    "PFET_250V": PartSpec("-250V 260mA P-Ch HV MOSFET SOT-223", "BSP92P", "Infineon",
                           "C19829430", "726-BSP92PH6327XTSA1", "BSP92PH6327XTSA1CT-ND", "BSP92PH6327XTSA1"),
     "NFET_250V": PartSpec("600V N-Ch HV MOSFET SOT-223", "BSP125H6327", "Infineon",
                           "C123756", "511-STN3NF25", "497-5760-1-ND", "BSP125H6327XTSA1"),
@@ -129,8 +129,8 @@ LIB = {
                           "C1518204", "81-GRM1555C1H472JE1D", "490-GRM1555C1H472JE01DCT-ND", "C1005C0G1H472J050BA"),
     "C_10N_C0G": PartSpec("10nF +-5% 25V C0G/NP0 0402", "GRM1555C1E103JE01D", "Murata",
                           "C3855387", "81-GRM1555C1E103GE1D", "490-GRM1555C1E103GE01DCT-ND", "C1005C0G1E103J050BA"),
-    "C_10N_250V_C0G": PartSpec("10nF +-10% 1000V X7R 1206", "1206B103K102NT", "FH (Fenghua)",
-                               "C9194", "81-GRM31B5C2E103JWA1", "490-5440-1-ND", "C3216C0G2E103J115AA"),
+    "C_10N_250V_C0G": PartSpec("10nF +-5% 250V C0G/NP0 1206", "GRM31B5C2E103JWA1L", "Murata / TDK",
+                               "", "81-GRM31B5C2E103JWA1", "490-5440-1-ND", "C3216C0G2E103J115AA"),
 
     # --- Power, decoupling & HV X7R / X7T capacitors
     "C_4N7_X7R": PartSpec("4.7nF +-10% 50V X7R 0402", "0402B472K500NT", "FH (Fenghua)",

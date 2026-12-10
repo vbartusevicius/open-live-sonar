@@ -1,7 +1,6 @@
 import { PALETTE_CATALOG, type PaletteId } from '../dsp/types.js';
 import {
   DEPTH_BANDS,
-  NORDIC_THEMES,
   sampleDepthRgb,
   SIZE_BANDS,
   SIZE_TIERS_CM,
@@ -35,11 +34,6 @@ function sampleStops(stops: readonly string[], t: number): [number, number, numb
   ];
 }
 
-function smoothstep(edge0: number, edge1: number, x: number): number {
-  const t = Math.max(0, Math.min(1, (x - edge0) / Math.max(1e-5, edge1 - edge0)));
-  return t * t * (3 - 2 * t);
-}
-
 function applySizeTierDarkRgb(r: number, g: number, b: number, tier: number): [number, number, number] {
   const lum = 0.299 * r + 0.587 * g + 0.114 * b;
   const satMix = (s: number, m: number): [number, number, number] => [
@@ -71,181 +65,126 @@ function applySizeTierDayRgb(r: number, g: number, b: number, tier: number): [nu
   return [r * 0.32, g * 0.32, b * 0.32];
 }
 
-// 90-deg rotated vertical 2-D SIZE x DEPTH legend anchored to the left wing of the radar.
-// Y-axis (top -> bottom) = visible colored fish size tiers (80+ -> minSizeCm) + separated bottom Gray bar (<minSizeCm).
-// X-axis (left -> right) = 5 discrete depth bands (0m surface -> waterDepthM riverbed).
+// 2-in-1 Vertical-Depth (0m top -> Bed bottom) x Horizontal-Size (All -> 80+ cm) interactive legend & cutoff slider.
 export class DepthSizeLegendView {
   private readonly root: HTMLElement;
-  private readonly canvas: HTMLCanvasElement;
-  private readonly ctx: CanvasRenderingContext2D;
-  private readonly titleEl: HTMLElement;
-  private readonly sizeAxisEl: HTMLElement;
-  private readonly depthTicksEl: HTMLElement;
-  private readonly surfTickEl: HTMLElement;
-  private readonly midTickEl: HTMLElement;
-  private readonly bedTickEl: HTMLElement;
-  private readonly grayRowEl: HTMLElement;
-  private readonly grayChipEl: HTMLElement;
-  private readonly grayLblEl: HTMLElement;
+  private readonly onChangeMinSize: (minSizeCm: number) => void;
   private lastSig = '';
+  private currentMinSize = 30;
 
-  constructor(root: HTMLElement) {
+  constructor(root: HTMLElement, onChangeMinSize: (minSizeCm: number) => void) {
     this.root = root;
-    this.root.innerHTML = `
-      <div id="leg-depth-hd" class="legend-grid-row legend-depth-hd">
-        <span></span>
-        <div class="leg-ax-depth-wrap">
-          <span id="leg-title" class="leg-ax-title">DEPTH</span>
-          <div id="leg-depth-ticks" class="legend-depth-row" aria-hidden="true">
-            <span id="leg-d-surf" class="dt-surf">0m</span>
-            <span id="leg-d-mid" class="dt-mid">0.8</span>
-            <span id="leg-d-bed" class="dt-bed">1.7m</span>
-          </div>
-        </div>
-      </div>
-      <div class="legend-grid-row">
-        <div id="leg-size-axis" class="legend-size-col" aria-hidden="true"></div>
-        <canvas id="leg-canvas" class="legend-canvas" width="160" height="190"></canvas>
-      </div>
-      <div class="legend-grid-row legend-size-foot">
-        <span class="leg-ax-size">SIZE</span>
-        <span class="leg-ax-unit">cm</span>
-      </div>
-      <div id="leg-gray-row" class="legend-grid-row legend-gray-row">
-        <span id="leg-gray-lbl" class="legend-gray-lbl">&lt;30</span>
-        <div id="leg-gray-chip" class="legend-gray-chip" title="Smaller fish shown in gray"></div>
-      </div>
-    `;
-
-    this.canvas = this.root.querySelector('#leg-canvas') as HTMLCanvasElement;
-    const ctx = this.canvas.getContext('2d');
-    if (!ctx) throw new Error('Legend 2D context unavailable');
-    this.ctx = ctx;
-    this.titleEl = this.root.querySelector('#leg-title') as HTMLElement;
-    this.sizeAxisEl = this.root.querySelector('#leg-size-axis') as HTMLElement;
-    this.depthTicksEl = this.root.querySelector('#leg-depth-ticks') as HTMLElement;
-    this.surfTickEl = this.root.querySelector('#leg-d-surf') as HTMLElement;
-    this.midTickEl = this.root.querySelector('#leg-d-mid') as HTMLElement;
-    this.bedTickEl = this.root.querySelector('#leg-d-bed') as HTMLElement;
-    this.grayRowEl = this.root.querySelector('#leg-gray-row') as HTMLElement;
-    this.grayChipEl = this.root.querySelector('#leg-gray-chip') as HTMLElement;
-    this.grayLblEl = this.root.querySelector('#leg-gray-lbl') as HTMLElement;
+    this.onChangeMinSize = onChangeMinSize;
+    this.root.addEventListener('click', (e) => {
+      const target = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-sz]');
+      if (!target) return;
+      const cm = Number(target.dataset.sz);
+      if (Number.isFinite(cm) && cm !== this.currentMinSize) {
+        this.currentMinSize = cm;
+        this.onChangeMinSize(cm);
+      }
+    });
   }
 
   sync(state: LegendSyncState): void {
     const waterD = Math.max(0.5, state.waterDepthM);
+    this.currentMinSize = state.minSizeCm;
     const sig = `${state.depthShade}|${state.paletteId}|${waterD.toFixed(1)}|${state.minSizeCm}|${state.themeMode}`;
     if (sig === this.lastSig) return;
     this.lastSig = sig;
 
-    // Visible colored size tiers ordered top (largest 80+) -> bottom (smallest active) to mirror right vertical slider
-    const visibleDesc: number[] = [];
-    for (let i = SIZE_BANDS - 1; i >= 0; i--) {
-      if (SIZE_TIERS_CM[i] >= state.minSizeCm) visibleDesc.push(i);
-    }
-    if (visibleDesc.length === 0) visibleDesc.push(SIZE_BANDS - 1);
-    const hasGray = state.minSizeCm > SIZE_TIERS_CM[0];
-
-    this.root.classList.toggle('mode-1d', !state.depthShade);
-    this.titleEl.textContent = state.depthShade ? 'DEPTH' : 'ECHO';
-
-    this.sizeAxisEl.innerHTML = visibleDesc
-      .map((idx) => {
-        const cm = SIZE_TIERS_CM[idx];
-        return `<span>${idx === SIZE_BANDS - 1 ? `${cm}+` : cm}</span>`;
-      })
-      .join('');
-
-    this.depthTicksEl.style.display = state.depthShade ? 'flex' : 'none';
-    this.midTickEl.textContent = `${(waterD * 0.5).toFixed(1)}`;
-    this.bedTickEl.textContent = `${waterD.toFixed(1)}m`;
-
+    const isDay = state.themeMode === 'light';
+    const pal = PALETTE_CATALOG.find((p) => p.id === state.paletteId) ?? PALETTE_CATALOG[0];
     const [sr, sg, sb] = sampleDepthRgb(0.05, state.paletteId, state.themeMode);
     const [mr, mg, mb] = sampleDepthRgb(0.5, state.paletteId, state.themeMode);
     const [br, bg, bb] = sampleDepthRgb(0.95, state.paletteId, state.themeMode);
-    this.surfTickEl.style.color = `rgb(${sr},${sg},${sb})`;
-    this.midTickEl.style.color = `rgb(${mr},${mg},${mb})`;
-    this.bedTickEl.style.color = `rgb(${br},${bg},${bb})`;
 
-    this.grayRowEl.style.display = hasGray ? 'flex' : 'none';
-    if (hasGray) {
-      const t = NORDIC_THEMES[state.themeMode];
-      const gLo = Math.round(Math.max(0.05, Math.min(0.92, t.grayFloor + 0.1 * t.grayGain)) * 255);
-      const gHi = Math.round(Math.max(0.05, Math.min(0.92, t.grayFloor + 0.4 * t.grayGain)) * 255);
-      this.grayChipEl.style.background = `linear-gradient(90deg, rgb(${gLo},${gLo},${gLo}), rgb(${gHi},${gHi},${gHi}))`;
-      this.grayLblEl.textContent = `<${state.minSizeCm}`;
-    }
+    const cutColIdx = Math.max(0, SIZE_TIERS_CM.indexOf(state.minSizeCm as (typeof SIZE_TIERS_CM)[number]));
+    const handleLeftPct = cutColIdx * (100 / SIZE_BANDS);
+    const depthRows = state.depthShade ? Array.from({ length: DEPTH_BANDS }, (_, i) => i) : [2];
 
-    this.drawRotatedGrid(state, visibleDesc);
-  }
-
-  private drawRotatedGrid(state: LegendSyncState, visibleDesc: readonly number[]): void {
-    const W = state.depthShade ? 160 : 48;
-    const H = 190;
-    if (this.canvas.width !== W) this.canvas.width = W;
-    if (this.canvas.height !== H) this.canvas.height = H;
-    const ctx = this.ctx;
-    const isDay = state.themeMode === 'light';
-    const pal = PALETTE_CATALOG.find((p) => p.id === state.paletteId) ?? PALETTE_CATALOG[0];
-    const day1dMid: readonly [number, number, number][] = [
-      [194, 82, 10], [15, 133, 66], [189, 36, 31], [5, 107, 184], [46, 56, 71],
-    ];
-    const mid1d = day1dMid[state.paletteId % day1dMid.length] ?? day1dMid[0];
-
-    ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = isDay ? '#ffffff' : '#020406';
-    ctx.fillRect(0, 0, W, H);
-
-    const cols = state.depthShade ? DEPTH_BANDS : 1;
-    const rows = visibleDesc.length;
-    const cw = W / cols;
-    const ch = H / rows;
-
-    for (let r = 0; r < rows; r++) {
-      const tierIdx = visibleDesc[r];
-      const qSize = (tierIdx + 0.5) / SIZE_BANDS;
-      for (let c = 0; c < cols; c++) {
-        const dFrac = cols > 1 ? (c + 0.5) / cols : 0.5;
+    const rowsHtml = depthRows
+      .map((dIdx) => {
+        const dFrac = state.depthShade ? (dIdx + 0.5) / DEPTH_BANDS : 0.72;
         const [dr, dg, db] = sampleDepthRgb(dFrac, state.paletteId, state.themeMode);
-        let cr: number;
-        let cg: number;
-        let cb: number;
-        if (state.depthShade) {
-          [cr, cg, cb] = isDay
-            ? applySizeTierDayRgb(dr, dg, db, tierIdx)
-            : applySizeTierDarkRgb(dr, dg, db, tierIdx);
-        } else if (isDay) {
-          const w1 = smoothstep(0.0, 0.55, qSize);
-          const lr = 235 + (mid1d[0] - 235) * w1;
-          const lg = 235 + (mid1d[1] - 235) * w1;
-          const lb = 235 + (mid1d[2] - 235) * w1;
-          const w2 = smoothstep(0.55, 1.0, qSize);
-          cr = lr + (mid1d[0] * 0.22 - lr) * w2;
-          cg = lg + (mid1d[1] * 0.22 - lg) * w2;
-          cb = lb + (mid1d[2] * 0.22 - lb) * w2;
-        } else {
-          [cr, cg, cb] = sampleStops(pal.stops, qSize);
-        }
-        ctx.fillStyle = `rgb(${Math.round(cr)},${Math.round(cg)},${Math.round(cb)})`;
-        ctx.fillRect(c * cw, r * ch, cw + 0.8, ch + 0.8);
-      }
-    }
+        const cells = SIZE_TIERS_CM.map((cm, tierIdx) => {
+          const qSize = (tierIdx + 0.5) / SIZE_BANDS;
+          const [cr, cg, cb] = state.depthShade
+            ? isDay
+              ? applySizeTierDayRgb(dr, dg, db, tierIdx)
+              : applySizeTierDarkRgb(dr, dg, db, tierIdx)
+            : isDay
+              ? applySizeTierDayRgb(dr, dg, db, tierIdx)
+              : sampleStops(pal.stops, qSize);
+          const grayed = cm < state.minSizeCm;
+          return `<span class="s21-cell ${grayed ? 'grayed' : ''}" data-sz="${cm}" style="background:rgb(${Math.round(cr)},${Math.round(cg)},${Math.round(cb)})"></span>`;
+        }).join('');
+        return `<div class="s21-drow ${state.depthShade ? '' : 'mode-1d'}">${cells}</div>`;
+      })
+      .join('');
 
-    ctx.strokeStyle = isDay ? 'rgba(255, 255, 255, 0.72)' : 'rgba(2, 4, 8, 0.65)';
-    ctx.lineWidth = 1.5;
-    for (let r = 1; r < rows; r++) {
-      const by = Math.round(r * ch) + 0.5;
-      ctx.beginPath();
-      ctx.moveTo(0, by);
-      ctx.lineTo(W, by);
-      ctx.stroke();
-    }
-    for (let c = 1; c < cols; c++) {
-      const bx = Math.round(c * cw) + 0.5;
-      ctx.beginPath();
-      ctx.moveTo(bx, 0);
-      ctx.lineTo(bx, H);
-      ctx.stroke();
+    this.root.innerHTML = `
+      <div class="s21-head">
+        <span class="s21-title">${state.depthShade ? 'Depth (m)' : 'Echo'}</span>
+        <span class="mono" style="font-size:8.5px;color:var(--ink-muted)">${state.minSizeCm > 15 ? `&lt;${state.minSizeCm} gray` : 'All color'}</span>
+      </div>
+      <div class="s21-body">
+        <div class="s21-depth-col mono">
+          ${
+            state.depthShade
+              ? `<span style="color:rgb(${sr},${sg},${sb})">0m</span>
+                 <span style="color:rgb(${mr},${mg},${mb})">${(waterD * 0.5).toFixed(1)}</span>
+                 <span style="color:rgb(${br},${bg},${bb})">${waterD.toFixed(1)}m</span>`
+              : `<span style="color:var(--ink-muted)">Echo</span>`
+          }
+        </div>
+        <div class="s21-matrix-wrap" data-s21-drag>
+          ${rowsHtml}
+          <div class="s21-vhandle" style="left:${handleLeftPct}%">
+            <div class="s21-vhandle-line"></div>
+            <div class="s21-vhandle-grip mono">↔</div>
+          </div>
+        </div>
+      </div>
+      <div class="s21-size-row">
+        <span></span>
+        <div class="s21-size-btns">
+          ${SIZE_TIERS_CM.map((cm) => {
+            const lbl = cm === 15 ? 'All' : cm === 80 ? '80+' : String(cm);
+            const active = cm === state.minSizeCm;
+            const grayed = cm < state.minSizeCm;
+            return `<button type="button" class="s21-szbtn mono ${active ? 'active' : ''} ${grayed ? 'grayed' : ''}" data-sz="${cm}">${lbl}</button>`;
+          }).join('')}
+        </div>
+      </div>
+      <div class="s21-size-row">
+        <span></span>
+        <div class="s21-foot">
+          <span class="s21-title" style="font-size:8.5px">Size (cm)</span>
+          <span>drag ↔ or tap</span>
+        </div>
+      </div>
+    `;
+
+    const dragZone = this.root.querySelector<HTMLElement>('[data-s21-drag]');
+    if (dragZone) {
+      const applyX = (clientX: number) => {
+        const rect = dragZone.getBoundingClientRect();
+        if (rect.width <= 1) return;
+        const rel = Math.max(0, Math.min(0.999, (clientX - rect.left) / rect.width));
+        const nextCm = SIZE_TIERS_CM[Math.floor(rel * SIZE_TIERS_CM.length)];
+        if (nextCm !== undefined && nextCm !== this.currentMinSize) {
+          this.currentMinSize = nextCm;
+          this.onChangeMinSize(nextCm);
+        }
+      };
+      dragZone.onpointerdown = (e) => {
+        dragZone.setPointerCapture(e.pointerId);
+        applyX(e.clientX);
+      };
+      dragZone.onpointermove = (e) => {
+        if (e.buttons & 1) applyX(e.clientX);
+      };
     }
   }
 }

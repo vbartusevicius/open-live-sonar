@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-03T21:02:08",
+    "date": "2026-12-09T20:47:50",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -28,11 +28,1061 @@
         "error",
         "warning"
     ],
-    "kicad_version": "10.0.6",
+    "kicad_version": "10.0.8",
     "schematic_parity": [],
     "source": "mimo-rx-32-routed.kicad_pcb",
     "unconnected_items": [],
     "violations": [
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U204",
+                    "pos": {
+                        "x": 11.775,
+                        "y": 36.475
+                    },
+                    "uuid": "47e2faf8-12fc-4141-bb0e-d313e732ae3b"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U111",
+                    "pos": {
+                        "x": 42.75,
+                        "y": 46.775
+                    },
+                    "uuid": "d5fe3d40-da53-4a4b-9612-3baa2c94a9c5"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U210",
+                    "pos": {
+                        "x": 37.25,
+                        "y": 35.0
+                    },
+                    "uuid": "be11c2d9-ecee-4224-8c22-ac761c6b7a03"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U206",
+                    "pos": {
+                        "x": 42.65,
+                        "y": 23.35
+                    },
+                    "uuid": "5d204900-fb78-476f-8508-fe3cf1e47d41"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U201",
+                    "pos": {
+                        "x": 25.5,
+                        "y": 25.35
+                    },
+                    "uuid": "10a28567-1bb8-463e-8527-afd91503936e"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U102",
+                    "pos": {
+                        "x": 29.0,
+                        "y": 17.375
+                    },
+                    "uuid": "0a5e27e9-fbfc-4aaa-b389-0aea37b2162a"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U101",
+                    "pos": {
+                        "x": 20.5,
+                        "y": 17.375
+                    },
+                    "uuid": "e2aa94d4-74ca-4672-bc54-b7b49f215c10"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U208",
+                    "pos": {
+                        "x": 20.7,
+                        "y": 38.8
+                    },
+                    "uuid": "596dd9b0-b2a4-4435-899a-8d525b3b6005"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U215",
+                    "pos": {
+                        "x": 50.25,
+                        "y": 46.5
+                    },
+                    "uuid": "1ed88bdd-6670-4e4d-a44b-4602e8fb5b49"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U_VCM",
+                    "pos": {
+                        "x": 14.075,
+                        "y": 6.3
+                    },
+                    "uuid": "54bc1b0a-549b-432f-9182-cfdbd2cf2adb"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U100",
+                    "pos": {
+                        "x": 9.25,
+                        "y": 17.375
+                    },
+                    "uuid": "89d21ece-5fd5-4ea5-96cf-0aae06b9ff3f"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U214",
+                    "pos": {
+                        "x": 42.95,
+                        "y": 44.55
+                    },
+                    "uuid": "d9ea5194-33e8-47db-b877-7abb9e7925e8"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U114",
+                    "pos": {
+                        "x": 31.5,
+                        "y": 56.375
+                    },
+                    "uuid": "3ea1479e-efb9-4652-abe9-97911f6222d8"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U209",
+                    "pos": {
+                        "x": 25.5,
+                        "y": 47.85
+                    },
+                    "uuid": "9f5cee78-e205-47cd-a88f-e2eb27ce59b3"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U106",
+                    "pos": {
+                        "x": 29.0,
+                        "y": 28.625
+                    },
+                    "uuid": "94367465-1b07-46e9-ba02-160da9005654"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U213",
+                    "pos": {
+                        "x": 28.5,
+                        "y": 48.4
+                    },
+                    "uuid": "aa729c77-bca4-4684-b2fc-f04f92d561b5"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U105",
+                    "pos": {
+                        "x": 20.5,
+                        "y": 28.625
+                    },
+                    "uuid": "e17978e3-bed7-400d-be01-8ba910e0bc19"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U203",
+                    "pos": {
+                        "x": 45.75,
+                        "y": 20.1
+                    },
+                    "uuid": "e6ab33cd-5086-4972-a3bd-4a2495e45e79"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U103",
+                    "pos": {
+                        "x": 42.75,
+                        "y": 12.125
+                    },
+                    "uuid": "d5882c58-ebb9-4826-99bf-872b01ba9d7d"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U207",
+                    "pos": {
+                        "x": 45.75,
+                        "y": 33.75
+                    },
+                    "uuid": "d54099f3-87cb-421d-978d-9ed85e3c9a6b"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U109",
+                    "pos": {
+                        "x": 20.5,
+                        "y": 41.275
+                    },
+                    "uuid": "05245ed6-6913-45ee-9c7a-0f0aa943ddad"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U205",
+                    "pos": {
+                        "x": 25.5,
+                        "y": 36.6
+                    },
+                    "uuid": "6c927443-0a23-465e-b5e3-9de8cf35c5a1"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U110",
+                    "pos": {
+                        "x": 29.0,
+                        "y": 39.875
+                    },
+                    "uuid": "36acdbb5-1a78-45e6-921d-36e8ffa41901"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U108",
+                    "pos": {
+                        "x": 9.25,
+                        "y": 39.875
+                    },
+                    "uuid": "8f4ca1a4-fc37-4f19-994e-5c805918f7fc"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U212",
+                    "pos": {
+                        "x": 17.325,
+                        "y": 59.325
+                    },
+                    "uuid": "edb6866e-2c15-40e6-82fa-072b526ba872"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of J_PVDF",
+                    "pos": {
+                        "x": 22.7,
+                        "y": 8.5
+                    },
+                    "uuid": "30bc05b5-dcc5-4193-8548-6ba8f7c2f52a"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U113",
+                    "pos": {
+                        "x": 20.25,
+                        "y": 50.875
+                    },
+                    "uuid": "60f02fdb-b1ba-4981-a3fa-c92b7831579e"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U202",
+                    "pos": {
+                        "x": 37.25,
+                        "y": 20.1
+                    },
+                    "uuid": "6647f37c-5b0c-4259-aab2-d611a5454501"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U107",
+                    "pos": {
+                        "x": 42.75,
+                        "y": 21.975
+                    },
+                    "uuid": "5eba2879-6593-4af0-9b29-cf0369be2742"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U112",
+                    "pos": {
+                        "x": 9.25,
+                        "y": 50.875
+                    },
+                    "uuid": "7e11cc7d-db02-4139-95ba-4066738c8f8d"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U115",
+                    "pos": {
+                        "x": 42.75,
+                        "y": 56.375
+                    },
+                    "uuid": "84611566-ebee-48b8-9c16-0dc8d8563a94"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U211",
+                    "pos": {
+                        "x": 41.25,
+                        "y": 35.5
+                    },
+                    "uuid": "f551a7aa-4188-4b63-ae8f-04c7c16ebcd2"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U104",
+                    "pos": {
+                        "x": 9.25,
+                        "y": 28.625
+                    },
+                    "uuid": "25259e2a-80ca-4c80-8547-991f0d1ae0a2"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U200",
+                    "pos": {
+                        "x": 11.775,
+                        "y": 25.225
+                    },
+                    "uuid": "f502a419-2add-472e-bc0d-cc4f3c762ad4"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U307",
+                    "pos": {
+                        "x": 47.8,
+                        "y": 17.5
+                    },
+                    "uuid": "43a81009-af3d-48a8-8753-5e76e1f7ee3b"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U315",
+                    "pos": {
+                        "x": 47.8,
+                        "y": 28.75
+                    },
+                    "uuid": "5033fb6e-306b-4ea3-9eba-106daf8f995e"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U_LDO5",
+                    "pos": {
+                        "x": 11.0,
+                        "y": 59.075
+                    },
+                    "uuid": "583a6b8d-dcb4-4196-940d-722ec153302d"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of J1",
+                    "pos": {
+                        "x": 22.7,
+                        "y": 63.5
+                    },
+                    "uuid": "5c11ae95-5a1d-440b-a39f-924daa239233"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U314",
+                    "pos": {
+                        "x": 37.7,
+                        "y": 28.75
+                    },
+                    "uuid": "778aa16f-9b70-4e3c-8782-e8977fe7b93f"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U326",
+                    "pos": {
+                        "x": 15.2,
+                        "y": 51.0
+                    },
+                    "uuid": "2d1c70f3-ffd5-49c8-bfa7-75d2fd2ea731"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U330",
+                    "pos": {
+                        "x": 37.95,
+                        "y": 51.0
+                    },
+                    "uuid": "97c13813-69df-4cba-91d9-dd0403b4bc48"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U313",
+                    "pos": {
+                        "x": 33.25,
+                        "y": 26.15
+                    },
+                    "uuid": "f1c626f4-8afc-4daa-9c23-1719127e318d"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U306",
+                    "pos": {
+                        "x": 37.7,
+                        "y": 17.5
+                    },
+                    "uuid": "1c29b74a-54ec-4a10-a598-6cb0986d88f3"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U323",
+                    "pos": {
+                        "x": 47.8,
+                        "y": 40.0
+                    },
+                    "uuid": "cf794a4e-a534-4b2e-bd69-1176524eacb5"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U316",
+                    "pos": {
+                        "x": 3.95,
+                        "y": 40.0
+                    },
+                    "uuid": "df40bab0-c81a-49d7-91ea-73623b323a49"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U318",
+                    "pos": {
+                        "x": 15.2,
+                        "y": 40.0
+                    },
+                    "uuid": "57cd64f6-93e5-4515-a2dc-872d54de61af"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U305",
+                    "pos": {
+                        "x": 35.725,
+                        "y": 15.025
+                    },
+                    "uuid": "40fdb5e5-eacf-4226-9bea-fc050cb4531f"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U319",
+                    "pos": {
+                        "x": 24.475,
+                        "y": 37.525
+                    },
+                    "uuid": "4f2a2483-f6ca-49f0-806a-78c3f259a703"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U310",
+                    "pos": {
+                        "x": 15.2,
+                        "y": 28.75
+                    },
+                    "uuid": "e0ec77eb-edc3-4fa7-9eba-76f7433defd6"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U327",
+                    "pos": {
+                        "x": 24.475,
+                        "y": 48.525
+                    },
+                    "uuid": "2220a2dd-11e9-4801-98af-0edae5953eee"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U_LDO3",
+                    "pos": {
+                        "x": 41.0,
+                        "y": 59.075
+                    },
+                    "uuid": "d3b19445-f4af-41dc-be4d-57b61da8f6c3"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U300",
+                    "pos": {
+                        "x": 3.95,
+                        "y": 17.5
+                    },
+                    "uuid": "f3bf9145-b5e7-47e4-b8fe-fb20bfbaa550"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U322",
+                    "pos": {
+                        "x": 37.7,
+                        "y": 40.0
+                    },
+                    "uuid": "b5e34a5a-69e5-4df5-8e4f-40aeee33d4ae"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U324",
+                    "pos": {
+                        "x": 3.95,
+                        "y": 51.0
+                    },
+                    "uuid": "51297c4a-ae72-45d3-a0b0-ab3606f91723"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U308",
+                    "pos": {
+                        "x": 3.95,
+                        "y": 28.75
+                    },
+                    "uuid": "2559a698-4970-46c6-b11e-8c288ae7abc7"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U321",
+                    "pos": {
+                        "x": 33.5,
+                        "y": 37.4
+                    },
+                    "uuid": "027c2fb5-4d59-4e16-90f7-05575c1399bc"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U331",
+                    "pos": {
+                        "x": 48.05,
+                        "y": 51.0
+                    },
+                    "uuid": "203046b8-8490-4e7c-b541-14df95effe28"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U301",
+                    "pos": {
+                        "x": 13.225,
+                        "y": 19.975
+                    },
+                    "uuid": "ab795ded-3e72-49a7-84dc-90fab09d25f5"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U303",
+                    "pos": {
+                        "x": 24.475,
+                        "y": 15.025
+                    },
+                    "uuid": "2455c616-b6ca-4aab-9e6a-6b0837490b67"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U_CLK",
+                    "pos": {
+                        "x": 26.0,
+                        "y": 56.0
+                    },
+                    "uuid": "86a3b284-a258-49d2-b432-37579ac6edf6"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U304",
+                    "pos": {
+                        "x": 26.45,
+                        "y": 17.5
+                    },
+                    "uuid": "a2f0ffdc-8f4e-4a88-8284-4df75a7effe1"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U312",
+                    "pos": {
+                        "x": 27.275,
+                        "y": 26.275
+                    },
+                    "uuid": "0e22b795-5266-4d99-9568-86afbbd98ac0"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U320",
+                    "pos": {
+                        "x": 27.525,
+                        "y": 37.525
+                    },
+                    "uuid": "a598f24f-fbb6-49d7-9b33-03c0c8671ba1"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U309",
+                    "pos": {
+                        "x": 13.225,
+                        "y": 26.275
+                    },
+                    "uuid": "23cd4cb2-3bf6-402a-b17c-7259094ff801"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U325",
+                    "pos": {
+                        "x": 13.225,
+                        "y": 48.525
+                    },
+                    "uuid": "c2392f20-cc44-44fc-8d4e-38533dcb08fb"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U329",
+                    "pos": {
+                        "x": 34.54,
+                        "y": 53.6
+                    },
+                    "uuid": "cecf320b-cddb-43f6-b91e-7c5e12f1d559"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U328",
+                    "pos": {
+                        "x": 30.0,
+                        "y": 46.9
+                    },
+                    "uuid": "d315a064-89aa-4dbd-b760-9f7e4b5a3e50"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U311",
+                    "pos": {
+                        "x": 24.475,
+                        "y": 26.275
+                    },
+                    "uuid": "44772a14-00c0-4387-a3b7-1e81262efef0"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U302",
+                    "pos": {
+                        "x": 15.2,
+                        "y": 17.5
+                    },
+                    "uuid": "d939e14a-b79d-4779-a757-e17fe6f38109"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U317",
+                    "pos": {
+                        "x": 13.225,
+                        "y": 37.525
+                    },
+                    "uuid": "847105ed-3867-4671-a734-ab0d94dda4e5"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
         {
             "description": "The current configuration does not include the footprint library 'fls'",
             "items": [
@@ -3017,1056 +4067,6 @@
             ],
             "severity": "warning",
             "type": "lib_footprint_issues"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U204",
-                    "pos": {
-                        "x": 11.775,
-                        "y": 36.475
-                    },
-                    "uuid": "47e2faf8-12fc-4141-bb0e-d313e732ae3b"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U111",
-                    "pos": {
-                        "x": 42.75,
-                        "y": 46.775
-                    },
-                    "uuid": "d5fe3d40-da53-4a4b-9612-3baa2c94a9c5"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U210",
-                    "pos": {
-                        "x": 37.25,
-                        "y": 35.0
-                    },
-                    "uuid": "be11c2d9-ecee-4224-8c22-ac761c6b7a03"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U206",
-                    "pos": {
-                        "x": 42.65,
-                        "y": 23.35
-                    },
-                    "uuid": "5d204900-fb78-476f-8508-fe3cf1e47d41"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U201",
-                    "pos": {
-                        "x": 25.5,
-                        "y": 25.35
-                    },
-                    "uuid": "10a28567-1bb8-463e-8527-afd91503936e"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U102",
-                    "pos": {
-                        "x": 29.0,
-                        "y": 17.375
-                    },
-                    "uuid": "0a5e27e9-fbfc-4aaa-b389-0aea37b2162a"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U101",
-                    "pos": {
-                        "x": 20.5,
-                        "y": 17.375
-                    },
-                    "uuid": "e2aa94d4-74ca-4672-bc54-b7b49f215c10"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U208",
-                    "pos": {
-                        "x": 20.7,
-                        "y": 38.8
-                    },
-                    "uuid": "596dd9b0-b2a4-4435-899a-8d525b3b6005"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U215",
-                    "pos": {
-                        "x": 50.25,
-                        "y": 46.5
-                    },
-                    "uuid": "1ed88bdd-6670-4e4d-a44b-4602e8fb5b49"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U_VCM",
-                    "pos": {
-                        "x": 14.075,
-                        "y": 6.3
-                    },
-                    "uuid": "54bc1b0a-549b-432f-9182-cfdbd2cf2adb"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U100",
-                    "pos": {
-                        "x": 9.25,
-                        "y": 17.375
-                    },
-                    "uuid": "89d21ece-5fd5-4ea5-96cf-0aae06b9ff3f"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U214",
-                    "pos": {
-                        "x": 42.95,
-                        "y": 44.55
-                    },
-                    "uuid": "d9ea5194-33e8-47db-b877-7abb9e7925e8"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U114",
-                    "pos": {
-                        "x": 31.5,
-                        "y": 56.375
-                    },
-                    "uuid": "3ea1479e-efb9-4652-abe9-97911f6222d8"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U209",
-                    "pos": {
-                        "x": 25.5,
-                        "y": 47.85
-                    },
-                    "uuid": "9f5cee78-e205-47cd-a88f-e2eb27ce59b3"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U106",
-                    "pos": {
-                        "x": 29.0,
-                        "y": 28.625
-                    },
-                    "uuid": "94367465-1b07-46e9-ba02-160da9005654"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U213",
-                    "pos": {
-                        "x": 28.5,
-                        "y": 48.4
-                    },
-                    "uuid": "aa729c77-bca4-4684-b2fc-f04f92d561b5"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U105",
-                    "pos": {
-                        "x": 20.5,
-                        "y": 28.625
-                    },
-                    "uuid": "e17978e3-bed7-400d-be01-8ba910e0bc19"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U203",
-                    "pos": {
-                        "x": 45.75,
-                        "y": 20.1
-                    },
-                    "uuid": "e6ab33cd-5086-4972-a3bd-4a2495e45e79"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U103",
-                    "pos": {
-                        "x": 42.75,
-                        "y": 12.125
-                    },
-                    "uuid": "d5882c58-ebb9-4826-99bf-872b01ba9d7d"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U207",
-                    "pos": {
-                        "x": 45.75,
-                        "y": 33.75
-                    },
-                    "uuid": "d54099f3-87cb-421d-978d-9ed85e3c9a6b"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U109",
-                    "pos": {
-                        "x": 20.5,
-                        "y": 41.275
-                    },
-                    "uuid": "05245ed6-6913-45ee-9c7a-0f0aa943ddad"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U205",
-                    "pos": {
-                        "x": 25.5,
-                        "y": 36.6
-                    },
-                    "uuid": "6c927443-0a23-465e-b5e3-9de8cf35c5a1"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U110",
-                    "pos": {
-                        "x": 29.0,
-                        "y": 39.875
-                    },
-                    "uuid": "36acdbb5-1a78-45e6-921d-36e8ffa41901"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U108",
-                    "pos": {
-                        "x": 9.25,
-                        "y": 39.875
-                    },
-                    "uuid": "8f4ca1a4-fc37-4f19-994e-5c805918f7fc"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U212",
-                    "pos": {
-                        "x": 17.325,
-                        "y": 59.325
-                    },
-                    "uuid": "edb6866e-2c15-40e6-82fa-072b526ba872"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of J_PVDF",
-                    "pos": {
-                        "x": 22.7,
-                        "y": 8.5
-                    },
-                    "uuid": "30bc05b5-dcc5-4193-8548-6ba8f7c2f52a"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U113",
-                    "pos": {
-                        "x": 20.25,
-                        "y": 50.875
-                    },
-                    "uuid": "60f02fdb-b1ba-4981-a3fa-c92b7831579e"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U202",
-                    "pos": {
-                        "x": 37.25,
-                        "y": 20.1
-                    },
-                    "uuid": "6647f37c-5b0c-4259-aab2-d611a5454501"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U107",
-                    "pos": {
-                        "x": 42.75,
-                        "y": 21.975
-                    },
-                    "uuid": "5eba2879-6593-4af0-9b29-cf0369be2742"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U112",
-                    "pos": {
-                        "x": 9.25,
-                        "y": 50.875
-                    },
-                    "uuid": "7e11cc7d-db02-4139-95ba-4066738c8f8d"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U115",
-                    "pos": {
-                        "x": 42.75,
-                        "y": 56.375
-                    },
-                    "uuid": "84611566-ebee-48b8-9c16-0dc8d8563a94"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U211",
-                    "pos": {
-                        "x": 41.25,
-                        "y": 35.5
-                    },
-                    "uuid": "f551a7aa-4188-4b63-ae8f-04c7c16ebcd2"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U104",
-                    "pos": {
-                        "x": 9.25,
-                        "y": 28.625
-                    },
-                    "uuid": "25259e2a-80ca-4c80-8547-991f0d1ae0a2"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U200",
-                    "pos": {
-                        "x": 11.775,
-                        "y": 25.225
-                    },
-                    "uuid": "f502a419-2add-472e-bc0d-cc4f3c762ad4"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U307",
-                    "pos": {
-                        "x": 47.8,
-                        "y": 17.5
-                    },
-                    "uuid": "43a81009-af3d-48a8-8753-5e76e1f7ee3b"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U315",
-                    "pos": {
-                        "x": 47.8,
-                        "y": 28.75
-                    },
-                    "uuid": "5033fb6e-306b-4ea3-9eba-106daf8f995e"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U_LDO5",
-                    "pos": {
-                        "x": 11.0,
-                        "y": 59.075
-                    },
-                    "uuid": "583a6b8d-dcb4-4196-940d-722ec153302d"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of J1",
-                    "pos": {
-                        "x": 22.7,
-                        "y": 63.5
-                    },
-                    "uuid": "5c11ae95-5a1d-440b-a39f-924daa239233"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U314",
-                    "pos": {
-                        "x": 37.7,
-                        "y": 28.75
-                    },
-                    "uuid": "778aa16f-9b70-4e3c-8782-e8977fe7b93f"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U326",
-                    "pos": {
-                        "x": 15.2,
-                        "y": 51.0
-                    },
-                    "uuid": "2d1c70f3-ffd5-49c8-bfa7-75d2fd2ea731"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U330",
-                    "pos": {
-                        "x": 37.95,
-                        "y": 51.0
-                    },
-                    "uuid": "97c13813-69df-4cba-91d9-dd0403b4bc48"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U313",
-                    "pos": {
-                        "x": 33.25,
-                        "y": 26.15
-                    },
-                    "uuid": "f1c626f4-8afc-4daa-9c23-1719127e318d"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U306",
-                    "pos": {
-                        "x": 37.7,
-                        "y": 17.5
-                    },
-                    "uuid": "1c29b74a-54ec-4a10-a598-6cb0986d88f3"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U323",
-                    "pos": {
-                        "x": 47.8,
-                        "y": 40.0
-                    },
-                    "uuid": "cf794a4e-a534-4b2e-bd69-1176524eacb5"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U316",
-                    "pos": {
-                        "x": 3.95,
-                        "y": 40.0
-                    },
-                    "uuid": "df40bab0-c81a-49d7-91ea-73623b323a49"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U318",
-                    "pos": {
-                        "x": 15.2,
-                        "y": 40.0
-                    },
-                    "uuid": "57cd64f6-93e5-4515-a2dc-872d54de61af"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U305",
-                    "pos": {
-                        "x": 35.725,
-                        "y": 15.025
-                    },
-                    "uuid": "40fdb5e5-eacf-4226-9bea-fc050cb4531f"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U319",
-                    "pos": {
-                        "x": 24.475,
-                        "y": 37.525
-                    },
-                    "uuid": "4f2a2483-f6ca-49f0-806a-78c3f259a703"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U310",
-                    "pos": {
-                        "x": 15.2,
-                        "y": 28.75
-                    },
-                    "uuid": "e0ec77eb-edc3-4fa7-9eba-76f7433defd6"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U327",
-                    "pos": {
-                        "x": 24.475,
-                        "y": 48.525
-                    },
-                    "uuid": "2220a2dd-11e9-4801-98af-0edae5953eee"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U_LDO3",
-                    "pos": {
-                        "x": 41.0,
-                        "y": 59.075
-                    },
-                    "uuid": "d3b19445-f4af-41dc-be4d-57b61da8f6c3"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U300",
-                    "pos": {
-                        "x": 3.95,
-                        "y": 17.5
-                    },
-                    "uuid": "f3bf9145-b5e7-47e4-b8fe-fb20bfbaa550"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U322",
-                    "pos": {
-                        "x": 37.7,
-                        "y": 40.0
-                    },
-                    "uuid": "b5e34a5a-69e5-4df5-8e4f-40aeee33d4ae"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U324",
-                    "pos": {
-                        "x": 3.95,
-                        "y": 51.0
-                    },
-                    "uuid": "51297c4a-ae72-45d3-a0b0-ab3606f91723"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U308",
-                    "pos": {
-                        "x": 3.95,
-                        "y": 28.75
-                    },
-                    "uuid": "2559a698-4970-46c6-b11e-8c288ae7abc7"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U321",
-                    "pos": {
-                        "x": 33.5,
-                        "y": 37.4
-                    },
-                    "uuid": "027c2fb5-4d59-4e16-90f7-05575c1399bc"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U331",
-                    "pos": {
-                        "x": 48.05,
-                        "y": 51.0
-                    },
-                    "uuid": "203046b8-8490-4e7c-b541-14df95effe28"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U301",
-                    "pos": {
-                        "x": 13.225,
-                        "y": 19.975
-                    },
-                    "uuid": "ab795ded-3e72-49a7-84dc-90fab09d25f5"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U303",
-                    "pos": {
-                        "x": 24.475,
-                        "y": 15.025
-                    },
-                    "uuid": "2455c616-b6ca-4aab-9e6a-6b0837490b67"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U_CLK",
-                    "pos": {
-                        "x": 26.0,
-                        "y": 56.0
-                    },
-                    "uuid": "86a3b284-a258-49d2-b432-37579ac6edf6"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U304",
-                    "pos": {
-                        "x": 26.45,
-                        "y": 17.5
-                    },
-                    "uuid": "a2f0ffdc-8f4e-4a88-8284-4df75a7effe1"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U312",
-                    "pos": {
-                        "x": 27.275,
-                        "y": 26.275
-                    },
-                    "uuid": "0e22b795-5266-4d99-9568-86afbbd98ac0"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U320",
-                    "pos": {
-                        "x": 27.525,
-                        "y": 37.525
-                    },
-                    "uuid": "a598f24f-fbb6-49d7-9b33-03c0c8671ba1"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U309",
-                    "pos": {
-                        "x": 13.225,
-                        "y": 26.275
-                    },
-                    "uuid": "23cd4cb2-3bf6-402a-b17c-7259094ff801"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U325",
-                    "pos": {
-                        "x": 13.225,
-                        "y": 48.525
-                    },
-                    "uuid": "c2392f20-cc44-44fc-8d4e-38533dcb08fb"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U329",
-                    "pos": {
-                        "x": 34.54,
-                        "y": 53.6
-                    },
-                    "uuid": "cecf320b-cddb-43f6-b91e-7c5e12f1d559"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U328",
-                    "pos": {
-                        "x": 30.0,
-                        "y": 46.9
-                    },
-                    "uuid": "d315a064-89aa-4dbd-b760-9f7e4b5a3e50"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U311",
-                    "pos": {
-                        "x": 24.475,
-                        "y": 26.275
-                    },
-                    "uuid": "44772a14-00c0-4387-a3b7-1e81262efef0"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U302",
-                    "pos": {
-                        "x": 15.2,
-                        "y": 17.5
-                    },
-                    "uuid": "d939e14a-b79d-4779-a757-e17fe6f38109"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
-            "items": [
-                {
-                    "description": "Reference field of U317",
-                    "pos": {
-                        "x": 13.225,
-                        "y": 37.525
-                    },
-                    "uuid": "847105ed-3867-4671-a734-ab0d94dda4e5"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
         }
     ]
 }

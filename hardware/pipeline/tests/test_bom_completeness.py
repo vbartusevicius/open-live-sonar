@@ -82,11 +82,14 @@ def test_zero_generic_passive_placeholders_across_all_5_boards():
                     "pocket-poe:CELL_606090_LIPO", "pocket-poe:NTC_PACK_10K", "pocket-poe:TR3000_PATCH"):
             assert req in items_text, f"Missing {req} in unified order_elsewhere.csv"
 
-        # Every single BOM row must have exact MPN, LCSC, Mouser, DigiKey, TME, and zero generic placeholders
+        # Every single BOM row must have exact MPN, Mouser/DigiKey/TME, and either valid LCSC SKU or order_elsewhere entry
         for row in bom_rows:
             assert row["Comment"] not in PLACEHOLDERS and row["MPN"] not in PLACEHOLDERS
-            assert re.match(r"^C\d+$", row["LCSC Part #"]), (bname, row)
+            lcsc = row["LCSC Part #"].strip()
+            assert lcsc == "" or re.match(r"^C\d+$", lcsc), (bname, row)
             assert row["Mouser_SKU"] and row["DigiKey_SKU"] and row["TME_SKU"], (bname, row)
+            if not lcsc:
+                assert f"{bname}:SMD:{row['MPN']}" in items_text, (bname, row)
 
         comp_by_ref = {r["Ref"]: r for r in comp_rows if r["Ref"] in circ.parts}
         assert set(comp_by_ref.keys()) == set(circ.parts.keys())
@@ -136,7 +139,8 @@ def test_signal_path_c0g_hv_ratings_and_schematic_equations():
             if ref in ("T2", "L602", "D610", "D602", "D603"):
                 continue
             ps = resolve_part(bname, ref, cc.parts[ref].kind)
-            assert any(v in ps.spec for v in ("200V", "250V")), f"{bname} HV part {ref} under-rated: {ps}"
+            volts = [int(m) for m in re.findall(r"(?:^|[\s\-])(\d+)V\b", ps.spec)]
+            assert volts and max(volts) >= 200, f"{bname} HV part {ref} under-rated: {ps}"
 
     # 3. Verify exact RLC filter, gain, buck, and OVP equations directly from catalog values
     g_lna = 1.0 + 909.0 / 100.0
@@ -149,9 +153,9 @@ def test_signal_path_c0g_hv_ratings_and_schematic_equations():
 
 
 def test_distributor_skus_and_carrier_dry_cavity_clearance():
-    # 1. Every entry in LIB must have valid LCSC + all 3 major Western/EU distributors (Mouser, DigiKey, TME)
+    # 1. Every entry in LIB must have valid LCSC (or "" for Western-sourced specialty parts) + Mouser, DigiKey, TME
     for key, ps in LIB.items():
-        assert re.match(r"^C\d+$", ps.lcsc), key
+        assert ps.lcsc == "" or re.match(r"^C\d+$", ps.lcsc), key
         assert ps.mpn and ps.mfr and ps.mouser and ps.digikey and ps.tme, key
 
     # 2. Verify every external BOM bought line carries >= 2 distributor SKUs (except custom piezo RFQ & Colorlight SOM)

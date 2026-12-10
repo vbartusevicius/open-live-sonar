@@ -22,6 +22,7 @@ uniform vec2 uResolution;
 uniform vec2 uApex;
 uniform float uRadius;
 uniform float uHalfAngleRad;
+uniform float uCenterAngleRad;
 uniform float uInvertY;
 uniform float uRangeRings;
 uniform float uGridEnabled;
@@ -156,9 +157,9 @@ void main() {
   float dy = uInvertY > 0.5 ? (px.y - uApex.y) : (uApex.y - px.y);
   float rPx = length(vec2(dx, dy));
   float rNorm = rPx / max(uRadius, 1.0);
-  float theta = atan(dx, max(dy, 0.0001));
+  float theta = atan(dx, dy) - uCenterAngleRad;
 
-  if (dy < 0.0 || rNorm > 1.004 || abs(theta) > uHalfAngleRad + 0.005) {
+  if (rNorm > 1.004 || abs(theta) > uHalfAngleRad + 0.005) {
     fragColor = vec4(uOuterBg, 1.0);
     return;
   }

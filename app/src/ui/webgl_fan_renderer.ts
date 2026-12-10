@@ -17,6 +17,8 @@ export interface FanViewport {
   readonly apexY: number;
   readonly radiusPx: number;
   readonly invertY: boolean;
+  readonly centerAngleDeg: number;
+  readonly mode: SonarOrientationMode;
 }
 
 export interface FanRenderOptions {
@@ -48,11 +50,21 @@ export function computeFanViewport(
   mode: SonarOrientationMode,
 ): FanViewport {
   const shortScreen = height < 520;
-  const padX = Math.max(36, width * 0.055);
-  const padTop = shortScreen ? 26 : Math.max(46, height * 0.075);
-  const padBottom = shortScreen ? 68 : Math.max(88, height * 0.135);
+  const padX = Math.max(32, width * 0.045);
+  const padTop = shortScreen ? 24 : Math.max(40, height * 0.065);
+  const padBottom = shortScreen ? 28 : Math.max(36, height * 0.055);
   const availW = Math.max(64, width - padX * 2);
   const availH = Math.max(64, height - padTop - padBottom);
+
+  if (mode === 'forward') {
+    // Forward vertical slice: +60 deg local = flat water surface rightward (+90 deg), -30 deg = straight down (0 deg)
+    const fwdTop = shortScreen ? 46 : Math.max(68, height * 0.11);
+    const fwdAvailH = Math.max(64, height - fwdTop - padBottom - 26);
+    const radiusPx = Math.max(32, Math.min(fwdAvailH, availW / 1.5));
+    const apexX = Math.round(padX + (availW - 1.5 * radiusPx) * 0.5 + 0.5 * radiusPx);
+    return { width, height, apexX, apexY: fwdTop, radiusPx, invertY: true, centerAngleDeg: 30, mode };
+  }
+
   // 120 deg sector chord width = 2 * R * sin(60) = sqrt(3) * R
   const maxRByWidth = availW / (2 * Math.sin(FAN_HALF_ANGLE_RAD));
   const radiusPx = Math.max(32, Math.min(availH, maxRByWidth));
@@ -64,7 +76,7 @@ export function computeFanViewport(
     : portrait
       ? Math.round((height + radiusPx) * 0.50)
       : height - padBottom;
-  return { width, height, apexX, apexY, radiusPx, invertY };
+  return { width, height, apexX, apexY, radiusPx, invertY, centerAngleDeg: 0, mode };
 }
 
 export function polarToCanvas(
@@ -72,7 +84,7 @@ export function polarToCanvas(
   rangeNorm: number,
   angleDeg: number,
 ): { x: number; y: number } {
-  const rad = (angleDeg * Math.PI) / 180.0;
+  const rad = ((angleDeg + vp.centerAngleDeg) * Math.PI) / 180.0;
   const r = rangeNorm * vp.radiusPx;
   const x = vp.apexX + r * Math.sin(rad);
   const y = vp.invertY ? vp.apexY + r * Math.cos(rad) : vp.apexY - r * Math.cos(rad);
@@ -121,6 +133,7 @@ export class WebGL2FanRenderer implements IFanRenderer {
       uApex: gl.getUniformLocation(this.program, 'uApex'),
       uRadius: gl.getUniformLocation(this.program, 'uRadius'),
       uHalfAngleRad: gl.getUniformLocation(this.program, 'uHalfAngleRad'),
+      uCenterAngleRad: gl.getUniformLocation(this.program, 'uCenterAngleRad'),
       uInvertY: gl.getUniformLocation(this.program, 'uInvertY'),
       uRangeRings: gl.getUniformLocation(this.program, 'uRangeRings'),
       uGridEnabled: gl.getUniformLocation(this.program, 'uGridEnabled'),
@@ -193,6 +206,7 @@ export class WebGL2FanRenderer implements IFanRenderer {
     gl.uniform2f(this.uniforms.uApex, vp.apexX, vp.apexY);
     gl.uniform1f(this.uniforms.uRadius, vp.radiusPx);
     gl.uniform1f(this.uniforms.uHalfAngleRad, FAN_HALF_ANGLE_RAD);
+    gl.uniform1f(this.uniforms.uCenterAngleRad, (vp.centerAngleDeg * Math.PI) / 180.0);
     gl.uniform1f(this.uniforms.uInvertY, vp.invertY ? 1.0 : 0.0);
     gl.uniform1f(this.uniforms.uRangeRings, rings);
     gl.uniform1f(this.uniforms.uGridEnabled, showGrid ? 1.0 : 0.0);

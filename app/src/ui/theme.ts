@@ -37,27 +37,27 @@ export interface NordicThemeTokens {
 export const NORDIC_THEMES: Record<UiThemeMode, NordicThemeTokens> = {
   dark: {
     mode: 'dark',
-    themeColorMeta: '#0b0f14',
-    outerBg: { r: 0.043, g: 0.059, b: 0.078 }, // #0b0f14 Nordic deep slate
-    fanBg: { r: 0.008, g: 0.014, b: 0.024 },   // #020406 jet-black acoustic pit
-    gridCol: { r: 0.56, g: 0.72, b: 0.86 },
-    borderCol: { r: 0.32, g: 0.74, b: 0.96 },  // Nordic sky-blue outer arc
-    gridStrength: 0.34,
+    themeColorMeta: '#0d0e11',
+    outerBg: { r: 0.051, g: 0.055, b: 0.067 }, // #0d0e11 Alpine Tactical warm charcoal
+    fanBg: { r: 0.024, g: 0.027, b: 0.035 },   // #060709 deep acoustic pit
+    gridCol: { r: 0.71, g: 0.68, b: 0.64 },    // warm titanium polar rings
+    borderCol: { r: 0.788, g: 0.533, b: 0.157 }, // #c98828 warm titanium-amber perimeter rim
+    gridStrength: 0.28,
     contrastBoost: 1.24,
-    grayFloor: 0.06, // Darker, quieter slate-gray for small fish at dusk/night
+    grayFloor: 0.06,
     grayGain: 0.36,
-    inkPrimary: '#f1f5f9',
-    inkSecondary: '#94a3b8',
-    inkMuted: '#64748b',
-    textHalo: 'rgba(6, 10, 16, 0.85)',
-    cardBg: 'rgba(18, 24, 33, 0.88)',
-    cardBorder: 'rgba(148, 163, 184, 0.22)',
-    wellBg: 'rgba(8, 12, 18, 0.92)',
-    accent: '#38bdf8',
-    accentSoft: 'rgba(56, 189, 248, 0.18)',
-    ok: '#22c55e',
+    inkPrimary: '#f3f2ef',
+    inkSecondary: '#a19f99',
+    inkMuted: '#72706b',
+    textHalo: 'rgba(13, 14, 17, 0.90)',
+    cardBg: 'rgba(19, 21, 25, 0.94)',
+    cardBorder: 'rgba(255, 255, 255, 0.19)',
+    wellBg: 'rgba(10, 11, 13, 0.94)',
+    accent: '#e59a24',
+    accentSoft: 'rgba(229, 154, 36, 0.16)',
+    ok: '#34d399',
     warn: '#f59e0b',
-    fault: '#ef4444',
+    fault: '#e14d58',
     // 2-Hue Scientific Diverging Depth Ramp (Crameri vik-inspired, CVD-safe, zero rainbow)
     depthSurface: '#28d0ff',
     depthMid: '#dceaf4',
@@ -65,27 +65,27 @@ export const NORDIC_THEMES: Record<UiThemeMode, NordicThemeTokens> = {
   },
   light: {
     mode: 'light',
-    themeColorMeta: '#e8edf3',
-    outerBg: { r: 0.910, g: 0.929, b: 0.953 }, // #e8edf3 soft matte daylight surround
+    themeColorMeta: '#ecebe6',
+    outerBg: { r: 0.925, g: 0.922, b: 0.902 }, // #ecebe6 warm matte alabaster daylight surround
     fanBg: { r: 1.000, g: 1.000, b: 1.000 },   // #ffffff crisp white paper-sonar daylight canvas (UI-3)
-    gridCol: { r: 0.10, g: 0.16, b: 0.24 },    // crisp dark slate polar rings on white
-    borderCol: { r: 0.012, g: 0.412, b: 0.631 }, // deep Nordic marine blue rim
-    gridStrength: 0.24,
+    gridCol: { r: 0.11, g: 0.10, b: 0.09 },    // crisp warm charcoal polar rings on white
+    borderCol: { r: 0.604, g: 0.329, b: 0.094 }, // #9a5418 warm burnt-ochre rim
+    gridStrength: 0.22,
     contrastBoost: 1.38,
-    grayFloor: 0.84, // Light silver-gray on white for weak/small echoes
-    grayGain: -0.44, // Darkens smoothly toward mid-gray with size on white canvas
-    inkPrimary: '#0f172a',
-    inkSecondary: '#334155',
-    inkMuted: '#475569',
-    textHalo: 'rgba(232, 237, 243, 0.94)',
-    cardBg: 'rgba(255, 255, 255, 0.95)',
-    cardBorder: 'rgba(15, 23, 42, 0.16)',
-    wellBg: 'rgba(226, 232, 240, 0.92)',
-    accent: '#0284c7',
-    accentSoft: 'rgba(2, 132, 199, 0.14)',
-    ok: '#16a34a',
-    warn: '#d97706',
-    fault: '#dc2626',
+    grayFloor: 0.84,
+    grayGain: -0.44,
+    inkPrimary: '#1c1917',
+    inkSecondary: '#57534e',
+    inkMuted: '#78716c',
+    textHalo: 'rgba(236, 235, 230, 0.94)',
+    cardBg: 'rgba(245, 244, 240, 0.95)',
+    cardBorder: 'rgba(28, 25, 23, 0.22)',
+    wellBg: 'rgba(227, 225, 217, 0.92)',
+    accent: '#b85309',
+    accentSoft: 'rgba(184, 83, 9, 0.12)',
+    ok: '#047857',
+    warn: '#b45309',
+    fault: '#be123c',
     depthSurface: '#0277bd',
     depthMid: '#334155',
     depthBottom: '#b45309',

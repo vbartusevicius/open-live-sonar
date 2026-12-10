@@ -170,9 +170,11 @@ class ExtractedBoard:
                     used_nodes.update(p(i) for i in range(1, 7))
                 else:
                     dmod = {
-                        "B5819W-7-F": "D_B5819W", "SS56": "D_SS56", "BAV21W-7-F": "D_BAV21W",
+                        "B5819W-7-F": "D_B5819W", "SS56": "D_SS56",
+                        "BAV21W-7-F": "D_BAV21W", "BAV21W": "D_BAV21W",
                         "SMBJ28A": "D_SMBJ28A", "BZT52C12-7-F": "D_BZT52C12",
-                        "17-21SURC/S530-A3/TR8": "D_LED_RED", "17-21SYGC/S530-E2/TR8": "D_LED_RED",
+                        "17-21SURC/S530-A3/TR8": "D_LED_RED", "17-21SURC/S530-A3/4T": "D_LED_RED",
+                        "17-21SYGC/S530-E2/TR8": "D_LED_RED",
                         "17-21UYC/S530-A3/TR8": "D_LED_RED",
                     }[mpn]
                     lines.append(f"D_{self.prefix}_{ref} {p(1)} {p(2)} {dmod}")

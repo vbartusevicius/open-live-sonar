@@ -100,7 +100,12 @@ def test_fab_packages_gerbers_bom_cpl_and_lcsc_parity():
         bom_refs: set[str] = set()
         with open(bom_path, encoding="utf-8") as fh:
             for row in csv.DictReader(fh):
-                assert row["LCSC Part #"].startswith("C"), f"{bname} missing LCSC SKU: {row}"
+                lcsc = row["LCSC Part #"].strip()
+                if lcsc:
+                    assert lcsc.startswith("C"), f"{bname} invalid LCSC SKU: {row}"
+                else:
+                    assert row["Mouser_SKU"] and row["DigiKey_SKU"] and row["TME_SKU"], f"{bname} unsourced row: {row}"
+                    assert f"{bname}:SMD:{row['MPN']}" in else_txt, f"{bname} non-LCSC SMD missing from order_elsewhere.csv: {row}"
                 for r in row["Designator"].split(","):
                     if r.strip():
                         bom_refs.add(r.strip())
