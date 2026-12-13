@@ -1,0 +1,13 @@
+LCSC Part Number,Quantity,Manufacturer Part Number,Value,Footprint,Designators
+C1525,1,CL05B104KB5NNNC,100nF +-10% 50V X7R 0402,c0402,mimo-carrier:C_Y1
+C160402,2,SM02B-SRSS-TB(LF)(SN),2P 1.0mm JST-SH Vertical SMD Header,jst_sh_2,mimo-carrier:J_FOIL mimo-carrier:J_NTC
+C182078,2,LMR14030SDDAR,40V 3.5A Sync Buck w/ RT/SYNC HSOIC-8,soic8_ep,mimo-carrier:U_BK3 mimo-carrier:U_BK5
+C192576,2,62000821121,2x4 2.0mm Straight THT Header,hdr_2x4,mimo-carrier:J_ETH mimo-carrier:J_TX
+C25900,2,0402WGF4701TCE,4.70kR +-1% 50V 62.5mW 0402,r0402,mimo-carrier:R_SCL mimo-carrier:R_SDA
+C2934829,1,G2474CE,1000BASE-T PoE Isolation Magnetics 24-SOIC,eth_xfmr_24,mimo-carrier:T1
+C29823,2,1206B475K500NT,4.7uF +-10% 50V X7R 1206,c1206,mimo-carrier:C_BK3 mimo-carrier:C_BK5
+C404329,1,MMC5983MA,3-Axis 18-Bit AMR Magnetometer LGA-16,lga16_3x3,mimo-carrier:U_MAG
+C5241875,1,SMBJ28A,28V 600W Unidirectional Surge TVS SMB,smb,mimo-carrier:D_TVS
+C55471647,2,B0510FAA40-50P,50P 0.5mm B2B Stacker Receptacle (12.0mm stack),b2b_50,mimo-carrier:J_RXL mimo-carrier:J_RXR
+C55862917,1,ASTX-H11-48.000MHZ-T,48.000MHz +-2.5ppm 3.3V CMOS TCXO 3225 (div20=2.40MSPS),tcxo_3225,mimo-carrier:Y1
+C918141,1,HDC2080DMBR,14-Bit +-2%RH Digital Humidity/Leak & Temp Sensor WSON-6,wson6_3x3,mimo-carrier:U_HDC

@@ -7,11 +7,12 @@ commercial_role: "High-upside R&D moonshot (EUR 1,740-3,800+ market umbrella; ow
 stage: P0_GATE_G0_TO_G1_BENCH_REQUIRED
 physical_units_built: 0
 units_sold: 0
-last_pulse_date: "2026-12-03"
+last_pulse_date: "2026-12-13"
 
-next_action: "Send custom 32x1 PZT plate RFQ (docs/rfq-array-plate.md) in parallel, order minimal Branch B bench kit (TE 11031469-00 PVDF + stock PZT-4 + NanoVNA/AD2), and log Gate-G1 physical measurements in bench/results/; defer Branch B 64ch@2.4MSPS DDC & 98.304 MHz PLL / 125 MHz RGMII RTL until post-G1"
+next_action: "Send custom 32x1 PZT plate RFQ (docs/rfq-array-plate.md) in parallel, order minimal Branch B bench kit (TE 11031469-00 PVDF + stock PZT-4 + NanoVNA/AD2), and log Gate-G1 physical measurements in bench/results/; defer full mimo-4x64 PCBA/CNC spend until post-G1"
 
 open_blockers:
+  - "MIMO-4x64 STOCK WATCH (BOM/SKU/fab/single-sided bugs FIXED 2026-12-13): All 4 wrong LCSC SKUs fixed, missing LCSC SKUs added, mimo-tx-4ch re-routed 100% single-sided F.Cu SMT (40 Top / 0 Bottom, 0 unrouted, 0 DRC, saving EUR 53.94 ex-VAT / EUR 65.27 landed; TX_W=102 mm & CAR_W=104 mm retained because Ø5.6 mm through-PCB post holes at X=±46.5 mm extend to ±49.3 mm), and export_mimo_fab.py added (3/3 boards PASS jlc_cpl_audit.py with non-LCSC SMDs isolated in order_elsewhere.csv so JLC never auto-matches ICM-42688-P C1850418 or wrong 6.8mH C168107). Remaining supply watch: ADS7046IRUGR (C543003) has 68 pcs JLC stock (ok for 1x 64ch unit = 64 pcs, short for 5x units = 320 pcs)"
   - "GATE G0/G1 HARD RULE (ADR-0005): 0 physical transducer or 2-ch AFE/pulser bench measurements exist in bench/results/ (directory not yet created)"
   - "Owner decision locked (2026-12-03): Branch B (ADR-0039 4x64 off-the-shelf PVDF + stock PZT-4) is primary Gate-G1 bench path; send custom 32x1 PZT plate RFQ (docs/rfq-array-plate.md) in parallel for cost/performance comparison"
   - "FPGA Gate G0 partial: baseline 32ch/128ch LFE5U-45F (ADS131M08) closes @ 16.384 MHz (48.55/41.79 MHz Fmax, 27/27 pytest + 4/4 cocotb/Verilator golden runs PASS); however 98.304 MHz PLL (use_hard_pll=False, needed for 128ch >=20 fps full scan), 125 MHz RGMII clock domain, and Branch B 64ch @ 2.4 MSPS ADS7046 DDC RTL do not exist yet (defer to Phase 2 post-G1)"
@@ -77,3 +78,10 @@ compliance_dossiers:
 bench_plans:
   - "bench/bringup-g1.md"
 bench_results: []
+
+manufacturing_finish:
+  environment: "5 m submerged freshwater (IP68)"
+  pcb_finish: "ENIG-RoHS mandatory (X2QFN-8 ADS7046, QFN-12 MD1213, 0.5 mm B2B, LGA IMU/Mag); 4L 1.6 mm FR-4"
+  pcb_conformal_coat: "Mandatory non-silicone PU/acrylic conformal coat on mimo-tx-4ch (+-100 V HV IPC-2221B B4 0.45 mm clearance); mask headers"
+  enclosure_3dp: "Own calibrated FDM ASA (100% infill, >=5 perimeters, sanded O-ring groove, internal 2-part epoxy seal) — NEVER Nylon/PA12"
+  cnc_metal: "JLCCNC 6061-T6 Al bead-blasted + anodized (lid-al, datum-plate, optional clamps); 1.5 mm unclad FR-4/G10 TX retainer"

@@ -20,6 +20,7 @@ C17807,1,0805W8F7501T5E,7.50kR +-1% 150V 0805,r0805,pocket-poe:R31
 C17820,2,0805W8F750JT5E,75R +-1% 150V 0805,r0805,pocket-poe:R10 pocket-poe:R11
 C17971,4,1206W4F620JT5E,62R +-1% 200V 250mW 1206 Cell Balance Bleed,r1206,pocket-poe:R40 pocket-poe:R41 pocket-poe:R42 pocket-poe:R43
 C18198333,1,1812L150/33GR,1.5A 33V 1812 Resettable PTC Polyfuse,ptc_1812,pocket-poe:F2
+C182078,1,LMR14030SDDAR,40V 3.5A Sync Buck w/ RT/SYNC HSOIC-8,soic8_ep,pocket-poe:U2
 C192576,3,SHLD-THT-1P,Cat6 FTP Shield Drain Wire Solder Pad (GND),shld_pad,pocket-poe:J6 pocket-poe:J7 pocket-poe:J8
 C20627123,1,1812L300/24GR,3.0A 24V 1812 Resettable PTC Polyfuse,ptc_1812,pocket-poe:F1
 C20917,5,AO3400A,30V 5.7A 26mR N-Ch MOSFET SOT-23-3,sot23_3,pocket-poe:Q4 pocket-poe:Q5 pocket-poe:Q6 pocket-poe:Q7 pocket-poe:Q8

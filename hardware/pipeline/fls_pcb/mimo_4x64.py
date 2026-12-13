@@ -13,9 +13,11 @@ from ortools.sat.python import cp_model
 from .circuit import Circuit
 from .footprints import PARTS
 from .layout import Rect
+from .mimo_catalog import MIMO_LIB, resolve_mimo_part  # noqa: F401
 from .orient_passives import is_symmetric_2pin
-from .part_catalog import PartSpec
 
+# Mechanically locked to mechanical/fls_mech/mimo_4x64.py Ø5.0 mm CNC Al posts at X=±46.5 mm (Ø5.6 mm PCB holes -> X=±49.3 mm);
+# trimming TX_W/CAR_W to <=100 mm would leave only 0.7 mm FR-4 edge web outside the Ø5.6 mm pass-through holes.
 RX_W, RX_H = 52.0, 72.0
 TX_W, TX_H = 102.0, 56.0
 CAR_W, CAR_H = 104.0, 88.0
@@ -24,19 +26,6 @@ MIMO_HV_NETS = (
     "HV_POS", "HV_NEG", "HV_SW",
     "MIMO_TX0_HV", "MIMO_TX1_HV", "MIMO_TX2_HV", "MIMO_TX3_HV", "MIMO_TX4_HV",
 )
-
-MIMO_LIB = {
-    "OPA2810": PartSpec("Dual 120MHz 5.7nV/rtHz 5fA FET-Input Op-Amp SOIC-8", "OPA2810IDR", "Texas Instruments",
-                        "C2654806", "595-OPA2810IDR", "296-OPA2810IDRCT-ND", "OPA2810IDR"),
-    "TS5A23159": PartSpec("Dual SPDT 0.9R Analog Switch (+20/+40dB TGC) VSSOP-10", "TS5A23159DGSR", "Texas Instruments",
-                          "C111604", "595-TS5A23159DGSR", "296-17527-1-ND", "TS5A23159DGSR"),
-    "ADS7046": PartSpec("12-Bit 3.0MSPS SE SPI SAR ADC X2QFN-8 (zero BGA)", "ADS7046IRUGR", "Texas Instruments",
-                        "C543003", "595-ADS7046IRUGR", "296-46894-1-ND", "ADS7046IRUGR"),
-    "TC6320": PartSpec("Dual +-200V +-2A N+P HV Ultrasound MOSFET Pair SOIC-8", "TC6320TG-G", "Microchip",
-                       "C434394", "579-TC6320TG-G", "TC6320TG-GCT-ND", "TC6320TG-G"),
-    "TCXO_48M": PartSpec("48.000MHz +-2.5ppm 3.3V CMOS TCXO 3225 (div20=2.40MSPS)", "ASTX-H11-48.000MHZ-T", "Abracon",
-                         "C1518229", "815-ASTXH11-48.000T", "535-12054-1-ND", "ASTX-H11-48.000MHZ-T"),
-}
 
 
 def mimo_rx_32_circuit() -> Circuit:
@@ -149,19 +138,19 @@ def mimo_tx_4ch_circuit() -> Circuit:
     for k in range(2):
         c.passive(f"C_HVP{k}", "c1812", "F", "hv", "HV_POS", "GND")  # >= 22 uF HV storage bank
         c.passive(f"C_HVN{k}", "c1812", "F", "hv", "HV_NEG", "GND")
-    c.add("R_BLDP", "r1206", "B", "hv", fixed=(64.0, 44.0, 0))  # < 5 s bleed (PWR-3)
+    c.add("R_BLDP", "r1206", "F", "hv", fixed=(64.0, 49.0, 0))  # < 5 s bleed (PWR-3), Top-only SMT
     c.connect("HV_POS", ("R_BLDP", "1")); c.connect("GND", ("R_BLDP", "2"))
-    c.add("R_BLDN", "r1206", "B", "hv", fixed=(84.0, 44.0, 0))
+    c.add("R_BLDN", "r1206", "F", "hv", fixed=(84.0, 49.0, 0))
     c.connect("HV_NEG", ("R_BLDN", "1")); c.connect("GND", ("R_BLDN", "2"))
 
-    c.add("U_OVP", "soic8", "B", "hv")
+    c.add("U_OVP", "soic8", "F", "hv")
     c.connect("+10V_DRV", ("U_OVP", "8")); c.connect("GND", ("U_OVP", "4"))
     c.connect("HV_P_SNS", ("U_OVP", "3")); c.connect("HV_N_SNS", ("U_OVP", "5"))
     c.connect("OVP_FAULT", ("U_OVP", "1"), ("U_OVP", "7"))
-    c.passive("R_OVP1", "r1206", "B", "hv", "HV_POS", "HV_P_SNS")
-    c.passive("R_OVP2", "r0805", "B", "hv", "HV_P_SNS", "GND")
-    c.passive("R_OVN1", "r1206", "B", "hv", "HV_NEG", "HV_N_SNS")
-    c.passive("R_OVN2", "r0805", "B", "hv", "HV_N_SNS", "GND")
+    c.passive("R_OVP1", "r1206", "F", "hv", "HV_POS", "HV_P_SNS")
+    c.passive("R_OVP2", "r0805", "F", "hv", "HV_P_SNS", "GND")
+    c.passive("R_OVN1", "r1206", "F", "hv", "HV_NEG", "HV_N_SNS")
+    c.passive("R_OVN2", "r0805", "F", "hv", "HV_N_SNS", "GND")
 
     # 5x TX pulser channels (4 corner active + 1 reserved y=0 Vernier): MD1213 + TC6320 + JST-XH HV header
     tx_xs = (26.0, 42.0, 58.0, 74.0, 90.0)
@@ -263,7 +252,9 @@ def mimo_carrier_circuit() -> Circuit:
     return c
 
 
-def place_board_cpsat(c: Circuit, bw: float, bh: float, keep: dict, targets: dict, pad_ic: float = 0.45) -> tuple:
+def place_board_cpsat(
+    c: Circuit, bw: float, bh: float, keep: dict, targets: dict, pad_ic: float = 0.45, pad_p: float = 0.25,
+) -> tuple:
     """Generic 2-stage OR-Tools CP-SAT placer (Stage 1: ICs/connectors, Stage 2: passives)."""
     scale = 4
     u = lambda v: int(round(v * scale))
@@ -324,9 +315,11 @@ def place_board_cpsat(c: Circuit, bw: float, bh: float, keep: dict, targets: dic
         return out
 
     p1 = _solve_stage(s1_refs, fixed, "s1", pad_ic, targets)
-    # Build passive targets from connected already-placed ICs
-    p_tgts = {}
+    # Build passive targets from explicit targets or connected already-placed ICs
+    p_tgts = {r: targets[r] for r in s2_refs if r in targets}
     for ref in s2_refs:
+        if ref in p_tgts:
+            continue
         pts = []
         for net, pins in c.nets.items():
             if net in ("GND", "+5VA", "+3V3A", "+5V_SYS", "+3V3_SYS", "+12V", "+12V_POE", "VCM"):
@@ -337,7 +330,7 @@ def place_board_cpsat(c: Circuit, bw: float, bh: float, keep: dict, targets: dic
                         pts.append((p1[r2][0], p1[r2][1]))
         if pts:
             p_tgts[ref] = (sum(x for x, _ in pts) / len(pts), sum(y for _, y in pts) / len(pts))
-    p2 = _solve_stage(s2_refs, p1, "s2", 0.25, p_tgts)
+    p2 = _solve_stage(s2_refs, p1, "s2", pad_p, p_tgts)
     return c, p2, []
 
 
@@ -366,11 +359,18 @@ def place_mimo_rx_32() -> tuple:
 
 def place_mimo_tx_4ch() -> tuple:
     c = mimo_tx_4ch_circuit()
-    tgts = {"U_DRV10": (14.0, 14.0), "U_HV": (26.0, 44.0), "U_OVP": (44.0, 44.0)}
+    tgts = {
+        "U_DRV10": (14.0, 14.0), "C_D10": (14.0, 20.0),
+        "U_HV": (26.0, 44.0), "L_HV": (20.0, 36.0), "C_HV_IN": (18.0, 49.0),
+        "D_HVP": (33.0, 38.0), "D_HVN": (33.0, 48.0), "U_OVP": (44.0, 44.0),
+        "R_OVP1": (54.0, 42.0), "R_OVP2": (44.0, 50.0), "R_OVN1": (54.0, 48.0), "R_OVN2": (38.0, 51.0),
+        "C_HVP0": (62.0, 39.0), "C_HVP1": (72.0, 39.0), "C_HVN0": (82.0, 39.0), "C_HVN1": (92.0, 39.0),
+    }
     for ch, x in enumerate((26.0, 42.0, 58.0, 74.0, 90.0)):
         tgts[f"U_MD{ch}"] = (x, 28.0)
+        tgts[f"C_MD{ch}"] = (x, 33.5)
         tgts[f"Q_TC{ch}"] = (x, 18.0)
-    return place_board_cpsat(c, TX_W, TX_H, hole_keepouts(TX_HOLES), tgts, pad_ic=0.90)
+    return place_board_cpsat(c, TX_W, TX_H, hole_keepouts(TX_HOLES), tgts, pad_ic=0.90, pad_p=0.55)
 
 
 def place_mimo_carrier() -> tuple:

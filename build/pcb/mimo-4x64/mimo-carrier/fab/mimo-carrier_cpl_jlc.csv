@@ -1,0 +1,17 @@
+Designator,Mid X,Mid Y,Layer,Rotation
+C_BK3,3.625mm,-14.500mm,Top,0
+C_BK5,3.625mm,-17.500mm,Top,0
+C_Y1,2.375mm,-19.875mm,Top,0
+D_TVS,5.125mm,-10.250mm,Top,0
+J_FOIL,22.000mm,-74.000mm,Top,0
+J_NTC,11.000mm,-74.000mm,Top,0
+J_RXL,27.500mm,-62.000mm,Top,90
+J_RXR,76.500mm,-62.000mm,Top,90
+R_SCL,49.875mm,-61.875mm,Top,0
+R_SDA,49.875mm,-63.625mm,Top,0
+T1,25.875mm,-25.875mm,Top,0
+U_BK3,87.875mm,-40.000mm,Top,0
+U_BK5,87.875mm,-24.000mm,Top,0
+U_HDC,58.000mm,-75.875mm,Top,0
+U_MAG,47.875mm,-75.875mm,Top,0
+Y1,52.000mm,-42.000mm,Top,0

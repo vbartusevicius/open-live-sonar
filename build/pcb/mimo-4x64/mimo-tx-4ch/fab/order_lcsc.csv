@@ -1,0 +1,14 @@
+LCSC Part Number,Quantity,Manufacturer Part Number,Value,Footprint,Designators
+C109380,1,LP2951-50DR,30V 100mA Adj/5V Low-Noise LDO w/ Enable SOIC-8,soic8,mimo-tx-4ch:U_DRV10
+C113947,2,BAV21W,250V 200mA Fast HV Diode SOD-123,sod123_hv,mimo-tx-4ch:D_HVN mimo-tx-4ch:D_HVP
+C130275,2,RC1206FR-07220KL,220kR +-1% 200V 250mW 1206,r1206,mimo-tx-4ch:R_OVN1 mimo-tx-4ch:R_OVP1
+C158012,5,B2B-XH-A(LF)(SN),2P 2.5mm 250V JST-XH THT Header,jst_xh_2,mimo-tx-4ch:J_TX0 mimo-tx-4ch:J_TX1 mimo-tx-4ch:J_TX2 mimo-tx-4ch:J_TX3 mimo-tx-4ch:J_TX4
+C17414,2,0805W8F1002T5E,10.0kR +-1% 150V 0805,r0805,mimo-tx-4ch:R_OVN2 mimo-tx-4ch:R_OVP2
+C17900,2,1206W4F1003T5E,100kR +-1% 200V 250mW 1206,r1206,mimo-tx-4ch:R_BLDN mimo-tx-4ch:R_BLDP
+C192576,2,62000821121,2x4 2.0mm Straight THT Header,hdr_2x4,mimo-tx-4ch:J_CTRL mimo-tx-4ch:J_CTRL2
+C28323,1,CL21B105KBFNNNE,1.0uF +-10% 50V X7R 0805,c0805,mimo-tx-4ch:C_D10
+C2865059,1,LM393BIDR,Dual 36V Open-Collector OVP Comparator SOIC-8,soic8,mimo-tx-4ch:U_OVP
+C29823,1,1206B475K500NT,4.7uF +-10% 50V X7R 1206,c1206,mimo-tx-4ch:C_HV_IN
+C49678,5,CC0805KRX7R9BB104,100nF +-10% 50V X7R 0805,c0805,mimo-tx-4ch:C_MD0 mimo-tx-4ch:C_MD1 mimo-tx-4ch:C_MD2 mimo-tx-4ch:C_MD3 mimo-tx-4ch:C_MD4
+C621434,5,MD1213K6-G,Dual High-Speed 2A Ultrasound Gate Driver QFN-12,qfn12_4x4,mimo-tx-4ch:U_MD0 mimo-tx-4ch:U_MD1 mimo-tx-4ch:U_MD2 mimo-tx-4ch:U_MD3 mimo-tx-4ch:U_MD4
+C624992,5,TC6320TG-G,Dual +-200V +-2A N+P HV Ultrasound MOSFET Pair SOIC-8,soic8,mimo-tx-4ch:Q_TC0 mimo-tx-4ch:Q_TC1 mimo-tx-4ch:Q_TC2 mimo-tx-4ch:Q_TC3 mimo-tx-4ch:Q_TC4

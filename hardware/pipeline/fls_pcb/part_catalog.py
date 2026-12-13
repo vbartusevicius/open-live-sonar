@@ -25,8 +25,8 @@ LIB = {
                             "C531031", "798-DF40C100DP04V51", "H11605CT-ND", "DF40C-100DP-0.4V"),
     "B2B_50_PLUG": PartSpec("50P 0.5mm B2B Stacker Plug (12.0mm stack)", "B0510MAA40-50P", "XKB / Molex",
                             "C55471572", "538-54722-0504", "WM3519CT-ND", "DF12(5.0)-50DP-0.5V"),
-    "B2B_50_REC": PartSpec("50P 0.5mm B2B Stacker Receptacle (12.0mm stack)", "B0510FAA40-50P", "XKB / Molex",
-                           "C55471573", "538-51338-0574", "WM6775CT-ND", "DF12(5.0)-50DS-0.5V"),
+    "B2B_50_REC": PartSpec("50P 0.5mm B2B Stacker Receptacle (12.0mm stack)", "B0510FAA40-50P", "XKB / BXCONN",
+                           "C55471647", "538-51338-0574", "WM6775CT-ND", "DF12(5.0)-50DS-0.5V"),
     "SODIMM_200": PartSpec("DDR2-200 1.8V Standard-Key 8.0mm Socket", "1827341-4", "TE Connectivity",
                            "", "571-1827341-4", "A121417CT-ND", "1473005-4"),
     "HDR_2X4_THT": PartSpec("2x4 2.0mm Straight THT Header", "62000821121", "Wurth Elektronik",
@@ -70,7 +70,8 @@ LIB = {
     "TCXO_16M": PartSpec("16.384MHz +-2.5ppm 3.3V CMOS TCXO 3225", "ASTX-H11-16.384MHZ-T", "Abracon",
                          "", "815-ASTXH11-16.384T", "535-12046-1-ND", "ASTX-H11-16.384MHZ-T"),
     "LMR14030": PartSpec("40V 3.5A Sync Buck w/ RT/SYNC HSOIC-8", "LMR14030SDDAR", "Texas Instruments",
-                         "", "595-LMR14030SDDAR", "296-42493-1-ND", "LMR14030SDDAR"),
+                         "C182078", "595-LMR14030SDDAR", "296-42493-1-ND", "LMR14030SDDAR"),
+    # Keep LCSC empty: NEVER auto-match JLCPCB C1850418 ($24.73 vs ~EUR 4.50 DigiKey/Mouser)
     "ICM42688": PartSpec("6-Axis Precision Gyro+Accel w/ CLKIN LGA-14", "ICM-42688-P", "TDK InvenSense",
                          "", "410-ICM-42688-P", "1428-ICM-42688-PCT-ND", "ICM-42688-P"),
     "MMC5983": PartSpec("3-Axis 18-Bit AMR Magnetometer LGA-16", "MMC5983MA", "MEMSIC",
@@ -86,7 +87,7 @@ LIB = {
     "COMP_OVP": PartSpec("Dual 36V Open-Collector OVP Comparator SOIC-8", "LM393BIDR", "Texas Instruments",
                          "C2865059", "595-LM393BIDR", "296-LM393BIDRCT-ND", "LM393BIDR"),
     "MD1213": PartSpec("Dual High-Speed 2A Ultrasound Gate Driver QFN-12", "MD1213K6-G", "Microchip",
-                       "", "579-MD1213K6-G", "MD1213K6-GCT-ND", "MD1213K6-G"),
+                       "C621434", "579-MD1213K6-G", "MD1213K6-GCT-ND", "MD1213K6-G"),
     "PFET_250V": PartSpec("-250V 260mA P-Ch HV MOSFET SOT-223", "BSP92P", "Infineon",
                           "C19829430", "726-BSP92PH6327XTSA1", "BSP92PH6327XTSA1CT-ND", "BSP92PH6327XTSA1"),
     "NFET_250V": PartSpec("600V N-Ch HV MOSFET SOT-223", "BSP125H6327", "Infineon",
@@ -109,8 +110,9 @@ LIB = {
                              "", "994-DA2032-AL", "DA2032-ALDCT-ND", "WE-750311625"),
     "IND_2U2": PartSpec("2.2uH +-20% 2.7A Shielded Inductor 4x4x1.8mm", "NR4018T2R2M", "Taiyo Yuden",
                         "", "963-NR4018T2R2M", "587-2633-1-ND", "NR4018T2R2M"),
+    # Keep LCSC empty (C168107 is 6.8 mH, NOT 820 uH) — source SDR0805-821KL from Mouser/DigiKey
     "IND_820U_HV": PartSpec("820uH +-10% HV Series Tuning Inductor", "SDR0805-821KL", "Bourns",
-                            "C168107", "652-SDR0805-821KL", "SDR0805-821KLCT-ND", "SDR0805-821KL"),
+                            "", "652-SDR0805-821KL", "SDR0805-821KLCT-ND", "SDR0805-821KL"),
     "FB_120R": PartSpec("120R @ 100MHz 2A 0.05R Ferrite Bead 0603", "BLM18PG121SN1D", "Murata",
                         "C14709", "81-BLM18PG121SN1D", "490-1042-1-ND", "BLM18PG121SN1D"),
     "NTC_10K_0402": PartSpec("10kR +-1% B=3380K NTC Thermistor 0402", "NCP15XH103F03RC", "Murata",
@@ -215,6 +217,8 @@ LIB = {
                        "C25741", "603-RC0402FR-07100KL", "311-100KJRCT-ND", "RC0402FR-07100KL"),
     "R_560K": PartSpec("560kR +-1% 50V 62.5mW 0402", "RC0402FR-07560KL", "Yageo",
                        "C137958", "603-RC0402FR-07560KL", "311-560KJRCT-ND", "RC0402FR-07560KL"),
+    "R_1M": PartSpec("1.00MR +-1% 50V 62.5mW 0402", "0402WGF1004TCE", "UNI-ROYAL",
+                     "C26083", "603-RC0402FR-071ML", "311-1.00MLRCT-ND", "RC0402FR-071ML"),
     "R_0R_1206": PartSpec("0R Jumper 200V 250mW 1206", "1206W4F0000T5E", "UNI-ROYAL",
                           "C17888", "603-RC1206JR-070RL", "311-0.0ERCT-ND", "RC1206JR-070RL"),
     "R_120R_200V": PartSpec("120R +-1% 200V 250mW 1206", "1206W4F1200T5E", "UNI-ROYAL",
@@ -377,5 +381,9 @@ def resolve_part(board_name: str, ref: str, kind: str) -> PartSpec:
     elif board_name == "pocket-poe":
         from .pocket_poe import resolve_pocket_part
         return resolve_pocket_part(ref, kind)
+
+    elif board_name.startswith("mimo-"):
+        from .mimo_catalog import resolve_mimo_part
+        return resolve_mimo_part(board_name, ref, kind)
 
     raise KeyError(f"Unmapped schematic part {board_name}:{ref} ({kind})")

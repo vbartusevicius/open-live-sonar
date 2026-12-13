@@ -12,7 +12,16 @@ tolerance/load budgets live in `docs/mechanical-fixing.md` (ADR-0023/0035/0037).
 | Generate & CP-SAT place PCBs (`all` or `<board>`) | `docker compose run --rm -T pcb hardware/pipeline/build_boards.py [carrier]` |
 | Route a PCB with FastRoute 0.1.14 (`FANOUT=false`) | `hardware/pipeline/route.sh <board> 180` |
 | Export layer SVGs + 3D GLBs and JLCPCB + `order_lcsc`/`order_elsewhere` BOMs | `docker compose run --rm -T pcb hardware/pipeline/export_views.py && docker compose run --rm -T pcb hardware/pipeline/export_fab.py` |
-| Run all 22 automated PCB DRC/SI/HV/3D/BOM/pinout/SPICE gate tests | `docker compose run --rm -T pcb -m pytest -c hardware/pytest.ini hardware/pipeline/tests -q` |
+| Export `mimo-4x64` JLCPCB Gerbers, BOM/CPL & combined `order_lcsc`/`order_elsewhere` | `docker compose run --rm -T pcb hardware/pipeline/export_mimo_fab.py` |
+| Run all automated PCB DRC/SI/HV/3D/BOM/pinout/SPICE gate tests | `docker compose run --rm -T pcb -m pytest -c hardware/pytest.ini hardware/pipeline/tests -q` |
+
+## Mandatory PCB, 3D-Printing & CNC Finishing Specs
+
+- **PCB surface finish (`mimo-rx-32`, `mimo-tx-4ch`, `mimo-carrier`):** **ENIG-RoHS mandatory** (fine-pitch `X2QFN-8` `ADS7046`, `QFN-12` `MD1213`, `0.5 mm` B2B stackers, `LGA-14/16` IMU/Mag). 4-layer, `1.6 mm` FR-4.
+- **PCB conformal coating:** **Mandatory non-silicone polyurethane (PU) or acrylic conformal coat** on `mimo-tx-4ch` (`±100 V` HV `0.45 mm` IPC-2221B B4 clearance requires coated board; mask B2B/JST headers before spraying). Recommended on `mimo-rx-32` & `mimo-carrier` for submerged condensation margin.
+- **3D-printed wet housing (`shell-mimo-4x64`):** **Own calibrated FDM ASA (`100%` infill, `≥ 5` perimeters, sanded O-ring groove, brushed internal 2-part epoxy seal) — NEVER Nylon/PA12** (hygroscopic/porous at 5 m depth, ADR-0035). Optional pole clamps (`clamp-10mm-*`): FDM `ASA-CF` or CNC `6061-T6` Al.
+- **CNC metalwork (`lid-al-mimo-4x64`, `datum-plate-mimo-4x64`):** **`6061-T6` Aluminum, bead-blasted + anodized** (corrosion barrier for fresh water; mask thermal-pad contact area if bare Al needed). Legacy `v2` bezels: `SUS304` stainless steel.
+- **FR-4 retainer (`tx-retainer-g10-mimo-4x64`):** Unclad `1.5 mm` FR-4 / G10 CNC-routed plate.
 
 ## Generated `build/` directory structure
 

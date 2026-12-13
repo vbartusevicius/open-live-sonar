@@ -1,0 +1,23 @@
+Item,Quantity,Part,Mouser,Digi-Key,TME,Other sources
+"mimo-tx-4ch:SMD:C4532X7T2E106M250KA (C_HVN0,C_HVN1,C_HVP0,C_HVP1)",4,"TDK C4532X7T2E106M250KA (10uF +-10% 250V X7T 1812, c1812)",810-C4532X7T2E106M,445-6004-1-ND,C4532X7T2E106M250KA,Non-LCSC SMT — procure from Mouser/DigiKey/TME
+mimo-tx-4ch:SMD:LM5001MAX/NOPB (U_HV),1,"Texas Instruments LM5001MAX/NOPB (75V Switch HV Flyback Regulator SOIC-8, soic8)",926-LM5001MAX/NOPB,LM5001MAX/NOPBCT-ND,LM5001MAX/NOPB,Non-LCSC SMT — procure from Mouser/DigiKey/TME
+mimo-tx-4ch:SMD:SDR0805-821KL (L_HV),1,"Bourns SDR0805-821KL (820uH +-10% HV Series Tuning Inductor, ind_6x6_hv)",652-SDR0805-821KL,SDR0805-821KLCT-ND,SDR0805-821KL,DO NOT use LCSC C168107 (6.8 mH wrong inductance); source 820 uH from Mouser/DigiKey
+mimo-carrier:SMD:1827341-4 (J_I9),1,"TE Connectivity 1827341-4 (DDR2-200 1.8V Standard-Key 8.0mm Socket, sodimm_200)",571-1827341-4,A121417CT-ND,1473005-4,Non-LCSC SMT — procure from Mouser/DigiKey/TME
+mimo-carrier:SMD:ICM-42688-P (U_IMU),1,"TDK InvenSense ICM-42688-P (6-Axis Precision Gyro+Accel w/ CLKIN LGA-14, lga14_25x3)",410-ICM-42688-P,1428-ICM-42688-PCT-ND,ICM-42688-P,DO NOT auto-match JLCPCB C1850418 ($24.73); source from DigiKey/Mouser (~EUR 4.50)
+"mimo-carrier:SMD:NR4018T2R2M (L_BK3,L_BK5)",2,"Taiyo Yuden NR4018T2R2M (2.2uH +-20% 2.7A Shielded Inductor 4x4x1.8mm, ind_4x4)",963-NR4018T2R2M,587-2633-1-ND,NR4018T2R2M,Non-LCSC SMT — procure from Mouser/DigiKey/TME
+mimo-carrier:SOM1 (J_I9),1 (+1 spare),Colorlight / Muse Lab Colorlight i9 v7.2 (LFE5U-45F-6BG381C DDR2-200 ECP5 SOM),,,,Muse Lab / AliExpress
+mimo-carrier:SOM1_PROG_DOCK (Bench JTAG),1,Muse Lab Colorlight-i9-ExtBoard (zero-solder pogo JTAG + USB-C CMSIS-DAP bootstrap dock),,,,Muse Lab / AliExpress
+mimo-rx-32:PVDF_FILM (64x1 RX),1,TE Connectivity 11031469-00 (110 um Ag-ink metallized PVDF piezo film sheet for 64x1 RX-on-PCB),824-11031469-00,223-11031469-00-ND,11031469-00,TE / Mouser / DigiKey
+mimo-tx-4ch:PZT4_TX_STRIP (J_TX0..3),4 (+1 Vernier opt),"Stock narrowband PZT-4 400-800 kHz TX strips (2.6 x 20.0 mm, 4 corner-symmetric sub-bands)",,,,Steminc / Piezo Hannas / AliExpress
+mimo-carrier:NTC_BEZEL (J_NTC),1,TDK / EPCOS B57861S0103F040 (10k +-1% B=3988K PTFE-insulated bead NTC) + SHR-02V-S-B,871-B57861S0103F040,495-2142-ND,B57861S0103F040,LCSC C209896
+mimo-carrier:PAD1_CU (J_FOIL),1,3M 1181 0.066 mm solderable copper EMI foil tape (20x40 mm dry inside top ASA wall),517-1181-1.0,3M1181C-ND,3M-1181-25,3M / Mouser / DigiKey
+mimo-tx-4ch:W_TX_HSG (J_TX0..4),5,JST XHP-2 2P 2.50 mm 250 V receptacle housing + SXH-001T-P0.6 crimp contacts (HV TX leads),306-XHP-2,455-2266-ND,XHP-2,LCSC C158014 / C158016
+mech-mimo-4x64:shell-mimo-4x64,1,"Own FDM ASA (100% infill, 5 perims, epoxy-sealed) (331 g est.) — 136x134x44.5 mm compact shell; identical M8+2xM5 bottom & side ports",,,,"Own FDM ASA (100% infill, 5 perims, epoxy-sealed)"
+mech-mimo-4x64:lid-al-mimo-4x64,1,JLCCNC 6061-T6 Al anodized (284 g est.) — CNC cooling lid + 4x full-length Ø5.0 mm through-PCB pressure posts,,,,JLCCNC 6061-T6 Al anodized
+mech-mimo-4x64:datum-plate-mimo-4x64,1,JLCCNC laser-cut 3.0 mm 6061-T6 Al (61 g est.) — Aligns PVDF RX + 4(+1) PZT-4 TX strips (unbroken wet face),,,,JLCCNC laser-cut 3.0 mm 6061-T6 Al
+mech-mimo-4x64:tx-retainer-g10-mimo-4x64,1,JLCPCB unclad 1.5 mm FR-4/G10 routed plate (20 g est.) — Rear 5 m pressure retainer & moisture cap behind 4 TX moats (Ø3 mm potted wire exits),,,,JLCPCB unclad 1.5 mm FR-4/G10 routed plate
+mech-mimo-4x64:clamp-10mm-base + cap,1,Own FDM ASA-CF or JLCCNC 6061-T6 Al (19 g est.) — 2-piece Ø10.0 mm pole-hugging clamp (bolts to side or bottom port),,,,Own FDM ASA-CF or JLCCNC 6061-T6 Al
+mech-mimo-4x64:Axial O-ring,1,"NBR70/EPDM 2.50 mm cord x ~445 mm perimeter (4 g est.) — 24% squeeze IP68 face seal (2.4 mm bay land, clear of all 8 screws)",,,,NBR70/EPDM 2.50 mm cord x ~445 mm perimeter
+mech-mimo-4x64:Cable gland,1,OBO Bettermann V-TEC VM12+ (M12x1.5) (14 g est.) — IP68 5 bar Cat6 FTP rear lid entry (+ 15 mm potted water-block),,,,OBO Bettermann V-TEC VM12+ (M12x1.5)
+mech-mimo-4x64:Thermal pad,1,3.0 mm 5 W/mK silicone gap pad (72x42 mm) (18 g est.) — Couples Colorlight i9 & TX heat to Al lid,,,,3.0 mm 5 W/mK silicone gap pad (72x42 mm)
+mech-mimo-4x64:Fasteners & inserts,1,"8x M3x12 A4 + 8x M3, 2x M8 & 4x M5 brass inserts + 2x M5x25 clamp bolts (32 g est.) — Stainless A4 + blind heat-set brass inserts",,,,"8x M3x12 A4 + 8x M3, 2x M8 & 4x M5 brass inserts + 2x M5x25 clamp bolts"

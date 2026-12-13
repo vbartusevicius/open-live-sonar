@@ -83,72 +83,146 @@
     )
   )
   (placement
-    (component fls:qfn12_4x4
-      (place U_MD0 25875 -27875 front 0)
-      (place U_MD1 41875 -27875 front 0)
-      (place U_MD4 89875 -27875 front 0)
-      (place U_MD3 73875 -27875 front 0)
-      (place U_MD2 57875 -27875 front 0)
+    (component fls:jst_xh_2
+      (place J_TX2 58000 -9000 front 0)
+      (place J_TX3 74000 -9000 front 0)
+      (place J_TX1 42000 -9000 front 0)
+      (place J_TX0 26000 -9000 front 0)
+      (place J_TX4 90000 -9000 front 0)
+    )
+    (component fls:c0805
+      (place C_D10 13875 -19875 front 0)
+      (place C_MD4 89875 -33375 front 0)
+      (place C_MD2 57875 -33375 front 0)
+      (place C_MD3 73875 -33375 front 0)
+      (place C_MD1 41875 -33375 front 0)
+      (place C_MD0 26375 -33375 front 0)
+      (place R_OVP2 43875 -49875 front 0)
+      (place R_OVN2 37875 -51625 front 0)
+    )
+    (component fls:r1206
+      (place R_OVN1 54000 -48000 front 0)
+      (place R_BLDN 84000 -49000 front 0)
+      (place R_BLDP 64000 -49000 front 0)
+      (place C_HV_IN 18000 -49000 front 0)
+      (place R_OVP1 54000 -42000 front 0)
+    )
+    (component fls:c1812
+      (place C_HVP0 61875 -38875 front 0)
+      (place C_HVN1 91875 -38875 front 0)
+      (place C_HVN0 81875 -38875 front 0)
+      (place C_HVP1 71875 -38875 front 0)
     )
     (component fls:soic8
+      (place U_OVP 44000 -43875 front 0)
       (place Q_TC3 74000 -17875 front 0)
       (place Q_TC4 90000 -17875 front 0)
-      (place U_DRV10 14000 -13875 front 0)
-      (place Q_TC2 58000 -17875 front 0)
       (place Q_TC1 42000 -17875 front 0)
       (place Q_TC0 26000 -17875 front 0)
       (place U_HV 26000 -43875 front 0)
-    )
-    (component fls:c0805
-      (place C_MD3 52125 -27500 front 0)
-      (place C_MD1 49625 -35000 front 0)
-      (place C_D10 47625 -30000 front 0)
-      (place C_MD0 47875 -27500 front 0)
-      (place C_MD2 51875 -30000 front 0)
-      (place C_MD4 49625 -32500 front 0)
-    )
-    (component fls:jst_xh_2
-      (place J_TX1 42000 -9000 front 0)
-      (place J_TX2 58000 -9000 front 0)
-      (place J_TX3 74000 -9000 front 0)
-      (place J_TX4 90000 -9000 front 0)
-      (place J_TX0 26000 -9000 front 0)
-    )
-    (component fls:c1812
-      (place C_HVN0 55125 -33875 front 0)
-      (place C_HVP1 50875 -23875 front 0)
-      (place C_HVN1 64875 -23875 front 0)
-      (place C_HVP0 50625 -11875 front 0)
+      (place U_DRV10 14000 -13875 front 0)
+      (place Q_TC2 58000 -17875 front 0)
     )
     (component fls:sod123_hv
-      (place D_HVP 5750 -13625 front 0)
-      (place D_HVN 5750 -9375 front 0)
-    )
-    (component fls:ind_6x6_hv
-      (place L_HV 17000 -22250 front 0)
-    )
-    (component fls:c1206
-      (place C_HV_IN 9875 -3750 front 0)
+      (place D_HVN 34250 -47875 front 0)
+      (place D_HVP 33000 -37875 front 0)
     )
     (component fls:hdr_2x4
       (place J_CTRL 10000 -28000 front 0)
       (place J_CTRL2 10000 -41000 front 0)
     )
-    (component fls:r0805
-      (place R_OVP2 43875 -48750 back 0)
-      (place R_OVN2 43875 -39000 back 0)
+    (component fls:qfn12_4x4
+      (place U_MD2 57875 -27875 front 0)
+      (place U_MD0 25875 -27875 front 0)
+      (place U_MD1 41875 -27875 front 0)
+      (place U_MD3 73875 -27875 front 0)
+      (place U_MD4 89875 -27875 front 0)
     )
-    (component fls:r1206
-      (place R_BLDN 84000 -44000 back 0)
-      (place R_BLDP 64000 -44000 back 0)
-      (place R_OVP1 50625 -26000 back 0)
-      (place R_OVN1 52875 -23000 back 0)
-    )
-    (component fls:soic8::1
-      (place U_OVP 44000 -43875 back 0)
+    (component fls:ind_6x6_hv
+      (place L_HV 20000 -36000 front 0)
     )
   )
   (library
+    (image fls:jst_xh_2
+      (outline (polygon signal 0  3145 -3945  -3145 -3945  -3145 3945  3145 3945))
+      (outline (path signal 120  -950 2200  950 2200))
+      (outline (path signal 120  -950 -2200  -950 2200))
+      (outline (path signal 120  950 2200  950 -2200))
+      (outline (path signal 120  950 -2200  -950 -2200))
+      (outline (path signal 80  -880 1250  -896.036 1184.94  -940.471 1134.78  -1003.12 1111.02
+            -1069.64 1119.1  -1124.79 1157.16  -1155.93 1216.5  -1155.93 1283.5
+            -1124.79 1342.84  -1069.64 1380.9  -1003.12 1388.98  -940.471 1365.22
+            -896.036 1315.06  -880 1250))
+      (pin Round[A]Pad_1400.000000_um 1 0 1250)
+      (pin Round[A]Pad_1400.000000_um 2 0 -1250)
+    )
+    (image fls:c0805
+      (outline (polygon signal 0  1875 -1050  -1875 -1050  -1875 1050  1875 1050))
+      (outline (path signal 120  -200 875  200 875))
+      (outline (path signal 120  -200 -875  200 -875))
+      (pin RoundRect[T]Pad_1100.000000x1350.000000_276.046000_um_0.000000_0 1 -950 0)
+      (pin RoundRect[T]Pad_1100.000000x1350.000000_276.046000_um_0.000000_0 2 950 0)
+    )
+    (image fls:r1206
+      (outline (polygon signal 0  2395 -1195  -2395 -1195  -2395 1195  2395 1195))
+      (outline (path signal 120  -780 1000  780 1000))
+      (outline (path signal 120  -780 -1000  780 -1000))
+      (pin RoundRect[T]Pad_1000.000000x1600.000000_250.951000_um_0.000000_0 1 -1500 0)
+      (pin RoundRect[T]Pad_1000.000000x1600.000000_250.951000_um_0.000000_0 2 1500 0)
+    )
+    (image fls:c1812
+      (outline (polygon signal 0  3095 -2095  -3095 -2095  -3095 2095  3095 2095))
+      (outline (path signal 120  -1280 1800  1280 1800))
+      (outline (path signal 120  -1280 -1800  1280 -1800))
+      (pin RoundRect[T]Pad_1200.000000x3200.000000_301.142000_um_0.000000_0 1 -2100 0)
+      (pin RoundRect[T]Pad_1200.000000x3200.000000_301.142000_um_0.000000_0 2 2100 0)
+    )
+    (image fls:soic8
+      (outline (polygon signal 0  3825 -2745  -3825 -2745  -3825 2745  3825 2745))
+      (outline (path signal 120  -3700 2455  3700 2455))
+      (outline (path signal 120  -3700 -2455  -3700 2455))
+      (outline (path signal 120  3700 2455  3700 -2455))
+      (outline (path signal 120  3700 -2455  -3700 -2455))
+      (outline (path signal 80  -3630 1905  -3646.04 1839.94  -3690.47 1789.78  -3753.12 1766.02
+            -3819.64 1774.1  -3874.79 1812.16  -3905.93 1871.5  -3905.93 1938.5
+            -3874.79 1997.84  -3819.64 2035.9  -3753.12 2043.98  -3690.47 2020.22
+            -3646.04 1970.06  -3630 1905))
+      (pin RoundRect[T]Pad_1500.000000x600.000000_150.571000_um_0.000000_0 1 -2700 1905)
+      (pin RoundRect[T]Pad_1500.000000x600.000000_150.571000_um_0.000000_0 2 -2700 635)
+      (pin RoundRect[T]Pad_1500.000000x600.000000_150.571000_um_0.000000_0 3 -2700 -635)
+      (pin RoundRect[T]Pad_1500.000000x600.000000_150.571000_um_0.000000_0 4 -2700 -1905)
+      (pin RoundRect[T]Pad_1500.000000x600.000000_150.571000_um_0.000000_0 5 2700 -1905)
+      (pin RoundRect[T]Pad_1500.000000x600.000000_150.571000_um_0.000000_0 6 2700 -635)
+      (pin RoundRect[T]Pad_1500.000000x600.000000_150.571000_um_0.000000_0 7 2700 635)
+      (pin RoundRect[T]Pad_1500.000000x600.000000_150.571000_um_0.000000_0 8 2700 1905)
+    )
+    (image fls:sod123_hv
+      (outline (polygon signal 0  2595 -1195  -2595 -1195  -2595 1195  2595 1195))
+      (outline (path signal 120  -880 800  880 800))
+      (outline (path signal 120  -880 -800  880 -800))
+      (outline (path signal 150  860 800  860 -800))
+      (pin RoundRect[T]Pad_1000.000000x1200.000000_250.951000_um_0.000000_0 1 -1600 0)
+      (pin RoundRect[T]Pad_1000.000000x1200.000000_250.951000_um_0.000000_0 2 1600 0)
+    )
+    (image fls:hdr_2x4
+      (outline (polygon signal 0  2395 -4395  -2395 -4395  -2395 4395  2395 4395))
+      (outline (path signal 120  -1900 3900  1900 3900))
+      (outline (path signal 120  -1900 -3900  -1900 3900))
+      (outline (path signal 120  1900 3900  1900 -3900))
+      (outline (path signal 120  1900 -3900  -1900 -3900))
+      (outline (path signal 80  -1830 3000  -1846.04 2934.94  -1890.47 2884.78  -1953.12 2861.02
+            -2019.64 2869.1  -2074.79 2907.16  -2105.93 2966.5  -2105.93 3033.5
+            -2074.79 3092.84  -2019.64 3130.9  -1953.12 3138.98  -1890.47 3115.22
+            -1846.04 3065.06  -1830 3000))
+      (pin Round[A]Pad_1300.000000_um 1 -1000 3000)
+      (pin Round[A]Pad_1300.000000_um 2 1000 3000)
+      (pin Round[A]Pad_1300.000000_um 3 -1000 1000)
+      (pin Round[A]Pad_1300.000000_um 4 1000 1000)
+      (pin Round[A]Pad_1300.000000_um 5 -1000 -1000)
+      (pin Round[A]Pad_1300.000000_um 6 1000 -1000)
+      (pin Round[A]Pad_1300.000000_um 7 -1000 -3000)
+      (pin Round[A]Pad_1300.000000_um 8 1000 -3000)
+    )
     (image fls:qfn12_4x4
       (outline (polygon signal 0  2745 -2745  -2745 -2745  -2745 2745  2745 2745))
       (outline (path signal 120  -2150 2150  -2150 1850))
@@ -177,60 +251,6 @@
       (pin RoundRect[T]Pad_250.000000x649.999000_62.738000_um_0.000000_0 12 -800 1875)
       (pin RoundRect[T]Pad_2400.000000x2400.000000_602.283000_um_0.000000_0 EP 0 0)
     )
-    (image fls:soic8
-      (outline (polygon signal 0  3825 -2745  -3825 -2745  -3825 2745  3825 2745))
-      (outline (path signal 120  -3700 2455  3700 2455))
-      (outline (path signal 120  -3700 -2455  -3700 2455))
-      (outline (path signal 120  3700 2455  3700 -2455))
-      (outline (path signal 120  3700 -2455  -3700 -2455))
-      (outline (path signal 80  -3630 1905  -3646.04 1839.94  -3690.47 1789.78  -3753.12 1766.02
-            -3819.64 1774.1  -3874.79 1812.16  -3905.93 1871.5  -3905.93 1938.5
-            -3874.79 1997.84  -3819.64 2035.9  -3753.12 2043.98  -3690.47 2020.22
-            -3646.04 1970.06  -3630 1905))
-      (pin RoundRect[T]Pad_1500.000000x600.000000_150.571000_um_0.000000_0 1 -2700 1905)
-      (pin RoundRect[T]Pad_1500.000000x600.000000_150.571000_um_0.000000_0 2 -2700 635)
-      (pin RoundRect[T]Pad_1500.000000x600.000000_150.571000_um_0.000000_0 3 -2700 -635)
-      (pin RoundRect[T]Pad_1500.000000x600.000000_150.571000_um_0.000000_0 4 -2700 -1905)
-      (pin RoundRect[T]Pad_1500.000000x600.000000_150.571000_um_0.000000_0 5 2700 -1905)
-      (pin RoundRect[T]Pad_1500.000000x600.000000_150.571000_um_0.000000_0 6 2700 -635)
-      (pin RoundRect[T]Pad_1500.000000x600.000000_150.571000_um_0.000000_0 7 2700 635)
-      (pin RoundRect[T]Pad_1500.000000x600.000000_150.571000_um_0.000000_0 8 2700 1905)
-    )
-    (image fls:c0805
-      (outline (polygon signal 0  1875 -1050  -1875 -1050  -1875 1050  1875 1050))
-      (outline (path signal 120  -200 875  200 875))
-      (outline (path signal 120  -200 -875  200 -875))
-      (pin RoundRect[T]Pad_1100.000000x1350.000000_276.046000_um_0.000000_0 1 -950 0)
-      (pin RoundRect[T]Pad_1100.000000x1350.000000_276.046000_um_0.000000_0 2 950 0)
-    )
-    (image fls:jst_xh_2
-      (outline (polygon signal 0  3145 -3945  -3145 -3945  -3145 3945  3145 3945))
-      (outline (path signal 120  -950 2200  950 2200))
-      (outline (path signal 120  -950 -2200  -950 2200))
-      (outline (path signal 120  950 2200  950 -2200))
-      (outline (path signal 120  950 -2200  -950 -2200))
-      (outline (path signal 80  -880 1250  -896.036 1184.94  -940.471 1134.78  -1003.12 1111.02
-            -1069.64 1119.1  -1124.79 1157.16  -1155.93 1216.5  -1155.93 1283.5
-            -1124.79 1342.84  -1069.64 1380.9  -1003.12 1388.98  -940.471 1365.22
-            -896.036 1315.06  -880 1250))
-      (pin Round[A]Pad_1400.000000_um 1 0 1250)
-      (pin Round[A]Pad_1400.000000_um 2 0 -1250)
-    )
-    (image fls:c1812
-      (outline (polygon signal 0  3095 -2095  -3095 -2095  -3095 2095  3095 2095))
-      (outline (path signal 120  -1280 1800  1280 1800))
-      (outline (path signal 120  -1280 -1800  1280 -1800))
-      (pin RoundRect[T]Pad_1200.000000x3200.000000_301.142000_um_0.000000_0 1 -2100 0)
-      (pin RoundRect[T]Pad_1200.000000x3200.000000_301.142000_um_0.000000_0 2 2100 0)
-    )
-    (image fls:sod123_hv
-      (outline (polygon signal 0  2595 -1195  -2595 -1195  -2595 1195  2595 1195))
-      (outline (path signal 120  -880 800  880 800))
-      (outline (path signal 120  -880 -800  880 -800))
-      (outline (path signal 150  860 800  860 -800))
-      (pin RoundRect[T]Pad_1000.000000x1200.000000_250.951000_um_0.000000_0 1 -1600 0)
-      (pin RoundRect[T]Pad_1000.000000x1200.000000_250.951000_um_0.000000_0 2 1600 0)
-    )
     (image fls:ind_6x6_hv
       (outline (polygon signal 0  3495 -3195  -3495 -3195  -3495 3195  3495 3195))
       (outline (path signal 120  -3350 2650  3350 2650))
@@ -243,65 +263,6 @@
             -3296.03 65.061  -3280 0))
       (pin RoundRect[T]Pad_1600.000000x4800.000000_401.522000_um_0.000000_0 1 -2300 0)
       (pin RoundRect[T]Pad_1600.000000x4800.000000_401.522000_um_0.000000_0 2 2300 0)
-    )
-    (image fls:c1206
-      (outline (polygon signal 0  2395 -1195  -2395 -1195  -2395 1195  2395 1195))
-      (outline (path signal 120  -780 1000  780 1000))
-      (outline (path signal 120  -780 -1000  780 -1000))
-      (pin RoundRect[T]Pad_1000.000000x1600.000000_250.951000_um_0.000000_0 1 -1500 0)
-      (pin RoundRect[T]Pad_1000.000000x1600.000000_250.951000_um_0.000000_0 2 1500 0)
-    )
-    (image fls:hdr_2x4
-      (outline (polygon signal 0  2395 -4395  -2395 -4395  -2395 4395  2395 4395))
-      (outline (path signal 120  -1900 3900  1900 3900))
-      (outline (path signal 120  -1900 -3900  -1900 3900))
-      (outline (path signal 120  1900 3900  1900 -3900))
-      (outline (path signal 120  1900 -3900  -1900 -3900))
-      (outline (path signal 80  -1830 3000  -1846.04 2934.94  -1890.47 2884.78  -1953.12 2861.02
-            -2019.64 2869.1  -2074.79 2907.16  -2105.93 2966.5  -2105.93 3033.5
-            -2074.79 3092.84  -2019.64 3130.9  -1953.12 3138.98  -1890.47 3115.22
-            -1846.04 3065.06  -1830 3000))
-      (pin Round[A]Pad_1300.000000_um 1 -1000 3000)
-      (pin Round[A]Pad_1300.000000_um 2 1000 3000)
-      (pin Round[A]Pad_1300.000000_um 3 -1000 1000)
-      (pin Round[A]Pad_1300.000000_um 4 1000 1000)
-      (pin Round[A]Pad_1300.000000_um 5 -1000 -1000)
-      (pin Round[A]Pad_1300.000000_um 6 1000 -1000)
-      (pin Round[A]Pad_1300.000000_um 7 -1000 -3000)
-      (pin Round[A]Pad_1300.000000_um 8 1000 -3000)
-    )
-    (image fls:r0805
-      (outline (polygon signal 0  -1875 1050  1875 1050  1875 -1050  -1875 -1050))
-      (outline (path signal 120  -200 875  200 875))
-      (outline (path signal 120  -200 -875  200 -875))
-      (pin RoundRect[T]Pad_1100.000000x1350.000000_276.046000_um_0.000000_0 1 -950 0)
-      (pin RoundRect[T]Pad_1100.000000x1350.000000_276.046000_um_0.000000_0 2 950 0)
-    )
-    (image fls:r1206
-      (outline (polygon signal 0  -2395 1195  2395 1195  2395 -1195  -2395 -1195))
-      (outline (path signal 120  -780 1000  780 1000))
-      (outline (path signal 120  -780 -1000  780 -1000))
-      (pin RoundRect[T]Pad_1000.000000x1600.000000_250.951000_um_0.000000_0 1 -1500 0)
-      (pin RoundRect[T]Pad_1000.000000x1600.000000_250.951000_um_0.000000_0 2 1500 0)
-    )
-    (image fls:soic8::1
-      (outline (polygon signal 0  -3825 2745  3825 2745  3825 -2745  -3825 -2745))
-      (outline (path signal 120  3700 2455  3700 -2455))
-      (outline (path signal 120  3700 -2455  -3700 -2455))
-      (outline (path signal 120  -3700 2455  3700 2455))
-      (outline (path signal 120  -3700 -2455  -3700 2455))
-      (outline (path signal 80  -3910 1905  -3893.96 1970.06  -3849.53 2020.22  -3786.88 2043.98
-            -3720.36 2035.9  -3665.21 1997.84  -3634.07 1938.5  -3634.07 1871.5
-            -3665.21 1812.16  -3720.36 1774.1  -3786.88 1766.02  -3849.53 1789.78
-            -3893.96 1839.94  -3910 1905))
-      (pin RoundRect[T]Pad_1500.000000x600.000000_150.571000_um_0.000000_0 1 -2700 1905)
-      (pin RoundRect[T]Pad_1500.000000x600.000000_150.571000_um_0.000000_0 2 -2700 635)
-      (pin RoundRect[T]Pad_1500.000000x600.000000_150.571000_um_0.000000_0 3 -2700 -635)
-      (pin RoundRect[T]Pad_1500.000000x600.000000_150.571000_um_0.000000_0 4 -2700 -1905)
-      (pin RoundRect[T]Pad_1500.000000x600.000000_150.571000_um_0.000000_0 5 2700 -1905)
-      (pin RoundRect[T]Pad_1500.000000x600.000000_150.571000_um_0.000000_0 6 2700 -635)
-      (pin RoundRect[T]Pad_1500.000000x600.000000_150.571000_um_0.000000_0 7 2700 635)
-      (pin RoundRect[T]Pad_1500.000000x600.000000_150.571000_um_0.000000_0 8 2700 1905)
     )
     (padstack Round[A]Pad_1300.000000_um
       (shape (circle F.Cu 1300))
@@ -417,49 +378,73 @@
     (class Power "+3V3" "+3V3" "+10V_DRV"
       (circuit (use_via "Via[0-3]_400:200_um"))
       (rule (width 240) (clearance 103)))
-    (net +10V_DRV
-      (pins U_MD0-1 U_MD0-2 C_MD3-1 U_DRV10-1 C_MD1-1 U_MD1-1 U_MD1-2 C_D10-1 U_MD4-1
-        U_MD4-2 C_MD0-1 U_MD3-1 U_MD3-2 U_MD2-1 U_MD2-2 C_MD2-1 J_CTRL2-3 C_MD4-1
-        U_OVP-8)
+    (net MIMO_TX2_HV
+      (pins J_TX2-1 Q_TC2-5 Q_TC2-6 Q_TC2-7 Q_TC2-8)
     )
     (net GND
-      (pins U_MD0-3 U_MD0-4 U_MD0-EP C_MD3-2 J_TX1-2 U_DRV10-4 C_HVN0-2 C_MD1-2 J_TX2-2
-        J_TX3-2 U_MD1-3 U_MD1-4 U_MD1-EP J_TX4-2 C_HVP1-2 C_D10-2 C_HV_IN-2 U_MD4-3
-        U_MD4-4 U_MD4-EP C_MD0-2 J_CTRL-2 U_MD3-3 U_MD3-4 U_MD3-EP C_HVN1-2 U_HV-4
-        U_MD2-3 U_MD2-4 U_MD2-EP C_MD2-2 J_CTRL2-4 J_CTRL2-5 J_CTRL2-6 J_CTRL2-7 J_CTRL2-8
-        C_HVP0-2 C_MD4-2 J_TX0-2 R_OVP2-2 R_BLDN-2 R_BLDP-2 U_OVP-4 R_OVN2-2)
+      (pins J_TX2-2 C_D10-2 C_HVP0-2 U_OVP-4 C_HVN1-2 C_MD4-2 J_CTRL-2 J_TX3-2 C_MD2-2
+        U_MD2-3 U_MD2-4 U_MD2-EP C_MD3-2 C_HVN0-2 U_MD0-3 U_MD0-4 U_MD0-EP R_BLDN-2
+        U_MD1-3 U_MD1-4 U_MD1-EP C_HVP1-2 C_MD1-2 J_CTRL2-4 J_CTRL2-5 J_CTRL2-6 J_CTRL2-7
+        J_CTRL2-8 C_MD0-2 U_HV-4 U_MD3-3 U_MD3-4 U_MD3-EP J_TX1-2 J_TX0-2 J_TX4-2
+        U_DRV10-4 R_BLDP-2 U_MD4-3 U_MD4-4 U_MD4-EP C_HV_IN-2 R_OVP2-2 R_OVN2-2)
     )
-    (net TX_NCO0
-      (pins U_MD0-5 U_MD0-6 J_CTRL-5)
+    (net +10V_DRV
+      (pins C_D10-1 U_OVP-8 C_MD4-1 C_MD2-1 U_MD2-1 U_MD2-2 C_MD3-1 U_MD0-1 U_MD0-2
+        U_MD1-1 U_MD1-2 C_MD1-1 J_CTRL2-3 C_MD0-1 U_MD3-1 U_MD3-2 U_DRV10-1 U_MD4-1
+        U_MD4-2)
     )
-    (net TX_EN
-      (pins U_MD0-7 U_DRV10-3 U_MD1-7 U_MD4-7 J_CTRL-3 U_MD3-7 U_HV-3 U_MD2-7)
+    (net HV_NEG
+      (pins R_OVN1-1 Q_TC3-2 C_HVN1-1 D_HVN-1 C_HVN0-1 Q_TC4-2 R_BLDN-1 Q_TC1-2 Q_TC0-2
+        Q_TC2-2)
     )
-    (net G_P0
-      (pins U_MD0-10 Q_TC0-3)
+    (net HV_N_SNS
+      (pins R_OVN1-2 U_OVP-5 R_OVN2-1)
     )
-    (net G_N0
-      (pins U_MD0-11 Q_TC0-1)
+    (net HV_POS
+      (pins C_HVP0-1 Q_TC3-4 Q_TC4-4 C_HVP1-1 Q_TC1-4 Q_TC0-4 R_BLDP-1 R_OVP1-1 Q_TC2-4
+        D_HVP-2)
+    )
+    (net OVP_FAULT
+      (pins U_OVP-1 U_OVP-7 J_CTRL-4)
+    )
+    (net HV_P_SNS
+      (pins U_OVP-3 R_OVP2-1 R_OVP1-2)
     )
     (net G_N3
       (pins Q_TC3-1 U_MD3-11)
     )
-    (net HV_NEG
-      (pins Q_TC3-2 Q_TC4-2 Q_TC2-2 C_HVN0-1 Q_TC1-2 C_HVN1-1 Q_TC0-2 D_HVN-1 R_BLDN-1
-        R_OVN1-1)
-    )
     (net G_P3
       (pins Q_TC3-3 U_MD3-10)
-    )
-    (net HV_POS
-      (pins Q_TC3-4 Q_TC4-4 Q_TC2-4 D_HVP-2 C_HVP1-1 Q_TC1-4 Q_TC0-4 C_HVP0-1 R_BLDP-1
-        R_OVP1-1)
     )
     (net MIMO_TX3_HV
       (pins Q_TC3-5 Q_TC3-6 Q_TC3-7 Q_TC3-8 J_TX3-1)
     )
-    (net MIMO_TX1_HV
-      (pins J_TX1-1 Q_TC1-5 Q_TC1-6 Q_TC1-7 Q_TC1-8)
+    (net HV_SW
+      (pins D_HVN-2 U_HV-1 L_HV-2 D_HVP-1)
+    )
+    (net +12V
+      (pins J_CTRL-1 U_HV-8 U_DRV10-8 C_HV_IN-1 L_HV-1)
+    )
+    (net TX_EN
+      (pins J_CTRL-3 U_MD2-7 U_MD0-7 U_MD1-7 U_HV-3 U_MD3-7 U_DRV10-3 U_MD4-7)
+    )
+    (net TX_NCO0
+      (pins J_CTRL-5 U_MD0-5 U_MD0-6)
+    )
+    (net TX_NCO1
+      (pins J_CTRL-6 U_MD1-5 U_MD1-6)
+    )
+    (net TX_NCO2
+      (pins J_CTRL-7 U_MD2-5 U_MD2-6)
+    )
+    (net TX_NCO3
+      (pins J_CTRL-8 U_MD3-5 U_MD3-6)
+    )
+    (net G_P2
+      (pins U_MD2-10 Q_TC2-3)
+    )
+    (net G_N2
+      (pins U_MD2-11 Q_TC2-1)
     )
     (net G_N4
       (pins Q_TC4-1 U_MD4-11)
@@ -470,23 +455,11 @@
     (net MIMO_TX4_HV
       (pins Q_TC4-5 Q_TC4-6 Q_TC4-7 Q_TC4-8 J_TX4-1)
     )
-    (net +12V
-      (pins U_DRV10-8 L_HV-1 C_HV_IN-1 J_CTRL-1 U_HV-8)
+    (net G_P0
+      (pins U_MD0-10 Q_TC0-3)
     )
-    (net G_N2
-      (pins Q_TC2-1 U_MD2-11)
-    )
-    (net G_P2
-      (pins Q_TC2-3 U_MD2-10)
-    )
-    (net MIMO_TX2_HV
-      (pins Q_TC2-5 Q_TC2-6 Q_TC2-7 Q_TC2-8 J_TX2-1)
-    )
-    (net HV_SW
-      (pins D_HVP-1 L_HV-2 U_HV-1 D_HVN-2)
-    )
-    (net TX_NCO1
-      (pins U_MD1-5 U_MD1-6 J_CTRL-6)
+    (net G_N0
+      (pins U_MD0-11 Q_TC0-1)
     )
     (net G_P1
       (pins U_MD1-10 Q_TC1-3)
@@ -495,31 +468,19 @@
       (pins U_MD1-11 Q_TC1-1)
     )
     (net TX_NCO4
-      (pins U_MD4-5 U_MD4-6 J_CTRL2-1)
+      (pins J_CTRL2-1 U_MD4-5 U_MD4-6)
     )
-    (net OVP_FAULT
-      (pins J_CTRL-4 U_OVP-1 U_OVP-7)
+    (net +3V3
+      (pins J_CTRL2-2)
     )
-    (net TX_NCO2
-      (pins J_CTRL-7 U_MD2-5 U_MD2-6)
-    )
-    (net TX_NCO3
-      (pins J_CTRL-8 U_MD3-5 U_MD3-6)
+    (net MIMO_TX1_HV
+      (pins Q_TC1-5 Q_TC1-6 Q_TC1-7 Q_TC1-8 J_TX1-1)
     )
     (net MIMO_TX0_HV
       (pins Q_TC0-5 Q_TC0-6 Q_TC0-7 Q_TC0-8 J_TX0-1)
     )
     (net HV_FB
       (pins U_HV-5)
-    )
-    (net +3V3
-      (pins J_CTRL2-2)
-    )
-    (net HV_P_SNS
-      (pins R_OVP2-1 R_OVP1-2 U_OVP-3)
-    )
-    (net HV_N_SNS
-      (pins U_OVP-5 R_OVN2-1 R_OVN1-2)
     )
     (class kicad_default +12V GND G_N0 G_N1 G_N2 G_N3 G_N4 G_P0 G_P1 G_P2 G_P3 G_P4 HV_FB HV_N_SNS HV_P_SNS OVP_FAULT TX_EN TX_NCO0 TX_NCO1 TX_NCO2 TX_NCO3 TX_NCO4
       (circuit

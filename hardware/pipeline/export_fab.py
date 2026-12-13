@@ -109,8 +109,39 @@ def export_board(tag: str, name: str, pcb_path: Path, circ: circuit.Circuit, out
         "bom_lines": len(groups),
         "lcsc_lines": len(lcsc_groups),
         "non_lcsc_smd": non_lcsc_smd,
+        "lcsc_groups": lcsc_groups,
+        "lcsc_meta": lcsc_meta,
         "gerbers": zpath.name,
     }
+
+
+UNIT_32CH_BOARDS = ("rx-front-32", "rx-adc-32", "carrier", "tx-board", "pocket-poe")
+
+
+def write_combined_order_lcsc(
+    out_path: Path,
+    per_board: dict[str, tuple[dict[str, list[str]], dict[str, tuple[str, str, str]]]],
+    boards: tuple[str, ...] = UNIT_32CH_BOARDS,
+) -> int:
+    """Merge per-board LCSC items into one deduplicated BOM for 1x 32-ch unit + pocket pod."""
+    merged_refs: dict[str, list[str]] = defaultdict(list)
+    merged_meta: dict[str, tuple[str, str, str]] = {}
+    for bname in boards:
+        if bname not in per_board:
+            continue
+        groups, meta = per_board[bname]
+        for lcsc, refs in groups.items():
+            merged_refs[lcsc].extend(f"{bname}:{r}" for r in refs)
+            if lcsc not in merged_meta:
+                merged_meta[lcsc] = meta[lcsc]
+    with open(out_path, "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        w.writerow(["LCSC Part Number", "Quantity", "Manufacturer Part Number", "Value", "Footprint", "Designators"])
+        for lcsc in sorted(merged_refs):
+            refs = merged_refs[lcsc]
+            mpn, spec, fp = merged_meta[lcsc]
+            w.writerow([lcsc, len(refs), mpn, spec, fp, " ".join(refs)])
+    return len(merged_refs)
 
 
 def main() -> None:
@@ -136,13 +167,17 @@ def main() -> None:
          pocket_poe_circuit(), v2 / "pocket-poe" / "fab"),
     ]
     all_non_lcsc = []
+    per_board_lcsc: dict[str, tuple[dict[str, list[str]], dict[str, tuple[str, str, str]]]] = {}
     for tag, name, kpath, circ, fab_dir in targets:
         if not kpath.exists():
             print(f"SKIP {tag}/{name}: missing {kpath.relative_to(ROOT)}")
             continue
         info = export_board(tag, name, kpath, circ, fab_dir)
         all_non_lcsc.extend(info.pop("non_lcsc_smd"))
+        per_board_lcsc[name] = (info.pop("lcsc_groups"), info.pop("lcsc_meta"))
         print(f"{tag}/{name}: {info}")
+    n_lcsc = write_combined_order_lcsc(v2 / "order_lcsc.csv", per_board_lcsc)
+    print(f"order_lcsc.csv: {n_lcsc} consolidated LCSC lines ({', '.join(UNIT_32CH_BOARDS)})")
     mech_csv = ROOT / "build" / "mechanical" / "32ch" / "mechanical_bom.csv"
     n_else = write_order_elsewhere_csv(v2 / "order_elsewhere.csv", mech_csv, all_non_lcsc)
     print(f"order_elsewhere.csv: {n_else} consolidated non-LCSC items")
