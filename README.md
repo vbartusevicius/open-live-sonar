@@ -183,3 +183,10 @@ docker compose run --rm -T cad tools/export_cad_meshes.py
 </details>
 
 Rules, ADRs, requirements, roadmap, and risk register: [AGENTS.md](AGENTS.md) · [docs/decisions/](docs/decisions/) · [docs/requirements.md](docs/requirements.md) · [docs/roadmap.md](docs/roadmap.md) · [docs/risks.md](docs/risks.md).
+
+## Licensing
+
+Hardware designs are licensed under CERN-OHL-S-2.0
+(CERN-OHL-P-2.0 for separately identified permissive documentation).
+Firmware and software are dual-licensed under MIT or GPL-3.0-or-later.
+Third-party GPL components remain GPL-licensed. See [LICENSE.md](LICENSE.md).
