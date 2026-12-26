@@ -1,7 +1,7 @@
 # Gate G0/G1 RFQ & Minimal Bench Procurement Pack — Open Live Sonar
 
 - **Date:** 2026-12-03
-- **Hard Spend Rule (ADR-0005):** **DO NOT order full 32-ch, 64-ch, or 128-ch PCBAs or machined housings yet.** Only spend on (a) Gate-G0 vendor quotes (free) and (b) minimal Gate-G1 bench validation items (`~EUR 450–650`).
+- **Hard Spend Rule (ADR-0005):** **DO NOT order full 32-ch, 64-ch, or 128-ch PCBAs or machined housings yet.** Only spend on (a) Gate-G0 vendor quotes (free) and (b) minimal Gate-G1 bench validation items. **Status 2026-12-26: FIX-FIRST — the pack is incomplete; realistic total is about EUR 700–950 (est.), not the earlier EUR 450–650.**
 
 ---
 
@@ -46,6 +46,11 @@
 | **NanoVNA-H4** (`50 kHz–1.5 GHz`) | Measure stock PZT-4 TX & PVDF RX `|Z|(f)`, `fr/fa`, `Q <= 12`, matching-layer effect | AliExpress / EU shop | 65–85 |
 | **Analog Discovery 2 / 3 (or 2-ch USB scope + AWG)** | Drive `400–800 kHz` CHIRP bursts, capture TX->RX recovery (`<= 50 µs`), moat isolation (`> 50 dB`), Neris echo SNR | Used EU / Digilent | 250–380 |
 | **`38.1 mm` Tungsten Carbide calibration sphere** | Standard acoustic target strength reference (`TS ≈ -39 dB`) at 15 m | Specialty / AliExpress | 35–50 |
-| **Branch B primary acoustic samples** (`110 µm` `TE 11031469-00` metallized PVDF sheet + stock `400–800 kHz` PZT-4 TX strips; plus loose 500 kHz PZT-5A disc for A/B reference) | Prove PVDF-on-PCB RX sensitivity, `400–800 kHz` TX BW, and TX-to-RX structural moat isolation (`> 50 dB`) | Mouser / DigiKey / Steminc | 80–120 |
+| **Branch B primary acoustic samples** (`110 µm` metallized PVDF sheet + stock `400–800 kHz` PZT-4 TX strips; plus loose 500 kHz PZT-5A disc for A/B reference) | Prove PVDF-on-PCB RX sensitivity, `400–800 kHz` TX BW, and TX-to-RX structural moat isolation (`> 50 dB`) | PolyK / PiezoTech / Arkema / Steminc; TE sheet is far above estimate | 80–120 (est.; TE 11031469-00 itself $476–€780, do not use at that price) |
+| **HV supply for the ±100 V pulser** (isolated/adjustable bench HV source or explicitly designed HV supply section) | Powers the `50–200 Vpp` pulser; missing from the original kit | TME / Mouser / used bench supply | UNKNOWN |
+| **QFN/X2QFN adapter boards or etched breakout carriers** for `ADS7046`, pulser/driver and fine-pitch AFE parts | Makes the 2–4 ch prototype physically buildable before custom PCBs; missing from the original kit | Adafruit / ProtoAdvantage / Schmartboard / PCBWay | UNKNOWN |
+| **Water thermometer / temperature probe** | Speed-of-sound and temperature coefficient measurements | TME / local lab supplier | 15–30 |
+| **Small test tank or controlled water column** | Repeatable tank measurements before river tests | Local / plastic tank | 40–80 |
+| **Probe positioning fixture / clamp / ruler / absorbing backing** | Geometry control and repeatable TX-RX spacing in the tank | Local / printed + hardware | 25–60 |
 | **2–4 ch Branch B AFE + HV pulser breadboard/proto parts** (`OPA2810`/`OPA2356` FET-input LNA, `ADS7046` breakout or AD2 direct capture, `MD1213` + `TC6320` pulser, `±110 V` OVP + `< 5 s` bleed) | Verify PVDF noise floor, `<= 50 µs` recovery, phase stability across `5–25 °C`, and HV safety | Mouser / DigiKey / TME / LCSC | 70–110 |
-| **Total Gate-G1 Spend** | Retires 80% of project physics risk before any full-head order | — | **~EUR 500–745** |
+| **Total Gate-G1 Spend** | Retires 80% of project physics risk before any full-head order | — | **~EUR 700–950 (est.; excludes UNKNOWN-priced HV supply/adapters)** |

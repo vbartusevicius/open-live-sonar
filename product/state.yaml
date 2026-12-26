@@ -7,17 +7,14 @@ commercial_role: "High-upside R&D moonshot (EUR 1,740-3,800+ market umbrella; ow
 stage: P0_GATE_G0_TO_G1_BENCH_REQUIRED
 physical_units_built: 0
 units_sold: 0
-last_pulse_date: "2026-12-13"
+last_pulse_date: "2026-12-26"
 
-next_action: "Send custom 32x1 PZT plate RFQ (docs/rfq-array-plate.md) in parallel, order minimal Branch B bench kit (TE 11031469-00 PVDF + stock PZT-4 + NanoVNA/AD2), and log Gate-G1 physical measurements in bench/results/; defer full mimo-4x64 PCBA/CNC spend until post-G1"
+next_action: "FIX-FIRST the Gate-G1 bench pack with exact HV supply, QFN/X2QFN adapters, thermometer, tank and probe fixture lines; order only bench items and log measurements in bench/results/"
 
 open_blockers:
-  - "MIMO-4x64 STOCK WATCH (BOM/SKU/fab/single-sided bugs FIXED 2026-12-13): All 4 wrong LCSC SKUs fixed, missing LCSC SKUs added, mimo-tx-4ch re-routed 100% single-sided F.Cu SMT (40 Top / 0 Bottom, 0 unrouted, 0 DRC, saving EUR 53.94 ex-VAT / EUR 65.27 landed; TX_W=102 mm & CAR_W=104 mm retained because Ø5.6 mm through-PCB post holes at X=±46.5 mm extend to ±49.3 mm), and export_mimo_fab.py added (3/3 boards PASS jlc_cpl_audit.py with non-LCSC SMDs isolated in order_elsewhere.csv so JLC never auto-matches ICM-42688-P C1850418 or wrong 6.8mH C168107). Remaining supply watch: ADS7046IRUGR (C543003) has 68 pcs JLC stock (ok for 1x 64ch unit = 64 pcs, short for 5x units = 320 pcs)"
-  - "GATE G0/G1 HARD RULE (ADR-0005): 0 physical transducer or 2-ch AFE/pulser bench measurements exist in bench/results/ (directory not yet created)"
-  - "Owner decision locked (2026-12-03): Branch B (ADR-0039 4x64 off-the-shelf PVDF + stock PZT-4) is primary Gate-G1 bench path; send custom 32x1 PZT plate RFQ (docs/rfq-array-plate.md) in parallel for cost/performance comparison"
-  - "FPGA Gate G0 partial: baseline 32ch/128ch LFE5U-45F (ADS131M08) closes @ 16.384 MHz (48.55/41.79 MHz Fmax, 27/27 pytest + 4/4 cocotb/Verilator golden runs PASS); however 98.304 MHz PLL (use_hard_pll=False, needed for 128ch >=20 fps full scan), 125 MHz RGMII clock domain, and Branch B 64ch @ 2.4 MSPS ADS7046 DDC RTL do not exist yet (defer to Phase 2 post-G1)"
-  - "Commercial economics & FTO risk: patent FTO (Garmin/Lowrance/Humminbird) + RED/LVD/IP68 compliance required only if commercializing post-Gate G2"
-
+  - "NO-GO for PCBs under ADR-0005: zero physical transducer/AFE/pulser/tank measurements"
+  - "Bench pack lacks HV supply, QFN/X2QFN adapters, thermometer/tank/probe items; realistic total EUR 700-950 (est.)"
+  - "PVDF price far above original estimate; vendor quotes missing"
 gates:
   G0_DESK_SIM_AND_RFQ:
     status: IN_PROGRESS
@@ -68,6 +65,7 @@ gates:
 reviews:
   - "product/reviews/waterproofing-audit-2026-12-03.md"
   - "product/reviews/design-challenge-2026-12-03.md"
+  - "product/reviews/gate-EVT-2026-12-26.md"
 orders:
   - date: "2026-12-03"
     qty: 1
