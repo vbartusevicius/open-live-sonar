@@ -5,6 +5,7 @@ build/dsp-wasm/
 build/fpga/
 build/app/
 build/release/
+build/logs/
 build/*.log
 app/android/
 dist/
