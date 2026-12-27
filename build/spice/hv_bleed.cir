@@ -1,0 +1,14 @@
+* hv_bleed.cir -- disable->bleed test from mimo-tx-4ch (rails precharged at 85V)
+CHP HPOS 0 105.6u IC=85
+CHN 0 HNEG 105.6u IC=85
+RBP HPOS 0 22000.0
+RBN 0 HNEG 22000.0
+Bsum VS 0 V = V(HPOS) - V(HNEG)
+.ic V(HPOS)=85 V(HNEG)=85
+.tran 500u 6s UIC
+.control
+run
+meas tran T50 WHEN V(VS)=50
+meas tran VEND FIND V(VS) AT=5s
+.endc
+.end

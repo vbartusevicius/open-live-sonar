@@ -69,6 +69,35 @@ class Fls1Framer(Elaboratable):
             ])
             return ops
 
+        # registered header-byte prefetch (hdr_bytes[idx] is a 24-deep LUT
+        # mux; keep it out of the out_byte -> skid write cone)
+        f_byte = Signal(8)
+        warm = Signal()
+        byte_q = Signal(8)
+        crc_go = Signal()
+        m.d.sync += crc_go.eq(0)
+        with m.If(crc_go):
+            m.d.sync += crc.eq(_crc32_next_byte(crc, byte_q))
+
+        # registered output skid: out_valid/out_byte/out_last are FFs, so
+        # no framer-internal cone reaches the downstream skid FIFO write port
+        emit_v = Signal()
+        emit_b = Signal(8)
+        emit_l = Signal()
+        emit_rdy = Signal()
+        out_q_v = Signal()
+        out_q_b = Signal(8)
+        out_q_l = Signal()
+        m.d.comb += [
+            emit_rdy.eq(~out_q_v | (out_q_v & self.out_ready)),
+            self.out_valid.eq(out_q_v),
+            self.out_byte.eq(out_q_b),
+            self.out_last.eq(out_q_l),
+        ]
+        m.d.sync += out_q_v.eq(emit_v | (out_q_v & ~self.out_ready))
+        with m.If(~out_q_v | self.out_ready):
+            m.d.sync += [out_q_b.eq(emit_b), out_q_l.eq(emit_l)]
+
         with m.FSM(name="fls1_framer_fsm"):
             with m.State("IDLE"):
                 m.d.comb += self.busy.eq(0)
@@ -78,20 +107,25 @@ class Fls1Framer(Elaboratable):
                         idx.eq(0),
                         rem.eq(self.payload_len),
                         crc.eq(0xFFFFFFFF),
+                        warm.eq(1),
                     ]
                     m.next = "HEADER"
 
             with m.State("HEADER"):
-                cur_b = hdr_bytes[idx]
+                cur_b = f_byte
                 next_crc = _crc32_next_byte(crc, cur_b)
                 m.d.comb += [
                     self.busy.eq(1),
-                    self.out_valid.eq(1),
-                    self.out_byte.eq(cur_b),
-                    self.out_last.eq(0),
+                    emit_v.eq(~warm),
+                    emit_b.eq(cur_b),
+                    emit_l.eq(0),
                 ]
-                with m.If(self.out_ready):
+                with m.If(warm):
+                    m.d.sync += [warm.eq(0), f_byte.eq(hdr_bytes[0])]
+                with m.Elif(emit_rdy):
                     m.d.sync += crc.eq(next_crc)
+                    with m.If(idx != 23):
+                        m.d.sync += f_byte.eq(hdr_bytes[(idx + 1)[:5]])
                     with m.If(idx == 23):
                         with m.If(rem == 0):
                             m.d.sync += [final_crc.eq(~next_crc), idx.eq(0)]
@@ -102,31 +136,42 @@ class Fls1Framer(Elaboratable):
                         m.d.sync += idx.eq(idx + 1)
 
             with m.State("PAYLOAD"):
-                next_crc = _crc32_next_byte(crc, self.payload_byte)
+                # payload_byte -> out_byte -> 8-deep CRC XOR tree -> crc was
+                # the 100 MHz critical path; trail the CRC by one cycle via
+                # registered byte_q/crc_go (header bytes use registered
+                # f_byte so their direct CRC update is short enough)
                 m.d.comb += [
                     self.busy.eq(1),
-                    self.payload_ready.eq(self.out_ready),
-                    self.out_valid.eq(self.payload_valid),
-                    self.out_byte.eq(self.payload_byte),
-                    self.out_last.eq(0),
+                    self.payload_ready.eq(emit_rdy),
+                    emit_v.eq(self.payload_valid),
+                    emit_b.eq(self.payload_byte),
+                    emit_l.eq(0),
                 ]
-                with m.If(self.payload_valid & self.out_ready):
-                    m.d.sync += crc.eq(next_crc)
+                with m.If(self.payload_valid & emit_rdy):
+                    m.d.sync += [byte_q.eq(self.payload_byte), crc_go.eq(1)]
                     with m.If(rem == 1):
-                        m.d.sync += [final_crc.eq(~next_crc), idx.eq(0)]
-                        m.next = "TRAILER"
+                        m.d.sync += idx.eq(0)
+                        m.next = "CRC_DRAIN"
                     with m.Else():
                         m.d.sync += rem.eq(rem - 1)
+                with m.Else():
+                    m.d.sync += crc_go.eq(0)
+
+            with m.State("CRC_DRAIN"):
+                m.d.comb += self.busy.eq(1)
+                m.d.sync += [crc_go.eq(0),
+                             final_crc.eq(~_crc32_next_byte(crc, byte_q))]
+                m.next = "TRAILER"
 
             with m.State("TRAILER"):
                 crc_byte = (final_crc >> (idx[:2] * 8))[:8]
                 m.d.comb += [
                     self.busy.eq(1),
-                    self.out_valid.eq(1),
-                    self.out_byte.eq(crc_byte),
-                    self.out_last.eq(idx == 3),
+                    emit_v.eq(1),
+                    emit_b.eq(crc_byte),
+                    emit_l.eq(idx == 3),
                 ]
-                with m.If(self.out_ready):
+                with m.If(emit_rdy):
                     with m.If(idx == 3):
                         m.next = "IDLE"
                     with m.Else():

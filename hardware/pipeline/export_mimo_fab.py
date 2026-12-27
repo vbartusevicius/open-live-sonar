@@ -25,6 +25,7 @@ from fls_pcb.circuit import Circuit  # noqa: E402
 from fls_pcb.footprints import PARTS  # noqa: E402
 from fls_pcb.mimo_4x64 import (  # noqa: E402
     mimo_carrier_circuit,
+    mimo_pvdf_array_circuit,
     mimo_rx_32_circuit,
     mimo_tx_4ch_circuit,
 )
@@ -37,6 +38,7 @@ MIMO_UNIT_MULTIPLIERS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("mimo-rx-32", ("mimo-rx-32-L", "mimo-rx-32-R")),
     ("mimo-tx-4ch", ("mimo-tx-4ch",)),
     ("mimo-carrier", ("mimo-carrier",)),
+    ("mimo-pvdf-array", ("mimo-pvdf-array",)),
 )
 
 # Off-board & acoustic items specific to 1x 4x64 FDM-MIMO head (Branch B, ADR-0039)
@@ -247,6 +249,7 @@ def main() -> None:
         ("mimo-rx-32", mimo_rx_32_circuit()),
         ("mimo-tx-4ch", mimo_tx_4ch_circuit()),
         ("mimo-carrier", mimo_carrier_circuit()),
+        ("mimo-pvdf-array", mimo_pvdf_array_circuit()),
     )
     all_non_lcsc: list[tuple] = []
     per_board_lcsc: dict[str, tuple[dict[str, list[str]], dict[str, tuple[str, str, str]]]] = {}

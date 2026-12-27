@@ -120,6 +120,43 @@ PARTS["soic8"] = _dual_row(8, 1.27, 5.4, pad_w=1.5, pad_h=0.6, body_l=4.9, heigh
 PARTS["soic8_ep"] = {
     "pads": PARTS["soic8"]["pads"] + [("EP", 0.0, 0.0, 2.4, 3.0)], "court": PARTS["soic8"]["court"], "height": 1.7,
 }
+# TC6320TG-G 200 V DMOS pair (DS20005697A p.1: 1SN 2GN 3SP 4GP 5DN 6DN 7DP 8DP), SOIC-8E
+# datasheet land (0.6 x 1.5 mm pads on 1.27 mm pitch, 5.4 mm row span — same as soic8).
+# Pin-field reality: pins 2 (G_N ~ HV_NEG+10 V) and 3 (S_P = HV_POS) differ by ~170 V but sit
+# 1.27 mm apart, and the package's own pin gaps are 0.67 mm — so a TRACK can never legally
+# attach to pads 2/3 under the 1.25 mm cross-domain rule (any leaving copper starts ~0.97 mm
+# from the neighbour pad). Solution WITHOUT router stubs: staggered "dog-bone" land-extension
+# pads (same pin number, extra copper toe fanning outward in -X and away in Y from the
+# cross-domain pair). Pad<->pad is covered by the hv_term component-termination rule and pad
+# local clearance 0.2 mm; tracks then attach only at toe tips, which sit >= 1.25 mm from every
+# cross-domain pad edge by construction:
+#   toes: SN y[-2.7,-1.95] tip -2.3 | GN y[-1.7,-0.9] tip -1.3 | SP y[+0.9,+1.7] | GP y[+1.95,+2.7]
+#   -> SN/GN and SP/GP tip pairs same domain (>=0.2 mm ok); GN vs SP toe gap 1.8 mm edge.
+_soic8_pads = PARTS["soic8"]["pads"]            # x = +-2.7 centre, w 1.5 (span 1.95..3.45), h 0.6
+_toe = lambda num, x0, x1, y0, y1: (num, (x0 + x1) / 2.0, (y0 + y1) / 2.0, abs(x1 - x0), abs(y1 - y0))
+# Left-column escapes: END pins fan vertically (pin1 SN -> -y, pin4 GP -> +y) into pad-free
+# space; INTERIOR pins get straight -X toes that overlap only their own pad's y-band
+# (zero same-package shorts possible). Track attach lanes that satisfy the matrix:
+#   G_N  -> toe2 bottom edge (y -0.935): >=1.25 from HVP toe3 top (0.935), >=0.2 from SN toe1.
+#   HV_POS -> toe3 top edge (y +0.935): >=1.25 from HVN toe2 top (-0.335).
+#   HV_NEG/G_P -> the vertical toes' outer ends (y -4.8 / +4.8), clear of everything.
+PARTS["soic8_hv"] = {
+    "pads": [
+        *_soic8_pads,
+        _toe("1", -3.3, -2.1, -4.4, -2.0),        # SN: vertical -y toe (HVN)
+        _toe("2", -7.6, -3.0, -0.935, -0.335),    # GN: straight -X toe (HVN)
+        _toe("2", -7.6, -6.9, -1.50, -0.335),     # GN: tip elbow down -> attach zone x~-7.25
+        _toe("3", -5.9, -3.0, +0.335, +0.935),    # SP: short -X toe (HVP)
+        _toe("3", -5.9, -5.2, +0.80, +1.60),      # SP: tip elbow up   -> attach zone x~-5.55
+        _toe("4", -3.3, -2.1, +1.6, +4.4),        # GP: vertical +y toe (HVP)
+        # right column drain toes (+X); pins 5-8 are all the MIMO_TX output node (same net)
+        _toe("5", +3.0, +6.7, +1.60, +2.20),      # DN
+        _toe("6", +3.0, +6.7, +0.30, +0.95),      # DN
+        _toe("7", +3.0, +6.7, -0.95, -0.30),      # DP
+        _toe("8", +3.0, +6.7, -2.20, -1.60),      # DP
+    ],
+    "court": (15.6, 9.6), "height": 1.7,
+}
 PARTS["eth_xfmr_24"] = _dual_row(24, 1.27, 11.2, pad_w=1.6, pad_h=0.65, body_l=17.6, height=5.7)
 PARTS["hdr_2x4"] = {
     "pads": [(str(2 * i + 1 + r), (r - 0.5) * 2.0, (i - 1.5) * 2.0, 1.3, 1.3) for i in range(4) for r in range(2)],
@@ -133,18 +170,40 @@ PARTS["sod123_hv"] = _two(1.0, 1.2, 3.2, 5.2, 2.4)
 PARTS["sod123_hv"]["height"] = 1.3
 PARTS["smb"] = _two(2.0, 2.2, 4.3, 7.0, 4.4)
 PARTS["smb"]["height"] = 2.4
+PARTS["sma_hv"] = _two(1.5, 1.6, 4.0, 6.0, 3.0)
+PARTS["sma_hv"]["height"] = 2.2
+# Sensirion SHTC3 DFN-4-EP 2x2 mm: pads 1=VDD,2=SCL,3=SDA,4=VSS, center pad=VSS
+PARTS["dfn4_2x2"] = {
+    "pads": [("1", -0.50, -0.75, 0.45, 0.8), ("2", -0.50, 0.75, 0.45, 0.8),
+             ("3", 0.50, 0.75, 0.45, 0.8), ("4", 0.50, -0.75, 0.45, 0.8), ("EP", 0.0, 0.0, 0.9, 0.5)],
+    "court": (3.2, 3.2), "height": 0.8,
+}
 PARTS["r1206"] = _two(1.0, 1.6, 3.0, 4.8, 2.4)
 PARTS["r1206"]["height"] = 0.8
 PARTS["c1206"] = _two(1.0, 1.6, 3.0, 4.8, 2.4)
 PARTS["c1206"]["height"] = 1.1
 PARTS["c1812"] = _two(1.2, 3.2, 4.2, 6.2, 4.2)
 PARTS["c1812"]["height"] = 2.5
+PARTS["c2220"] = _two(2.0, 5.0, 4.5, 6.6, 6.0)              # 2220 22uF/250V HV bank cap
+PARTS["c2220"]["height"] = 2.8
 PARTS["led0805"] = _two(1.0, 1.2, 2.1, 3.8, 2.0)
 PARTS["led0805"]["height"] = 0.8
 PARTS["ind_4x4"] = _two(1.4, 3.6, 3.2, 5.4, 4.6)
 PARTS["ind_4x4"]["height"] = 1.8  # Taiyo Yuden NR4018T2R2M 4x4x1.8 mm low-profile shielded 2 MHz buck inductor
 PARTS["ind_6x6_hv"] = _two(1.6, 4.8, 4.6, 7.0, 6.4)
 PARTS["ind_6x6_hv"]["height"] = 4.5
+PARTS["ind_12x12_hv"] = _two(3.5, 6.5, 9.0, 13.5, 13.5)      # Coilcraft MSS1278 12.5x12.5
+PARTS["ind_12x12_hv"]["height"] = 8.0
+PARTS["r1210"] = _two(1.2, 2.6, 3.2, 4.6, 3.4)              # 1210 0.5W bleeder
+PARTS["r1210"]["height"] = 0.7
+PARTS["r2512"] = _two(1.5, 3.4, 5.0, 7.0, 4.4)              # 2512 2W (HV current sense)
+PARTS["r2512"]["height"] = 0.7
+# TO-252/DPAK HV N-FET (SUD15N15): 1=G 2=D 3=S, tab pad 4=D; >=1.0 mm HV pad gaps
+PARTS["dpak_hv"] = {
+    "pads": [("1", -2.28, 3.8, 1.2, 2.2), ("2", 0.0, 3.8, 1.2, 2.2), ("3", 2.28, 3.8, 1.2, 2.2),
+             ("4", 0.0, -2.2, 5.4, 6.2)],
+    "court": (7.6, 11.0), "height": 2.4,
+}
 # SOT-223 250 V MOSFET & 8-pin HV flyback transformer: >= 1.35 mm pad-to-pad gaps keep >= 1.0 mm HV clearance.
 PARTS["sot223_hv"] = {
     "pads": [("1", -2.3, 3.15, 0.95, 1.4), ("2", 0.0, 3.15, 0.95, 1.4),
@@ -167,9 +226,21 @@ PARTS["shld_pad"] = {"pads": [("1", 0, 0, 2.4, 2.4)], "court": (3.2, 3.2), "heig
 PARTS["wire_pads_4"] = {"pads": [(str(i + 1), 0, (i - 1.5) * 3.0, 2.0, 1.4) for i in range(4)], "court": (2.6, 11.0),
                         "height": 0.5}               # HV wire solder pads in one row: 1.6 mm gaps (≥ 1.0 mm HV rule)
 PARTS["pogo"] = {"pads": [("1", 0, 0, 1.2, 1.2)], "court": (1.44, 1.44), "height": 3.3}
+# Template-only feed/bus terminal pad for the tiled rx-slice cell (never on a real board)
+PARTS["tap_pad"] = {"pads": [("1", 0, 0, 0.6, 0.6)], "court": (1.3, 1.3), "height": 0.2}
 # outer columns sit 0.685 mm from the 55 mm board edge (1.73 mm acoustic pitch): 0.9 mm pad keeps 0.235 mm copper
 # to edge (rule 0.2 mm = JLCPCB routed-edge minimum, to confirm); the 1.0 mm pin barrel still lands on it
 PARTS["pogo_edge"] = {"pads": [("1", 0, 0, 0.9, 0.9)], "court": (1.2, 1.2), "height": 3.3}
+# --- mimo-pvdf-array: bare-ENIG electrode strips (F.Cu + mask aperture, NO paste / no silkscreen)
+# Strip pad + tented/plugged 0.30 mm via pad merged into ONE footprint (same pin number -> same net):
+# avoids a separate VIA footprint's courtyard overlapping the strip.
+PARTS["pvdf_el"] = {"pads": [("1", 0, 0, 1.05, 44.0), ("1", 0, 21.3, 0.65, 0.65, 0.30)],
+                    "court": (1.25, 44.3), "height": 0.2, "bare_cu": True}
+PARTS["gnd_rail"] = {"pads": [("1", 0, 0, 88.0, 1.4)], "court": (88.2, 1.6), "height": 0.2,
+                     "bare_cu": True}
+PARTS["gnd_rail_v"] = {"pads": [("1", 0, 0, 46.0, 1.2)], "court": (46.9, 1.4), "height": 0.2,
+                       "bare_cu": True}
+PARTS["via_s"] = {"pads": [("1", 0, 0, 0.65, 0.65)], "court": (1.1, 1.1), "height": 0.2, "drill": 0.30}
 PARTS["ptc_1812"] = {**_two(1.4, 3.2, 4.1, 6.2, 4.0), "height": 1.1}
 PARTS["essop10_ep"] = {
     **_dual_row(10, 1.00, 5.4, pad_w=1.2, pad_h=0.58, body_l=5.1, height=1.75),
@@ -231,8 +302,13 @@ PARTS["qfn29_4x4"] = {
 for _name, _fp in PARTS.items():                  # courtyard ≥ pad extent + margin (the placer packs courtyards)
     if _name.startswith("pogo") or _name == "sodimm_200":  # sodimm_200 latch arms modeled explicitly in layout/cpsat
         continue
-    m = 1.0 if _name in ("qfn32_4x4", "qfn32_5x5", "qfn16_35x4") else (
-        0.70 if _name in ("vssop10", "tqfp32_5x5") else (IC_MARGIN if _name.startswith(("qfn", "tssop", "b2b")) else COURT_MARGIN))
-    ex = max(abs(x) + w / 2 for _, x, _, w, _ in _fp["pads"]) + m
-    ey = max(abs(y) + h / 2 for _, _, y, _, h in _fp["pads"]) + m
+    # HV-carrying footprints get a 1.35 mm courtyard halo so every HV pad edge stays >= ~1.3 mm
+    # from any foreign pad (pad<->pad is the hv_term termination exemption at 0.2 mm).
+    m = 0.08 if _name in ("pvdf_el", "gnd_rail", "gnd_rail_v") else (
+        1.35 if _name in ("c2220", "r1210", "r2512", "r1206", "c1206", "sma_hv", "dpak_hv",
+                          "ind_12x12_hv", "shld_pad", "jst_xh_2", "jst_xh_4") else (
+        1.0 if _name in ("qfn32_4x4", "qfn32_5x5", "qfn16_35x4") else (
+        0.70 if _name in ("vssop10", "tqfp32_5x5") else (IC_MARGIN if _name.startswith(("qfn", "tssop", "b2b")) else COURT_MARGIN))))
+    ex = max(abs(pd[1]) + pd[3] / 2 for pd in _fp["pads"]) + m
+    ey = max(abs(pd[2]) + pd[4] / 2 for pd in _fp["pads"]) + m
     _fp["court"] = (round(max(_fp["court"][0], 2 * ex), 2), round(max(_fp["court"][1], 2 * ey), 2))

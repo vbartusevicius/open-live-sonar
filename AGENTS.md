@@ -4,13 +4,15 @@ A custom **live (phased-array) imaging sonar** for angling, built for the owner'
 (≈ 90–100 m wide, mostly 0.75–2 m deep, fast, stony) and lakes. Targets: salmon, asp, barbel; vendace under ice.
 Not another Deeper: a Deeper is a single-beam echosounder with no angular resolution.
 
-- **Primary: Stake head** (ADR-0009/0034/0035/0036): 512 kHz 120° fan on a stake, pole or clamp; ~2.8° thin beam sees
-  15–40 m in shallow water. Potted Cat6 (`1000BASE-T` + `12–24 V` passive PoE) to `Wi-Fi 6` pocket pod, Android app.
-  Modular: 32 → 64 → 128 (`docs/modular-design.md`).
+- **Primary: `4×64` wideband FDM-MIMO** (ADR-0039/0040): PVDF-on-PCB RX + four PZT-4 TX bands, ECP5 DDC,
+  Cat6/1000BASE-T to the pocket pod, Android app. Legacy modular 32 → 64 → 128 PZT Stake head is archived
+  (ADR-0041: code in `archive/legacy-32-128ch-2026-12-27.zip`, info in `docs/legacy-32-128ch.md`) and remains a
+  fallback restorable from the ZIP.
 - Secondary: castable **Float** puck (ADR-0003/0009/0010), sharing front-end, `dsp/` and app.
 - Personal use, fresh water, ≈ €1,000 budget. Limits: `docs/feasibility.md`.
 
-Status: **phase 0 (foundations, desk work)**. No hardware exists. Nothing here is validated.
+Status: **pre-first-prototype**. No hardware exists. Nothing here is validated; one measurement-first `4×64` PCB set
+is allowed only after pre-order gates pass (ADR-0040).
 
 This file holds only current rules, structure and pointers. Keep it under 12 KB with lines ≤ 120 chars
 (`python3 tools/check_docs.py`). Decisions go to `docs/decisions/`, facts to `docs/`, history to git.
@@ -21,37 +23,31 @@ This file holds only current rules, structure and pointers. Keep it under 12 KB 
 | --- | --- |
 | `docs/market/competitive-analysis.md` | competitor specs, LT/EU prices, features (M-*), gaps (G-*), components |
 | `docs/redesign-trade-study.md` | commercial resolution, wading readiness, SpaceX ranking, rejected options |
-| `docs/mimo-virtual-array.md` | **ACTIVE TRY-NOW: `4×64` 3-D Wideband FDM-MIMO** (`ADS7046` + PVDF + ECP5) |
+| `docs/mimo-virtual-array.md` | **PRIMARY: `4×64` 3-D Wideband FDM-MIMO** (`ADS7046` + PVDF + ECP5) |
 | `docs/medical-asic-64ch.md` | **Medical ASIC 64-ch**: `AFE5832LP`/`TX7332` vs Zero-BGA & BGA mitigation |
 | `docs/feasibility.md` | **plain-language limits**: castable (§1–7), stake head in the Neris (§8), decisions |
 | `docs/cad.md` | Docker CAD & PCB pipeline commands and `build/` layout |
 | `docs/mechanical-fixing.md` | 5 m cartridge load path, Z-axis clearance stack, budgets, assembly (ADR-0023/0035) |
 | `docs/simplification-review.md` | researched off-the-shelf fixes for cost/manufacturing pains (ADR-0024) |
-| `docs/rfq-array-plate.md` | purchase spec for the finished `32 × 1` / `128 × 1` array plate + PZT-4 TX strip |
-| `docs/acoustic-stack.md` | finished vendor plate + `SUS304` L-bezel + Hard-PU perimeter fill (ADR-0026/0035) |
-| `docs/build-plan-32ch.md` | where to order the first 32-ch build, JLCPCB + external BOMs, hand assembly |
-| `docs/modular-design.md` | 32 → 128 design, **per-module price breakdown**, `Wi-Fi 6` pocket pod |
+| `docs/rfq-array-plate.md` | (legacy) `32 × 1` / `128 × 1` array plate + PZT-4 TX strip purchase spec |
+| `docs/acoustic-stack.md` | (legacy) vendor plate + `SUS304` L-bezel + Hard-PU fill (ADR-0026/0035) |
+| `docs/build-plan-32ch.md` | (legacy) 32-ch build plan, JLCPCB + external BOMs, hand assembly |
+| `docs/modular-design.md` | (legacy) 32 → 128 design, per-module price breakdown, `Wi-Fi 6` pocket pod |
+| `docs/legacy-32-128ch.md` | **archived legacy head**: board/enclosure/BOM data, ZIP path + sha256, restore steps |
 | `docs/requirements.md` | requirement IDs, priority P0/P1/P2, acceptance, verification method |
 | `docs/acoustics.md` | physics and budgets: resolution, element count, absorption, ping rate, data/compute rates |
 | `docs/architecture.md` | block diagram, subsystem specs, software layering, repository layout |
 | `docs/roadmap.md` | phases 0–5, gate criteria, budget plan |
 | `docs/risks.md` | risk register; owner answers; open questions with assumed defaults |
 | `docs/lessons-learned.md` | flaws F1–F12 of the previous three projects and the patterns kept |
-| `docs/decisions/` | 17 consolidated ADRs (index in its README) |
+| `docs/decisions/` | consolidated ADRs (index in its README) |
 | `tools/acoustics/array_budget.py` | generates every number in `docs/acoustics.md` |
 
 ## Baseline (see ADRs for the reasoning)
 
-- Stake head array (ADR-0034): 1–4 slots × 32 cols × 1 row (50 mm, 512 kHz, 1.49 mm pitch, 120° fan; 3-row deferred).
-- Split RX module (ADR-0034): `rx-front-32` (pogos → 2-stage OPA2836 LNA + MFB LPF) + `rx-adc-32` (CBT3253 Tayloe I/Q
-  → 8 × ADS131M08 at 32 kSPS, Global-Chop off, 8 DOUT lanes) → J1 50P stacker to `carrier`.
-- Array & seal (ADR-0023/0026/0035): 6.80 mm vendor plate (1.0 mm soft PU + 1.5 mm co-diced conductive λ/4 + 4.3 mm
-  PZT) in SUS304 L-bezel with 1.0 mm Hard-PU fill and 2.5 mm radial O-ring; PVDF fallback (ADR-0019). Never stiff
-  continuous layers across elements; never 245 °C reflow on PZT.
-- ECP5 Carrier & TX (ADR-0021/0035/0036): rectangular `carrier`, Colorlight i9 v7.2 (8 mm Standard-Key J5 + MP1/MP2
-  latch pads, FPGA facing lid, PCLKT 89/91) + 64 MB HyperRAM; 16.384 MHz TCXO + LVC74 divider/retimer + 27 Ω star;
-  TPS7A2045 +5V_ANA LDO + 2.048 MHz-synced LMR14030 bucks; 50–200 Vpp CHIRP pulser (≥ 22 µF, Q ≤ 12, ±110 V HW OVP,
-  < 5 s bleed, ≥ 1.0 mm HV clr); ICM-42688-P (32.768 kHz CLKIN), MMC5983MA, B57861 NTC, 20×40 mm foil, T568B FTP.
+- Primary array (ADR-0039/0040): `64×1` PVDF-on-PCB RX + `4×` corner PZT-4 TX, `400–795 kHz`. The legacy
+  `32/64/128`-ch head (ADR-0034/0035/0036: split RX module, SUS304 bezel, ECP5 carrier, 50–200 Vpp pulser) is
+  archived (ADR-0041); full specs in `docs/legacy-32-128ch.md`, code in the ZIP.
 - Dry side & app (ADR-0011/0036): ASA pocket pod (12 V PD PoE + MT7981 Wi-Fi 6 AP bridge; optional ESP32-P4) →
   TypeScript + WASM `dsp/` Capacitor Android app; phone GPS (ADR-0012).
 - Modes follow head orientation (IMU ±0.5° level): Perspective (horizontal, thin slab), Forward/Down (rotated 90°).
@@ -63,8 +59,10 @@ This file holds only current rules, structure and pointers. Keep it under 12 KB 
 
 ### Evidence and process
 
-1. **Bench first** (ADR-0005). No custom PCB before phase 2, no final housing before phase 3. A gate passes only on
-   measured data in `bench/results/`. A test that checks a model against itself is not evidence.
+1. **Bench evidence** (ADR-0005/0040). Gates needing the prototype pass only on measured data in `bench/results/`;
+   a test that checks a model against itself is not evidence. Exactly one measurement-first `4×64` PCB set may be
+   ordered before G1 data after electrical, assembly, supply, firmware and owner-safety gates pass. No housing/CNC,
+   second spin, extra set, production spend, or performance claim before measured G1 data.
 2. Every numeric claim in docs is either measured (cite `bench/results/...`), computed by a committed script (cite
    it), or taken from a datasheet/spec (cite the URL). Mark inferences as **(est.)**.
 3. Requirements are referenced by ID in code, tests, bench procedures and commits where relevant.
@@ -143,11 +141,12 @@ hardware/    pipeline/  fls_pcb/  tests/
 | --- | --- |
 | Regenerate acoustic budgets | `python3 tools/acoustics/array_budget.py` |
 | Check AGENTS.md size/line length and ADR index | `python3 tools/check_docs.py` |
-| Concept & RFQ drawings (`build/drawings/`) | `python3 tools/drawings/stake_head.py` |
+| Concept & RFQ drawings (`build/drawings/`) | `python3 tools/drawings/mimo_4x64_front.py` |
 | CAD parts + previews (`build/mechanical/`) | `docker compose run --rm -T cad mechanical/scripts/build_enclosure.py` |
-| CAD tests (`46` checks) | `docker compose run --rm -T cad -m pytest -c mechanical/pytest.ini mechanical/tests -q` |
-| PCB build (`export_views.py`, `export_fab.py`) | `docker compose run --rm -T pcb hardware/pipeline/build_boards.py` |
-| PCB route (`FANOUT=false`) | `hardware/pipeline/route.sh <board> 180` |
+| CAD tests | `docker compose run --rm -T cad -m pytest -c mechanical/pytest.ini mechanical/tests -q` |
+| 4x64 PCB build | `docker compose run --rm -T pcb hardware/pipeline/build_mimo_boards.py` |
+| 4x64 board SVGs | `docker compose run --rm -T pcb hardware/pipeline/export_views.py mimo-4x64` |
+| Route 4x64 / pod | `hardware/pipeline/route_mimo.sh <board> 180` / `hardware/pipeline/route.sh 180` |
 | PCB gate tests | `docker compose run --rm -T pcb -m pytest -c hardware/pytest.ini hardware/pipeline/tests -q` |
 
 ## Working agreements for agents

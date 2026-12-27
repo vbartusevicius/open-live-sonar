@@ -1,0 +1,32 @@
+* rx_front.cir -- generated from mimo-rx-32; PVDF 1.6nF source, +21dB TGC step
+Vsig SIG 0 AC 1
+Cpvdf SIG INN 1.6n
+Rs1 INN LNA 1000.0
+V3A V3A 0 3.3
+DUP LNA V3A DBAV
+DLO 0 LNA DBAV
+.model DBAV D(IS=10n RS=5 N=1.5 BV=100 IBV=1u)
+* OPA2810: VCVS GBW=70MHz, closed gain 1+Rf/Rg=11
+E1 OP 0 LNA FB 1000
+Rpo OP OP2 50
+Cpo OP2 0 22.7p
+RFB OP2 FB 10000.0
+RG FB VCM 1000.0
+VCM VCM 0 1.5
+RAA OP2 AIN 68.0
+CAA AIN 0 2.2000000000000003e-09
+* ADS7046 S/H at 2.4MSPS: sample switch + 20pF bucket
+SSH AIN ADCCK SH0 0 SW
+.model SW SW(RON=10 ROFF=100Meg VT=1.6 VH=0.2)
+Vsh SH0 0 PULSE(0 3.3 0 1n 1n 260n 416.7n)
+CSH ADCCK 0 20p
+.ac dec 60 100k 5Meg
+.noise V(AIN) Vsig dec 20 100k 5Meg 1
+.control
+run
+setplot ac1
+print vdb(AIN)
+setplot noise2
+print onoise_total
+.endc
+.end

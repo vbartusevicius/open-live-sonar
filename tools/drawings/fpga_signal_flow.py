@@ -2,7 +2,7 @@
 """Generate end-to-end hardware-to-FPGA-to-FTP signal flow & firmware block diagram SVG.
 
     python3 tools/drawings/fpga_signal_flow.py
-    -> build/drawings/v2-1row-120deg/fpga-signal-flow.svg
+    -> build/drawings/fpga/fpga-signal-flow.svg
 """
 
 from __future__ import annotations
@@ -10,7 +10,7 @@ from __future__ import annotations
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "build" / "drawings" / "v2-1row-120deg" / "fpga-signal-flow.svg"
+OUT = ROOT / "build" / "drawings" / "fpga" / "fpga-signal-flow.svg"
 
 W, H = 1600, 960
 ELEMENTS: list[str] = []

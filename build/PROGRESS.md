@@ -1,5 +1,11 @@
 # Build Artifacts & Progress Summary (`v2-1row-120deg` Baseline)
 
+> **Archived 2026-12-27 (ADR-0041):** the legacy `32/64/128`-ch stake head (`v2-1row-120deg`) is removed from the
+> working tree; code + generated output are in `archive/legacy-32-128ch-2026-12-27.zip` (see `docs/legacy-32-128ch.md`).
+> The surviving `build/` serves the `4×64` MIMO and pocket-pod designs: `build/pcb/mimo-4x64/`,
+> `build/pcb/mimo-4x64/pocket-poe/`, `build/mechanical/pocket-pod/`, `build/drawings/fpga/`. The historical
+> content below describes the archived legacy baseline.
+
 Updated: 2026-11-20 (`carrier` ECP5 PCB designed, placed with OR-Tools CP-SAT, routed 0/0 DRC-clean, 3D-fit-verified; `build/` organized per board/head folder).
 Authoritative ADRs: `docs/decisions/0021-transmit-chain-single-clock.md`, `0032`, `0033`, `0034`, `0035`, `0036`, `0037`.
 
@@ -15,7 +21,7 @@ Authoritative ADRs: `docs/decisions/0021-transmit-chain-single-clock.md`, `0032`
   - `tx-board/` (incl. `fab/`) — `4` parts, `0` unrouted, `0` DRC violations (`8` tracks, `1` via, `>= 1.0 mm` HV clearance)
   - `carrier/` (incl. `fab/` and `carrier_components.csv`) — pure `70.10 x 72.80 mm` rectangle (`0` internal slot cutouts), `170` parts, `0` unrouted, `0` DRC violations (`2,322` tracks, `432` vias, `>= 1.0 mm` HV clearance, `0.25 mm` 3W crosstalk shield on clocks/analog)
   - `carrier-128/` (incl. `fab/` and `carrier-128_components.csv`) — pure `213.14 x 72.80 mm` rectangle (`6` M2.5 standoffs), `228` parts, `0` unrouted, `0` DRC violations (`4,571` tracks, `927` vias), supporting any `1, 2, 3, or 4` connected RX modules (`32/64/96/128 ch`) with per-slot EEPROM/DRDY auto-detection, per-slot `300 mA` `+5V_ANA` LDOs, per-slot `VCM` `R_iso`, and `Hi-Z` clock gating on empty slots
-  - `views/<board>/` — per-board `front`, `back`, `inner1-gnd`, `inner2-power`, `overlay` SVGs + `.glb` 3D models
+  - `views/<board>/` — per-board `front`, `back`, `inner1-gnd`, `inner2-power`, `overlay` SVGs
 
 ## 2. ECP5 Carrier (`carrier`) Highlights
 

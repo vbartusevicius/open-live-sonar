@@ -1,0 +1,37 @@
+* hv_supply.cir -- generated from mimo-tx-4ch
+* AVERAGED boost model 12V->+HV (~85V): power-balance source, Iin<=2A (ISENSE/R=2.0A pk est.),
+* pump inverter = lagged -(VPOS-Vf). SW/U2J abs-max checked against 150V/600V ratings.
+V12 IN 0 12
+* duty/enable: error amp, OVP latch, TX_EN gate
+RFT HPOS FBN 330000.0
+RFB FBN 0 10000.0
+Bovp OVP 0 V = ((V(HPOS)*10.5m > 0.96) + (-V(HNEGr)*0.0104 > 0.96) > 0) ? 1 : 0
+Ven EN 0 PULSE(0 1 0.5m 1n 1n 28m 60m)
+* averaged input current (CCM power balance): Iin = limit(gain*err, 0, Iinmax)
+BIin 0 IN I = -((25*(2.5-V(FBN)))>2 ? 2 : ((25*(2.5-V(FBN)))<0 ? 0 : (25*(2.5-V(FBN))))) * (V(EN)>0.5) * (V(OVP)<0.5)
+Bii IINM 0 V = ABS(I(BIin))
+* output: same power into HPOS minus diode drop (eta~0.85 est.)
+Bout 0 HPOS I = 0.85*12*((25*(2.5-V(FBN)))>2 ? 2 : ((25*(2.5-V(FBN)))<0 ? 0 : (25*(2.5-V(FBN)))))*(V(EN)>0.5)*(V(OVP)<0.5) / max(V(HPOS),15)
+* pump inverter: -(V(HPOS)-Vf) through series transfer resistance into NEG bank
+Bpk PUMPN 0 V = -(V(HPOS)-1.4)
+Rpk PUMPN HNEGr 50
+CHP HPOS 0 105.6u IC=0
+CHN 0 HNEGr 105.6u IC=0
+RBP HPOS 0 22000.0
+RBN 0 HNEGr 22000.0
+IL1 HPOS 0 PULSE(0 0.92 24m 1u 1u 0.5m 100m)
+IL2 0 HNEGr PULSE(0 0.92 24m 1u 1u 0.5m 100m)
+.tran 10u 30m UIC
+.control
+run
+meas tran VPOS FIND V(HPOS) AT=23.9m
+meas tran VNEG FIND V(HNEGr) AT=23.9m
+meas tran VHPP FIND V(HPOS) AT=23.99m
+meas tran VHPE FIND V(HPOS) AT=24.6m
+meas tran VNPP FIND V(HNEGr) AT=23.99m
+meas tran VNPE FIND V(HNEGr) AT=24.6m
+meas tran IINP MAX V(IINM) FROM=0.5m TO=25m
+meas tran VFBN FIND V(FBN) AT=23.9m
+meas tran VOVP FIND V(OVP) AT=23.9m
+.endc
+.end

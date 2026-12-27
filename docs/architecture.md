@@ -1,18 +1,25 @@
-# System architecture (baseline v1.0 — `v2-1row-120deg`)
+# System architecture (`4×64` MIMO primary; legacy `v2-1row-120deg` fallback)
 
-Status: Phase 0 baseline, consolidated 2026-11-21 (ADRs 0008–0037). The **Stake head** is primary (ADR-0009/0034) and
-the castable **Float** puck is secondary (ADR-0003/0010). All 4 Stake-head PCBs and both 32/128-ch CAD enclosures build
-and pass automated gates cleanly, but **no physical hardware is built or bench-validated yet**. Figures marked **(est.)**
-await Phase 1–2 bench measurements.
+Status: consolidated 2026-12-26. The **`4×64` wideband FDM-MIMO head is primary** (ADR-0039/0040); the legacy modular
+`32/64/128`-channel PZT Stake head documented in most of this file is the fallback, and the castable **Float** puck is
+secondary. No physical hardware is built or bench-validated. Exactly one measurement-first MIMO PCB set may be ordered
+before Gate-G1 data only after electrical, assembly, supply, firmware and owner-safety gates pass.
 
 ## 1. Product family
 
 | Head | Configuration | Status |
 | --- | --- | --- |
-| **Stake head** | **512 kHz, 120° fan (`1.49 mm` pitch), 1 fixed `50 mm` row (`~2.8°` slab)**, modular `32 → 64 → 128` ch on river stake / pole / boat clamp; potted Cat6 (`1000BASE-T` + `12–24 V` passive PoE) to `Wi-Fi 6` wader-pocket pod | **Primary (P0/P1)** |
+| **`4×64` MIMO head** | `64×` PVDF-on-PCB RX + `4×` corner PZT-4 TX, simultaneous `400–795 kHz` FDM CHIRPs, ECP5 in-head DDC, Cat6 to pocket pod | **Primary** |
+| **Legacy Stake head** | **512 kHz, 120° fan**, modular `32 → 64 → 128` ch on stake / pole / boat clamp; potted Cat6 to `Wi-Fi 6` pod | Fallback |
 | **Float puck** | Castable Ø ≈ 78 mm, ≤ 150 g, `16 → 32` ch ~512 kHz ±30° down-looking fan, Li-ion + Qi, Wi-Fi raw I/Q to phone WASM | Secondary (P2) |
 
-## 2. Stake head: end-to-end block diagram
+## 2. Primary `4×64` MIMO architecture
+
+See ADR-0039 and `docs/mimo-virtual-array.md` for the authoritative primary array, band plan, AFE/ADC, ECP5 DDC,
+3-D interferometric processing, safety requirements, and phase-0 simulation evidence. This file does not repeat those
+numbers because the primary PCB implementation is still under audit and no measured hardware exists.
+
+## 3. Legacy fallback Stake head: end-to-end block diagram
 
 ```text
  WET STAKE HEAD (5 m FDM ASA / ASA-CF shell, SUS304 L-bezels)          CABLE (5–10 m)    WADER-POCKET POD              PHONE / TABLET
@@ -32,7 +39,7 @@ await Phase 1–2 bench measurements.
 └──────────────────────────────────────────────────────────────────┘
 ```
 
-## 3. Core subsystems (Stake head)
+## 4. Core subsystems (legacy fallback Stake head)
 
 ### Acoustic front & 5 m cartridge seal (ADR-0023/0026/0034/0035, `docs/rfq-array-plate.md`)
 - **Uniform `6.80 mm` vendor plate:** `1.00 mm` continuous soft `Rho-c` PU + `1.50 mm` co-diced conductive `λ/4` matching
@@ -70,7 +77,7 @@ await Phase 1–2 bench measurements.
   `J7` bezel NTC (`TDK B57861S0103F040` + `MG 8329TCM`), and `J8` `20 × 40 mm` internal top-wall Cu/Al capacitive
   submersion foil (`U53` Schmitt oscillator).
 
-## 4. Software & gateware layering
+## 5. Software & gateware layering
 
 ```text
  fpga/ (ECP5 gateware: SPI capture, cal weights, CHIRP FIR, bistatic Fresnel-FFT, CF, 16–32 ping Doppler; cocotb vs dsp/)
@@ -82,13 +89,13 @@ await Phase 1–2 bench measurements.
  dsp/ (pure portable C++20): golden reference for fpga/, native tools/replay & sim/, and WASM for app/ & Float
 ```
 
-## 5. Repository & `build/` layout
+## 6. Repository & `build/` layout
 
 | Path | Contents |
 | --- | --- |
-| `docs/`, `docs/decisions/` | Architecture, physics, RFQ, build plan, requirements, risks, and 17 consolidated ADRs |
-| `tools/` | `acoustics/array_budget.py`, `drawings/*.py` (RFQ & head SVGs), `check_docs.py` |
-| `mechanical/` | CadQuery parametric enclosure, `SUS304` bezels, Z-stack & tolerance budgets (`46` pytest checks) |
-| `hardware/pipeline/` | Schematic-as-code, OR-Tools CP-SAT placers, FastRoute 0.1.14 + `clean_tracks`, fab/view exporters (`8` gate tests) |
-| `build/` *(git-ignored)* | `pcb/v2-1row-120deg/<board>/` (+ `fab/`, `views/<board>/`), `mechanical/<32ch\|128ch>/`, `drawings/v2-1row-120deg/` |
+| `docs/`, `docs/decisions/` | Architecture, physics, RFQ, build plan, requirements, risks, and consolidated ADRs |
+| `tools/` | `acoustics/array_budget.py`, `drawings/*.py` (MIMO & FPGA SVGs), `check_docs.py`, `package_release.py` |
+| `mechanical/` | CadQuery parametric pocket-pod enclosure, Z-stack & tolerance budgets |
+| `hardware/pipeline/` | Schematic-as-code, OR-Tools CP-SAT placers, FastRoute 0.1.14 + `clean_tracks`, fab/view exporters |
+| `build/` *(git-ignored)* | `pcb/mimo-4x64/<board>/` (4x64 boards and `pocket-poe`, + `fab/`), `pcb/mimo-4x64/views/<board>/`, `mechanical/pocket-pod/`, `drawings/fpga/` |
 | *Planned (create on start)* | `spec/`, `bench/`, `dsp/`, `fpga/`, `app/`, `sim/`, `bank/`, `puck/`, `test-data/` |

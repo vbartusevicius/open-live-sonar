@@ -1,0 +1,27 @@
+# LMR16030SDDAR (C136648) 60V 3A sync buck, HSOIC-8 (replaces LMR14030: same pinout, 60V input)
+# Source: TI SNVSAH9A (lmr16030.pdf) p.3 DDA package pin functions:
+#   1=BOOT(0.1uF to SW), 2=VIN, 3=EN, 4=RT/SYNC, 5=FB(Vref 0.75 V), 6=SS, 7=GND, 8=SW, EP=GND
+part: LMR16030SDDAR
+footprint: soic8_ep
+pins:
+  1: BOOT
+  2: VIN
+  3: EN
+  4: RT
+  5: FB
+  6: SS
+  7: GND
+  8: SW
+  EP: EP
+required: [BOOT, VIN, EN, RT, FB, SS, GND, SW, EP]
+supply:
+  VIN: ["+12V_POE"]
+  EN: ["+12V_POE", "EN_*"]
+  GND: [GND]
+  EP: [GND]
+  BOOT: ["*_BOOT"]
+  SW: ["*_SW"]
+  FB: ["*_FB"]
+  RT: ["*_RT"]
+  SS: ["*_SS"]
+nc: []

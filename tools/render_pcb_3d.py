@@ -14,7 +14,7 @@ from pathlib import Path
 import pcbnew
 
 ROOT = Path(__file__).resolve().parents[1]
-PCB_ROOT = ROOT / "build" / "pcb" / "v2-1row-120deg"
+PCB_ROOT = ROOT / "build" / "pcb" / "mimo-4x64"
 OUT_DIR = ROOT / "docs" / "images" / "pcb"
 
 # VRML 2.0 coordinates in KiCad are in inches (1 unit = 2.54 mm).
@@ -224,7 +224,7 @@ def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as td:
         wrl_dir = Path(td)
-        for routed in sorted(PCB_ROOT.glob("*/*-routed.kicad_pcb")):
+        for routed in sorted(PCB_ROOT.glob("pocket-poe/*-routed.kicad_pcb")):
             name = routed.stem.replace("-routed", "")
             board = pcbnew.LoadBoard(str(routed))
             pcbnew.ZONE_FILLER(board).Fill(board.Zones())

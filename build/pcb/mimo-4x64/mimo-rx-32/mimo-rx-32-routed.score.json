@@ -1,7 +1,11 @@
 {
- "unrouted": 0,
- "violations": 0,
- "tracks": 4369,
- "vias": 720,
- "kinds": {}
+ "unrouted": 13,
+ "violations": 17,
+ "tracks": 4801,
+ "vias": 1186,
+ "kinds": {
+  "tracks_crossing": 13,
+  "shorting_items": 3,
+  "clearance": 1
+ }
 }

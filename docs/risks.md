@@ -1,7 +1,8 @@
 # Risks and open questions
 
 Reviewed and updated 2026-11-21 against the consolidated `v2-1row-120deg` baseline (ADRs 0003–0037). Score: likelihood
-(`L`) × impact (`I`), `1–5` each.
+(`L`) × impact (`I`), `1–5` each. The legacy `v2-1row-120deg` head was archived 2026-12-27 (ADR-0041); its risks
+remain as fallback reference.
 
 ## 1. Risk register
 

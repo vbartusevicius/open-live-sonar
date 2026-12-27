@@ -1,0 +1,28 @@
+    0.000 INFO  fastroute 0.1.14
+    0.018 INFO  parsed 'build/pcb/mimo-4x64/mimo-rx-32/mimo-rx-32-routed.dsn' in 12.3 ms: 6 layers, 391 components, 271 nets, 4480 wires
+    0.338 WARN  Board has 16 pre-existing clearance violation(s) in the loaded design (16 unfixable).
+    0.354 INFO  4 fixed vias without a connection (zone stitching vias): kept, treated as joined by their zone
+    0.390 INFO  919 trace ends inside a pad but off its center joined to the center
+    0.391 INFO  built board in 365.5 ms: 9498 items (1339 pins, 1186 vias, 5399 traces)
+    0.397 INFO  threads: autorouting passes run on router.autorouter.max_threads threads (1 = sequential); the optimizer uses router.optimizer.max_threads
+    0.398 INFO  optimizer mode: Parallel { threads: 7 }, board time limits: WallClock, stage wall clock limits: enabled
+    0.401 INFO  Pipeline thread limits: autorouter.max_threads=8, optimizer.max_threads=7.
+    0.661 INFO  checkpoint: best board so far (107 unrouted, 16 violations) written to 'build/pcb/mimo-4x64/mimo-rx-32/mimo-rx-32-routed.ses'
+    0.665 INFO  Auto-routing stage started with baseline score 866.37 for 107 unrouted items.
+   13.198 INFO  Auto-routing pass #1 was completed in 12.52 seconds with score 880.09 (96 unrouted and 16 violations, 16 of them pre-existing between fixed items) (routed 134, failed 10, ripped 3).
+   13.210 INFO  checkpoint: best board so far (96 unrouted, 16 violations) written to 'build/pcb/mimo-4x64/mimo-rx-32/mimo-rx-32-routed.ses'
+   43.403 INFO  Auto-routing pass #2: 116 of 130 items after 30 s, 93 unrouted (routed 104, failed 11, ripped 0; parallel: 104 copied, 0 retried, 0 re-routed).
+   45.103 INFO  Auto-routing pass #2 was completed in 31.89 seconds with score 883.84 (93 unrouted and 16 violations, 16 of them pre-existing between fixed items) (routed 118, failed 11, ripped 0).
+   45.110 INFO  checkpoint: best board so far (93 unrouted, 16 violations) written to 'build/pcb/mimo-4x64/mimo-rx-32/mimo-rx-32-routed.ses'
+   54.362 INFO  Auto-routing pass #3 was completed in 9.25 seconds with score 883.84 (93 unrouted and 16 violations, 16 of them pre-existing between fixed items) (routed 115, failed 1, ripped 2).
+   58.520 INFO  Auto-routing pass #4 was completed in 4.14 seconds with score 883.84 (93 unrouted and 16 violations, 16 of them pre-existing between fixed items) (routed 115, failed 0, ripped 1).
+   63.594 INFO  Auto-routing pass #5 was completed in 5.07 seconds with score 883.84 (93 unrouted and 16 violations, 16 of them pre-existing between fixed items) (routed 115, failed 0, ripped 1).
+   68.487 INFO  Auto-routing pass #6 was completed in 4.88 seconds with score 885.08 (92 unrouted and 16 violations, 16 of them pre-existing between fixed items) (routed 115, failed 0, ripped 1).
+   68.497 INFO  checkpoint: best board so far (92 unrouted, 16 violations) written to 'build/pcb/mimo-4x64/mimo-rx-32/mimo-rx-32-routed.ses'
+   73.697 INFO  Auto-routing pass #7 was completed in 5.19 seconds with score 885.08 (92 unrouted and 16 violations, 16 of them pre-existing between fixed items) (routed 113, failed 0, ripped 1).
+   79.430 INFO  Auto-routing pass #8 was completed in 5.73 seconds with score 885.08 (92 unrouted and 16 violations, 16 of them pre-existing between fixed items) (routed 113, failed 0, ripped 1).
+   87.123 INFO  Auto-routing pass #9 was completed in 7.67 seconds with score 883.84 (93 unrouted and 16 violations, 16 of them pre-existing between fixed items) (routed 113, failed 0, ripped 1).
+  101.131 INFO  Auto-routing pass #10 was completed in 14.00 seconds with score 885.08 (92 unrouted and 16 violations, 16 of them pre-existing between fixed items) (routed 114, failed 0, ripped 1).
+  107.356 INFO  Auto-routing pass #11 was completed in 6.22 seconds with score 885.08 (92 unrouted and 16 violations, 16 of them pre-existing between fixed items) (routed 113, failed 0, ripped 1).
+  113.646 INFO  Auto-routing pass #12 was completed in 6.29 seconds with score 883.84 (93 unrouted and 16 violations, 16 of them pre-existing between fixed items) (routed 113, failed 0, ripped 1).
+  124.397 INFO  Auto-routing pass #13 was completed in 10.75 seconds with score 885.08 (92 unrouted and 16 violations, 16 of them pre-existing between fixed items) (routed 113, failed 1, ripped 0).

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from amaranth import Elaboratable, Module, Signal
+from amaranth import Cat, Elaboratable, Module, Signal
 
 from .fls1_framer import _crc32_next_byte
 
@@ -12,12 +12,13 @@ _OTA_META_LEN = 13
 
 
 class RgmiiUdpReceiver(Elaboratable):
-    """Receives RGMII nibble frames, validates FLS1 header & CRC32, and extracts OTA/CONTROL payloads."""
+    """Parses MAC byte-stream frames, validates FLS1 header & CRC32, extracts CONTROL/OTA payloads."""
 
     def __init__(self) -> None:
-        # RGMII RX pins (Colorlight i9 ETH2 / U30)
-        self.rx_ctl = Signal(name="eth_rx_ctl")
-        self.rxd = Signal(4, name="eth_rxd")
+        # Byte stream from RgmiiPacketMac (sync domain)
+        self.rx_valid = Signal(name="rx_valid")
+        self.rx_byte_in = Signal(8, name="rx_byte_in")
+        self.rx_last = Signal(name="rx_last")  # frame-end marker
 
         # Streaming payload tap (for OTA page data after 13-byte OTA metadata)
         self.pl_valid = Signal(name="rx_pl_valid")
@@ -39,35 +40,34 @@ class RgmiiUdpReceiver(Elaboratable):
 
     def elaborate(self, platform) -> Module:
         m = Module()
-        nib_hi = Signal()
-        lo_nib = Signal(4)
         byte_valid = Signal()
         rx_byte = Signal(8)
-
-        # Reassemble low nibble then high nibble while rx_ctl is asserted
-        with m.If(self.rx_ctl):
-            with m.If(~nib_hi):
-                m.d.sync += [lo_nib.eq(self.rxd), nib_hi.eq(1), byte_valid.eq(0)]
-            with m.Else():
-                m.d.sync += [rx_byte.eq((self.rxd << 4) | lo_nib), nib_hi.eq(0), byte_valid.eq(1)]
-        with m.Else():
-            m.d.sync += [nib_hi.eq(0), byte_valid.eq(0)]
+        m.d.comb += [byte_valid.eq(self.rx_valid), rx_byte.eq(self.rx_byte_in)]
 
         cnt = Signal(12)
         magic_ok = Signal(init=1)
         crc = Signal(32, init=0xFFFFFFFF)
-        rx_crc = Signal(32)
+        crc_ok = Signal()
+        # payload_len-1 is subtracted once when the header byte lands (the
+        # 16-bit subtract straight into the FSM next-state cone was a 100 MHz
+        # critical path); cnt==plen_m1 is then a cheap equality compare.
+        plen_m1 = Signal(16)
         m.d.sync += [self.frame_ok.eq(0), self.frame_bad_crc.eq(0)]
         m.d.comb += [self.pl_valid.eq(0), self.pl_byte.eq(rx_byte)]
 
         with m.FSM(name="rgmii_rx_fsm"):
             with m.State("WAIT_SFD"):
-                with m.If(byte_valid & (rx_byte == 0xD5)):
-                    m.d.sync += [cnt.eq(0), magic_ok.eq(1), crc.eq(0xFFFFFFFF)]
-                    m.next = "SKIP_ETH_UDP"
+                # B50612D strips the preamble: first byte = dst MAC. If a PHY
+                # passes preamble (0x55/0xD5) skip those bytes instead.
+                with m.If(byte_valid):
+                    with m.If((rx_byte == 0x55) | (rx_byte == 0xD5)):
+                        pass  # preamble/SFD byte, ignore
+                    with m.Else():
+                        m.d.sync += [cnt.eq(1), magic_ok.eq(1), crc.eq(0xFFFFFFFF)]
+                        m.next = "SKIP_ETH_UDP"
 
             with m.State("SKIP_ETH_UDP"):
-                with m.If(~self.rx_ctl):
+                with m.If(self.rx_last):
                     m.next = "WAIT_SFD"
                 with m.Elif(byte_valid):
                     with m.If(cnt == _ETH_UDP_HDR_LEN - 1):
@@ -77,7 +77,7 @@ class RgmiiUdpReceiver(Elaboratable):
                         m.d.sync += cnt.eq(cnt + 1)
 
             with m.State("FLS_HDR"):
-                with m.If(~self.rx_ctl):
+                with m.If(self.rx_last):
                     m.next = "WAIT_SFD"
                 with m.Elif(byte_valid):
                     m.d.sync += crc.eq(_crc32_next_byte(crc, rx_byte))
@@ -108,7 +108,11 @@ class RgmiiUdpReceiver(Elaboratable):
                         with m.Case(20):
                             m.d.sync += self.payload_len[0:8].eq(rx_byte)
                         with m.Case(21):
-                            m.d.sync += self.payload_len[8:16].eq(rx_byte)
+                            m.d.sync += [
+                                self.payload_len[8:16].eq(rx_byte),
+                                plen_m1.eq(
+                                    Cat(self.payload_len[0:8], rx_byte) - 1),
+                            ]
                     with m.If(cnt == _FLS1_HDR_LEN - 1):
                         m.d.sync += cnt.eq(0)
                         with m.If(self.payload_len == 0):
@@ -119,7 +123,7 @@ class RgmiiUdpReceiver(Elaboratable):
                         m.d.sync += cnt.eq(cnt + 1)
 
             with m.State("FLS_PAYLOAD"):
-                with m.If(~self.rx_ctl):
+                with m.If(self.rx_last):
                     m.next = "WAIT_SFD"
                 with m.Elif(byte_valid):
                     m.d.sync += crc.eq(_crc32_next_byte(crc, rx_byte))
@@ -152,29 +156,37 @@ class RgmiiUdpReceiver(Elaboratable):
                             m.d.sync += self.ota_crc32[16:24].eq(rx_byte)
                         with m.Case(12):
                             m.d.sync += self.ota_crc32[24:32].eq(rx_byte)
-                    with m.If(cnt == self.payload_len - 1):
+                    with m.If(cnt == plen_m1):
                         m.d.sync += cnt.eq(0)
                         m.next = "FLS_CRC"
                     with m.Else():
                         m.d.sync += cnt.eq(cnt + 1)
 
             with m.State("FLS_CRC"):
-                with m.If(~self.rx_ctl & ~byte_valid):
-                    m.next = "WAIT_SFD"
-                with m.Elif(byte_valid):
-                    next_crc_w = Signal(32)
-                    m.d.comb += next_crc_w.eq(rx_crc | (rx_byte << (cnt[:2] * 8)))
+                # rx_last rides with the final CRC byte: it must still be
+                # processed, otherwise no frame can ever validate.
+                # Byte-wise compare against the running CRC's complement —
+                # the previous 32-bit next_crc_w equality + magic_ok cone was
+                # a 100 MHz critical path; 8-bit compares per byte are cheap.
+                with m.If(byte_valid):
+                    exp_b = Signal(8)
+                    m.d.comb += exp_b.eq((~crc >> (cnt[:2] * 8))[0:8])
                     with m.If(cnt == 0):
-                        m.d.sync += rx_crc.eq(rx_byte)
+                        m.d.sync += crc_ok.eq(rx_byte == exp_b)
                     with m.Else():
-                        m.d.sync += rx_crc.eq(next_crc_w)
+                        m.d.sync += crc_ok.eq(crc_ok & (rx_byte == exp_b))
                     with m.If(cnt == 3):
-                        with m.If(magic_ok & (next_crc_w == (~crc & 0xFFFFFFFF))):
+                        with m.If(magic_ok & crc_ok & (rx_byte == exp_b)):
                             m.d.sync += self.frame_ok.eq(1)
                         with m.Else():
                             m.d.sync += self.frame_bad_crc.eq(1)
                         m.next = "WAIT_SFD"
                     with m.Else():
                         m.d.sync += cnt.eq(cnt + 1)
+                        with m.If(self.rx_last):
+                            # truncated frame (<4 CRC bytes)
+                            m.next = "WAIT_SFD"
+                with m.Elif(self.rx_last):
+                    m.next = "WAIT_SFD"
 
         return m

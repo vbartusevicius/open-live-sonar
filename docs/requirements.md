@@ -1,21 +1,21 @@
 # Requirements
 
-Status: **draft v0.5 (2026-11-15)**: 90° sector, modular 32 → 128 ch (ADR-0016), no general-purpose OS: FPGA
-beamforming + ESP32-P4 dry box (ADR-0017), diced PZT array (ADR-0018). Primary product is the **Stake head** (wading/bank/boat, ADR-0013); the castable
-**Float** is secondary (§9). Owner context: Neris river (≈ 90–100 m wide, mostly 0.75–2 m deep, 0.6–1.9 m/s,
+Status: **draft v0.6 (2026-12-26)**. The primary product is the **`4×64` wideband FDM-MIMO Stake head** (ADR-0039/0040).
+The older modular `32 → 128` PZT design is the fallback; rows written for it remain fallback requirements unless a row
+is architecture-independent. The castable **Float** is secondary (§9). Owner context: Neris river (≈ 90–100 m wide, mostly 0.75–2 m deep, 0.6–1.9 m/s,
 stony), salmon, asp and barbel; lakes; occasional boat and ice (vendace at 50–100 m); Android phone/tablet;
 ≈ €1,000 budget; personal use; position from the phone (ADR-0012).
 
-Priorities: **P0** first working Stake head (16–32 ch), **P1** v1 (64 ch, all modes, boat), **P2** later (128 ch,
-Float, analytics). Verification: T = river/lake/tank test, B = bench, S = simulation, R = replay, I = inspection.
+Priorities: **P0** first measurement-capable `4×64` MIMO prototype and Gate-G1 data, **P1** v1 productization after
+measured data, **P2** fallback scale-up / Float / analytics. Verification: T = river/lake/tank test, B = bench, S = simulation, R = replay, I = inspection.
 A requirement is done only when it passes on real hardware or real recorded data (T/B/R), never on S alone.
 
 ## 1. Product definition
 
-**Stake head**: a sealed sonar head on a stake pushed into the river bed, on a pole reaching out from the bank, or
-clamped to a boat. A 1-D ~500 kHz array of 32-channel modules (32 → 128) forms a **90° live fan** whose thickness is switchable (thin ~3° for
-shallow-water Perspective, thick ~9° for Forward/Down and boats). The head FPGA beamforms. A short cable carries beam
-frames and power to a dry box (ESP32-P4 firmware + power bank), which streams to an Android phone/tablet. Modes follow the head's orientation in its clamp.
+**Primary MIMO Stake head**: a sealed sonar head on a stake, pole, or boat clamp using the ADR-0039 `64×1` PVDF receive
+array and four corner-symmetric PZT-4 transmitters. Simultaneous `400–795 kHz` FDM CHIRPs form a wide virtual aperture;
+the in-head ECP5 reduces data and streams complex baseband toward the phone. The legacy fallback is the 1-D ~500 kHz
+array of 32-channel modules described in older rows.
 
 ## 2. Imaging
 

@@ -1,0 +1,10 @@
+{
+ "unrouted": 0,
+ "violations": 16,
+ "tracks": 221,
+ "vias": 54,
+ "kinds": {
+  "items_not_allowed": 10,
+  "courtyards_overlap": 6
+ }
+}

@@ -284,10 +284,32 @@
         "via_drill": 0.2
       },
       {
-        "clearance": 0.45,
-        "name": "HV",
+        "clearance": 1.25,
+        "name": "HVN",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 1,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.2,
+        "tuning_profile": "",
+        "via_diameter": 0.4,
+        "via_drill": 0.2
+      },
+      {
+        "clearance": 1.25,
+        "name": "HVP",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 0,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.2,
+        "tuning_profile": "",
+        "via_diameter": 0.4,
+        "via_drill": 0.2
+      },
+      {
+        "clearance": 1.25,
+        "name": "HVX",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 2,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.2,
         "tuning_profile": "",
@@ -300,29 +322,62 @@
     },
     "net_colors": {},
     "netclass_assignments": {
+      "G_N0": [
+        "HVN"
+      ],
+      "G_N1": [
+        "HVN"
+      ],
+      "G_N2": [
+        "HVN"
+      ],
+      "G_N3": [
+        "HVN"
+      ],
+      "G_N4": [
+        "HVN"
+      ],
+      "G_P0": [
+        "HVP"
+      ],
+      "G_P1": [
+        "HVP"
+      ],
+      "G_P2": [
+        "HVP"
+      ],
+      "G_P3": [
+        "HVP"
+      ],
+      "G_P4": [
+        "HVP"
+      ],
       "HV_NEG": [
-        "HV"
+        "HVN"
       ],
       "HV_POS": [
-        "HV"
+        "HVP"
+      ],
+      "HV_PUMP": [
+        "HVX"
       ],
       "HV_SW": [
-        "HV"
+        "HVX"
       ],
       "MIMO_TX0_HV": [
-        "HV"
+        "HVX"
       ],
       "MIMO_TX1_HV": [
-        "HV"
+        "HVX"
       ],
       "MIMO_TX2_HV": [
-        "HV"
+        "HVX"
       ],
       "MIMO_TX3_HV": [
-        "HV"
+        "HVX"
       ],
       "MIMO_TX4_HV": [
-        "HV"
+        "HVX"
       ]
     },
     "netclass_patterns": []

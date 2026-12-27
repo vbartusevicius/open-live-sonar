@@ -1,0 +1,2455 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-26T20:14:03",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.9",
+    "schematic_parity": [],
+    "source": "mimo-rx-slice.kicad_pcb",
+    "unconnected_items": [
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 3.137499,
+                        "y": 8.95
+                    },
+                    "uuid": "766cb56a-053b-47f7-8568-aa6c68deb0aa"
+                },
+                {
+                    "description": "Track [GND] on F.Cu, length 1.2300 mm",
+                    "pos": {
+                        "x": 4.5,
+                        "y": 9.805
+                    },
+                    "uuid": "9acde7a5-7976-455a-ab61-7d85d238625e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [GND] on F.Cu, length 1.2300 mm",
+                    "pos": {
+                        "x": 4.5,
+                        "y": 9.805
+                    },
+                    "uuid": "9acde7a5-7976-455a-ab61-7d85d238625e"
+                },
+                {
+                    "description": "Track [GND] on B.Cu, length 0.7800 mm",
+                    "pos": {
+                        "x": 2.5,
+                        "y": 10.6
+                    },
+                    "uuid": "3feba54b-7354-4396-aa87-0bb49ec2fea6"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [GND] on B.Cu, length 0.8485 mm",
+                    "pos": {
+                        "x": 3.7375,
+                        "y": 8.35
+                    },
+                    "uuid": "d71c4e7b-249f-40d0-9536-c89599e4b10e"
+                },
+                {
+                    "description": "Track [GND] on B.Cu, length 1.0607 mm",
+                    "pos": {
+                        "x": 4.75,
+                        "y": 7.3375
+                    },
+                    "uuid": "718e5cd2-18da-4eae-8fc1-36881905dfb8"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [GND] on F.Cu, length 0.8800 mm",
+                    "pos": {
+                        "x": 4.0,
+                        "y": 4.15
+                    },
+                    "uuid": "910f4455-4f9e-4a95-88d0-f2ac7cba57be"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 5.62,
+                        "y": 4.3
+                    },
+                    "uuid": "16f6fdda-3e23-41e0-80a8-257bb38e6d72"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [GND] on F.Cu, length 1.1550 mm",
+                    "pos": {
+                        "x": 5.0,
+                        "y": 12.8
+                    },
+                    "uuid": "13b7766b-fa74-4644-b729-01d91f20dbd5"
+                },
+                {
+                    "description": "Track [GND] on F.Cu, length 1.2300 mm",
+                    "pos": {
+                        "x": 4.5,
+                        "y": 9.805
+                    },
+                    "uuid": "2acec90e-59d8-474d-99fc-dbe200b307d3"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 5.5,
+                        "y": 6.5875
+                    },
+                    "uuid": "51dcc725-c294-4b12-9c98-8f3638b35f0a"
+                },
+                {
+                    "description": "Track [GND] on B.Cu, length 0.7800 mm",
+                    "pos": {
+                        "x": 6.4,
+                        "y": 4.3
+                    },
+                    "uuid": "1d99ea1b-d902-4390-918e-735e14aed8c1"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [GND] on B.Cu, length 1.0000 mm",
+                    "pos": {
+                        "x": 4.75,
+                        "y": 7.3375
+                    },
+                    "uuid": "0f75e36b-19f3-4ecd-a9ab-4e5a377a9bfe"
+                },
+                {
+                    "description": "Track [GND] on B.Cu, length 0.6675 mm",
+                    "pos": {
+                        "x": 9.1375,
+                        "y": 8.35
+                    },
+                    "uuid": "d9fda722-8f04-4929-9b12-cf7ee6513a1e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [GND] on B.Cu, length 0.7800 mm",
+                    "pos": {
+                        "x": 10.9,
+                        "y": 10.6
+                    },
+                    "uuid": "81a52789-5dbf-4803-b130-ae82c7db799f"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 8.5375,
+                        "y": 8.95
+                    },
+                    "uuid": "79e17053-a0e5-48fd-9a7e-85aaff36a176"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [GND] on B.Cu, length 1.0000 mm",
+                    "pos": {
+                        "x": 10.15,
+                        "y": 7.3375
+                    },
+                    "uuid": "b393033d-3b19-46fa-9e7d-65a473ccb4f7"
+                },
+                {
+                    "description": "Track [GND] on B.Cu, length 0.8485 mm",
+                    "pos": {
+                        "x": 9.1375,
+                        "y": 8.35
+                    },
+                    "uuid": "0289a0ec-618a-4a02-ae53-c7bd2a72b1eb"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [GND] on B.Cu, length 1.0607 mm",
+                    "pos": {
+                        "x": 10.15,
+                        "y": 7.3375
+                    },
+                    "uuid": "b705d718-15c6-49ad-b378-82c70d6809ae"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 11.315,
+                        "y": 4.885
+                    },
+                    "uuid": "5a0dc992-8f75-4513-b78a-ab64b56852e5"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [GND] on B.Cu, length 0.8273 mm",
+                    "pos": {
+                        "x": 11.9,
+                        "y": 4.3
+                    },
+                    "uuid": "146fb5b6-367c-4f19-bafc-25dc554de974"
+                },
+                {
+                    "description": "Track [GND] on F.Cu, length 0.8800 mm",
+                    "pos": {
+                        "x": 10.4,
+                        "y": 2.25
+                    },
+                    "uuid": "51d5fd6d-b548-4afa-8ab4-969ea7f5fd72"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [GND] on F.Cu, length 0.7800 mm",
+                    "pos": {
+                        "x": 12.95,
+                        "y": 5.6
+                    },
+                    "uuid": "3d752ecc-101a-4dd8-b057-f3126869f82d"
+                },
+                {
+                    "description": "Track [GND] on B.Cu, length 0.8273 mm",
+                    "pos": {
+                        "x": 11.9,
+                        "y": 4.3
+                    },
+                    "uuid": "93e69062-bfd7-4506-8df3-7d156460530f"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 3 [LIN0] of U100 on F.Cu",
+                    "pos": {
+                        "x": 4.5,
+                        "y": 8.535
+                    },
+                    "uuid": "16cb8b54-dc40-4aad-b32f-b52b16a80cd9"
+                },
+                {
+                    "description": "Pad 2 [LIN0] of R600 on F.Cu",
+                    "pos": {
+                        "x": 6.5,
+                        "y": 3.2
+                    },
+                    "uuid": "634c0b7e-0354-42cf-9169-9f36efcc615f"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [LIN0] of R600 on F.Cu",
+                    "pos": {
+                        "x": 6.5,
+                        "y": 3.2
+                    },
+                    "uuid": "634c0b7e-0354-42cf-9169-9f36efcc615f"
+                },
+                {
+                    "description": "Pad 2 [LIN0] of D0 on F.Cu",
+                    "pos": {
+                        "x": 4.0,
+                        "y": 2.25
+                    },
+                    "uuid": "2b7bc6fd-b9a5-4180-83d9-141a24744080"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 6 [+3V3A] of U300 on B.Cu",
+                    "pos": {
+                        "x": 3.7375,
+                        "y": 7.85
+                    },
+                    "uuid": "f8c0cc56-cea9-4bc5-b352-0168273f9094"
+                },
+                {
+                    "description": "Pad 4 [+3V3A] of U300 on B.Cu",
+                    "pos": {
+                        "x": 4.25,
+                        "y": 8.8625
+                    },
+                    "uuid": "3b81ca25-0813-4f7a-be34-e7a1664136ed"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 6 [+3V3A] of U300 on B.Cu",
+                    "pos": {
+                        "x": 3.7375,
+                        "y": 7.85
+                    },
+                    "uuid": "f8c0cc56-cea9-4bc5-b352-0168273f9094"
+                },
+                {
+                    "description": "Pad 3 [+3V3A] of D0 on F.Cu",
+                    "pos": {
+                        "x": 1.8,
+                        "y": 3.2
+                    },
+                    "uuid": "f318f682-5ffa-4477-83ae-b7c57e4a2d9f"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 4 [+3V3A] of U300 on B.Cu",
+                    "pos": {
+                        "x": 4.25,
+                        "y": 8.8625
+                    },
+                    "uuid": "3b81ca25-0813-4f7a-be34-e7a1664136ed"
+                },
+                {
+                    "description": "Pad 1 [+3V3A] of C300 on B.Cu",
+                    "pos": {
+                        "x": 3.5,
+                        "y": 10.6
+                    },
+                    "uuid": "41b4468e-31b3-4c1b-83aa-aee59fd85926"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 6 [+3V3A] of U301 on B.Cu",
+                    "pos": {
+                        "x": 9.1375,
+                        "y": 7.85
+                    },
+                    "uuid": "0f86ce1f-cc53-4519-ac95-40952b8516d2"
+                },
+                {
+                    "description": "Pad 4 [+3V3A] of U301 on B.Cu",
+                    "pos": {
+                        "x": 9.65,
+                        "y": 8.8625
+                    },
+                    "uuid": "4ad15f00-457e-4348-a6f6-fd8435f98828"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 6 [+3V3A] of U301 on B.Cu",
+                    "pos": {
+                        "x": 9.1375,
+                        "y": 7.85
+                    },
+                    "uuid": "0f86ce1f-cc53-4519-ac95-40952b8516d2"
+                },
+                {
+                    "description": "Pad 4 [+3V3A] of U300 on B.Cu",
+                    "pos": {
+                        "x": 4.25,
+                        "y": 8.8625
+                    },
+                    "uuid": "3b81ca25-0813-4f7a-be34-e7a1664136ed"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 8 [+3V3A] of U200 on F.Cu",
+                    "pos": {
+                        "x": 9.4,
+                        "y": 12.8
+                    },
+                    "uuid": "657feea7-8397-45f9-bb53-f98d2e20f255"
+                },
+                {
+                    "description": "Pad 1 [+3V3A] of T_3V3 on F.Cu",
+                    "pos": {
+                        "x": 12.4,
+                        "y": 15.5
+                    },
+                    "uuid": "9ceac44d-ac70-407a-b407-d4675d12537c"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 4 [+3V3A] of U301 on B.Cu",
+                    "pos": {
+                        "x": 9.65,
+                        "y": 8.8625
+                    },
+                    "uuid": "4ad15f00-457e-4348-a6f6-fd8435f98828"
+                },
+                {
+                    "description": "Pad 1 [+3V3A] of C301 on B.Cu",
+                    "pos": {
+                        "x": 11.9,
+                        "y": 10.6
+                    },
+                    "uuid": "27fad041-a115-4bdb-933d-971216415c1a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [+3V3A] of C301 on B.Cu",
+                    "pos": {
+                        "x": 11.9,
+                        "y": 10.6
+                    },
+                    "uuid": "27fad041-a115-4bdb-933d-971216415c1a"
+                },
+                {
+                    "description": "Pad 8 [+3V3A] of U200 on F.Cu",
+                    "pos": {
+                        "x": 9.4,
+                        "y": 12.8
+                    },
+                    "uuid": "657feea7-8397-45f9-bb53-f98d2e20f255"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 3 [+3V3A] of D1 on F.Cu",
+                    "pos": {
+                        "x": 12.6,
+                        "y": 3.2
+                    },
+                    "uuid": "1e47f92e-0183-4058-93aa-a70161db296d"
+                },
+                {
+                    "description": "Pad 6 [+3V3A] of U301 on B.Cu",
+                    "pos": {
+                        "x": 9.1375,
+                        "y": 7.85
+                    },
+                    "uuid": "0f86ce1f-cc53-4519-ac95-40952b8516d2"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [SDO0] of T_SDOA on F.Cu",
+                    "pos": {
+                        "x": 4.0,
+                        "y": 15.5
+                    },
+                    "uuid": "de3a4ca4-afac-44ea-bbea-12f0b07ba146"
+                },
+                {
+                    "description": "Pad 2 [SDO0] of U300 on B.Cu",
+                    "pos": {
+                        "x": 5.2625,
+                        "y": 8.35
+                    },
+                    "uuid": "b4a784e3-b2b2-44ff-9ee4-b7def42e09cb"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [VCM] of R300 on F.Cu",
+                    "pos": {
+                        "x": 2.9,
+                        "y": 11.9
+                    },
+                    "uuid": "327bc85c-2cdf-43d2-9aa3-44ee84415546"
+                },
+                {
+                    "description": "Pad 2 [VCM] of R301 on F.Cu",
+                    "pos": {
+                        "x": 2.9,
+                        "y": 13.5
+                    },
+                    "uuid": "9989cfb9-7788-4977-b171-62b8ed37dc88"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [VCM] of R301 on F.Cu",
+                    "pos": {
+                        "x": 2.9,
+                        "y": 13.5
+                    },
+                    "uuid": "9989cfb9-7788-4977-b171-62b8ed37dc88"
+                },
+                {
+                    "description": "Pad 1 [VCM] of T_VCM on F.Cu",
+                    "pos": {
+                        "x": 8.199999,
+                        "y": 15.5
+                    },
+                    "uuid": "cf86710f-4a6f-4221-b3a4-c8522fdaffab"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [VCM] of R100 on B.Cu",
+                    "pos": {
+                        "x": 5.3,
+                        "y": 5.75
+                    },
+                    "uuid": "ab02cc44-4bc9-4bd5-9929-e03c9e1739de"
+                },
+                {
+                    "description": "Pad 2 [VCM] of R101 on B.Cu",
+                    "pos": {
+                        "x": 8.1,
+                        "y": 5.75
+                    },
+                    "uuid": "095e0d6c-681a-4807-9469-a2516e63d3e8"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [VCM] of R100 on B.Cu",
+                    "pos": {
+                        "x": 5.3,
+                        "y": 5.75
+                    },
+                    "uuid": "ab02cc44-4bc9-4bd5-9929-e03c9e1739de"
+                },
+                {
+                    "description": "Pad 2 [VCM] of R300 on F.Cu",
+                    "pos": {
+                        "x": 2.9,
+                        "y": 11.9
+                    },
+                    "uuid": "327bc85c-2cdf-43d2-9aa3-44ee84415546"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [VCM] of T_VCMT on F.Cu",
+                    "pos": {
+                        "x": 7.2,
+                        "y": 1.55
+                    },
+                    "uuid": "4f1ac09b-21d1-4ba0-b5aa-3a3ce3a97ca9"
+                },
+                {
+                    "description": "Pad 2 [VCM] of R101 on B.Cu",
+                    "pos": {
+                        "x": 8.1,
+                        "y": 5.75
+                    },
+                    "uuid": "095e0d6c-681a-4807-9469-a2516e63d3e8"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [VCM] of T_VCM on F.Cu",
+                    "pos": {
+                        "x": 8.199999,
+                        "y": 15.5
+                    },
+                    "uuid": "cf86710f-4a6f-4221-b3a4-c8522fdaffab"
+                },
+                {
+                    "description": "Pad 2 [VCM] of R401 on F.Cu",
+                    "pos": {
+                        "x": 12.48,
+                        "y": 13.5
+                    },
+                    "uuid": "7512003e-3c31-480d-a9f8-2924f3af3462"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [VCM] of R401 on F.Cu",
+                    "pos": {
+                        "x": 12.48,
+                        "y": 13.5
+                    },
+                    "uuid": "7512003e-3c31-480d-a9f8-2924f3af3462"
+                },
+                {
+                    "description": "Pad 2 [VCM] of R400 on F.Cu",
+                    "pos": {
+                        "x": 12.48,
+                        "y": 11.9
+                    },
+                    "uuid": "2aa00ff1-2952-4226-a914-f5dd60f65dfc"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 7 [RG40_1] of U200 on F.Cu",
+                    "pos": {
+                        "x": 9.4,
+                        "y": 13.3
+                    },
+                    "uuid": "8a2a1db4-e880-4e83-8f17-6aa7f05cf209"
+                },
+                {
+                    "description": "Pad 1 [RG40_1] of R401 on F.Cu",
+                    "pos": {
+                        "x": 11.48,
+                        "y": 13.5
+                    },
+                    "uuid": "0e5ab54a-45ce-472d-b013-8bceb8ced949"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [RG20_1] of R301 on F.Cu",
+                    "pos": {
+                        "x": 1.9,
+                        "y": 13.5
+                    },
+                    "uuid": "d62469c2-dee3-441e-a71b-bc19b7f67438"
+                },
+                {
+                    "description": "Pad 4 [RG20_1] of U200 on F.Cu",
+                    "pos": {
+                        "x": 5.0,
+                        "y": 13.3
+                    },
+                    "uuid": "45ad396b-c6d0-4000-b44a-5102d163cafb"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [AO0] of R200 on F.Cu",
+                    "pos": {
+                        "x": 2.4,
+                        "y": 7.9
+                    },
+                    "uuid": "f7e45c23-16c5-4df3-a90c-28799807cd1d"
+                },
+                {
+                    "description": "Pad 1 [AO0] of U100 on F.Cu",
+                    "pos": {
+                        "x": 4.5,
+                        "y": 5.995
+                    },
+                    "uuid": "f2d8cc27-561b-4682-980f-34ec3de73604"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [AO0] of U100 on F.Cu",
+                    "pos": {
+                        "x": 4.5,
+                        "y": 5.995
+                    },
+                    "uuid": "f2d8cc27-561b-4682-980f-34ec3de73604"
+                },
+                {
+                    "description": "Pad 1 [AO0] of R500 on B.Cu",
+                    "pos": {
+                        "x": 4.8,
+                        "y": 4.3
+                    },
+                    "uuid": "97c91867-8ef6-4e32-ac5c-116e673537f7"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [FB0] of U100 on F.Cu",
+                    "pos": {
+                        "x": 4.5,
+                        "y": 7.265
+                    },
+                    "uuid": "69c484af-7921-47a2-8fde-2c5746738688"
+                },
+                {
+                    "description": "Pad 2 [FB0] of R200 on F.Cu",
+                    "pos": {
+                        "x": 2.4,
+                        "y": 6.9
+                    },
+                    "uuid": "181cf3b1-2462-48ea-b3fc-7454e755daf9"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 10 [FB0] of U200 on F.Cu",
+                    "pos": {
+                        "x": 9.4,
+                        "y": 11.8
+                    },
+                    "uuid": "f2e58979-dc36-451e-907d-29adeceac671"
+                },
+                {
+                    "description": "Pad 2 [FB0] of U100 on F.Cu",
+                    "pos": {
+                        "x": 4.5,
+                        "y": 7.265
+                    },
+                    "uuid": "69c484af-7921-47a2-8fde-2c5746738688"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 8 [+5VA] of U100 on F.Cu",
+                    "pos": {
+                        "x": 9.9,
+                        "y": 5.995
+                    },
+                    "uuid": "30bdf929-557d-46b2-b1b9-a2b5573333bc"
+                },
+                {
+                    "description": "Pad 1 [+5VA] of T_5VA on F.Cu",
+                    "pos": {
+                        "x": 2.6,
+                        "y": 15.5
+                    },
+                    "uuid": "963b14fd-c054-4e4e-a50a-e2ebdd033b21"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [+5VA] of C100 on F.Cu",
+                    "pos": {
+                        "x": 11.95,
+                        "y": 5.6
+                    },
+                    "uuid": "c54abac6-6b48-46fe-a165-4f8f512b8245"
+                },
+                {
+                    "description": "Pad 8 [+5VA] of U100 on F.Cu",
+                    "pos": {
+                        "x": 9.9,
+                        "y": 5.995
+                    },
+                    "uuid": "30bdf929-557d-46b2-b1b9-a2b5573333bc"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [GAIN_SEL] of U200 on F.Cu",
+                    "pos": {
+                        "x": 5.0,
+                        "y": 11.8
+                    },
+                    "uuid": "f8a684de-7bde-43eb-b08a-b5462d912ed9"
+                },
+                {
+                    "description": "Pad 5 [GAIN_SEL] of U200 on F.Cu",
+                    "pos": {
+                        "x": 5.0,
+                        "y": 13.8
+                    },
+                    "uuid": "b969a235-b0f5-4b1d-a9f8-5deda253409f"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 5 [GAIN_SEL] of U200 on F.Cu",
+                    "pos": {
+                        "x": 5.0,
+                        "y": 13.8
+                    },
+                    "uuid": "b969a235-b0f5-4b1d-a9f8-5deda253409f"
+                },
+                {
+                    "description": "Pad 1 [GAIN_SEL] of T_GS on F.Cu",
+                    "pos": {
+                        "x": 9.6,
+                        "y": 15.5
+                    },
+                    "uuid": "23cdd7bf-5b3e-4c1c-98bd-a24b4bbb3ae1"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [RG20_0] of R300 on F.Cu",
+                    "pos": {
+                        "x": 1.9,
+                        "y": 11.9
+                    },
+                    "uuid": "d3d0ab91-5d3c-41b9-a5c1-bf81b9bc9033"
+                },
+                {
+                    "description": "Pad 2 [RG20_0] of U200 on F.Cu",
+                    "pos": {
+                        "x": 5.0,
+                        "y": 12.3
+                    },
+                    "uuid": "e89b0f71-c0bf-4e96-854d-3825550bf629"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 6 [FB1] of U100 on F.Cu",
+                    "pos": {
+                        "x": 9.9,
+                        "y": 8.535
+                    },
+                    "uuid": "7b51d24f-1394-4241-9867-31fcdd01eab8"
+                },
+                {
+                    "description": "Pad 6 [FB1] of U200 on F.Cu",
+                    "pos": {
+                        "x": 9.4,
+                        "y": 13.8
+                    },
+                    "uuid": "1932e126-e797-49f6-a67f-73582b731077"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [FB1] of R201 on F.Cu",
+                    "pos": {
+                        "x": 12.0,
+                        "y": 7.1
+                    },
+                    "uuid": "07da866b-8655-4b67-9a3b-26dd02eac317"
+                },
+                {
+                    "description": "Pad 6 [FB1] of U100 on F.Cu",
+                    "pos": {
+                        "x": 9.9,
+                        "y": 8.535
+                    },
+                    "uuid": "7b51d24f-1394-4241-9867-31fcdd01eab8"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 9 [RG40_0] of U200 on F.Cu",
+                    "pos": {
+                        "x": 9.4,
+                        "y": 12.3
+                    },
+                    "uuid": "7a21fdeb-3088-4edc-a331-b9f44ca0c19d"
+                },
+                {
+                    "description": "Pad 1 [RG40_0] of R400 on F.Cu",
+                    "pos": {
+                        "x": 11.48,
+                        "y": 11.9
+                    },
+                    "uuid": "5922d886-8b8b-4244-82b1-69da05cbd442"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 7 [AO1] of U100 on F.Cu",
+                    "pos": {
+                        "x": 9.9,
+                        "y": 7.265
+                    },
+                    "uuid": "4f80544d-3cbd-4e1c-b161-b5d6f9583d97"
+                },
+                {
+                    "description": "Pad 1 [AO1] of R201 on F.Cu",
+                    "pos": {
+                        "x": 12.0,
+                        "y": 8.1
+                    },
+                    "uuid": "c321ec95-bf61-4363-aa7c-52506558034b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [AO1] of R501 on B.Cu",
+                    "pos": {
+                        "x": 10.5,
+                        "y": 4.3
+                    },
+                    "uuid": "7eb4a431-b8c2-4976-98d3-1f91499018d6"
+                },
+                {
+                    "description": "Pad 7 [AO1] of U100 on F.Cu",
+                    "pos": {
+                        "x": 9.9,
+                        "y": 7.265
+                    },
+                    "uuid": "4f80544d-3cbd-4e1c-b161-b5d6f9583d97"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [PVDF0] of R600 on F.Cu",
+                    "pos": {
+                        "x": 5.5,
+                        "y": 3.2
+                    },
+                    "uuid": "81967f00-e115-4fef-8e42-4116c1153909"
+                },
+                {
+                    "description": "Pad 1 [PVDF0] of R100 on B.Cu",
+                    "pos": {
+                        "x": 6.3,
+                        "y": 5.75
+                    },
+                    "uuid": "eae0ff5e-445c-49b2-ae22-24f0bddfc7ad"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [PVDF0] of T_PVA on F.Cu",
+                    "pos": {
+                        "x": 5.6,
+                        "y": 1.55
+                    },
+                    "uuid": "983af63e-920e-4d7c-bc8d-9ee3aee1a219"
+                },
+                {
+                    "description": "Pad 1 [PVDF0] of R600 on F.Cu",
+                    "pos": {
+                        "x": 5.5,
+                        "y": 3.2
+                    },
+                    "uuid": "81967f00-e115-4fef-8e42-4116c1153909"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [PVDF1] of R601 on F.Cu",
+                    "pos": {
+                        "x": 7.9,
+                        "y": 3.2
+                    },
+                    "uuid": "453a24dc-ed1f-4d4e-8cab-8d67a27d9868"
+                },
+                {
+                    "description": "Pad 1 [PVDF1] of R101 on B.Cu",
+                    "pos": {
+                        "x": 9.1,
+                        "y": 5.75
+                    },
+                    "uuid": "9263e060-e5fa-46c3-84c9-e6fc4eb8cf7d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [PVDF1] of T_PVB on F.Cu",
+                    "pos": {
+                        "x": 8.8,
+                        "y": 1.55
+                    },
+                    "uuid": "aea8db03-f395-4761-92c7-a7c3f8272710"
+                },
+                {
+                    "description": "Pad 1 [PVDF1] of R601 on F.Cu",
+                    "pos": {
+                        "x": 7.9,
+                        "y": 3.2
+                    },
+                    "uuid": "453a24dc-ed1f-4d4e-8cab-8d67a27d9868"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 3 [SCLK_L] of U300 on B.Cu",
+                    "pos": {
+                        "x": 4.75,
+                        "y": 8.8625
+                    },
+                    "uuid": "f8500b04-e561-415f-978e-58213772f5a4"
+                },
+                {
+                    "description": "Pad 1 [SCLK_L] of T_SCK on F.Cu",
+                    "pos": {
+                        "x": 6.8,
+                        "y": 15.5
+                    },
+                    "uuid": "8a4ceeeb-28ec-4c05-9986-f44dfff11637"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 3 [SCLK_L] of U301 on B.Cu",
+                    "pos": {
+                        "x": 10.15,
+                        "y": 8.8625
+                    },
+                    "uuid": "6fe12432-45af-4d1e-bc37-e04c3c85718f"
+                },
+                {
+                    "description": "Pad 3 [SCLK_L] of U300 on B.Cu",
+                    "pos": {
+                        "x": 4.75,
+                        "y": 8.8625
+                    },
+                    "uuid": "f8500b04-e561-415f-978e-58213772f5a4"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [SDO1] of U301 on B.Cu",
+                    "pos": {
+                        "x": 10.6625,
+                        "y": 8.35
+                    },
+                    "uuid": "b8ee4b76-40cc-498f-b72b-6b1dd3fc2c77"
+                },
+                {
+                    "description": "Pad 1 [SDO1] of T_SDOB on F.Cu",
+                    "pos": {
+                        "x": 11.0,
+                        "y": 15.5
+                    },
+                    "uuid": "975b9225-99ed-4655-9e5d-e1a72664e97b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 5 [LIN1] of U100 on F.Cu",
+                    "pos": {
+                        "x": 9.9,
+                        "y": 9.805
+                    },
+                    "uuid": "240fb13a-7723-4c61-ae68-c2db76ea4ee4"
+                },
+                {
+                    "description": "Pad 2 [LIN1] of D1 on F.Cu",
+                    "pos": {
+                        "x": 10.4,
+                        "y": 4.15
+                    },
+                    "uuid": "02c890bb-48d0-4465-9648-c404d84ef93d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [LIN1] of D1 on F.Cu",
+                    "pos": {
+                        "x": 10.4,
+                        "y": 4.15
+                    },
+                    "uuid": "02c890bb-48d0-4465-9648-c404d84ef93d"
+                },
+                {
+                    "description": "Pad 2 [LIN1] of R601 on F.Cu",
+                    "pos": {
+                        "x": 8.9,
+                        "y": 3.2
+                    },
+                    "uuid": "91a447c6-35ed-482e-85b4-36d6d4071fb3"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [CS_L] of U300 on B.Cu",
+                    "pos": {
+                        "x": 5.2625,
+                        "y": 7.85
+                    },
+                    "uuid": "9c939624-8cd9-4b35-997d-3a7ac3fcb890"
+                },
+                {
+                    "description": "Pad 1 [CS_L] of T_CS on F.Cu",
+                    "pos": {
+                        "x": 5.4,
+                        "y": 15.5
+                    },
+                    "uuid": "04375ef5-1dba-43ac-9a94-35a3db359780"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [CS_L] of U301 on B.Cu",
+                    "pos": {
+                        "x": 10.6625,
+                        "y": 7.85
+                    },
+                    "uuid": "b552bdc2-f95d-4704-a4ca-61d330001aa5"
+                },
+                {
+                    "description": "Pad 1 [CS_L] of U300 on B.Cu",
+                    "pos": {
+                        "x": 5.2625,
+                        "y": 7.85
+                    },
+                    "uuid": "9c939624-8cd9-4b35-997d-3a7ac3fcb890"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [AIN1] of R501 on B.Cu",
+                    "pos": {
+                        "x": 9.5,
+                        "y": 4.3
+                    },
+                    "uuid": "995d993d-c38a-4921-8c16-e8054dc5ff82"
+                },
+                {
+                    "description": "Pad 7 [AIN1] of U301 on B.Cu",
+                    "pos": {
+                        "x": 9.65,
+                        "y": 7.3375
+                    },
+                    "uuid": "2db78527-e404-4afd-853d-3fd9329d99fd"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [AIN1] of C201 on B.Cu",
+                    "pos": {
+                        "x": 12.9,
+                        "y": 4.3
+                    },
+                    "uuid": "ea26ee67-c513-4bd1-9bc5-a2498858840e"
+                },
+                {
+                    "description": "Pad 2 [AIN1] of R501 on B.Cu",
+                    "pos": {
+                        "x": 9.5,
+                        "y": 4.3
+                    },
+                    "uuid": "995d993d-c38a-4921-8c16-e8054dc5ff82"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [AIN0] of R500 on B.Cu",
+                    "pos": {
+                        "x": 3.8,
+                        "y": 4.3
+                    },
+                    "uuid": "3bd29bc8-a041-41e6-9267-b98891bc3719"
+                },
+                {
+                    "description": "Pad 7 [AIN0] of U300 on B.Cu",
+                    "pos": {
+                        "x": 4.25,
+                        "y": 7.3375
+                    },
+                    "uuid": "c4c4d58b-d86b-4d49-95d3-7fbd1b6968fe"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [AIN0] of C200 on B.Cu",
+                    "pos": {
+                        "x": 7.4,
+                        "y": 4.3
+                    },
+                    "uuid": "ab6f2a36-a312-4e93-b7cd-8d00babedd19"
+                },
+                {
+                    "description": "Pad 2 [AIN0] of R500 on B.Cu",
+                    "pos": {
+                        "x": 3.8,
+                        "y": 4.3
+                    },
+                    "uuid": "3bd29bc8-a041-41e6-9267-b98891bc3719"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
+    "violations": [
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 3.844999,
+                        "y": 12.8
+                    },
+                    "uuid": "021b909f-af0f-48df-bec0-fa5321e79f9e"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 12.95,
+                        "y": 6.38
+                    },
+                    "uuid": "075f34be-4578-4758-ab28-c2da32ebe7b7"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 5.62,
+                        "y": 4.3
+                    },
+                    "uuid": "16f6fdda-3e23-41e0-80a8-257bb38e6d72"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 3.27,
+                        "y": 9.805
+                    },
+                    "uuid": "2712d97d-2330-45fb-ac19-00117d92bf7a"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 6.155,
+                        "y": 12.8
+                    },
+                    "uuid": "4afaa10b-1b27-40cc-9939-03dc6a3224a2"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 5.5,
+                        "y": 6.5875
+                    },
+                    "uuid": "51dcc725-c294-4b12-9c98-8f3638b35f0a"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 2.5,
+                        "y": 9.82
+                    },
+                    "uuid": "53664ac2-7741-4f40-bc77-68e8ac70005a"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 10.9,
+                        "y": 6.5875
+                    },
+                    "uuid": "55430fa9-1372-4e60-a44d-822393d8c2c3"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 11.15,
+                        "y": 7.3375
+                    },
+                    "uuid": "58a94a18-ca93-4c86-930d-d01443cc4fd6"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 11.315,
+                        "y": 4.885
+                    },
+                    "uuid": "5a0dc992-8f75-4513-b78a-ab64b56852e5"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 3.137499,
+                        "y": 8.95
+                    },
+                    "uuid": "766cb56a-053b-47f7-8568-aa6c68deb0aa"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 5.75,
+                        "y": 7.3375
+                    },
+                    "uuid": "784da4bc-b07b-4868-aa5d-b0fd7f97ef36"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 1.72,
+                        "y": 10.6
+                    },
+                    "uuid": "7912a256-e2c5-4ac4-8f52-a5cb73672e64"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 8.5375,
+                        "y": 8.95
+                    },
+                    "uuid": "79e17053-a0e5-48fd-9a7e-85aaff36a176"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 10.9,
+                        "y": 11.379999
+                    },
+                    "uuid": "7b962f6e-6949-4865-92d2-5bc7dd75d99a"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 10.4,
+                        "y": 3.13
+                    },
+                    "uuid": "7d2c2d7c-43f9-444b-83e4-2ca10e062b55"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 3.07,
+                        "y": 8.35
+                    },
+                    "uuid": "80c091bc-305f-431d-ac29-f41a6454a670"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 6.4,
+                        "y": 5.08
+                    },
+                    "uuid": "840f57b6-baa9-4bf9-867a-cf767be23c47"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 4.0,
+                        "y": 5.03
+                    },
+                    "uuid": "87258455-ad46-42d1-af8c-6eb93fd75d8c"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 4.0,
+                        "y": 3.27
+                    },
+                    "uuid": "8e5d7155-7af4-4d2f-93cc-4ae8804befe0"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 10.4,
+                        "y": 1.37
+                    },
+                    "uuid": "a19c364b-5ae9-47c6-8f69-1fd6dd5bb7e4"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 11.315,
+                        "y": 3.715
+                    },
+                    "uuid": "a3b1e8ae-1d97-404c-83d4-b3b8183984cc"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 8.469999,
+                        "y": 8.35
+                    },
+                    "uuid": "a9b395ed-1a89-49d8-961a-431d1f4b22c6"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 4.5,
+                        "y": 11.035
+                    },
+                    "uuid": "d39897f2-9e3c-4ad2-b8f2-d4f1399a3ebc"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 13.729999,
+                        "y": 5.6
+                    },
+                    "uuid": "d8e964d8-5691-4a90-9506-69bebe663115"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 10.12,
+                        "y": 10.6
+                    },
+                    "uuid": "e811664a-a925-48df-91a9-5c05f7f352b5"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint D0",
+                    "pos": {
+                        "x": 2.9,
+                        "y": 3.2
+                    },
+                    "uuid": "18e5e709-2c82-4ba1-8002-7cec783a0008"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint T_SDOA",
+                    "pos": {
+                        "x": 4.0,
+                        "y": 15.5
+                    },
+                    "uuid": "25f5f94f-7af4-4e3e-b711-cd51fdb5f7d7"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint T_VCMT",
+                    "pos": {
+                        "x": 7.2,
+                        "y": 1.55
+                    },
+                    "uuid": "29116ed0-b431-4f7e-8578-41f168405f7e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R401",
+                    "pos": {
+                        "x": 11.98,
+                        "y": 13.5
+                    },
+                    "uuid": "3822a259-50c9-4288-b457-4bfbfcc8fe6c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint T_VCM",
+                    "pos": {
+                        "x": 8.199999,
+                        "y": 15.5
+                    },
+                    "uuid": "3ee68ba9-5261-4f3e-92f3-d6801bc86152"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint T_3V3",
+                    "pos": {
+                        "x": 12.4,
+                        "y": 15.5
+                    },
+                    "uuid": "54b88d4d-d050-4181-9194-f9590046b59f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R301",
+                    "pos": {
+                        "x": 2.4,
+                        "y": 13.5
+                    },
+                    "uuid": "5fe910e4-b1de-4493-835c-ed63395cf262"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R200",
+                    "pos": {
+                        "x": 2.4,
+                        "y": 7.4
+                    },
+                    "uuid": "61a5dd62-67ec-45ad-ba98-38f631ee2238"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint C100",
+                    "pos": {
+                        "x": 12.45,
+                        "y": 5.6
+                    },
+                    "uuid": "68ba37e4-3b07-4579-90c9-960c681c6ed3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint U200",
+                    "pos": {
+                        "x": 7.2,
+                        "y": 12.8
+                    },
+                    "uuid": "719969d8-1e5f-409b-87a0-499f85e00bd6"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R201",
+                    "pos": {
+                        "x": 12.0,
+                        "y": 7.6
+                    },
+                    "uuid": "77a31746-7047-4e75-b144-a0d1cc4ae273"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R600",
+                    "pos": {
+                        "x": 6.0,
+                        "y": 3.2
+                    },
+                    "uuid": "7b9f8f47-7e7d-4e1f-8092-0b690ba880a0"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint T_PVB",
+                    "pos": {
+                        "x": 8.8,
+                        "y": 1.55
+                    },
+                    "uuid": "7bbfa87f-9a41-41f2-8592-39c2fbab9379"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R400",
+                    "pos": {
+                        "x": 11.98,
+                        "y": 11.9
+                    },
+                    "uuid": "93260dbb-0a6f-4372-96bf-5cdabb2e13c0"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint T_SCK",
+                    "pos": {
+                        "x": 6.8,
+                        "y": 15.5
+                    },
+                    "uuid": "98917cf0-fa1f-4194-b03f-4b75422feb09"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint T_SDOB",
+                    "pos": {
+                        "x": 11.0,
+                        "y": 15.5
+                    },
+                    "uuid": "9b732f2f-e7a5-47a8-9e20-92ae15644845"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R601",
+                    "pos": {
+                        "x": 8.4,
+                        "y": 3.2
+                    },
+                    "uuid": "b5cd9f77-f2ff-476e-bf36-ef6d19392065"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint T_5VA",
+                    "pos": {
+                        "x": 2.6,
+                        "y": 15.5
+                    },
+                    "uuid": "c44b3db4-cf8a-437b-9b2b-b9396c20ee79"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint D1",
+                    "pos": {
+                        "x": 11.5,
+                        "y": 3.2
+                    },
+                    "uuid": "cdc27cd2-08ef-4e1b-a15f-bf46222a2e7b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint U100",
+                    "pos": {
+                        "x": 7.2,
+                        "y": 7.9
+                    },
+                    "uuid": "cddaf87f-585b-483b-bfba-55c14dfd694a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R300",
+                    "pos": {
+                        "x": 2.4,
+                        "y": 11.9
+                    },
+                    "uuid": "d85c7f9b-acdb-4d3f-b405-976857bcd637"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint T_CS",
+                    "pos": {
+                        "x": 5.4,
+                        "y": 15.5
+                    },
+                    "uuid": "f1bd0be5-d536-4f94-9327-ddeb42d6de11"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint T_PVA",
+                    "pos": {
+                        "x": 5.6,
+                        "y": 1.55
+                    },
+                    "uuid": "f40cf099-7cb1-4fcd-939b-bfc37677d1e1"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint T_GS",
+                    "pos": {
+                        "x": 9.6,
+                        "y": 15.5
+                    },
+                    "uuid": "ffc522e3-80df-4ed8-b322-f7f4bcfa9910"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint C301",
+                    "pos": {
+                        "x": 11.4,
+                        "y": 10.6
+                    },
+                    "uuid": "1e42208a-3db5-415e-9df2-04440f1a8db0"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R100",
+                    "pos": {
+                        "x": 5.8,
+                        "y": 5.75
+                    },
+                    "uuid": "2a58654b-568b-4134-87a3-f5101f36fe33"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R501",
+                    "pos": {
+                        "x": 10.0,
+                        "y": 4.3
+                    },
+                    "uuid": "3184ae89-a264-47b2-a2af-bbcb03564eb1"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint C200",
+                    "pos": {
+                        "x": 6.9,
+                        "y": 4.3
+                    },
+                    "uuid": "5f46784f-a97f-4c7a-a023-bc336209d7b6"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint C300",
+                    "pos": {
+                        "x": 3.0,
+                        "y": 10.6
+                    },
+                    "uuid": "62904f54-633c-4ed3-a556-4e54a8db0ac3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint U300",
+                    "pos": {
+                        "x": 4.5,
+                        "y": 8.1
+                    },
+                    "uuid": "8c52582c-3f7c-4fbd-98b1-64c8a26fc20c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint U301",
+                    "pos": {
+                        "x": 9.9,
+                        "y": 8.1
+                    },
+                    "uuid": "8ec81d96-1b1a-440c-b9c6-7233bd0f9ab0"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R500",
+                    "pos": {
+                        "x": 4.3,
+                        "y": 4.3
+                    },
+                    "uuid": "91b3f354-9462-4c5d-919d-f654eaef7ba3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint C201",
+                    "pos": {
+                        "x": 12.4,
+                        "y": 4.3
+                    },
+                    "uuid": "ab79db0f-8ca5-425e-aea2-472dde0a1ec1"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'fls'",
+            "items": [
+                {
+                    "description": "Footprint R101",
+                    "pos": {
+                        "x": 8.6,
+                        "y": 5.75
+                    },
+                    "uuid": "e3746390-7870-4896-820d-4bcde074bd7d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of T_SDOA",
+                    "pos": {
+                        "x": 1.119999,
+                        "y": 8.3
+                    },
+                    "uuid": "eca3f026-fb7c-48e5-b879-8df6cf3a846c"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of T_SDOB",
+                    "pos": {
+                        "x": 8.119999,
+                        "y": 8.3
+                    },
+                    "uuid": "7b7e314b-e77c-4e56-96b9-c0e635a26f2d"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U100",
+                    "pos": {
+                        "x": 7.2,
+                        "y": 4.6
+                    },
+                    "uuid": "003c9a28-82cb-4872-bef7-2b67b6f8299e"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of T_GS",
+                    "pos": {
+                        "x": 6.719999,
+                        "y": 8.3
+                    },
+                    "uuid": "d9fc964d-0fb2-49ec-b1f6-4827cf3e8ae2"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U300",
+                    "pos": {
+                        "x": 5.54,
+                        "y": 10.7
+                    },
+                    "uuid": "cb52e2a8-dc17-47c4-bbe4-851fbc1074dd"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.5800 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U301",
+                    "pos": {
+                        "x": 8.86,
+                        "y": 10.7
+                    },
+                    "uuid": "c28d4363-0c08-4acc-801d-21b143f74d87"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        }
+    ]
+}

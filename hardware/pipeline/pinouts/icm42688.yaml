@@ -1,0 +1,34 @@
+# ICM-42688-P 6-axis IMU, LGA-14 2.5x3.0 mm
+# Source: TDK DS-000347 v1.6+ table 10 "Signal Descriptions":
+#   1=AP_SDO/AD0, 2=RESV, 3=RESV, 4=INT1, 5=VDDIO, 6=GND, 7=RESV(GND), 8=VDD,
+#   9=INT2/FSYNC/CLKIN, 10=RESV, 11=RESV, 12=AP_CS(tie VDDIO for I2C), 13=AP_SCL, 14=AP_SDA
+part: ICM-42688-P
+footprint: lga14_25x3
+pins:
+  1: AP_SDO_AD0
+  2: RESV2
+  3: RESV3
+  4: INT1
+  5: VDDIO
+  6: GND
+  7: RESV7
+  8: VDD
+  9: FSYNC_CLKIN
+  10: RESV10
+  11: RESV11
+  12: AP_CS
+  13: AP_SCL
+  14: AP_SDA
+required: [VDD, VDDIO, GND, AP_SDA, AP_SCL, AP_CS, FSYNC_CLKIN, RESV7]
+supply:
+  VDD: ["+3V3_SYS"]
+  VDDIO: ["+3V3_SYS"]
+  GND: [GND]
+  RESV7: [GND]
+  AP_CS: ["+3V3_SYS"]
+  AP_SDO_AD0: [GND, "NC"]
+  FSYNC_CLKIN: [GND, CLK_32K]
+  AP_SDA: [I2C_SDA]
+  AP_SCL: [I2C_SCL]
+  INT1: [IMU_INT, "NC"]
+nc: [RESV2, RESV3, RESV10, RESV11, INT1]

@@ -9,13 +9,13 @@
 <h1 align="center">Open Live Sonar</h1>
 
 <p align="center">
-  <strong>Open-source 512 kHz phased-array sonar that paints a live 120° fan of the riverbed on your phone — built for shallow, stony water.</strong>
+  <strong>Open-source `4×64` wideband FDM-MIMO imaging sonar for shallow, stony water — the legacy 32/64/128-channel phased-array head is the fallback.</strong>
 </p>
 
 <p align="center">
   <a href="https://github.com/vbartusevicius/open-live-sonar/actions/workflows/ci.yml"><img src="https://github.com/vbartusevicius/open-live-sonar/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
   <img src="https://img.shields.io/badge/Stage-Phase%200%20Pre--Hardware-d97706" alt="Stage: Phase 0 Pre-Hardware">
-  <img src="https://img.shields.io/badge/Frequency-512%20kHz%20%C2%B7%2032%2F128--ch-0e7490" alt="512 kHz 32 and 128 channel">
+  <img src="https://img.shields.io/badge/Primary-4%C3%9764%20FDM--MIMO-0e7490" alt="Primary 4 by 64 FDM-MIMO">
   <img src="https://img.shields.io/badge/DSP-C%2B%2B20%20WASM%20%2B%20ECP5-2ea043" alt="C++20 WASM and ECP5 FPGA">
 </p>
 
@@ -36,7 +36,7 @@
 </table>
 
 > [!NOTE]
-> **Phase 0 pre-hardware baseline (`0` physical units built, `bench_results: []`).** Verified by C++20 DSP &amp; WebAssembly tests, cocotb/Verilator ECP5 gateware checks, end-to-end Gate G0 acoustic simulation (`sim/ -> dsp/ -> app/`), KiCad 10 DRC/DFM/SPICE checks, and CadQuery fit/seal checks. Range and beamwidth figures are computed (`tools/acoustics/array_budget.py`) and untested in water (`product/state.yaml`).
+> **Primary model: `4×64` wideband FDM-MIMO (ADR-0039/0040); `0` physical units built, `bench_results: []`.** One measurement-first PCB set is allowed before Gate-G1 bench data, but only after electrical, assembly, supply, firmware and owner-safety gates pass. The legacy `32/64/128`-channel head shown in the current renders is the fallback. Range/beamwidth figures remain computed and unmeasured in water.
 
 ---
 
@@ -71,24 +71,25 @@ One TypeScript + WebGL2 codebase ([`app/`](app/)) runs the **exact C++20 [`dsp/`
 
 ```mermaid
 flowchart LR
-  TX["tx-board<br/>50–200 Vpp LFM CHIRP"] --> A["512 kHz Array<br/>32 / 128-ch · 2.8° Slab"]
-  A --> RX["rx-front-32 + rx-adc-32<br/>LNA · Tayloe I/Q · ADS131M08"]
-  RX --> FPGA["Colorlight i9 (ECP5-45F)<br/>Capture · Fresnel-FFT · Safety"]
-  FPGA -- "Potted Cat6<br/>1000BASE-T + 12–24 V PoE" --> POD["Wader-Pocket Pod<br/>4S Li-Po + Wi-Fi 6 AP"]
-  POD -- "FLS1 UDP / WS" --> APP["Android Phone / Tablet<br/>WebGL2 + C++20 WASM"]
+  TX["4× PZT-4 TX strips<br/>400–795 kHz simultaneous CHIRPs"] --> A["64× PVDF-on-PCB RX<br/>corner-symmetric virtual array"]
+  A --> RX["2× 32-ch zero-BGA AFE cards<br/>OPA2810 + stepped TGC"]
+  RX --> ADC["64× ADS7046<br/>2.40 MSPS synchronous"]
+  ADC --> FPGA["ECP5 in-head DDC<br/>480 kSPS complex baseband"]
+  FPGA -- "Potted Cat6<br/>1000BASE-T" --> POD["Wader-Pocket Pod<br/>12 V LiFePO4 + Wi-Fi"]
+  POD -- "UDP / WS" --> APP["Android Phone / Tablet<br/>C++20 DSP + WebGL2"]
 ```
 
-1. **Thin-slab illumination:** The `tx-board` fires a `50–200 Vpp` CHIRP pulse (`±110 V` HW OVP, `< 5 s` bleed, capacitive out-of-water inhibit) into a `~2.8°` elevation fan built for `0.75–2 m` shallow rivers (`Perspective` horizontal, or rotate `90°` in the pole clamp for `Forward/Down`).
-2. **Coherent multi-channel capture:** Replicated 32-ch modules (`rx-front-32` + `rx-adc-32`) amplify, I/Q-demodulate, and digitize every element coherently into the `Colorlight i9` ECP5 FPGA.
-3. **Real-time phone display:** Raw/beamformed frames stream over potted Cat6 to the splash-proof `Wi-Fi 6` wader-pocket pod and render at live ping rates in WebGL2.
+1. **Four simultaneous TX bands:** Four corner-symmetric narrowband PZT-4 strips transmit left/right-balanced `95 kHz` LFM CHIRP bands across `400–795 kHz` (ADR-0039).
+2. **Wideband PVDF capture:** Sixty-four PVDF-on-PCB elements feed `OPA2810` front ends with mandatory stepped analog TGC and synchronous `ADS7046` ADCs.
+3. **In-head bandwidth reduction:** An ECP5 performs multiplier-free `f_s/4` quadrature mixing and decimation, streaming complex baseband over `1000BASE-T` to the phone app.
 
 ---
 
 ## Hardware
 
-Modular **32 → 64 → 128 channel** Stake head (plus active Branch B `4×64` wideband FDM-MIMO exploration in [`docs/mimo-virtual-array.md`](docs/mimo-virtual-array.md)) sharing one replicated 32-ch RX stack, one `Colorlight i9 v7.2` FPGA SOM, and one `Wi-Fi 6` Pocket Pod:
+**Primary:** the `4×64` wideband FDM-MIMO head in [`docs/mimo-virtual-array.md`](docs/mimo-virtual-array.md) (ADR-0039/0040). **Fallback:** the modular `32 → 64 → 128 channel` PZT Stake head documented below. The enclosure/PCB images are still that fallback design; no MIMO housing is approved.
 
-| Subsystem | **32-ch Stake Head** (P0) | **128-ch Stake Head** (P1/P2) |
+| Subsystem | **Fallback 32-ch Stake Head** | **Fallback 128-ch Stake Head** |
 | :--- | :--- | :--- |
 | Array &amp; computed resolution | `32 × 1` (`50 mm`, `1.49 mm` pitch), `2.96°` broadside | `128 × 1` (`194.7 mm` one-piece), `0.74°` broadside |
 | Sector &amp; elevation slab | `120°` live fan, `~2.8°` vertical slab (`15–40 m` target) | `120°` live fan, `~2.8°` vertical slab |
@@ -128,10 +129,10 @@ Deep engineering docs: [Architecture](docs/architecture.md) · [Acoustics](docs/
 
 ## Build One
 
-1. **Order PCBs &amp; assembly:** Upload Gerbers, `*_bom_jlc.csv`, and `*_cpl_jlc.csv` from `boards/` (see [docs/build-plan-32ch.md](docs/build-plan-32ch.md)).
-2. **Order PZT array plate &amp; TX strip:** Send `pzt/` (`array-plate-*-rfq.svg`, `rfq-array-plate.md`, `acoustic-stack.md`) to your piezo vendor (*never reflow PZT; spring-pin contact only*).
-3. **Print &amp; CNC enclosure:** Print ASA (`32-ch`) or ASA-CF (`128-ch`) at `100%` infill / `≥ 5` perimeters + epoxy interior coat; CNC `SUS304` L-bezels and pole clamp from `*.step`/`*.dxf`.
-4. **Flash &amp; connect:** JTAG-flash the multiboot bitstream once (Golden fallback + Wi-Fi OTA Primary slot), sideload `open-live-sonar-app.apk`, and join the Pocket Pod Wi-Fi 6 AP.
+1. **Do not order yet as a production build:** ADR-0040 allows exactly one measurement-first `4×64` PCB set only after the electrical, assembly, supply, firmware and owner-safety gates pass; a board audit is still open.
+2. **Primary transducers:** source off-the-shelf `110 µm` PVDF film and stock PZT-4 TX strips per ADR-0039. The custom `32×1/128×1` plate RFQ belongs to the fallback path.
+3. **No housing/CNC spend before measured G1 data** (ADR-0040). Fallback enclosure instructions remain in the legacy docs.
+4. **Flash &amp; connect:** JTAG-flash the `4×64` MIMO ECP5 bitstream once, sideload `open-live-sonar-app.apk`, and join the Pocket Pod Wi-Fi 6 AP.
 
 <details>
 <summary><strong>CI Release Bundles &amp; FPGA OTA details</strong> (<a href="https://github.com/vbartusevicius/open-live-sonar/releases">Releases</a>)</summary>
@@ -140,14 +141,12 @@ Deep engineering docs: [Architecture](docs/architecture.md) · [Acoustics](docs/
 
 | File | Use |
 | :--- | :--- |
-| [`open-live-sonar-32ch-hardware.zip`](https://github.com/vbartusevicius/open-live-sonar/releases/latest) | 32-ch Stake head + Pocket Pod STLs, CNC STEPs/DXFs, Gerbers, BOM/CPL &amp; PZT RFQ |
-| [`open-live-sonar-128ch-hardware.zip`](https://github.com/vbartusevicius/open-live-sonar/releases/latest) | 128-ch Stake head + Pocket Pod manufacturing package |
-| [`open-live-sonar-32ch-firmware.zip`](https://github.com/vbartusevicius/open-live-sonar/releases/latest) | 32-ch ECP5 multiboot JTAG `.bit` + Wi-Fi OTA `.bit` + `.lpf` &amp; utilization report |
-| [`open-live-sonar-128ch-firmware.zip`](https://github.com/vbartusevicius/open-live-sonar/releases/latest) | 128-ch ECP5 multiboot JTAG `.bit` + Wi-Fi OTA `.bit` |
-| [`open-live-sonar-app.apk`](https://github.com/vbartusevicius/open-live-sonar/releases/latest) | Sideloadable Android app (auto-adapts to 32-ch &amp; 128-ch over `FLS1`) |
+| [`open-live-sonar-mimo-4x64-firmware.zip`](https://github.com/vbartusevicius/open-live-sonar/releases/latest) | `4×64` MIMO ECP5 `.bit` (SRAM + SPI-flash) + `.lpf` + timing/utilization reports + signal-flow diagram |
+| [`open-live-sonar-pocket-pod.zip`](https://github.com/vbartusevicius/open-live-sonar/releases/latest) | Pocket Pod STLs/STEPs + `pocket-poe` Gerbers, JLCPCB BOM/CPL &amp; external BOMs |
+| [`open-live-sonar-app.apk`](https://github.com/vbartusevicius/open-live-sonar/releases/latest) | Sideloadable Android app (32/128-ch `FLS1` streams; `4×64` support not written yet) |
 | [`SHA256SUMS.txt`](https://github.com/vbartusevicius/open-live-sonar/releases/latest) | SHA-256 checksums of all release assets |
 
-*Initial JTAG flash writes `fls_colorlight_<32ch|128ch>_multiboot.bit` to W25Q64 (`0x000000–0x1FFFFF` write-protected Golden slot); subsequent updates flash `fls_colorlight_<32ch|128ch>.bit` over Wi-Fi inside the Android app with CRC32 verification.*
+*The legacy `32/64/128`-channel stake head is archived in `archive/legacy-32-128ch-2026-12-27.zip` (ADR-0041); its firmware/hardware bundles are no longer released. The `4×64` MIMO boards are pre-prototype and not shipped as orderable fab.*
 
 </details>
 
@@ -159,7 +158,7 @@ Deep engineering docs: [Architecture](docs/architecture.md) · [Acoustics](docs/
 | :--- | :--- |
 | [`dsp/`](dsp/) | Pure portable C++20 sonar DSP core (Marczak `c(T)`, CHIRP FIR, bistatic DAS &amp; Fresnel-FFT, WASM C ABI) |
 | [`sim/`](sim/) | Synthetic shallow-river acoustic echo simulator streaming `FLS1` UDP |
-| [`fpga/`](fpga/) | Amaranth HDL ECP5 gateware (32/128-ch capture, Fresnel-FFT, safety interlocks, OTA, cocotb/Verilator) |
+| [`fpga/`](fpga/) | Amaranth HDL ECP5 gateware (`4×64` MIMO capture, Fresnel-FFT, safety interlocks, OTA, cocotb/Verilator) |
 | [`app/`](app/) | TypeScript + WebGL2 + Capacitor Android app wrapping compiled `dsp/` WASM |
 | [`hardware/`](hardware/) | Automated schematic-as-code, OR-Tools CP-SAT placer, FastRoute, KiCad DRC/DFM/SPICE gate |
 | [`mechanical/`](mechanical/) | Parametric CadQuery 5 m Stake head &amp; Pocket Pod enclosures + tolerance/seal tests |

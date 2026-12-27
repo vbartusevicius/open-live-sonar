@@ -240,7 +240,7 @@ def write_order_elsewhere_csv(
         seen[key] = (item, qty, part, mouser, digikey, tme, other)
         order.append(key)
 
-    for bname in ("carrier", "tx-board", "rx-front-32", "rx-adc-32", "pocket-poe"):
+    for bname in ("pocket-poe",):
         for item, mates, qty, sz, mfr, mpn, mouser, digikey, tme, other, notes in EXTERNAL_BOM.get(bname, []):
             # Skip items whose primary source is LCSC (already in per-board order_lcsc.csv) unless off-board/pigtail
             part_desc = f"{mfr} {mpn} ({sz}) — {notes}" if mpn else f"{sz} — {notes}"

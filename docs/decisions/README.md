@@ -23,4 +23,6 @@ Consolidated active Architecture Decision Records (obsolete and intermediate ADR
 | 0036 | ECP5 Carrier digital, 64 MB HyperRAM, sensors, Cu/Al submersion foil, T568B FTP & Wi-Fi 6 + PoE pocket pod | Accepted |
 | 0037 | OR-Tools CP-SAT placement, FastRoute 0.1.14, planar loop pruning, +Y-up views & organized build/BOM layout | Accepted |
 | 0038 | Wader-pocket pod architecture (`Cudy TR3000` + `pocket-poe` PCB, single IP65 ASA shell) & unified ordering BOMs | Accepted |
-| 0039 | Clean-sheet `4×64` Corner-Symmetric Wideband Simultaneous FDM-MIMO prototype branch (`PVDF + OPA2810 + ADS7046 + ECP5`) | Accepted (active prototype branch) |
+| 0039 | Clean-sheet `4×64` Corner-Symmetric Wideband Simultaneous FDM-MIMO prototype branch (`PVDF + OPA2810 + ADS7046 + ECP5`) | Accepted (primary architecture per 0040) |
+| 0040 | `4×64` MIMO primary model; one measurement-first PCB set allowed before G1 bench data | Accepted |
+| 0041 | Archive the legacy 32/64/128-channel stake head from the working tree (ZIP exception to ADR-0006) | Accepted |

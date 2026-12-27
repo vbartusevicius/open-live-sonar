@@ -22,7 +22,7 @@ from fls_pcb.orient_passives import (  # noqa: E402
 )
 from fls_pcb.pocket_poe import place_pocket_poe, pocket_poe_circuit  # noqa: E402
 
-PCB_DIR = ROOT / "build" / "pcb" / "v2-1row-120deg"
+PCB_DIR = ROOT / "build" / "pcb" / "mimo-4x64"
 
 
 def test_bypass_cap_aligns_to_ic_local_vcc_gnd_not_distant_board_ground():

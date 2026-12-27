@@ -1,0 +1,18 @@
+# SHTC3-TR-10KS (C2880044) I2C humidity+temp sensor, DFN-4-EP 2x2 (replaces HDC2080, stock 2)
+# Source: Sensirion Datasheet SHTC3 v4 (Dec 2022) Table 7 pin assignment (top view):
+#   1=VDD, 2=SCL, 3=SDA, 4=VSS, center pad=VSS
+part: SHTC3-TR-10KS
+footprint: dfn4_2x2
+pins:
+  1: VDD
+  2: SCL
+  3: SDA
+  4: VSS
+  EP: VSS
+required: [VDD, SCL, SDA, VSS, VSS]
+supply:
+  VDD: ["+3V3_SYS"]
+  VSS: [GND]
+  SCL: [I2C_SCL]
+  SDA: [I2C_SDA]
+nc: []

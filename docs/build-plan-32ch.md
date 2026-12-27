@@ -1,8 +1,13 @@
-# First 32-channel Stake head build plan (who makes what, what you do by hand)
+# Fallback 32-channel Stake head build plan (who makes what, what you do by hand)
 
-Updated 2026-11-21 to match the consolidated `v2-1row-120deg` baseline (ADRs 0021, 0023, 0026, 0034, 0035, 0036, 0037).
-Order sequence still follows **bench first** (`docs/roadmap.md`, ADR-0005): qualify 2–4 channels and sample PZT elements
-at Gate G1 before ordering full 32-channel PCBA quantities.
+Updated 2026-12-26: this is the **fallback** `32/64/128` plan, not the primary build. The primary `4×64` MIMO head is
+defined by ADR-0039/0040. Exactly one measurement-first MIMO PCB set may be ordered before G1 data only after the
+electrical, assembly, supply, firmware and owner-safety gates pass; this fallback plan must not be ordered as a
+production build.
+
+> **Archived 2026-12-27 (ADR-0041):** the legacy `v2-1row-120deg` code and generated output are removed from the
+> working tree and preserved in `archive/legacy-32-128ch-2026-12-27.zip`; see `docs/legacy-32-128ch.md` for the
+> board/enclosure data and restore steps. This build plan stays as the fallback reference.
 
 ## 1. Where to order every subsystem
 

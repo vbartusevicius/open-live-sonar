@@ -1,0 +1,23 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * hv_supply.cir -- generated from mimo-tx-4ch
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Operating point simulation skipped by 'uic',
+  now using transient initial conditions.
+
+No. of Data Rows : 3074
+vpos                =  8.491871e+01
+vneg                =  -7.640994e+01
+vhpp                =  8.492123e+01
+vhpe                =  8.156004e+01
+vnpp                =  -7.652717e+01
+vnpe                =  -7.294909e+01
+iinp                =  2.000000e+00 at=  2.490216e-02
+vfbn                =  2.497609e+00
+vovp                =  0.000000e+00
+Note: Simulation executed from .control section 

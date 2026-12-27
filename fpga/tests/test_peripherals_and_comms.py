@@ -156,7 +156,9 @@ def test_rgmii_udp_transmitter_and_ping_scheduler_lifecycle():
         nonlocal sent
         data = b"FLS1" + b"\xAA" * 8
         idx = 0
-        for _ in range(260):
+        for step in range(260):
+            # consumer mostly ready with periodic stalls (back-pressure)
+            ctx.set(tx.out_ready, 0 if step % 7 == 6 else 1)
             if idx < len(data):
                 ctx.set(tx.in_valid, 1)
                 ctx.set(tx.in_byte, data[idx])

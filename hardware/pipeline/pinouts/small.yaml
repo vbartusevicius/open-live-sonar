@@ -1,0 +1,162 @@
+# Small-signal / connector pin truths for the 4x64 MIMO boards.
+# Every entry: footprint kind, datasheet source, pad->function, required funcs, net-class rules.
+parts:
+
+  OPA320AIDBVR:                        # VCM follower; TI SOT-23-5 std: 1=OUT,2=V-,3=+IN,4=-IN,5=V+
+    footprint: sot23_5
+    source: "TI OPA320 DS SOT-23-5 (DBV): 1=OUT,2=V-,3=IN+,4=IN-,5=V+"
+    pins: {1: OUT, 2: VNEG, 3: INP, 4: INN, 5: VPOS}
+    required: [OUT, VNEG, INP, INN, VPOS]
+    supply: {VPOS: ["+3V3A"], VNEG: [GND], INP: [VCM_DIV], INN: [VCM, VCM_DIV], OUT: [VCM]}
+
+  TPS7A2033PDBVR:                      # +3V3A LDO; fed from +5V_IN (real headroom, was +3V3_IN=0 headroom)
+    footprint: sot23_5
+    source: "TI TPS7A20 DS SOT-23-5 (DBV): 1=VIN,2=GND,3=EN,4=NC,5=VOUT"
+    pins: {1: VIN, 2: GND, 3: EN, 4: NC, 5: VOUT}
+    required: [VIN, GND, EN, VOUT]
+    supply: {VIN: ["+5V_IN"], EN: ["+5V_IN"], GND: [GND], VOUT: ["+3V3A"], NC: ["NC", GND]}
+
+  SN74LVC125APWR:                      # quad 3-state buffer; TSSOP-14
+    footprint: tssop14
+    source: "TI SN74LVC125A DS TSSOP-14: 1=1OE,2=1A,3=1Y,4=2OE,5=2A,6=2Y,7=GND,8=3Y,9=3A,10=3OE,11=4Y,12=4A,13=4OE,14=VCC"
+    pins: {1: OE1_N, 2: A1, 3: Y1, 4: OE2_N, 5: A2, 6: Y2, 7: GND, 8: Y3, 9: A3, 10: OE3_N, 11: Y4, 12: A4, 13: OE4_N, 14: VCC}
+    required: [OE1_N, A1, Y1, OE2_N, A2, Y2, GND, Y3, A3, OE3_N, Y4, A4, OE4_N, VCC]
+    supply: {VCC: ["+3V3A"], GND: [GND], OE1_N: [GND], OE2_N: [GND], OE3_N: [GND], OE4_N: [GND], A1: [SCLK_IN], A2: [SCLK_IN], A3: [CS_N_IN], A4: [CS_N_IN], Y1: [SCLK_L], Y2: [SCLK_R], Y3: [CS_L], Y4: [CS_R]}
+
+  ASTX-H11-48.000MHZ-T:                # 48 MHz 3.3V CMOS TCXO 3225
+    footprint: tcxo_3225
+    source: "Abracon ASTX-H11 series DS 3225 pinout: 1=E/OE, 2=GND, 3=OUT, 4=VDD"
+    pins: {1: OE, 2: GND, 3: OUT, 4: VDD}
+    required: [OE, GND, OUT, VDD]
+    supply: {VDD: ["+3V3_SYS"], GND: [GND], OE: ["+3V3_SYS"], OUT: [CLK_48M]}
+
+  LM393BIDR:                           # dual open-collector comparator for hardware OVP
+    footprint: soic8
+    source: "TI LM393B DS SOIC-8: 1=OUT1,2=IN1-,3=IN1+,4=GND,5=IN2+,6=IN2-,7=OUT2,8=VCC"
+    pins: {1: OUT1, 2: IN1N, 3: IN1P, 4: GND, 5: IN2P, 6: IN2N, 7: OUT2, 8: VCC}
+    required: [OUT1, IN1N, IN1P, GND, IN2P, IN2N, OUT2, VCC]
+    supply: {VCC: ["+10V_DRV"], GND: [GND], OUT1: [OVP_OK, HV_COMP, HV_MON_P], OUT2: [OVP_OK, HV_COMP, HV_MON_N], IN1N: [HV_P_SNS, OVP_REF], IN1P: [OVP_REF, HVM_P_SNS], IN2P: [HV_N_SNS, OVP_REF], IN2N: [OVP_REF, HVM_N_SNS]}
+
+  BAV99:                               # dual series diode used as rail clamp: 1=GND,2=IN,3=+3V3A
+    footprint: sot23_3
+    source: "Nexperia BAV99 SOT-23: 1=A1, 2=K1/A2(center tap), 3=K2 -> pin1=GND, pin2=signal, pin3=+3V3A"
+    pins: {1: A1, 2: TAP, 3: K2}
+    required: [A1, TAP, K2]
+    supply: {A1: [GND], K2: ["+3V3A"], TAP: [LIN*]}
+
+  AO4407A:                             # 30V 12A P-FET (C16072): reverse-polarity pass switch, SOIC-8
+    footprint: soic8
+    source: "AOS AO4407A DS SOIC-8: 1-3=S, 4=G, 5-8=D (standard SOIC-8 P-FET)"
+    pins: {1: S1, 2: S2, 3: S3, 4: G, 5: D1, 6: D2, 7: D3, 8: D4}
+    required: [S1, S2, S3, G, D1, D2, D3, D4]
+    supply: {S1: ["+12V_F"], S2: ["+12V_F"], S3: ["+12V_F"], G: [REV_GS], D1: ["+12V_POE"], D2: ["+12V_POE"], D3: ["+12V_POE"], D4: ["+12V_POE"]}
+
+  2N7002:                              # N-FET pulling UC3843 COMP low (invert TX_EN)
+    footprint: sot23_3
+    source: "2N7002 SOT-23 standard: 1=G, 2=S, 3=D"
+    pins: {1: G, 2: S, 3: D}
+    required: [G, S, D]
+    supply: {G: [INV_EN, TX_EN], S: [GND], D: [INV_EN, HV_COMP]}
+
+  BSP125H6327:                         # 600V N-ch HV boost switch SOT-223
+    footprint: sot223_hv
+    source: "Infineon BSP125 SOT-223: 1=G, 2=D, 3=S, 4=D(tab)"
+    pins: {1: G, 2: D, 3: S, 4: D}
+    required: [G, D, S]
+    supply: {G: [HV_GATE, HV_G], D: [HV_SW, HV_SW2], S: [HV_IS, HV_ISRC, GND]}
+
+  US1J:                                # 600V 1A ultrafast diode SMA (boost rectifier + pump)
+    footprint: sma_hv
+    source: "US1J SMA 2-pin: 1=A, 2=K (bar)"
+    pins: {1: A, 2: K}
+    required: [A, K]
+    supply: {A: [HV_SW, HV_NEG, GND, HV_PUMP], K: [HV_POS, HV_PUMP, GND]}
+
+  G2474CE:                             # single-port GbE PoE magnetics 24-SOIC
+    footprint: eth_xfmr_24
+    source: "Pulse H5007NL-class 24-pin GbE mag layout (PHY side 1-12, cable 13-24, CTs 3,6,9,12 / 22,19,16,13); LCSC G2474CE C2934829 drawing is image-only -> MANUAL VERIFY"
+    pins:
+      1: T1P
+      2: T1N
+      3: CT1
+      4: T2P
+      5: T2N
+      6: CT2
+      7: T3P
+      8: T3N
+      9: CT3
+      10: T4P
+      11: T4N
+      12: CT4
+      13: MCT4
+      14: M4N
+      15: M4P
+      16: MCT3
+      17: M3N
+      18: M3P
+      19: MCT2
+      20: M2N
+      21: M2P
+      22: MCT1
+      23: M1N
+      24: M1P
+    required: [T1P, T1N, T2P, T2N, T3P, T3N, T4P, T4N, CT1, CT2, CT3, CT4,
+               M1P, M1N, M2P, M2N, M3P, M3N, M4P, M4N, MCT1, MCT2, MCT3, MCT4]
+    supply: {T1P: [PHY_D0P], T1N: [PHY_D0N], T2P: [PHY_D1P], T2N: [PHY_D1N], T3P: [PHY_D2P], T3N: [PHY_D2N], T4P: [PHY_D3P], T4N: [PHY_D3N], M1P: [ETH_C0P], M1N: [ETH_C0N], M2P: [ETH_C1P], M2N: [ETH_C1N], M3P: [ETH_C2P], M3N: [ETH_C2N], M4P: [ETH_C3P], M4N: [ETH_C3N], CT1: [CT_PHY0], CT2: [CT_PHY1], CT3: [CT_PHY2], CT4: [CT_PHY3], MCT1: [CT_CAB0], MCT2: [CT_CAB1], MCT3: [CT_CAB2], MCT4: [CT_CAB3]}
+    nc: []
+
+  B2B_50P_PAIR:                        # XKB B0510 50P 0.5mm plug+receptacle (12.0mm stack height)
+    mpn: [B0510FAA40-50P, B0510MAA40-50P]
+    footprint: b2b_50
+    source: "XKB B0510FAA40-50P rec / B0510MAA40-50P plug: 50 contacts 0.5mm, 2x25; pad 1..50 = contacts 1..50; mate = mirrored row order"
+    pins: {GENERIC_50: P}
+    required: []
+    supply: {}
+
+  HDR_2X4:                             # Wurth 62000821121 2x4 2.0mm THT
+    mpn: [62000821121]
+    footprint: hdr_2x4
+    source: "Wurth 62000821121: 2 rows x 4, pins 1..8 (odd top row)"
+    pins: {GENERIC_8: P}
+    required: []
+    supply: {}
+
+  JST_XH_2:                            # JST B2B-XH-A vertical 2.5mm, 250V
+    mpn: ["B2B-XH-A(LF)(SN)"]
+    footprint: jst_xh_2
+    source: "JST XH series: 1=top, 2=bottom"
+    pins: {GENERIC_2: P}
+    required: []
+    supply: {}
+
+  JST_SH_2:
+    mpn: ["SM02B-SRSS-TB(LF)(SN)"]
+    footprint: jst_sh_2
+    source: "JST SM02B-SRSS-TB 1.0mm 2P SMD"
+    pins: {GENERIC_2: P}
+    required: []
+    supply: {}
+
+  TESTPOINT:                           # 2.4mm SMD probe pad
+    mpn: [TESTPOINT-SMD-2.4MM]
+    footprint: shld_pad
+    source: "generic solder test pad: single copper pad 1=SIG"
+    pins: {1: SIG}
+    required: [SIG]
+    supply: {}
+
+  SUD15N15-95-E3:                      # 150V 95mR N-ch DPAK boost switch (TO-252: 1=G 2=D 3=S tab=D)
+    mpn: [SUD15N15-95-E3]
+    footprint: dpak_hv
+    source: "Vishay SUD15N15-95 DS TO-252AA: 1=Gate, 2=Drain, 3=Source, tab=Drain"
+    pins: {1: G, 2: D, 3: S, 4: D}
+    required: [G, D, S]
+    supply: {G: [HV_G, HV_GATE], D: [HV_SW, HV_SW2], S: [HV_IS, HV_ISRC, GND]}
+
+  US2J-13-F:                           # 600V 2A ultrafast SMA (boost rectifier + pump)
+    mpn: [US2J-13-F]
+    footprint: sma_hv
+    source: "US2J SMA 2-pin: 1=A, 2=K (bar)"
+    pins: {1: A, 2: K}
+    required: [A, K]
+    supply: {A: [HV_SW, HV_NEG, GND, HV_PUMP], K: [HV_POS, HV_PUMP, GND]}

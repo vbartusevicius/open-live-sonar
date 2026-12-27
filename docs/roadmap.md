@@ -1,49 +1,61 @@
 # Roadmap and phase gates
 
-Principle (ADR-0005): **retire physics risk on the bench before spending on full multi-channel boards or tooling.** Every
-gate passes only on measured evidence committed under `bench/results/` (raw capture/manifest + analysis script + summary).
+Principle (ADR-0005/0040): separate **gates before the first prototype order** from **gates that need the prototype**.
+Electrical, assembly, supply, firmware-existence and owner-safety gates must pass before any board order. Acoustic,
+waterproofing, endurance and performance gates still pass only on measured evidence committed under `bench/results/`
+(raw capture/manifest + analysis script + summary).
 
-## Phase 0: Desk, physics, CAD & automated PCB foundations (no hardware spend)
+## Phase 0: Desk, physics, DSP, PCB foundations (no production spend)
 
-- Acoustic & link budgets (`tools/acoustics/array_budget.py` → `docs/acoustics.md`) at **4 °C fresh water**.
-- Parametric 5 m CAD (`mechanical/`): `ASA` / `ASA-CF` shells & lids, `SUS304` `L`-bezels, Z-stack & tolerance budgets
-  (`46` CAD tests passing).
-- Automated PCB pipeline (`hardware/pipeline/`, ADR-0008/0037): `rx-front-32`, `rx-adc-32`, `tx-board`, and `carrier`
-  placed via OR-Tools CP-SAT and routed `0/0` DRC-clean via FastRoute 0.1.14 (`8` gate tests passing).
-- Next in Phase 0: piezo vendor quotes (`docs/rfq-array-plate.md` v7); `sim/`, `dsp/` C++20/WASM Fresnel-FFT reference,
-  `fpga/` ECP5 gateware + cocotb/Verilator tests against `dsp/` golden vectors, and `app/` Capacitor shell.
+- Primary architecture: `4×64` corner-symmetric wideband simultaneous FDM-MIMO (ADR-0039/0040): `64×` PVDF-on-PCB RX,
+  `4×` PZT-4 TX strips, zero-BGA `OPA2810` + `ADS7046` AFE cards, ECP5 in-head DDC.
+- Phase-0 acoustic/link budgets and C++20/Python simulation evidence are listed in ADR-0039. They are design evidence,
+  not bench proof.
+- Legacy modular `32/64/128`-channel PZT Stake head CAD/PCB work remains the fallback path.
+- The MIMO PCB implementation is under audit. This roadmap does not mark the boards ready.
 
-**Gate G0:** simulated `38.1 mm` WC sphere at `15 m` in `1.5 m` water appears at predicted range/bearing (`sim → dsp →
-app`); bistatic Fresnel-FFT matches delay-and-sum within `1 dB` / `0.2` beamwidths beyond `1 m`; `LFE5U-45F` synthesis +
-timing closes for `128 ch` at `≥ 20 fps`; CAD, PCB, and doc checks pass in one CI run.
+**Gate G0 / pre-first-order:** generator-independent electrical audit, ERC/DRC/connectivity, assembly/CPL/BOM audit,
+supply and price check, high-voltage and owner-safety review, flashable firmware/gateware existence, independent
+pre-order review, and documentation checks pass with zero open blockers.
 
-## Phase 1: Single/two-channel bench & acoustic element validation
+## Phase 1: one measurement-first `4×64` PCB set
 
-- Measure bench PZT elements & vendor sample plate/strip (`NanoVNA` + `AD2/AD3`): impedance, `fr/fa`, `Q ≤ 12` CHIRP
-  bandwidth, nearest-neighbour crosstalk (`≤ −30 dB`), and PVDF fallback comparison (ADR-0019/0026).
-- 2–4 ch breadboard/proto of `OPA2836 → Tayloe → ADS131M08` + `16.384 MHz` clock star + `50–200 Vpp` CHIRP pulser (`±110 V`
-  hardware OVP trip, `< 5 s` bleed, `20 × 40 mm` internal foil submersion inhibit, TX→RX recovery `≤ 50 µs`).
-- Bank test in `1.5 m` Neris water: single `50 mm` tall element horizontal reach vs multipath model.
+Owner decision 2026-12-26 (ADR-0040): exactly **one** first `4×64` PCB set may be ordered before Gate-G1 bench data
+because that board set is the instrument needed to make the measurements. This is not a production release.
 
-**Gate G1:** measured shallow-water reach within `1.5×` of model; extrapolated `32-ch` SNR margin `≥ 10 dB` at `4 °C`;
-post-calibration channel phase spread `≤ 5°` across `5–25 °C`; hardware OVP, bleed, and submersion TX inhibit verified.
+Allowed: bare PCB/PCBA, required connectors/cables, bench adapters/instruments, safety parts, and minimal mechanical
+support needed for safe bench/tank measurement.
 
-## Phase 2: 32-channel Stake head imaging prototype
+Forbidden before measured G1 data: housing/CNC spend, a second board spin, more than one board set, production or
+pilot-sale spend, and any claim that acoustic performance is proven.
 
-- Order `rx-front-32`, `rx-adc-32`, `tx-board`, and `carrier` PCBAs + `Colorlight i9 v7.2` + `SUS304` bezels + vendor
-  `32×1` plate; pot Hard-PU bezel perimeter (`≥ 100 MΩ @ 500 VDC`) and assemble 32-ch `ASA` head + `Wi-Fi 6` pocket pod.
-- Tank array calibration (azimuth/elevation beam patterns, sidelobes `≤ −20 dB`, `CAL` pin-capacitance baseline) and
-  first Neris river-pole sessions in **Perspective** and **Forward/Down** modes.
+## Phase 2: bench and shallow-water Gate G1
 
-**Gate G2:** live `120°` sector at `≥ 20 fps`; beamwidth within `20 %` of prediction; sidelobes `≤ −20 dB`; Perspective
-sphere/fish detection `≥ 15 m` in `1.5 m` Neris water (`IMG-5`); bit-exact replay (`DAT-3`).
+- Measure real `110 µm` PVDF-on-PCB element sensitivity, capacitance, nearest-neighbour crosstalk and `OPA2810` +
+  `ADS7046` noise floor in water.
+- Measure real PZT-4 strip TVR, usable bandwidth across each `95 kHz` CHIRP band, TX→RX recovery, high-voltage OVP,
+  bleed time and out-of-water/over-temperature inhibit.
+- Verify cross-band phase coherence on real targets and decide whether the reserved 5th `y = 0` Vernier TX footprint is
+  populated.
+- Bank/tank test in shallow water, then Neris water; compare measured reach/SNR with the committed model.
 
-## Phase 3: Sealed 5 m Stake head MVP (`32 ch`)
+**Gate G1:** measured shallow-water reach within `1.5×` of model; measured SNR/crosstalk/phase spread meet the values
+stated in ADR-0039 or an approved revision; hardware OVP, bleed and submersion TX inhibit pass on the physical board.
 
-- Full `5 m` / `0.6–1.5 bar` pressure-pot, `20` thermal cycles (`−2…+30 °C`), pole-current strumming (`1.5 m/s`), and
-  `20 h` recorded Neris/lake field endurance without unrecoverable faults (**Gate G3**).
+## Phase 3: `4×64` imaging prototype hardening
 
-## Phase 4–5: Scale to `64 → 128 ch` (`ASA-CF` + one-piece plate) & secondary Float puck
+- Close FPGA/gateware timing at the full `64 × 2.4 MSPS` capture and `1000BASE-T` complex-baseband stream.
+- Tank array calibration and first Neris river-pole sessions; evaluate 2-D/3-D imaging, MTI, velocity unwrapping and
+  left/right discrimination against the simulation reference.
 
-- **Phase 4 (P1):** `64 → 128 ch` (`0.74°` resolution, Slow-Time Tail-Beat Doppler, IMU pole stabilization, boat mount).
-- **Phase 5 (P2):** Castable `16 → 32 ch` **Float** puck (`iCE40UP5K + ESP32-S3`, Li-ion + Qi, ADR-0003/0010).
+**Gate G2:** live sector at the target frame rate, beamwidth/sidelobes within approved limits, target detection at the
+Gate-G1-derived range, and bit-exact replay (`DAT-3`).
+
+## Phase 4: sealed MVP and fallback decision
+
+Only after measured Gate-G1/G2 data: design or approve the hydrofoil/enclosure, cooling lid, sealing and pressure/thermal
+test program. If PVDF sensitivity/crosstalk, wideband phase coherence, or zero-BGA assembly fails, re-evaluate the
+legacy `32/64/128`-channel PZT Stake head as the fallback using its existing documentation.
+
+**Gate G3:** full sealing, thermal, endurance, safety, compliance and commercial-feasibility review. No certification or
+performance claim without lab/bench evidence.

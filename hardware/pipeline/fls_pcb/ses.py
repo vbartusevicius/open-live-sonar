@@ -90,7 +90,9 @@ def load(board, path) -> dict:
     count["cleaned_nets"] = clean_board(board)
     count["smoothed_jogs"] = smooth_board(board)
     # Strip redundant plane-net tracks routed on their own filled inner copper zone when the zone already connects them
-    plane_lyrs = {z.GetLayer(): z.GetNetname() for z in board.Zones() if not z.GetIsRuleArea()}
+    # KiCad 10: Zones() can yield untyped SwigPyObject proxies after track edits; keep real ZONEs only.
+    plane_lyrs = {z.GetLayer(): z.GetNetname() for z in board.Zones()
+                  if isinstance(z, pcbnew.ZONE) and not z.GetIsRuleArea()}
     cand_trks = [t for t in list(board.GetTracks())
                  if t.GetClass() != "PCB_VIA" and plane_lyrs.get(t.GetLayer()) == t.GetNetname()]
     if cand_trks:

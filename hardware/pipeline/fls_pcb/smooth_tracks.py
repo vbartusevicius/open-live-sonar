@@ -5,9 +5,20 @@ from collections import defaultdict
 
 import pcbnew
 
-from .carrier import HV_NETS, QUIET_NETS
+from .nets import HV_NETS, QUIET_NETS
 from .clean_tracks import _pt_seg_proj, has_same_layer_issue, seg_pair_min_dist
-from .mimo_4x64 import MIMO_HV_NETS
+from .mimo_4x64 import MIMO_HV_NETS, MIMO_HVP_NETS, MIMO_HVN_NETS, MIMO_HVX_NETS
+
+# Voltage-difference matrix for the TX HV domains (legal 1.25 mm cross-domain, 0.2 mm same-domain
+# at pad termination); 1.30 mm is used as the working margin so post-import KiCad DRC stays clean.
+_MIMO_DOM = {n: d for d, grp in (("P", MIMO_HVP_NETS), ("N", MIMO_HVN_NETS), ("X", MIMO_HVX_NETS)) for n in grp}
+
+
+def _hv_req(moving: str, other: str, base: float) -> float:
+    da, db = _MIMO_DOM.get(moving), _MIMO_DOM.get(other)
+    if da is not None or db is not None:
+        return max(base, 0.25 if da is not None and da == db else 1.30)
+    return max(base, 1.06 if other in HV_NETS else 0.145)
 
 QUIET_VICTIMS = {"TCXO_16M", "FPGA_CLK16M", "S1_CLK_IN", "S1_LO_S0", "S1_LO_S1", "VCM_OUT", "VREF_FILT",
                  "CLKIN", "CLK_IN", "CLKIN_DRV", "SCLK", "SCLK_IN", "SCLK_DRV",
@@ -68,7 +79,7 @@ def _seg_ok(a: tuple, b: tuple, net: str, w: float, clr: float,
             continue
         if px + hw < min_x or px - hw > max_x or py + hh < min_y or py - hh > max_y:
             continue
-        p_req = max(clr, 1.06 if pnet in HV_NETS else (0.50 if pnet in MIMO_HV_NETS else 0.145))
+        p_req = _hv_req(net, pnet, clr)
         dist = (_pt_seg_proj((px, py), a, b)[2] - hw) if is_circ else _seg_box_dist(a, b, px, py, hw, hh)
         if dist < w / 2 + p_req:
             return False
@@ -77,7 +88,7 @@ def _seg_ok(a: tuple, b: tuple, net: str, w: float, clr: float,
             continue
         if vx + vr < min_x or vx - vr > max_x or vy + vr < min_y or vy - vr > max_y:
             continue
-        v_req = max(clr, 1.06 if vnet in HV_NETS else (0.50 if vnet in MIMO_HV_NETS else 0.145))
+        v_req = _hv_req(net, vnet, clr)
         if _pt_seg_proj((vx, vy), a, b)[2] < vr + w / 2 + v_req:
             return False
     for c, d, ow, onet in other_segs:
@@ -85,7 +96,7 @@ def _seg_ok(a: tuple, b: tuple, net: str, w: float, clr: float,
             continue
         if max(c[0], d[0]) < min_x or min(c[0], d[0]) > max_x or max(c[1], d[1]) < min_y or min(c[1], d[1]) > max_y:
             continue
-        req = max(clr, 1.06 if onet in HV_NETS else (0.50 if onet in MIMO_HV_NETS else (0.37 if onet in QUIET_VICTIMS else 0.135)))
+        req = max(_hv_req(net, onet, clr), 0.37 if onet in QUIET_VICTIMS else 0.0)
         if seg_pair_min_dist(a, b, c, d)[0] < (w + ow) / 2 + req:
             return False
     for c, d, sw in same_net_other:
@@ -153,10 +164,12 @@ def smooth_board(board) -> int:
             vias.append((vx, vy, pcbnew.ToMM(item.GetWidth(pcbnew.F_Cu)) / 2, n))
             for lyr in cu_layers:
                 via_pts[(n, lyr)].append((vx, vy))
-        elif n:
+        elif n and not item.IsLocked():
+            # Locked template/generator copper is never rebuilt by the smoother.
             tracks_by_net_lyr[(n, item.GetLayer())].append(item)
 
-    plane_nets = {z.GetNetname() for z in board.Zones() if not z.GetIsRuleArea()}
+    plane_nets = {z.GetNetname() for z in board.Zones()
+                  if isinstance(z, pcbnew.ZONE) and not z.GetIsRuleArea()}
     rule_areas_by_lyr = defaultdict(list)
     for z in board.Zones():
         if z.GetIsRuleArea():
@@ -183,7 +196,7 @@ def smooth_board(board) -> int:
             continue
         # On length-matched diff/HyperRAM nets, only clean tiny micro-jogs (<= 1.2 mm saving) to preserve skew!
         matched_net = net.startswith(("ETH_", "CAT_", "HR_"))
-        clr = 1.04 if net in HV_NETS else (0.37 if net in QUIET_VICTIMS else 0.112)
+        clr = 1.30 if net in MIMO_HV_NETS else (1.04 if net in HV_NETS else (0.37 if net in QUIET_VICTIMS else 0.112))
         ni = trks[0].GetNet()
         raw = [((pcbnew.ToMM(t.GetStart().x), pcbnew.ToMM(t.GetStart().y)),
                 (pcbnew.ToMM(t.GetEnd().x), pcbnew.ToMM(t.GetEnd().y)),

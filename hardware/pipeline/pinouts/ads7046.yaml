@@ -1,0 +1,24 @@
+# ADS7046IRUGR (C543003) 12-bit 3.0 MSPS SPI SAR, X2QFN-8 1.5x1.5 mm
+# Source: TI SBAS785 (ads7046.pdf) p.3 RUG package pin table:
+#   1=CS, 2=SDO, 3=SCLK, 4=DVDD, 5=GND, 6=AVDD, 7=AINP, 8=AINM
+# Input range 0..AVDD single-ended; AINM ties to GND (SBAS785 fig. analog input).
+part: ADS7046IRUGR
+footprint: x2qfn8_15x15
+pins:
+  1: CS_N
+  2: SDO
+  3: SCLK
+  4: DVDD
+  5: GND
+  6: AVDD
+  7: AINP
+  8: AINM
+required: [CS_N, SDO, SCLK, DVDD, GND, AVDD, AINP, AINM]
+supply:
+  DVDD: ["+3V3A"]
+  AVDD: ["+3V3A"]
+  GND: [GND]
+  CS_N: [CS_L, CS_R, CS_N_2M4]
+  SCLK: [SCLK_L, SCLK_R, SCLK_2M4]
+  AINM: [GND]
+nc: []

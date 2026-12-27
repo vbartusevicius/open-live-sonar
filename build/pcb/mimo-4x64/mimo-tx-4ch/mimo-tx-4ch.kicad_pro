@@ -28,9 +28,25 @@
         "via_drill": 0.2
       },
       {
-        "clearance": 0.45,
-        "name": "HV",
+        "clearance": 1.25,
+        "name": "HVP",
         "priority": 0,
+        "track_width": 0.2,
+        "via_diameter": 0.4,
+        "via_drill": 0.2
+      },
+      {
+        "clearance": 1.25,
+        "name": "HVN",
+        "priority": 1,
+        "track_width": 0.2,
+        "via_diameter": 0.4,
+        "via_drill": 0.2
+      },
+      {
+        "clearance": 1.25,
+        "name": "HVX",
+        "priority": 2,
         "track_width": 0.2,
         "via_diameter": 0.4,
         "via_drill": 0.2
@@ -41,28 +57,61 @@
     },
     "netclass_assignments": {
       "HV_POS": [
-        "HV"
+        "HVP"
+      ],
+      "G_P0": [
+        "HVP"
+      ],
+      "G_P1": [
+        "HVP"
+      ],
+      "G_P2": [
+        "HVP"
+      ],
+      "G_P3": [
+        "HVP"
+      ],
+      "G_P4": [
+        "HVP"
       ],
       "HV_NEG": [
-        "HV"
+        "HVN"
+      ],
+      "G_N0": [
+        "HVN"
+      ],
+      "G_N1": [
+        "HVN"
+      ],
+      "G_N2": [
+        "HVN"
+      ],
+      "G_N3": [
+        "HVN"
+      ],
+      "G_N4": [
+        "HVN"
       ],
       "HV_SW": [
-        "HV"
+        "HVX"
+      ],
+      "HV_PUMP": [
+        "HVX"
       ],
       "MIMO_TX0_HV": [
-        "HV"
+        "HVX"
       ],
       "MIMO_TX1_HV": [
-        "HV"
+        "HVX"
       ],
       "MIMO_TX2_HV": [
-        "HV"
+        "HVX"
       ],
       "MIMO_TX3_HV": [
-        "HV"
+        "HVX"
       ],
       "MIMO_TX4_HV": [
-        "HV"
+        "HVX"
       ]
     }
   }

@@ -1,0 +1,35 @@
+    0.000 INFO  fastroute 0.1.14
+    0.006 INFO  parsed 'build/pcb/mimo-4x64/mimo-rx-slice/mimo-rx-slice.dsn' in 3.4 ms: 6 layers, 34 components, 23 nets, 30 wires
+    0.017 WARN  Board has 2 pre-existing clearance violation(s) in the loaded design (2 unfixable).
+    0.029 INFO  built board in 19.8 ms: 330 items (85 pins, 29 vias, 30 traces)
+    0.035 INFO  threads: autorouting passes run on router.autorouter.max_threads threads (1 = sequential); the optimizer uses router.optimizer.max_threads
+    0.037 INFO  optimizer mode: Parallel { threads: 7 }, board time limits: WallClock, stage wall clock limits: enabled
+    0.042 INFO  Pipeline thread limits: autorouter.max_threads=8, optimizer.max_threads=7.
+    0.059 INFO  checkpoint: best board so far (50 unrouted, 2 violations) written to 'build/pcb/mimo-4x64/mimo-rx-slice/mimo-rx-slice.ses'
+    0.061 INFO  Auto-routing stage started with baseline score 145.50 for 50 unrouted items.
+    0.528 INFO  Auto-routing pass #1 was completed in 0.46 seconds with score 687.17 (15 unrouted and 2 violations, 2 of them pre-existing between fixed items) (routed 52, failed 3, ripped 13).
+    0.536 INFO  checkpoint: best board so far (15 unrouted, 2 violations) written to 'build/pcb/mimo-4x64/mimo-rx-slice/mimo-rx-slice.ses'
+    0.696 INFO  Auto-routing pass #2 was completed in 0.16 seconds with score 812.17 (9 unrouted and 2 violations, 2 of them pre-existing between fixed items) (routed 15, failed 2, ripped 2).
+    0.709 INFO  checkpoint: best board so far (9 unrouted, 2 violations) written to 'build/pcb/mimo-4x64/mimo-rx-slice/mimo-rx-slice.ses'
+    0.770 INFO  Auto-routing pass #3 was completed in 0.06 seconds with score 999.67 (0 unrouted and 2 violations, 2 of them pre-existing between fixed items) (routed 9, failed 1, ripped 0).
+    0.776 INFO  checkpoint: best board so far (0 unrouted, 2 violations) written to 'build/pcb/mimo-4x64/mimo-rx-slice/mimo-rx-slice.ses'
+    0.778 INFO  Auto-routing pass #4 was completed in 0.00 seconds with score 999.67 (0 unrouted and 2 violations, 2 of them pre-existing between fixed items) (routed 0, failed 0, ripped 0).
+    0.781 INFO  Auto-routing stage completed: started with 50 unrouted nets, completed in 0.72 seconds, final score: 999.67 (0 unrouted and 2 violations, 2 of them pre-existing between fixed items).
+    0.805 INFO  Optimization stage started. Baseline router score: 999.67, optimizer score: 617.65, incomplete connections: 0, clearance violations: 2.
+    0.808 INFO  Optimizer time budget: 60 s (as long as routing took; set router.optimizer.timeout to change).
+    1.248 INFO  Stopping optimization pass #1 early after 12 consecutive items could not be improved.
+    1.621 INFO  Optimizer pass #1: applied 2 more improving candidate(s).
+    1.624 INFO  Optimizer pass #1 was completed in 0.81 seconds (54 of 62 candidates) with the score of 638.24 (0 unrouted and 2 violations, 2 of them pre-existing between fixed items).
+    1.630 INFO  checkpoint: best board so far (0 unrouted, 2 violations) written to 'build/pcb/mimo-4x64/mimo-rx-slice/mimo-rx-slice.ses'
+    1.633 INFO  Optimizer pass #1: optimizer score 617.65 -> 638.24 (IMPROVED, 3.3333%), router score: 999.67, incomplete connections: 0, clearance violations: 2.
+    3.419 INFO  Optimizer pass #2: applied 2 more improving candidate(s).
+    3.430 INFO  Optimizer pass #2 was completed in 1.78 seconds (58 of 58 candidates) with the score of 652.94 (0 unrouted and 2 violations, 2 of them pre-existing between fixed items).
+    3.445 INFO  checkpoint: best board so far (0 unrouted, 2 violations) written to 'build/pcb/mimo-4x64/mimo-rx-slice/mimo-rx-slice.ses'
+    3.456 INFO  Optimizer pass #2: optimizer score 638.24 -> 652.94 (IMPROVED, 2.3041%), router score: 999.67, incomplete connections: 0, clearance violations: 2.
+    3.464 INFO  Stopping optimizer because the improvement in this pass (2.3041%) is below the threshold (2.50%).
+    3.468 INFO  Optimization stage completed: Baseline router score: 999.67, baseline optimizer score: 617.65, final router score: 999.67, final optimizer score: 652.94, completed in 2.66 seconds.
+    3.474 INFO  routing finished in 3.43 s
+    3.484 WARN  2 clearance violation(s) in the result:
+    3.488 WARN    B.Cu at (8.100, 5.750) mm: clearance 0.103 mm, actual 0.000 mm (pre-existing, unfixable): pin R101 [VCM] / via [VCM]
+    3.497 WARN    F.Cu at (2.600, 15.000) mm: clearance 0.103 mm, actual 0.000 mm (pre-existing, unfixable): pin T_5VA [+5VA] / via [+5VA]
+    3.514 INFO  saved 'build/pcb/mimo-4x64/mimo-rx-slice/mimo-rx-slice.ses' (22859 bytes)

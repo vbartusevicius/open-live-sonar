@@ -1,0 +1,25 @@
+# TC6320TG-G (C624992) 200 V complementary N+P DMOS pair, SOIC-8
+# Source: Microchip DS20005697A (tc6320.pdf) p.1 8-lead SOIC (top view):
+#   1=SN, 2=GN, 3=SP, 4=GP, 5=DN, 6=DN, 7=DP, 8=DP
+# (DN and DP are SEPARATE pads - they must be shorted on copper to form the TX output node.)
+# Integrated gate-source resistor + zener clamp => AC-coupled 10nF gate drive, failsafe off unpowered.
+part: TC6320TG-G
+footprint: soic8
+pins:
+  1: SN
+  2: GN
+  3: SP
+  4: GP
+  5: DN
+  6: DN
+  7: DP
+  8: DP
+required: [SN, GN, SP, GP, DN, DP]
+supply:
+  SN: [HV_NEG]
+  SP: [HV_POS]
+  GN: [G_N*]
+  GP: [G_P*]
+  DN: [MIMO_TX*_HV]
+  DP: [MIMO_TX*_HV]
+nc: []

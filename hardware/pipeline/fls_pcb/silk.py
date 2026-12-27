@@ -36,7 +36,7 @@ def add_fp_silk(fp, ref, kind, show_all_refs=False):
         ref_item.SetVisible(show)
         return
     if kind in ("r0402", "c0402", "r0603", "c0603", "r0805", "c0805", "r1206", "c1206", "c1812", "ptc_1812", "led0805", "sod123", "sod123_hv", "smb"):
-        _, px1, _, pw, ph = pads[0]
+        _, px1, _, pw, ph = pads[0][:5]
         half = max(0.20, abs(px1) - pw / 2 - 0.22) if abs(px1) - pw / 2 > 0.40 else (0.32 if kind.endswith("0603") else 0.20)
         y = ph / 2 + 0.20
         _silk_seg(fp, -half, -y, half, -y, 0.12)
@@ -63,8 +63,8 @@ def add_fp_silk(fp, ref, kind, show_all_refs=False):
         _silk_dot(fp, 32.4, -4.1)
         return
     sig_pads = [p for p in pads if p[0] not in ("EP", "MP1", "MP2")]
-    mx = max(abs(x) + w / 2 for _, x, _, w, _ in sig_pads)
-    my = max(abs(y) + h / 2 for _, _, y, _, h in sig_pads)
+    mx = max(abs(p[1]) + p[3] / 2 for p in sig_pads)
+    my = max(abs(p[2]) + p[4] / 2 for p in sig_pads)
     if kind.startswith(("qfn", "lga")):
         body = float(kind.split("_")[1].split("x")[0].replace("35", "3.5").replace("25", "2.5")) if "x" in kind else mx * 2
         b = body / 2 + 0.15

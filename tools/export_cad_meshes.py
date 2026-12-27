@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export photorealistic PBR-material glTF 2.0 (.glb) assemblies for 32ch, 128ch, and pocket-pod.
+"""Export photorealistic PBR-material glTF 2.0 (.glb) assembly for the pocket pod.
 
     docker compose run --rm -T cad tools/export_cad_meshes.py
 """
@@ -16,9 +16,7 @@ import cadquery as cq
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "mechanical"))
 
-from fls_mech import assembly, pocket_pod  # noqa: E402
-from fls_mech.makers import material_of  # noqa: E402
-from fls_mech.params import for_channels  # noqa: E402
+from fls_mech import pocket_pod  # noqa: E402
 
 OUT_DIR = ROOT / "build" / "renders" / "glb"
 
@@ -153,21 +151,6 @@ def _write_glb(named_meshes: list[tuple[str, str, cq.Shape]], out_path: Path) ->
     print(f"Exported {out_path.relative_to(ROOT)} ({total_len // 1024} KB, {len(primitives)} parts)")
 
 
-def _export_stake_head(channels: int) -> None:
-    p = for_channels(channels)
-    parts = assembly.build(p)
-    shell_mat = "asa_cf" if channels == 128 else "asa"
-
-    def _mat(pt) -> str:
-        m = material_of(pt.name, p)
-        return shell_mat if m == "asa" else m
-
-    assembled = [(pt.name, _mat(pt), pt.shape) for pt in parts]
-    exploded = [(pt.name, _mat(pt), pt.shape.translate(cq.Vector(0, 0, pt.explode * 0.78))) for pt in parts]
-    _write_glb(assembled, OUT_DIR / f"stake-{channels}ch-assembled.glb")
-    _write_glb(exploded, OUT_DIR / f"stake-{channels}ch-exploded.glb")
-
-
 def _export_pocket_pod() -> None:
     parts = pocket_pod.build_pocket_pod()
     mat_map = {
@@ -209,8 +192,6 @@ def _export_pocket_pod() -> None:
 
 
 def main() -> None:
-    _export_stake_head(32)
-    _export_stake_head(128)
     _export_pocket_pod()
 
 

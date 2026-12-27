@@ -1,0 +1,34 @@
+# MD1213K6-G (C621434) dual high-speed 2 A ultrasound MOSFET driver, QFN-12 4x4 (K6)
+# Source: Microchip DS20005713B (md1213.pdf) p.2 functional block + pin table + p.3 typical application:
+#   1=INA, 2=VL, 3=INB, 4=GND, 5=VSS1, 6=VSS2, 7=OUTB, 8=VH, 9=OUTA, 10=VDD2, 11=VDD1, 12=OE, EP=SUB(VSS)
+# Typical app uses VDD=+5, VSS=-5; we use VDD=VH=+10V_DRV, VL=VSS=GND -> 10 Vpp gate drive through
+# series 10 nF AC-coupling caps into TC6320 gate pins (TC6320 has integrated G-S resistor + zener).
+# OE low => OUTA high, OUTB low (both FETs pre-charged OFF). INA/INB are GND-referenced logic.
+part: MD1213K6-G
+footprint: qfn12_4x4
+pins:
+  1: INA
+  2: VL
+  3: INB
+  4: GND
+  5: VSS1
+  6: VSS2
+  7: OUTB
+  8: VH
+  9: OUTA
+  10: VDD2
+  11: VDD1
+  12: OE
+  EP: SUB
+required: [INA, VL, INB, GND, VSS1, VSS2, OUTB, VH, OUTA, VDD2, VDD1, OE, SUB]
+supply:
+  VDD1: ["+10V_DRV"]
+  VDD2: ["+10V_DRV"]
+  VH: ["+10V_DRV"]
+  VSS1: [GND]
+  VSS2: [GND]
+  SUB: [GND]
+  VL: [GND]
+  GND: [GND]
+  OE: [TX_EN]
+nc: []

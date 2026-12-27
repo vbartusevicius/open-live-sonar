@@ -21,6 +21,8 @@
 **Recipients:** Smart Material, TJ Piezo, Sparkler Ceramics, Blatek / Precision Acoustics
 **Attachments (regenerated 2026-12-03):** `docs/rfq-array-plate.md` + `build/drawings/v2-1row-120deg/stake-head.svg` (and `build/drawings/mimo-4x64/` for Branch B reference)
 
+> **Note (2026-12-27):** The Branch A `v2-1row-120deg` drawings (stake-head, array-plate, seal-section, front-128) are now archived in `archive/legacy-32-128ch-2026-12-27.zip` (ADR-0041); extract them from the ZIP to attach to the RFQ email.
+
 > **CRITICAL LIVE PRICING CATCH (2026-12-03):** `docs/rfq-mimo-4x64-front.md` estimated TE `11031469-00` (110 µm 8"×11" Silver Ink PVDF) at `~€40`. Live distributor check shows Mouser `824-11031469-00` is **`$476.33` (only 1 in stock)** and EU Radiomag is **`€779.97`**! For Gate-G1 bench proof, **do NOT pay €450–€780 for one TE sheet** — source `110 µm` metallized PVDF from **PolyK Technologies** (`polyk-lab.com`, A4/smaller cuts ~$40–$90) or **PiezoTech / Arkema**, OR test `28/52 µm` Cu-Ni TE sheet (`1-1003702-7` / `2-1003702-7`) / salvaged `455/800 kHz` marine transducer (`GT52HW-TM` / `TripleShot`) first!
 
 > **Subject:** RFQ: 512 kHz 32x1 Flat Diced PZT RX Array Plate + PZT-4 CHIRP TX Strip (Prototype Qty 3+2)

@@ -1,0 +1,10 @@
+{
+ "unrouted": 17,
+ "violations": 15,
+ "tracks": 4809,
+ "vias": 1191,
+ "kinds": {
+  "tracks_crossing": 14,
+  "clearance": 1
+ }
+}

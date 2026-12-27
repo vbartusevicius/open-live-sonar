@@ -48,11 +48,14 @@ class CompositeSafetySupervisor(Elaboratable):
             ]
             trip_expr = trip_expr | il.tripped
 
-        m.d.comb += [
-            any_trip.eq(trip_expr),
-            self.tx_inhibit.eq(any_trip),
-            self.hv_bst_en_safe.eq(self.hv_bst_req & ~any_trip),
-        ]
+        # tx_inhibit registered: interlocks already latch their tripped
+        # flags, so one extra sync cycle costs no safety margin but keeps a
+        # multi-input OR + gating cone out of every downstream FSM input.
+        # hv_bst_en_safe stays combinational: it is the pin-level boost
+        # gate and must fall in the same cycle a trip asserts (OTA lockout).
+        m.d.comb += any_trip.eq(trip_expr)
+        m.d.sync += self.tx_inhibit.eq(any_trip)
+        m.d.comb += self.hv_bst_en_safe.eq(self.hv_bst_req & ~any_trip)
 
         # Clamp requested TX Vpp to [min_vpp, max_vpp] and ramp at <= max_ramp_v_per_ping (ADR-0021)
         clamped = Signal(9)

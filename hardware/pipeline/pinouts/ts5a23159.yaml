@@ -1,0 +1,29 @@
+# TS5A23159DGSR (C42751) dual SPDT 1.1R analog switch, VSSOP-10 (DGS)
+# Source: TI SCDS201G/H (ts5a23159.pdf) p.1 DGS package (top view):
+#   1=IN1, 2=NO1, 3=GND, 4=NO2, 5=IN2, 6=COM2, 7=NC2, 8=V+, 9=NC1, 10=COM1  (SCDS201H p.3 PIN table)
+part: TS5A23159DGSR
+footprint: vssop10
+pins:
+  1: IN1
+  2: NO1
+  3: GND
+  4: NO2
+  5: IN2
+  6: COM2
+  7: NC2
+  8: VCC
+  9: NC1
+  10: COM1
+required: [IN1, NO1, GND, NO2, IN2, COM2, NC2, VCC, COM1, NC1]
+supply:
+  GND: [GND]
+  VCC: ["+3V3A"]
+  IN1: [GAIN_SEL]
+  IN2: [GAIN_SEL]
+  COM1: [FB*]
+  COM2: [FB*]
+  NO1: [RG20_*]
+  NO2: [RG20_*]
+  NC1: [RG40_*]
+  NC2: [RG40_*]
+nc: []

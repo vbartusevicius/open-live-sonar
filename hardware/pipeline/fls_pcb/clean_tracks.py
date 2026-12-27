@@ -172,9 +172,14 @@ def clean_board(board) -> int:
     vias_by_net = defaultdict(list)
     for item in list(board.GetTracks()):
         n = item.GetNetname()
-        (vias_by_net if item.GetClass() == "PCB_VIA" else tracks_by_net)[n].append(item)
+        if item.GetClass() == "PCB_VIA":
+            vias_by_net[n].append(item)
+        elif not item.IsLocked():
+            # Locked tracks are generator/template copper: never rebuilt by the cleaner.
+            tracks_by_net[n].append(item)
 
-    plane_nets = {z.GetNetname() for z in board.Zones() if not z.GetIsRuleArea()}
+    plane_nets = {z.GetNetname() for z in board.Zones()
+                  if isinstance(z, pcbnew.ZONE) and not z.GetIsRuleArea()}
     cleaned_nets = 0
     for net, trks in tracks_by_net.items():
         if not net or net in plane_nets or len(trks) < 2:

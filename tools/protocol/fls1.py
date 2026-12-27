@@ -40,6 +40,8 @@ class MessageType(IntEnum):
     ACK = 0x0006
     ERROR = 0x0007
     OTA_CMD = 0x0008
+    RAW_CHUNK = 0x0009      # MIMO raw-capture window chunk (tools/sonar/flscap.py)
+    RESEND_REQ = 0x000A     # host -> head: re-emit RAW_CHUNK chunk_idx
 
 
 class OtaOpcode(IntEnum):
@@ -283,6 +285,8 @@ class Fls1Codec:
             StatusCodec(),
             ControlCodec(),
             OtaCommandCodec(),
+            RawChunkCodec(),
+            ResendReqCodec(),
         )
         self._registry: Dict[MessageType, IPayloadCodec] = {
             c.msg_type: c for c in (codecs if codecs is not None else default_codecs)
@@ -387,3 +391,10 @@ class StreamTracker:
         self._last_seq = seq
         self.health.received += 1
         return frame
+
+# Late import avoids a module cycle; re-exported for existing users.
+from .fls1_chunks import (  # noqa: E402
+    RawChunkCodec,
+    RawChunkMeta,
+    ResendReqCodec,
+)

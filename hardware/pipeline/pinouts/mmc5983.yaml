@@ -1,0 +1,35 @@
+# MMC5983MA (C404329) 3-axis AMR magnetometer, LGA-16 3x3
+# Source: MEMSIC MMC5983MA DS (mmc5983.pdf) p.9 "Pin Description: LGA Package":
+#   1=SCL/SPI_SCK, 2=VDD, 3=NC, 4=SPI_CS(tie VDDIO for I2C), 5=SPI_SDO, 6=NC, 7=NC, 8=NC,
+#   9=GND, 10=CAP(10uF SET/RESET reservoir), 11=GND, 12=NC, 13=VDDIO, 14=NC, 15=INT, 16=SDA/SPI_SDI
+part: MMC5983MA
+footprint: lga16_3x3
+pins:
+  1: SCL
+  2: VDD
+  3: NC3
+  4: SPI_CS
+  5: SPI_SDO
+  6: NC6
+  7: NC7
+  8: NC8
+  9: GND
+  10: CAP
+  11: GND
+  12: NC12
+  13: VDDIO
+  14: NC14
+  15: INT
+  16: SDA
+required: [SCL, VDD, SPI_CS, GND, CAP, GND, VDDIO, SDA]
+supply:
+  VDD: ["+3V3_SYS"]
+  VDDIO: ["+3V3_SYS"]
+  GND: [GND]
+  SPI_CS: ["+3V3_SYS"]
+  SDA: [I2C_SDA]
+  SCL: [I2C_SCL]
+  CAP: [MAG_CAP]
+  SPI_SDO: ["NC"]
+  INT: [MAG_INT, "NC"]
+nc: [NC3, NC6, NC7, NC8, NC12, NC14, SPI_SDO, INT]

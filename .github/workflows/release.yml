@@ -98,8 +98,7 @@ jobs:
             python3 -m pytest tools/protocol/tests -q
             python3 -m pytest -c sim/pytest.ini sim/tests -q
             python3 -m pytest -c fpga/pytest.ini fpga/tests -q
-            python3 fpga/build_bitstream.py --channels 32 --multiboot
-            python3 fpga/build_bitstream.py --channels 128 --multiboot
+            python3 fpga/build_mimo_bitstream.py --synth
           "
       - name: Package & publish YYYY.MM.DD.HHMM release
         id: pkg

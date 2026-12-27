@@ -1,9 +1,9 @@
-# Commercial & prototype unit-economics ledger for Open Live Sonar (32-ch Stake head baseline)
+# Commercial & prototype unit-economics ledger for Open Live Sonar (4x64 MIMO primary; legacy 32-ch fallback data)
 # Sources: docs/modular-design.md & docs/market/competitive-analysis.md (2026-12-02 LT/EU retail checks).
 # All commercial volume figures marked (est.) until piezo vendor quotes & Gate G1 pass.
 currency: EUR
 vat_rate_lt: 0.21
-last_updated: "2026-12-03"
+last_updated: "2026-12-26"
 confidence: estimated
 
 bom_snapshot:
@@ -11,8 +11,8 @@ bom_snapshot:
     - "docs/modular-design.md"
     - "docs/build-plan-32ch.md"
     - "docs/market/competitive-analysis.md"
-  boards_per_unit: 4 # rx-front-32, rx-adc-32, tx-board, carrier (+ Colorlight i9 v7.2 SOM)
-  key_cost_drivers: "32x OPA2836 (~$118), 8x ADS131M08 (~$85), vendor 32x1 PZT plate (EUR 110-250 quote), SUS304 CNC bezels, Wi-Fi 6 PoE pod"
+  boards_per_unit: 4 # primary head: 2x mimo-rx-32 + mimo-tx-4ch + mimo-carrier (exact release set under audit)
+  key_cost_drivers: "PRIMARY 4x64: 64x ADS7046, 32x dual OPA2810 AFE, PVDF film, 4x PZT-4 TX strips, ECP5 carrier; numeric tiers below are LEGACY 32-ch fallback and must not be used for the MIMO order"
   enclosure_process: "Own FDM ASA + JLCCNC SUS304 bezels (prototype); cast/machined aluminum or injection-molded + potted PU for commercial volume"
 
 target_retail_ex_vat_eur: 1150.00 # ~EUR 1,391.50 incl. 21% LT VAT (vs Accuphy PingLive EUR 1,740-1,900 & Garmin LiveScope EUR 2,500-3,500, est.)
@@ -20,12 +20,12 @@ target_channel: "Stage 1: Personal R&D -> Stage 2: Open-source kit / CrowdSupply
 platform_fee_pct: 7.0 # (est.)
 
 fixed_nre_est_eur:
-  bench_instruments_and_g1_proto: 550 # AD2/AD3, NanoVNA, WC sphere, bench PZT discs (docs/modular-design.md)
-  g2_32ch_prototype_and_potting: 1100
+  bench_instruments_and_g1_proto: 950 # updated FIX-FIRST bench-pack upper estimate (EUR 700-950 est.), excl. first PCB set
+  g2_4x64_measurement_first_pcb_set: 0 # UNKNOWN until live quote; no second spin or extra set before measured G1
   patent_fto_legal_screening: 3500 # Mandatory before commercial sales
   accredited_red_emc_safety_ip68: 9500 # High due to 200 Vpp HV + Wi-Fi + marine/wet product
 
-tiers:
+tiers: # LEGACY 32-ch fallback economics, retained for comparison only; primary 4x64 economics are not yet costed
   qty_5:
     pcb_smt_parts_eur: 350.00 # rx-front/adc + tx + carrier + Colorlight i9 (est.)
     jlc_setup_and_feeders_amortized_eur: 45.00 # (est.)
@@ -62,4 +62,4 @@ tiers:
 cost_down_levers:
   - "DO NOT spend on 128-ch or commercial tooling until Gate G1 bench SNR & crosstalk pass"
   - "Stage-2 dual op-amp swap saves ~EUR 40/module after G1 phase-stability test (docs/modular-design.md)"
-  - "Evaluate 4x64 FDM-MIMO (docs/mimo-virtual-array.md) or medical ASIC (AFE5832LP) vs discrete 32-ch once G1 confirms acoustic SNR"
+  - "4x64 FDM-MIMO is now primary (ADR-0039/0040); legacy 32-ch costs are fallback comparison only"

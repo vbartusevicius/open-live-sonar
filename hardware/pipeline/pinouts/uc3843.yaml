@@ -1,0 +1,28 @@
+# UC3843B (C2995531, UMW SOP-8; pin-compatible UC3843 family) current-mode PWM controller
+# Source: UC3843 standard pinout (DS UC3842/3 family): 1=COMP, 2=VFB(2.5V), 3=ISENSE(1V trip),
+#   4=RT/CT, 5=GND, 6=OUT, 7=VCC(30V max, UVLO on ~8.4V), 8=VREF(5V)
+# HV stage: boost from +12V to +HV_POS via external 250V+ NMOS + US1J; negative rail from
+# inverting diode-cap pump on the SW node; cycle-by-cycle current limit on ISENSE (hardware,
+# no FPGA needed). COMP is pulled low by: (a) N-FET when TX_EN low, (b) OVP comparators.
+part: UC3843B
+footprint: soic8
+pins:
+  1: COMP
+  2: VFB
+  3: ISENSE
+  4: RTCT
+  5: GND
+  6: OUT
+  7: VCC
+  8: VREF
+required: [COMP, VFB, ISENSE, RTCT, GND, OUT, VCC, VREF]
+supply:
+  VCC: ["+12V"]
+  GND: [GND]
+  VFB: [HV_FB]
+  ISENSE: [HV_IS]
+  OUT: [HV_GATE]
+  VREF: [VREF5, "NC"]
+  COMP: [HV_COMP]
+  RTCT: [HV_RC]
+nc: []

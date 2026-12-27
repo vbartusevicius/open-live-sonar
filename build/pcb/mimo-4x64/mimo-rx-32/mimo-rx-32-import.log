@@ -1,0 +1,4 @@
+ Container open-live-sonar-pcb-run-e580c545bed9 Creating 
+ Container open-live-sonar-pcb-run-e580c545bed9 Created 
+{'tracks': 2985, 'vias': 292, 'cleaned_nets': 0, 'smoothed_jogs': 208}
+build/pcb/mimo-4x64/mimo-rx-32/mimo-rx-32-routed.kicad_pcb {'unrouted': 9, 'violations': 0, 'tracks': 4544, 'vias': 864, 'kinds': {}}

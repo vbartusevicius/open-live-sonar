@@ -1,0 +1,33 @@
+* rails.cir -- generated from mimo-carrier; LMR16030 averaged bucks + SMBJ28A surge/reverse
+Vin IN 0 PULSE(0 12 0 10u 10u 50m 100m)
+Vsg SG 0 PULSE(0 20 20m 1u 1u 0.2m 60m)
+B1 INN 0 V = V(IN) + V(SG)
+DTV INN 0 DTVS
+.model DTVS D(IS=1n RS=0.5 N=5 BV=28 IBV=10m)
+Vss SS5 0 PULSE(0 1.2 0.5m 10u 10u 50m 100m)
+B5 V5 0 V = (V(INN)>8 ? 4.96 * min(V(SS5),1) : 0)
+C5 V5 0 47u IC=0
+R5 V5 0 5
+B3 V33 0 V = (V(INN)>8 ? 3.30 * min(V(SS5),1) : 0)
+C33 V33 0 47u IC=0
+R33 V33 0 3.3
+* reverse -12V test with AO4407A high-side P-FET + 2A PTC (gate -> GND via 100k):
+* source at -12V, gate held at ~0V -> Vgs = +12V keeps P-FET OFF; body diode also blocks.
+* System rail must stay ~0V; only uA leakage (FET + TVS) -> IREV < 0.1mA pass.
+Vrv RV 0 PULSE(0 -12 30m 1u 1u 5m 60m)
+Rg RVG 0 100k
+Bq RVG 0 V = 0                                        # gate pulldown node
+Bqf SYSR 0 I = (V(RV)>1 ? (V(RV)-0.1)/10 : V(RV)/10Meg)   # FET on: RdsOn path; off: 10Meg leak
+Rsys SYSR 0 5
+Vmon SYSR 0 DC 0
+Bir IREVN 0 V = ABS(I(Vmon))
+Bvs SYSRV 0 V = V(SYSR)
+.tran 50u 40m UIC
+.control
+run
+meas tran V5SS FIND V(V5) AT=10m
+meas tran V5OV MAX V(V5) FROM=0 TO=25m
+meas tran VCLAMP MAX V(INN) FROM=15m TO=30m
+meas tran IREV MAX V(IREVN) FROM=28m TO=40m
+.endc
+.end

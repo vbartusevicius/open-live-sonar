@@ -1,0 +1,16 @@
+(version 1)
+(rule hv_dom_p
+  (constraint clearance (min 0.2mm))
+  (condition "A.NetClass == 'HVP' && B.NetClass == 'HVP'"))
+(rule hv_dom_n
+  (constraint clearance (min 0.2mm))
+  (condition "A.NetClass == 'HVN' && B.NetClass == 'HVN'"))
+(rule hv_term
+  (constraint clearance (min 0.45mm))
+  (condition "A.Type == 'pad' && B.Type == 'pad' && ((A.NetClass == 'HVP' || A.NetClass == 'HVN' || A.NetClass == 'HVX') || (B.NetClass == 'HVP' || B.NetClass == 'HVN' || B.NetClass == 'HVX'))"))
+(rule hv_lv
+  (constraint clearance (min 1.0mm))
+  (condition "!(A.Type == 'pad' && B.Type == 'pad') && (((A.NetClass == 'HVP' || A.NetClass == 'HVN' || A.NetClass == 'HVX') && !((B.NetClass == 'HVP' || B.NetClass == 'HVN' || B.NetClass == 'HVX'))) || ((B.NetClass == 'HVP' || B.NetClass == 'HVN' || B.NetClass == 'HVX') && !((A.NetClass == 'HVP' || A.NetClass == 'HVN' || A.NetClass == 'HVX'))))"))
+(rule hv_board
+  (constraint clearance (min 1.25mm))
+  (condition "!(A.Type == 'pad' && B.Type == 'pad') && ((A.NetClass == 'HVP' || A.NetClass == 'HVN' || A.NetClass == 'HVX') || (B.NetClass == 'HVP' || B.NetClass == 'HVN' || B.NetClass == 'HVX'))"))

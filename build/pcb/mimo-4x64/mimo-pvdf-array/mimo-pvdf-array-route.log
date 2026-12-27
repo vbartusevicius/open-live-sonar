@@ -1,0 +1,33 @@
+    0.000 INFO  fastroute 0.1.14
+    0.025 INFO  parsed 'build/pcb/mimo-4x64/mimo-pvdf-array/mimo-pvdf-array.dsn' in 6.8 ms: 4 layers, 71 components, 69 nets, 55 wires
+    0.058 INFO  built board in 20.9 ms: 755 items (239 pins, 21 vias, 55 traces)
+    0.069 INFO  threads: autorouting passes run on router.autorouter.max_threads threads (1 = sequential); the optimizer uses router.optimizer.max_threads
+    0.077 INFO  optimizer mode: Parallel { threads: 7 }, board time limits: WallClock, stage wall clock limits: enabled
+    0.094 INFO  Pipeline thread limits: autorouter.max_threads=8, optimizer.max_threads=7.
+    0.110 INFO  checkpoint: best board so far (64 unrouted, 0 violations) written to 'build/pcb/mimo-4x64/mimo-pvdf-array/mimo-pvdf-array.ses'
+    0.133 INFO  Auto-routing stage started with baseline score 500.97 for 64 unrouted items.
+    2.916 INFO  Auto-routing pass #1 was completed in 2.77 seconds with score 906.43 (12 unrouted and 0 violations) (routed 86, failed 0, ripped 35).
+    2.932 INFO  checkpoint: best board so far (12 unrouted, 0 violations) written to 'build/pcb/mimo-4x64/mimo-pvdf-array/mimo-pvdf-array.ses'
+    3.187 INFO  Auto-routing pass #2 was completed in 0.25 seconds with score 968.81 (4 unrouted and 0 violations) (routed 12, failed 0, ripped 4).
+    3.192 INFO  checkpoint: best board so far (4 unrouted, 0 violations) written to 'build/pcb/mimo-4x64/mimo-pvdf-array/mimo-pvdf-array.ses'
+    3.264 INFO  Auto-routing pass #3 was completed in 0.07 seconds with score 992.20 (1 unrouted and 0 violations) (routed 4, failed 0, ripped 1).
+    3.267 INFO  checkpoint: best board so far (1 unrouted, 0 violations) written to 'build/pcb/mimo-4x64/mimo-pvdf-array/mimo-pvdf-array.ses'
+    3.342 INFO  Auto-routing pass #4 was completed in 0.07 seconds with score 1000.00 (0 unrouted and 0 violations) (routed 1, failed 0, ripped 0).
+    3.349 INFO  checkpoint: best board so far (0 unrouted, 0 violations) written to 'build/pcb/mimo-4x64/mimo-pvdf-array/mimo-pvdf-array.ses'
+    3.353 INFO  Auto-routing pass #5 was completed in 0.00 seconds with score 1000.00 (0 unrouted and 0 violations) (routed 0, failed 0, ripped 0).
+    3.359 INFO  Auto-routing stage completed: started with 64 unrouted nets, completed in 3.23 seconds, final score: 1000.00 (0 unrouted and 0 violations).
+    3.406 INFO  Optimization stage started. Baseline router score: 1000.00, optimizer score: 695.96, incomplete connections: 0, clearance violations: 0.
+    3.408 INFO  Optimizer time budget: 60 s (as long as routing took; set router.optimizer.timeout to change).
+    8.326 INFO  Optimizer greedy phase stopped after 26 of 36 candidates (1.6 s, no further improvements).
+    8.332 INFO  Optimizer pass #1: applied 7 more improving candidate(s).
+    8.340 INFO  Optimizer pass #1 was completed in 4.93 seconds (87 of 87 candidates) with the score of 716.18 (0 unrouted and 0 violations).
+    8.352 INFO  checkpoint: best board so far (0 unrouted, 0 violations) written to 'build/pcb/mimo-4x64/mimo-pvdf-array/mimo-pvdf-array.ses'
+    8.354 INFO  Optimizer pass #1: optimizer score 695.96 -> 716.18 (IMPROVED, 2.9058%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.
+   12.102 INFO  Optimizer pass #2: applied 4 more improving candidate(s).
+   12.162 INFO  Optimizer pass #2 was completed in 3.80 seconds (92 of 92 candidates) with the score of 718.27 (0 unrouted and 0 violations).
+   12.285 INFO  checkpoint: best board so far (0 unrouted, 0 violations) written to 'build/pcb/mimo-4x64/mimo-pvdf-array/mimo-pvdf-array.ses'
+   12.294 INFO  Optimizer pass #2: optimizer score 716.18 -> 718.27 (IMPROVED, 0.2921%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.
+   12.307 INFO  Stopping optimizer because the improvement in this pass (0.2921%) is below the threshold (2.50%).
+   12.329 INFO  Optimization stage completed: Baseline router score: 1000.00, baseline optimizer score: 695.96, final router score: 1000.00, final optimizer score: 718.27, completed in 8.92 seconds.
+   12.330 INFO  routing finished in 12.24 s
+   12.342 INFO  saved 'build/pcb/mimo-4x64/mimo-pvdf-array/mimo-pvdf-array.ses' (37685 bytes)

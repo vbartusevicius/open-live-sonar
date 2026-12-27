@@ -1,0 +1,88 @@
+# Colorlight i9 v7.2 DDR2-SODIMM-200 socket (TE 1827341-4), module side = LFE5U-45F
+# Source: wuxx/Colorlight-FPGA-Projects colorlight_i9_v7.2.md DDR2-SODIMM-200P table
+#   + repo fpga/fls_fpga/platform/colorlight_i9.py SODIMM_TO_BALL (verified ball map)
+#   1,3,..,11=GND; 2,4,..,12=+5V in; 13/14,19/20,25/26,31/32,37/38=NC;
+#   15-36 odd=ETH1 MDI (NC this rev), even=ETH2 MDI (used); 39,40,55,56,105-108,157,158,199,200=GND;
+#   41,42,44,46,48-52,54,57-104,109-156 = ECP5 GPIO (43,45,47,53 = NC). 159-198 = NC.
+part: COLORLIGHT_I9_V7_2
+mpn: [1827341-4]
+footprint: sodimm_200
+pins:
+  "1": GND
+  "2": V5IN
+  "3": GND
+  "4": V5IN
+  "5": GND
+  "6": V5IN
+  "7": GND
+  "8": V5IN
+  "9": GND
+  "10": V5IN
+  "11": GND
+  "12": V5IN
+  "13": NC
+  "14": NC
+  "15": ETH1_1P
+  "16": ETH2_1P
+  "17": ETH1_1N
+  "18": ETH2_1N
+  "19": NC
+  "20": NC
+  "21": ETH1_2N
+  "22": ETH2_2N
+  "23": ETH1_2P
+  "24": ETH2_2P
+  "25": NC
+  "26": NC
+  "27": ETH1_3P
+  "28": ETH2_3P
+  "29": ETH1_3N
+  "30": ETH2_3N
+  "31": NC
+  "32": NC
+  "33": ETH1_4N
+  "34": ETH2_4N
+  "35": ETH1_4P
+  "36": ETH2_4P
+  "37": NC
+  "38": NC
+  "39": GND
+  "40": GND
+  "55": GND
+  "56": GND
+  "105": GND
+  "106": GND
+  "107": GND
+  "108": GND
+  "157": GND
+  "158": GND
+  "199": GND
+  "200": GND
+  MP1: GND
+  MP2: GND
+  RANGE_41_156: GPIO                   # free GPIO on all unlisted pads 41..156
+required: [V5IN, GND]
+supply:
+  V5IN: ["+5V_SYS", "+5V_I9"]
+  GND: [GND]
+  GPIO: ["*"]
+  NC: [NC]
+  ETH1_1P: [NC]
+  ETH1_1N: [NC]
+  ETH1_2P: [NC]
+  ETH1_2N: [NC]
+  ETH1_3P: [NC]
+  ETH1_3N: [NC]
+  ETH1_4P: [NC]
+  ETH1_4N: [NC]
+  ETH2_1P: [PHY_D0P]
+  ETH2_1N: [PHY_D0N]
+  ETH2_2P: [PHY_D1P]
+  ETH2_2N: [PHY_D1N]
+  ETH2_3P: [PHY_D2P]
+  ETH2_3N: [PHY_D2N]
+  ETH2_4P: [PHY_D3P]
+  ETH2_4N: [PHY_D3N]
+nc: [NC, ETH1_1P, ETH1_1N, ETH1_2N, ETH1_2P, ETH1_3P, ETH1_3N, ETH1_4N, ETH1_4P]
+# GPIO pads 41-156 (minus listed NC/GND) are free: assign per /tmp/gate/sonar-contract.md
+gpio_free: true

@@ -1,43 +1,34 @@
     0.000 INFO  fastroute 0.1.14
-    0.003 INFO  parsed 'build/pcb/mimo-4x64/mimo-carrier/mimo-carrier.dsn' in 1.8 ms: 4 layers, 22 components, 101 nets, 49 wires
-    0.013 INFO  built board in 6.9 ms: 643 items (420 pins, 29 vias, 49 traces)
-    0.013 INFO  threads: autorouting passes run on router.autorouter.max_threads threads (1 = sequential); the optimizer uses router.optimizer.max_threads
-    0.013 INFO  optimizer mode: Parallel { threads: 14 }, board time limits: WallClock, stage wall clock limits: enabled
-    0.014 INFO  Pipeline thread limits: autorouter.max_threads=15, optimizer.max_threads=14.
-    0.017 INFO  checkpoint: best board so far (139 unrouted, 0 violations) written to 'build/pcb/mimo-4x64/mimo-carrier/mimo-carrier.ses'
-    0.017 INFO  Auto-routing stage started with baseline score 154.70 for 139 unrouted items.
-   18.401 INFO  Auto-routing pass #1 was completed in 18.38 seconds with score 786.37 (29 unrouted and 0 violations) (routed 176, failed 5, ripped 65).
-   18.403 INFO  checkpoint: best board so far (29 unrouted, 0 violations) written to 'build/pcb/mimo-4x64/mimo-carrier/mimo-carrier.ses'
-   25.889 INFO  Auto-routing pass #2 was completed in 7.49 seconds with score 896.87 (14 unrouted and 0 violations) (routed 29, failed 1, ripped 10).
-   25.891 INFO  checkpoint: best board so far (14 unrouted, 0 violations) written to 'build/pcb/mimo-4x64/mimo-carrier/mimo-carrier.ses'
-   30.514 INFO  Auto-routing pass #3 was completed in 4.62 seconds with score 977.90 (3 unrouted and 0 violations) (routed 14, failed 1, ripped 4).
-   30.517 INFO  checkpoint: best board so far (3 unrouted, 0 violations) written to 'build/pcb/mimo-4x64/mimo-carrier/mimo-carrier.ses'
-   31.538 INFO  Auto-routing pass #4 was completed in 1.02 seconds with score 1000.00 (0 unrouted and 0 violations) (routed 3, failed 0, ripped 0).
-   31.540 INFO  checkpoint: best board so far (0 unrouted, 0 violations) written to 'build/pcb/mimo-4x64/mimo-carrier/mimo-carrier.ses'
-   31.541 INFO  Auto-routing pass #5 was completed in 0.00 seconds with score 1000.00 (0 unrouted and 0 violations) (routed 0, failed 0, ripped 0).
-   31.542 INFO  Auto-routing stage completed: started with 139 unrouted nets, completed in 31.52 seconds, final score: 1000.00 (0 unrouted and 0 violations).
-   31.554 INFO  Optimization stage started. Baseline router score: 1000.00, optimizer score: 351.19, incomplete connections: 0, clearance violations: 0.
-   31.555 INFO  Optimizer time budget: 60 s (as long as routing took; set router.optimizer.timeout to change).
-   48.286 INFO  Optimizer greedy phase stopped after 62 of 165 candidates (7.0 s, no further improvements).
-   48.286 INFO  Optimizer pass #1: applied 11 more improving candidate(s).
-   48.293 INFO  Optimizer pass #1 was completed in 16.74 seconds (314 of 314 candidates) with the score of 404.76 (0 unrouted and 0 violations).
-   48.298 INFO  checkpoint: best board so far (0 unrouted, 0 violations) written to 'build/pcb/mimo-4x64/mimo-carrier/mimo-carrier.ses'
-   48.298 INFO  Optimizer pass #1: optimizer score 351.19 -> 404.76 (IMPROVED, 15.2542%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.
-   57.279 INFO  Optimizer greedy phase stopped after 55 of 190 candidates (3.1 s, no further improvements).
-   57.280 INFO  Optimizer pass #2: applied 8 more improving candidate(s).
-   57.286 INFO  Optimizer pass #2 was completed in 8.99 seconds (306 of 306 candidates) with the score of 459.52 (0 unrouted and 0 violations).
-   57.291 INFO  checkpoint: best board so far (0 unrouted, 0 violations) written to 'build/pcb/mimo-4x64/mimo-carrier/mimo-carrier.ses'
-   57.291 INFO  Optimizer pass #2: optimizer score 404.76 -> 459.52 (IMPROVED, 13.5294%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.
-   72.236 INFO  Optimizer greedy phase stopped after 68 of 106 candidates (6.9 s, no further improvements).
-   72.236 INFO  Optimizer pass #3: applied 11 more improving candidate(s).
-   72.243 INFO  Optimizer pass #3 was completed in 14.95 seconds (299 of 299 candidates) with the score of 493.25 (0 unrouted and 0 violations).
-   72.247 INFO  checkpoint: best board so far (0 unrouted, 0 violations) written to 'build/pcb/mimo-4x64/mimo-carrier/mimo-carrier.ses'
-   72.248 INFO  Optimizer pass #3: optimizer score 459.52 -> 493.25 (IMPROVED, 7.3402%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.
-   76.091 INFO  Optimizer greedy phase stopped after 10 of 161 candidates (0.7 s, no further improvements).
-   76.100 INFO  Optimizer pass #4 was completed in 3.85 seconds (289 of 289 candidates) with the score of 499.60 (0 unrouted and 0 violations).
-   76.108 INFO  checkpoint: best board so far (0 unrouted, 0 violations) written to 'build/pcb/mimo-4x64/mimo-carrier/mimo-carrier.ses'
-   76.109 INFO  Optimizer pass #4: optimizer score 493.25 -> 499.60 (IMPROVED, 1.2872%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.
-   76.110 INFO  Stopping optimizer because the improvement in this pass (1.2872%) is below the threshold (2.50%).
-   76.111 INFO  Optimization stage completed: Baseline router score: 1000.00, baseline optimizer score: 351.19, final router score: 1000.00, final optimizer score: 499.60, completed in 44.56 seconds.
-   76.113 INFO  routing finished in 76.10 s
-   76.124 INFO  saved 'build/pcb/mimo-4x64/mimo-carrier/mimo-carrier.ses' (95195 bytes)
+    0.006 INFO  parsed 'build/pcb/mimo-4x64/mimo-carrier/mimo-carrier.dsn' in 3.3 ms: 4 layers, 74 components, 132 nets, 91 wires
+    0.030 WARN  Board has 1 pre-existing clearance violation(s) in the loaded design (1 unfixable).
+    0.032 INFO  built board in 20.7 ms: 1041 items (528 pins, 72 vias, 91 traces)
+    0.034 INFO  threads: autorouting passes run on router.autorouter.max_threads threads (1 = sequential); the optimizer uses router.optimizer.max_threads
+    0.036 INFO  optimizer mode: Parallel { threads: 7 }, board time limits: WallClock, stage wall clock limits: enabled
+    0.038 INFO  Pipeline thread limits: autorouter.max_threads=3, optimizer.max_threads=7.
+    0.050 INFO  checkpoint: best board so far (209 unrouted, 1 violations) written to 'build/pcb/mimo-4x64/mimo-carrier/mimo-carrier.ses'
+    0.051 INFO  Auto-routing stage started with baseline score 202.19 for 209 unrouted items.
+   30.238 INFO  Auto-routing pass #1: 317 of 336 items after 30 s, 43 unrouted (routed 236, failed 5, ripped 70; parallel: 202 copied, 117 retried, 34 re-routed).
+   32.020 INFO  Auto-routing pass #1 was completed in 31.97 seconds with score 831.08 (38 unrouted and 1 violation, 1 of them pre-existing between fixed items) (routed 251, failed 5, ripped 80).
+   32.023 INFO  checkpoint: best board so far (38 unrouted, 1 violations) written to 'build/pcb/mimo-4x64/mimo-carrier/mimo-carrier.ses'
+   54.561 INFO  Auto-routing pass #2 was completed in 22.54 seconds with score 915.52 (19 unrouted and 1 violation, 1 of them pre-existing between fixed items) (routed 39, failed 3, ripped 22).
+   54.565 INFO  checkpoint: best board so far (19 unrouted, 1 violations) written to 'build/pcb/mimo-4x64/mimo-carrier/mimo-carrier.ses'
+   60.576 INFO  Auto-routing pass #3 was completed in 6.01 seconds with score 973.30 (6 unrouted and 1 violation, 1 of them pre-existing between fixed items) (routed 21, failed 1, ripped 6).
+   60.584 INFO  checkpoint: best board so far (6 unrouted, 1 violations) written to 'build/pcb/mimo-4x64/mimo-carrier/mimo-carrier.ses'
+   62.648 INFO  Auto-routing pass #4 was completed in 2.06 seconds with score 999.96 (0 unrouted and 1 violation, 1 of them pre-existing between fixed items) (routed 6, failed 0, ripped 0).
+   62.656 INFO  checkpoint: best board so far (0 unrouted, 1 violations) written to 'build/pcb/mimo-4x64/mimo-carrier/mimo-carrier.ses'
+   62.659 INFO  Auto-routing pass #5 was completed in 0.00 seconds with score 999.96 (0 unrouted and 1 violation, 1 of them pre-existing between fixed items) (routed 0, failed 0, ripped 0).
+   62.663 INFO  Auto-routing stage completed: started with 209 unrouted nets, completed in 62.61 seconds, final score: 999.96 (0 unrouted and 1 violation, 1 of them pre-existing between fixed items).
+   62.697 INFO  Optimization stage started. Baseline router score: 999.96, optimizer score: 177.08, incomplete connections: 0, clearance violations: 1.
+   62.697 INFO  Optimizer time budget: 63 s (as long as routing took; set router.optimizer.timeout to change).
+   92.777 INFO  Optimizer pass #1: 262 of 508 candidates after 30 s (109 improving so far).
+  122.904 INFO  Optimizer pass #1: 432 of 508 candidates after 60 s (214 improving so far).
+  126.130 INFO  Optimizer stage timed out.
+  126.131 INFO  Optimizer pass #1: stopped early, applying the best candidate found so far.
+  131.682 INFO  Optimizer greedy phase stopped after 23 of 222 candidates (5.5 s, no further improvements).
+  131.683 INFO  Optimizer pass #1: applied 2 more improving candidate(s).
+  131.684 INFO  Optimizer pass #1 was completed in 68.99 seconds (447 of 508 candidates) with the score of 205.18 (0 unrouted and 1 violation, 1 of them pre-existing between fixed items).
+  131.685 INFO  Optimization stage completed with timeout: Baseline router score: 999.96, baseline optimizer score: 177.08, final router score: 999.96, final optimizer score: 205.18, completed in 68.99 seconds.
+  131.686 INFO  routing finished in 131.65 s
+  131.695 WARN  1 clearance violation(s) in the result:
+  131.695 WARN    F.Cu at (57.875, 75.875) mm: clearance 0.103 mm, actual 0.000 mm (pre-existing, unfixable): pin U_HDC [GND] / via [GND]
+  131.699 INFO  saved 'build/pcb/mimo-4x64/mimo-carrier/mimo-carrier.ses' (161554 bytes)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Render realistic layer SVGs (sibling style + standoff/DRC/unrouted markers) and 3D GLBs (pcb container).
+"""Render realistic layer SVGs (sibling style + DRC/unrouted markers) (pcb container).
 
-    docker compose run --rm -T pcb hardware/pipeline/export_views.py      # → build/pcb/v2-1row-120deg/views/<board>/
+    docker compose run --rm -T pcb hardware/pipeline/export_views.py      # → build/pcb/mimo-4x64/views/<board>/
 """
 
 import json
@@ -15,10 +15,7 @@ from xml.sax.saxutils import escape
 import pcbnew
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path[:0] = [str(ROOT / "hardware" / "pipeline"), str(ROOT / "mechanical")]
-
-from fls_mech.params import for_channels  # noqa: E402
-from fls_pcb.layout import to_adc, to_board, to_carrier  # noqa: E402
+sys.path[:0] = [str(ROOT / "hardware" / "pipeline")]
 
 RENDER_CHECK = bool(os.environ.get("FLS_RENDER_CHECK"))
 SVG_ZOOM = 2.25
@@ -158,27 +155,18 @@ def _flagged_pads(board, pts: list) -> set:
     return flagged
 
 
-def _standoffs_for(name: str, p) -> dict:
-    """Return {'F': [(x, y, bore_r)], 'B': [(x, y, bore_r)]} of standoffs landing on this board."""
-    if name == "rx-front-32":
-        return {"F": [], "B": [(*to_board(p, 0, x, y), 1.1) for x, y in p.standoffs(0)]}
-    if name == "rx-adc-32":
-        pts = [(*to_adc(p, 0, x, y), 1.2) for x, y in p.adc_standoffs(0)]
-        return {"F": pts, "B": pts}
-    if name == "tx-board":
-        tx_x0 = p.tx_x0 + p.tx_w / 2 - p.tx_pcb_in
-        pts = [(x - tx_x0, y + p.mod_ear, 1.1) for x, y in p.tx_standoffs()]
-        return {"F": [], "B": pts}
-    if name.startswith("carrier"):
-        pc = for_channels(128 if "128" in name else 32)
-        pts = [(*to_carrier(pc, x, y), 1.35) for x, y in pc.carrier_mounts()]
-        return {"F": pts, "B": pts}
+def _standoffs_for(name: str) -> dict:
+    """Return {'F': [(x, y, bore_r)], 'B': [(x, y, bore_r)]} of standoffs landing on this board.
+
+    The legacy 32/128-ch carrier / rx-front / rx-adc / tx-board standoff overlays were removed with the
+    archived stake head (ADR-0041); the surviving pocket-poe and 4x64 MIMO boards draw no standoff markers.
+    """
     return {"F": [], "B": []}
 
 
 def _draw_copper(cv: SvgCanvas, board, layer, color: str, opacity: float = 1.0) -> None:
     for z in board.Zones():
-        if not z.GetIsRuleArea() and z.IsOnLayer(layer):
+        if isinstance(z, pcbnew.ZONE) and not z.GetIsRuleArea() and z.IsOnLayer(layer):
             for rings in _outlines(z.GetFilledPolysList(layer)):
                 cv.shape(rings, color, opacity)
     for t in board.GetTracks():
@@ -235,16 +223,16 @@ def _draw_courtyards(cv: SvgCanvas, board, flipped: bool, color: str) -> None:
         cv.text(_mm(pos.x) - 0.6, _mm(pos.y) + 0.3, fp.GetReference(), color, 0.9)
 
 
-def _draw_keepouts_and_standoffs(cv: SvgCanvas, board, layers: list, standoffs: list, p) -> None:
+def _draw_keepouts_and_standoffs(cv: SvgCanvas, board, layers: list, standoffs: list) -> None:
     for z in board.Zones():
-        if z.GetIsRuleArea() and any(z.GetLayerSet().Contains(l) for l in layers):
+        if isinstance(z, pcbnew.ZONE) and z.GetIsRuleArea() and any(z.GetLayerSet().Contains(l) for l in layers):
             for rings in _outlines(z.Outline()):
                 cv.line(rings[0], KEEPOUT, 0.06, closed=True, dash="0.35 0.25", opacity=0.55)
     for x, y, bore_r in standoffs:
-        cv.circle(x, y, (p.standoff_d + 1.0) / 2, stroke=STANDOFF, width=0.08, dash="0.40 0.25", opacity=0.85)
-        cv.circle(x, y, p.standoff_d / 2, fill=STANDOFF, stroke="#e0b868", width=0.10, opacity=0.70)
+        cv.circle(x, y, 1.35, stroke=STANDOFF, width=0.08, dash="0.40 0.25", opacity=0.85)
+        cv.circle(x, y, 0.9, fill=STANDOFF, stroke="#e0b868", width=0.10, opacity=0.70)
         cv.circle(x, y, bore_r, fill=HOLE)
-        cv.text(x, y + p.standoff_d / 2 + 1.1, "SO", "#e0b868", 0.95, anchor="middle")
+        cv.text(x, y + 2.0, "SO", "#e0b868", 0.95, anchor="middle")
 
 
 def _draw_errors(cv: SvgCanvas, unrouted: list, viols: list) -> None:
@@ -264,7 +252,7 @@ def _header(cv: SvgCanvas, name: str, view: str, n_unrouted: int, n_err: int, n_
     cv.text(0.8, 2.5, txt, OK_TEXT if ok else ERROR, size, absolute=True)
 
 
-def render_svgs(board, pcb_path: Path, name: str, out: Path, p) -> None:
+def render_svgs(board, pcb_path: Path, name: str, out: Path) -> None:
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     n_unrouted, n_err, n_warn, unrouted, viols = _drc_status(board, pcb_path)
     flagged = _flagged_pads(board, [pt for _, pts in viols for pt in pts] + [pt for ends in unrouted for pt in ends])
@@ -273,7 +261,7 @@ def render_svgs(board, pcb_path: Path, name: str, out: Path, p) -> None:
     ps = pcbnew.SHAPE_POLY_SET()
     board.GetBoardPolygonOutlines(ps, False)
     outline = _outlines(ps)
-    so = _standoffs_for(name, p)
+    so = _standoffs_for(name)
 
     for view, cu, silk, flipped, side_key in (("front", pcbnew.F_Cu, pcbnew.F_SilkS, False, "F"),
                                               ("back", pcbnew.B_Cu, pcbnew.B_SilkS, True, "B")):
@@ -284,7 +272,7 @@ def render_svgs(board, pcb_path: Path, name: str, out: Path, p) -> None:
         _draw_vias(cv, board, cu, MASK_COPPER)
         _draw_pads(cv, board, cu, flagged)
         _draw_silk(cv, board, silk)
-        _draw_keepouts_and_standoffs(cv, board, [cu], so[side_key], p)
+        _draw_keepouts_and_standoffs(cv, board, [cu], so[side_key])
         _draw_errors(cv, unrouted, viols)
         _header(cv, name, view, n_unrouted, n_err, n_warn)
         cv.save(out / f"{name}-{view}.svg")
@@ -303,7 +291,8 @@ def render_svgs(board, pcb_path: Path, name: str, out: Path, p) -> None:
     cv = SvgCanvas(box, False, "#101010")
     for rings in outline:
         cv.shape(rings, "#1a1a1a")
-    plane_layers = {z.GetLayer() for z in board.Zones() if not z.GetIsRuleArea()}
+    plane_layers = {z.GetLayer() for z in board.Zones()
+                    if isinstance(z, pcbnew.ZONE) and not z.GetIsRuleArea()}
     ov_layers = [(pcbnew.B_Cu, "#3d7bff"), (pcbnew.In2_Cu, "#e8c547"),
                  *(([(pcbnew.In1_Cu, "#e08a1e")] if pcbnew.In1_Cu not in plane_layers else [])),
                  (pcbnew.F_Cu, "#ff5a3d")]
@@ -318,7 +307,7 @@ def render_svgs(board, pcb_path: Path, name: str, out: Path, p) -> None:
     _draw_courtyards(cv, board, True, "#7fa8ff")
     _draw_courtyards(cv, board, False, "#ffb07f")
     seen_so = list({(round(x, 3), round(y, 3)): (x, y, r) for x, y, r in so["F"] + so["B"]}.values())
-    _draw_keepouts_and_standoffs(cv, board, [pcbnew.F_Cu, pcbnew.B_Cu], seen_so, p)
+    _draw_keepouts_and_standoffs(cv, board, [pcbnew.F_Cu, pcbnew.B_Cu], seen_so)
     _draw_errors(cv, unrouted, viols)
     _header(cv, name, "overlay (F red, In2 yel, B blu)", n_unrouted, n_err, n_warn)
     cv.save(out / f"{name}-overlay.svg")
@@ -336,42 +325,37 @@ def cli(*args) -> None:
 
 
 def main() -> None:
-    variant = sys.argv[1] if len(sys.argv) > 1 else "v2-1row-120deg"
+    variant = sys.argv[1] if len(sys.argv) > 1 else "mimo-4x64"
     pcb = ROOT / "build" / "pcb" / variant
     views_root = pcb / "views"
-    p = for_channels(32)
     for routed in sorted(pcb.glob("*/*-routed.kicad_pcb")):
         name = routed.stem.replace("-routed", "")
-        p_b = for_channels(128 if "128" in name else 32)
         out = views_root / name
         out.mkdir(parents=True, exist_ok=True)
         board = pcbnew.LoadBoard(str(routed))
         for old in out.glob(f"{name}-*.svg"):
             old.unlink()
-        render_svgs(board, routed, name, out, p_b)
-        for fp in board.GetFootprints():
-            fp.Models().clear()
-            path = model(str(fp.GetFPID().GetLibItemName()))
-            if path:
-                m = pcbnew.FP_3DMODEL()
-                m.m_Filename = path
-                kind = str(fp.GetFPID().GetLibItemName())
-                if kind in SCALE:
-                    m.m_Scale = pcbnew.VECTOR3D(*SCALE[kind])
-                if kind in POSE:
-                    m.m_Offset, m.m_Rotation = (pcbnew.VECTOR3D(*v) for v in POSE[kind])
-                fp.Models().push_back(m)
-        with3d = routed.parent / f"{name}-3d.kicad_pcb"
-        board.Save(str(with3d))
-        flags = ["--include-tracks", "--include-pads", "--include-zones", "--include-inner-copper",
-                 "--include-soldermask", "--include-silkscreen", "--subst-models", "--force"]
-        cli("pcb", "export", "glb", *flags, "-o", str(out / f"{name}.glb"), str(with3d))
+        render_svgs(board, routed, name, out)
         if RENDER_CHECK:
+            for fp in board.GetFootprints():
+                fp.Models().clear()
+                path = model(str(fp.GetFPID().GetLibItemName()))
+                if path:
+                    m = pcbnew.FP_3DMODEL()
+                    m.m_Filename = path
+                    kind = str(fp.GetFPID().GetLibItemName())
+                    if kind in SCALE:
+                        m.m_Scale = pcbnew.VECTOR3D(*SCALE[kind])
+                    if kind in POSE:
+                        m.m_Offset, m.m_Rotation = (pcbnew.VECTOR3D(*v) for v in POSE[kind])
+                    fp.Models().push_back(m)
+            with3d = routed.parent / f"{name}-3d.kicad_pcb"
+            board.Save(str(with3d))
             cli("pcb", "render", "--side", "bottom", "--width", "900", "--height", "900", "-o",
                 str(out / f"{name}-check.png"), str(with3d))
-        with3d.unlink()
-        for ext in (".kicad_pro", ".kicad_prl"):
-            with3d.with_suffix(ext).unlink(missing_ok=True)
+            with3d.unlink()
+            for ext in (".kicad_pro", ".kicad_prl"):
+                with3d.with_suffix(ext).unlink(missing_ok=True)
         print(name, "→", out.relative_to(ROOT))
 
 

@@ -23,17 +23,25 @@ def _wrap_eth_udp(fls1_bytes: bytes) -> bytes:
     return b"\x55" * 7 + b"\xD5" + bytes(42) + fls1_bytes
 
 
-async def _feed_rgmii_frame(ctx, rx: RgmiiUdpReceiver, raw_wire: bytes) -> None:
-    ctx.set(rx.rx_ctl, 1)
-    for b in raw_wire:
-        ctx.set(rx.rxd, b & 0x0F)
+async def _feed_rgmii_frame(ctx, rx: RgmiiUdpReceiver, raw_wire: bytes) -> dict[str, bool]:
+    # RgmiiPacketMac byte stream: rx_valid + rx_byte_in, rx_last on final byte.
+    # frame_ok / frame_bad_crc are single-cycle pulses during the feed.
+    flags = {"ok": False, "bad": False}
+    for i, b in enumerate(raw_wire):
+        ctx.set(rx.rx_valid, 1)
+        ctx.set(rx.rx_byte_in, b)
+        ctx.set(rx.rx_last, i == len(raw_wire) - 1)
         await ctx.tick()
-        ctx.set(rx.rxd, (b >> 4) & 0x0F)
-        await ctx.tick()
-    ctx.set(rx.rx_ctl, 0)
-    ctx.set(rx.rxd, 0)
+        flags["ok"] |= ctx.get(rx.frame_ok) == 1
+        flags["bad"] |= ctx.get(rx.frame_bad_crc) == 1
+    ctx.set(rx.rx_valid, 0)
+    ctx.set(rx.rx_byte_in, 0)
+    ctx.set(rx.rx_last, 0)
     for _ in range(3):
         await ctx.tick()
+        flags["ok"] |= ctx.get(rx.frame_ok) == 1
+        flags["bad"] |= ctx.get(rx.frame_bad_crc) == 1
+    return flags
 
 
 class _W25q64BehavioralMock:
@@ -140,19 +148,7 @@ def test_rgmii_udp_receiver_parses_fls1_ota_and_rejects_bad_crc():
 
     async def bench(ctx):
         nonlocal seen_ok, seen_bad
-        ctx.set(dut.rx_ctl, 1)
-        for b in _wrap_eth_udp(good_pkt):
-            ctx.set(dut.rxd, b & 0x0F)
-            await ctx.tick()
-            ctx.set(dut.rxd, (b >> 4) & 0x0F)
-            await ctx.tick()
-            if ctx.get(dut.frame_ok) == 1:
-                seen_ok = True
-        ctx.set(dut.rx_ctl, 0)
-        for _ in range(4):
-            await ctx.tick()
-            if ctx.get(dut.frame_ok) == 1:
-                seen_ok = True
+        seen_ok = (await _feed_rgmii_frame(ctx, dut, _wrap_eth_udp(good_pkt)))["ok"]
         latched["type"] = ctx.get(dut.msg_type)
         latched["seq"] = ctx.get(dut.sequence)
         latched["op"] = ctx.get(dut.ota_opcode)
@@ -160,19 +156,7 @@ def test_rgmii_udp_receiver_parses_fls1_ota_and_rejects_bad_crc():
         latched["len"] = ctx.get(dut.ota_len)
         latched["crc"] = ctx.get(dut.ota_crc32)
 
-        ctx.set(dut.rx_ctl, 1)
-        for b in _wrap_eth_udp(bytes(bad_pkt)):
-            ctx.set(dut.rxd, b & 0x0F)
-            await ctx.tick()
-            ctx.set(dut.rxd, (b >> 4) & 0x0F)
-            await ctx.tick()
-            if ctx.get(dut.frame_bad_crc) == 1:
-                seen_bad = True
-        ctx.set(dut.rx_ctl, 0)
-        for _ in range(4):
-            await ctx.tick()
-            if ctx.get(dut.frame_bad_crc) == 1:
-                seen_bad = True
+        seen_bad = (await _feed_rgmii_frame(ctx, dut, _wrap_eth_udp(bytes(bad_pkt))))["bad"]
 
     sim = Simulator(dut)
     sim.add_clock(1 / 16.384e6)
@@ -307,15 +291,15 @@ def test_end_to_end_ota_over_rgmii_with_crc_verify_and_hv_safety_lockout():
     async def send_and_wait_ack(ctx, seq: int, payload: OtaCommandPayload) -> None:
         nonlocal hv_blocked_during_ota
         raw = _wrap_eth_udp(codec.encode_message(MessageType.OTA_CMD, seq, seq * 10, payload))
-        ctx.set(rx.rx_ctl, 1)
-        for b in raw:
-            ctx.set(rx.rxd, b & 0x0F)
+        for i, b in enumerate(raw):
+            ctx.set(rx.rx_valid, 1)
+            ctx.set(rx.rx_byte_in, b)
+            ctx.set(rx.rx_last, i == len(raw) - 1)
             ctx.set(fl.miso, flash.step(ctx.get(fl.cs_n), ctx.get(fl.sck), ctx.get(fl.mosi)))
             await ctx.tick()
-            ctx.set(rx.rxd, (b >> 4) & 0x0F)
-            ctx.set(fl.miso, flash.step(ctx.get(fl.cs_n), ctx.get(fl.sck), ctx.get(fl.mosi)))
-            await ctx.tick()
-        ctx.set(rx.rx_ctl, 0)
+        ctx.set(rx.rx_valid, 0)
+        ctx.set(rx.rx_byte_in, 0)
+        ctx.set(rx.rx_last, 0)
         for _ in range(1500):
             ctx.set(fl.miso, flash.step(ctx.get(fl.cs_n), ctx.get(fl.sck), ctx.get(fl.mosi)))
             await ctx.tick()

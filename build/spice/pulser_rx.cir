@@ -1,0 +1,40 @@
+* pulser_rx.cir -- generated from TX circuit: MD1213 timing + TC6320 into 1nF||500R
+VHP HP 0 85
+VHN HN 0 -85
+Vnco NCO 0 PULSE(0 3.3 0 1n 1n 0.82u 1.67u)
+Ven2 EN2 0 PULSE(0 1 0.05m 1n 1n 1.0m 2m)
+* ~20ns gate deadtime via RC (est. MD1213 internal propagation)
+BGP0 GP0 0 V = ((V(NCO)<1.65)*(V(EN2)>0.5)) ? V(OUTP)+10 : V(OUTP)
+RGP GP0 GP 10
+CGP GP 0 2n
+BGN0 GN0 0 V = (V(NCO)>1.65)*(V(EN2)>0.5) ? V(HN)+10 : V(HN)
+RGN GN0 GN 10
+CGN GN 0 2n
+SP HP OUTP GP OUTP SWN
+* MD1213 high-side gate referenced to OUTP (internal level shift)
+SN OUTP HN GN HN SWN
+.model SWN SW(RON=20 ROFF=10Meg VT=5 VH=1)
+CL OUTP 0 1n
+ROUT OUTP 0 500
+Bboth BOTH 0 V = (V(GP)>5)*(V(GN)>5)
+Bic ICL 0 V = ABS(I(DUP))
+Bvl VLN 0 V = ABS(V(LNA))
+* RX clamp: TX edge capacitively couples to PVDF node -> 1k series -> BAV99 -> +3V3A
+Ccpl OUTP PVN 20p
+Rser PVN LNA 1k
+DUP LNA V3A DBAV
+DLO 0 LNA DBAV
+.model DBAV D(IS=10n RS=5 N=1.5 BV=100 IBV=1u)
+V3A V3A 0 3.3
+CLNA LNA 0 5p
+.tran 5n 1.2m UIC
+.control
+run
+meas tran VOPP MAX V(OUTP) FROM=0.2m TO=1.1m
+meas tran VOPN MIN V(OUTP) FROM=0.2m TO=1.1m
+meas tran BOTH MAX V(BOTH) FROM=0.2m TO=1.1m
+meas tran ICLAMP MAX V(ICL) FROM=0.15m TO=0.6m
+meas tran VLNA_PK MAX V(VLN) FROM=0.15m TO=0.6m
+meas tran TREC WHEN V(LNA)=0.5 CROSS=2
+.endc
+.end

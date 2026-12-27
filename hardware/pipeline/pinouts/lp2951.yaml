@@ -1,0 +1,26 @@
+# LP2951-50DR (C109380) 30V 100 mA micropower LDO, SOIC-8
+# Source: TI SLVS582I (lp2951.pdf) p.1: fixed 5 V requires OUT(1)-SENSE(2) and FB(7)-VTAP(6) tied;
+# adjustable (>5 V): SENSE(2) and VTAP(6) left OPEN, FB(7) to external divider, Vref = 1.235 V.
+#   1=OUT, 2=SENSE, 3=SHUTDOWN(active high), 4=GND, 5=ERROR(open collector), 6=VTAP, 7=FB, 8=VIN
+part: LP2951-50DR
+footprint: soic8
+pins:
+  1: OUT
+  2: SENSE
+  3: SHDN
+  4: GND
+  5: ERROR
+  6: VTAP
+  7: FB
+  8: VIN
+required: [OUT, GND, SHDN, FB, VIN]
+supply:
+  VIN: ["+12V"]
+  GND: [GND]
+  SHDN: [GND]
+  OUT: ["+10V_DRV"]
+  FB: ["*_FB", "+10V_DRV"]
+  ERROR: ["+10V_DRV", "NC"]
+  SENSE: ["+10V_DRV", "NC"]
+  VTAP: ["+10V_DRV", "FB*", "NC"]
+nc: [ERROR]

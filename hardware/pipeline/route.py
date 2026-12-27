@@ -2,8 +2,8 @@
 """KiCad side of routing (pcb image): export the Specctra DSN, or import the router's SES and run the DRC.
 
     hardware/pipeline/route.sh tx-board [seconds]          # export → router → import + DRC
-    docker compose run --rm -T pcb hardware/pipeline/route.py export build/pcb/v2-1row-120deg/tx-board/tx-board.kicad_pcb
-    docker compose run --rm -T pcb hardware/pipeline/route.py import build/pcb/v2-1row-120deg/tx-board/tx-board.kicad_pcb
+    docker compose run --rm -T pcb hardware/pipeline/route.py export build/pcb/mimo-4x64/pocket-poe/pocket-poe.kicad_pcb
+    docker compose run --rm -T pcb hardware/pipeline/route.py import build/pcb/mimo-4x64/pocket-poe/pocket-poe.kicad_pcb
 """
 
 import json
@@ -16,8 +16,8 @@ import pcbnew
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bench_score import score  # noqa: E402
 from fls_pcb import ses as ses_io  # noqa: E402
-from fls_pcb.carrier import CARRIER_PWR_NETS, HV_NETS, QUIET_NETS  # noqa: E402
-from fls_pcb.mimo_4x64 import MIMO_HV_NETS  # noqa: E402
+from fls_pcb.nets import CARRIER_PWR_NETS, HV_NETS, QUIET_NETS  # noqa: E402
+from fls_pcb.mimo_4x64 import MIMO_HVN_NETS, MIMO_HVP_NETS, MIMO_HVX_NETS  # noqa: E402
 
 
 def _write_tune(tune: Path, net_names: set) -> None:
@@ -49,14 +49,15 @@ def main() -> None:
     if mode == "export":
         ses.unlink(missing_ok=True)
         pcbnew.ExportSpecctraDSN(board, str(dsn))
-        plane_layers = {board.GetLayerName(z.GetLayer()) for z in board.Zones() if not z.GetIsRuleArea()}
+        plane_layers = {board.GetLayerName(z.GetLayer()) for z in board.Zones()
+                        if isinstance(z, pcbnew.ZONE) and not z.GetIsRuleArea()}
         txt = dsn.read_text(encoding="utf-8")
         for lname in plane_layers:
             txt = txt.replace(f"(layer {lname}\n      (type signal)", f"(layer {lname}\n      (type power)", 1)
         txt = txt.replace("(clearance 100)", "(clearance 103)").replace("(clearance 1000)", "(clearance 1030)")
         net_names = {n.GetNetname() for n in board.GetNetsByName().values()}
         hv = [n for n in HV_NETS if n in net_names]
-        mimo_hv = [n for n in MIMO_HV_NETS if n in net_names]
+        mimo_hv = [n for n in (*MIMO_HVP_NETS, *MIMO_HVN_NETS, *MIMO_HVX_NETS) if n in net_names]
         mclk = [n for n in ("TCXO_16M", "FPGA_CLK16M", "VREF_FILT")
                 if n in net_names] if "S4_CLK_IN" not in net_names else []
         sclk = [n for n in ("S1_CLK_IN", "S1_LO_S0", "S1_LO_S1", "VCM_OUT")
@@ -76,15 +77,36 @@ def main() -> None:
                 toks = [t for t in m.group(1).split() if t not in special and t.strip('"') not in special]
                 return f"(class kicad_default {' '.join(toks)}\n      (circuit"
             txt = re.sub(r"\(class kicad_default\s+([\s\S]*?)\n\s*\(circuit", _strip, txt, count=1)
-        if mimo_hv:
-            txt = re.sub(r"\s*\(class HV,Default[\s\S]*?\)\)\n", "\n", txt)
         cls = ""
         if hv:
             q_hv = " ".join(f'"{n}"' if any(c in n for c in "+-") else n for n in hv)
             cls += f'    (class HV {q_hv}\n      (circuit (use_via "Via[0-3]_400:200_um"))\n      (rule (width 250) (clearance 1045)))\n'
         if mimo_hv:
-            q_mhv = " ".join(mimo_hv)
-            cls += f'    (class MIMO_HV {q_mhv}\n      (circuit (use_via "Via[0-3]_400:200_um"))\n      (rule (width 200) (clearance 480)))\n'
+            # Voltage-difference classes mirroring the KiCad .kicad_dru / netclass matrix.
+            # KiCad exports the three netclasses as "HVP,Default" etc. with the 1250 um fallback;
+            # patch their rule blocks to add the class-to-class clearances:
+            #   intra-domain (G_Px<->HV_POS, G_Nx<->HV_NEG): 200 um  (|dV| <= ~25 V, VZGS)
+            #   HV vs non-HV (GND/logic/12 V):                 1000 um (<= ~95 V, B2 51-100 = 0.6)
+            #   cross-domain HV (incl. MIMO_TX*):              1250 um (<= ~190 V, B2 151-250 = 1.25)
+            # Pad<->pad is fixed geometry (hv_term 0.2 mm zone lives in the courtyards).
+            _patch = {
+                "HVP": "(clearance 1250) (clearance 200 (type HVP_HVP))"
+                       " (clearance 1250 (type HVP_HVN)) (clearance 1250 (type HVP_HVX))",
+                "HVN": "(clearance 1250) (clearance 200 (type HVN_HVN))"
+                       " (clearance 1250 (type HVN_HVP)) (clearance 1250 (type HVN_HVX))",
+                "HVX": "(clearance 1250) (clearance 1250 (type HVX_HVX))"
+                       " (clearance 1250 (type HVX_HVP)) (clearance 1250 (type HVX_HVN))",
+            }
+            for cname, rule in _patch.items():
+                start = txt.find(f"(class {cname},Default")
+                assert start >= 0, f"{cname},Default class missing from DSN"
+                # Rename the class to a plain name so the (type A_B) pair keys resolve:
+                # Specctra class-pair types are "<class>_<class>", and "HVP,Default" would
+                # never equal the "HVP_HVP" type written below.
+                txt = txt.replace(f"(class {cname},Default", f"(class {cname}", 1)
+                rule_at = txt.find("(rule", start)
+                assert rule_at >= 0, f"{cname},Default rule block missing from DSN"
+                txt = txt[:rule_at + 5] + f" {rule}" + txt[rule_at + 5:]
         if hi_cur:
             q_hc = " ".join(f'"{n}"' if any(c in n for c in "+-") else n for n in hi_cur)
             cls += (f'    (class HighCurrent {q_hc}\n      (circuit (use_via "Via[0-3]_400:200_um"))\n'
@@ -120,7 +142,7 @@ def main() -> None:
         sys.exit(f"no session file {ses}; see {src.with_name(src.stem + '-route.log')}")
     print(ses_io.load(board, str(ses)))
     out = src.with_name(src.stem + "-routed.kicad_pcb")
-    for ext in (".kicad_pro", ".kicad_prl"):
+    for ext in (".kicad_pro", ".kicad_prl", ".kicad_dru"):
         p = src.with_suffix(ext)
         dst = out.with_suffix(ext)
         if p.exists():

@@ -1,0 +1,643 @@
+(pcb "build/pcb/mimo-4x64/mimo-pvdf-array/mimo-pvdf-array.dsn"
+  (parser
+    (string_quote ")
+    (space_in_quoted_tokens on)
+    (host_cad "KiCad's Pcbnew")
+    (host_version "10.0.9+1")
+  )
+  (resolution um 10)
+  (unit um)
+  (structure
+    (layer F.Cu
+      (type signal)
+      (property
+        (index 0)
+      )
+    )
+    (layer In1.Cu
+      (type power)
+      (property
+        (index 1)
+      )
+    )
+    (layer In2.Cu
+      (type signal)
+      (property
+        (index 2)
+      )
+    )
+    (layer B.Cu
+      (type signal)
+      (property
+        (index 3)
+      )
+    )
+    (boundary
+      (path pcb 0  99000 -56000  0 -56000  0 0  99000 0  99000 -56000)
+    )
+    (plane GND (polygon In1.Cu 0  300 -300  98700 -300  98700 -55700  300 -55700  300 -300))
+    (keepout "" (polygon signal 0  2340.07 -53428.6  2142 -53497.1  1960.49 -53601.9  1802.08 -53739.2
+            1672.52 -53903.9  1576.47 -54090.2  1517.42 -54291.3  1497.5 -54500
+            1517.42 -54708.7  1576.47 -54909.8  1672.52 -55096.1  1802.08 -55260.8
+            1960.49 -55398.1  2142 -55502.9  2340.07 -55571.4  2547.54 -55601.3
+            2756.9 -55591.3  2960.59 -55541.9  3151.25 -55454.8  3321.99 -55333.2
+            3466.62 -55181.5  3579.94 -55005.2  3657.84 -54810.6  3697.51 -54604.8
+            3700 -54500  3697.51 -54395.2  3657.84 -54189.4  3579.94 -53994.8
+            3466.62 -53818.5  3321.99 -53666.8  3151.25 -53545.2  2960.59 -53458.1
+            2756.9 -53408.7  2547.54 -53398.7  2340.07 -53428.6))
+    (keepout "" (polygon signal 0  96140.1 -53428.6  95942 -53497.1  95760.5 -53601.9  95602.1 -53739.2
+            95472.5 -53903.9  95376.5 -54090.2  95317.4 -54291.3  95297.5 -54500
+            95317.4 -54708.7  95376.5 -54909.8  95472.5 -55096.1  95602.1 -55260.8
+            95760.5 -55398.1  95942 -55502.9  96140.1 -55571.4  96347.5 -55601.3
+            96556.9 -55591.3  96760.6 -55541.9  96951.3 -55454.8  97122 -55333.2
+            97266.6 -55181.5  97379.9 -55005.2  97457.8 -54810.6  97497.5 -54604.8
+            97500 -54500  97497.5 -54395.2  97457.8 -54189.4  97379.9 -53994.8
+            97266.6 -53818.5  97122 -53666.8  96951.3 -53545.2  96760.6 -53458.1
+            96556.9 -53408.7  96347.5 -53398.7  96140.1 -53428.6))
+    (keepout "" (polygon signal 0  2340.07 -428.576  2142 -497.129  1960.49 -601.928  1802.08 -739.187
+            1672.52 -903.942  1576.47 -1090.24  1517.42 -1291.35  1497.5 -1500
+            1517.42 -1708.65  1576.47 -1909.76  1672.52 -2096.06  1802.08 -2260.81
+            1960.49 -2398.07  2142 -2502.87  2340.07 -2571.42  2547.54 -2601.25
+            2756.9 -2591.28  2960.59 -2541.86  3151.25 -2454.8  3321.99 -2333.22
+            3466.62 -2181.52  3579.94 -2005.2  3657.84 -1810.61  3697.51 -1604.8
+            3700 -1500  3697.51 -1395.2  3657.84 -1189.39  3579.94 -994.804
+            3466.62 -818.478  3321.99 -666.785  3151.25 -545.205  2960.59 -458.135
+            2756.9 -408.72  2547.54 -398.747  2340.07 -428.576))
+    (keepout "" (polygon signal 0  96140.1 -428.576  95942 -497.129  95760.5 -601.928  95602.1 -739.187
+            95472.5 -903.942  95376.5 -1090.24  95317.4 -1291.35  95297.5 -1500
+            95317.4 -1708.65  95376.5 -1909.76  95472.5 -2096.06  95602.1 -2260.81
+            95760.5 -2398.07  95942 -2502.87  96140.1 -2571.42  96347.5 -2601.25
+            96556.9 -2591.28  96760.6 -2541.86  96951.3 -2454.8  97122 -2333.22
+            97266.6 -2181.52  97379.9 -2005.2  97457.8 -1810.61  97497.5 -1604.8
+            97500 -1500  97497.5 -1395.2  97457.8 -1189.39  97379.9 -994.804
+            97266.6 -818.478  97122 -666.785  96951.3 -545.205  96760.6 -458.135
+            96556.9 -408.72  96347.5 -398.747  96140.1 -428.576))
+    (via "Via[0-3]_400:200_um")
+    (rule
+      (width 150)
+      (clearance 103)
+      (clearance 25 (type smd_smd))
+    )
+  )
+  (placement
+    (component fls:pvdf_el
+      (place STRIP58 88985 -25000 front 0)
+      (place STRIP51 78555 -25000 front 0)
+      (place STRIP2 5545 -25000 front 0)
+      (place STRIP6 11504.999 -25000 front 0)
+      (place STRIP43 66634.999 -25000 front 0)
+      (place STRIP5 10015 -25000 front 0)
+      (place STRIP44 68125 -25000 front 0)
+      (place STRIP16 26405 -25000 front 0)
+      (place STRIP10 17465 -25000 front 0)
+      (place STRIP52 80045 -25000 front 0)
+      (place STRIP12 20445 -25000 front 0)
+      (place STRIP34 53224.999 -25000 front 0)
+      (place STRIP7 12995 -25000 front 0)
+      (place STRIP26 41305 -25000 front 0)
+      (place STRIP31 48754.999 -25000 front 0)
+      (place STRIP35 54715 -25000 front 0)
+      (place STRIP41 63654.999 -25000 front 0)
+      (place STRIP53 81535 -25000 front 0)
+      (place STRIP21 33855 -25000 front 0)
+      (place STRIP45 69615 -25000 front 0)
+      (place STRIP57 87494.999 -25000 front 0)
+      (place STRIP47 72595 -25000 front 0)
+      (place STRIP48 74085 -25000 front 0)
+      (place STRIP42 65144.999 -25000 front 0)
+      (place STRIP25 39815 -25000 front 0)
+      (place STRIP36 56205 -25000 front 0)
+      (place STRIP49 75575 -25000 front 0)
+      (place STRIP62 94945 -25000 front 0)
+      (place STRIP22 35345 -25000 front 0)
+      (place STRIP29 45775 -25000 front 0)
+      (place STRIP60 91965 -25000 front 0)
+      (place STRIP39 60675 -25000 front 0)
+      (place STRIP3 7035 -25000 front 0)
+      (place STRIP15 24915 -25000 front 0)
+      (place STRIP17 27895 -25000 front 0)
+      (place STRIP0 2565 -25000 front 0)
+      (place STRIP30 47265 -25000 front 0)
+      (place STRIP50 77065 -25000 front 0)
+      (place STRIP55 84515 -25000 front 0)
+      (place STRIP19 30875 -25000 front 0)
+      (place STRIP56 86005 -25000 front 0)
+      (place STRIP13 21935 -25000 front 0)
+      (place STRIP32 50245 -25000 front 0)
+      (place STRIP20 32365 -25000 front 0)
+      (place STRIP9 15975 -25000 front 0)
+      (place STRIP37 57695 -25000 front 0)
+      (place STRIP8 14485 -25000 front 0)
+      (place STRIP14 23425 -25000 front 0)
+      (place STRIP61 93455 -25000 front 0)
+      (place STRIP24 38324.999 -25000 front 0)
+      (place STRIP28 44285 -25000 front 0)
+      (place STRIP46 71105 -25000 front 0)
+      (place STRIP40 62165 -25000 front 0)
+      (place STRIP27 42794.999 -25000 front 0)
+      (place STRIP4 8525 -25000 front 0)
+      (place STRIP11 18955 -25000 front 0)
+      (place STRIP54 83024.999 -25000 front 0)
+      (place STRIP63 96435 -25000 front 0)
+      (place STRIP18 29385 -25000 front 0)
+      (place STRIP1 4055 -25000 front 0)
+      (place STRIP59 90475 -25000 front 0)
+      (place STRIP23 36835 -25000 front 0)
+      (place STRIP38 59184.999 -25000 front 0)
+      (place STRIP33 51735 -25000 front 0)
+    )
+    (component fls:gnd_rail_v
+      (place G_L 1150 -27000 front 90)
+      (place G_R 97850 -27000 front 90)
+    )
+    (component fls:gnd_rail
+      (place G_TOP 49500 -1150 front 0)
+    )
+    (component fls:jst_xh_4
+      (place J_PZTG 84000 -54200 back 270)
+      (place J_PZT 15000 -54200 back 270)
+    )
+    (component fls:b2b_50_mate
+      (place J_A 37000 -51500 back 270)
+      (place J_B 62000 -51500 back 270)
+    )
+  )
+  (library
+    (image fls:pvdf_el
+      (outline (polygon signal 0  620 -22145  -620 -22145  -620 22145  620 22145))
+      (outline (path signal 120  -775 22250  775 22250))
+      (outline (path signal 120  -775 -22250  -775 22250))
+      (outline (path signal 120  775 22250  775 -22250))
+      (outline (path signal 120  775 -22250  -775 -22250))
+      (outline (path signal 80  -705 0  -721.036 -65.061  -765.471 -115.218  -828.125 -138.979
+            -894.645 -130.902  -949.792 -92.837  -980.932 -33.504  -980.932 33.504
+            -949.792 92.837  -894.645 130.902  -828.125 138.979  -765.471 115.218
+            -721.036 65.061  -705 0))
+      (pin RoundRect[T]Pad_1050.000000x44000.000000_262.500000_um_0.000000_0 1 0 0)
+      (pin Round[A]Pad_650.000000_um 1@1 0 -21300)
+    )
+    (image fls:gnd_rail_v
+      (outline (polygon signal 0  -23445 -695  -23445 695  23445 695  23445 -695))
+      (outline (path signal 120  23250 850  23250 -850))
+      (outline (path signal 120  -23250 850  23250 850))
+      (outline (path signal 120  23250 -850  -23250 -850))
+      (outline (path signal 120  -23250 -850  -23250 850))
+      (outline (path signal 80  -23320 -140  -23385.1 -123.964  -23435.2 -79.529  -23459 -16.875
+            -23450.9 49.645  -23412.8 104.792  -23353.5 135.932  -23286.5 135.932
+            -23227.2 104.792  -23189.1 49.645  -23181 -16.875  -23204.8 -79.529
+            -23254.9 -123.964  -23320 -140))
+      (pin RoundRect[T]Pad_46000.000000x1200.000000_300.000000_um_0.000000_0 1 0 0)
+    )
+    (image fls:gnd_rail
+      (outline (polygon signal 0  44095 -795  -44095 -795  -44095 795  44095 795))
+      (outline (path signal 120  -44250 950  44250 950))
+      (outline (path signal 120  -44250 -950  -44250 950))
+      (outline (path signal 120  44250 950  44250 -950))
+      (outline (path signal 120  44250 -950  -44250 -950))
+      (outline (path signal 80  -44180 0  -44196 -65.061  -44240.5 -115.218  -44303.1 -138.979
+            -44369.6 -130.902  -44424.8 -92.837  -44455.9 -33.504  -44455.9 33.504
+            -44424.8 92.837  -44369.6 130.902  -44303.1 138.979  -44240.5 115.218
+            -44196 65.061  -44180 0))
+      (pin RoundRect[T]Pad_88000.000000x1400.000000_350.000000_um_0.000000_0 1 0 0)
+    )
+    (image fls:jst_xh_4
+      (outline (polygon signal 0  3145 6445  3145 -6445  -3145 -6445  -3145 6445))
+      (outline (path signal 120  950 -4700  -950 -4700))
+      (outline (path signal 120  -950 -4700  -950 4700))
+      (outline (path signal 120  950 4700  950 -4700))
+      (outline (path signal 120  -950 4700  950 4700))
+      (outline (path signal 80  -1020 3890  -954.939 3873.96  -904.782 3829.53  -881.021 3766.88
+            -889.098 3700.36  -927.163 3645.21  -986.496 3614.07  -1053.5 3614.07
+            -1112.84 3645.21  -1150.9 3700.36  -1158.98 3766.88  -1135.22 3829.53
+            -1085.06 3873.96  -1020 3890))
+      (pin Round[A]Pad_1400.000000_um 1 0 3750)
+      (pin Round[A]Pad_1400.000000_um 2 0 1250)
+      (pin Round[A]Pad_1400.000000_um 3 0 -1250)
+      (pin Round[A]Pad_1400.000000_um 4 0 -3750)
+    )
+    (image fls:b2b_50_mate
+      (outline (polygon signal 0  2845 6795  2845 -6795  -2845 -6795  -2845 6795))
+      (outline (path signal 120  2550 -6400  -2550 -6400))
+      (outline (path signal 120  -2550 -6400  -2550 6400))
+      (outline (path signal 120  2550 6400  2550 -6400))
+      (outline (path signal 120  -2550 6400  2550 6400))
+      (outline (path signal 80  -2620 -5860  -2554.94 -5876.04  -2504.78 -5920.47  -2481.02 -5983.12
+            -2489.1 -6049.65  -2527.16 -6104.79  -2586.49 -6135.93  -2653.5 -6135.93
+            -2712.84 -6104.79  -2750.9 -6049.65  -2758.98 -5983.12  -2735.22 -5920.47
+            -2685.06 -5876.04  -2620 -5860))
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 1 -1800 -6000)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 2 -1800 -5500)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 3 -1800 -5000)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 4 -1800 -4500)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 5 -1800 -4000)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 6 -1800 -3500)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 7 -1800 -3000)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 8 -1800 -2500)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 9 -1800 -2000)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 10 -1800 -1500)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 11 -1800 -1000)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 12 -1800 -500)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 13 -1800 0)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 14 -1800 500)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 15 -1800 1000)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 16 -1800 1500)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 17 -1800 2000)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 18 -1800 2500)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 19 -1800 3000)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 20 -1800 3500)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 21 -1800 4000)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 22 -1800 4500)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 23 -1800 5000)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 24 -1800 5500)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 25 -1800 6000)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 26 1800 6000)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 27 1800 5500)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 28 1800 5000)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 29 1800 4500)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 30 1800 4000)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 31 1800 3500)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 32 1800 3000)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 33 1800 2500)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 34 1800 2000)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 35 1800 1500)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 36 1800 1000)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 37 1800 500)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 38 1800 0)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 39 1800 -500)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 40 1800 -1000)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 41 1800 -1500)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 42 1800 -2000)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 43 1800 -2500)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 44 1800 -3000)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 45 1800 -3500)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 46 1800 -4000)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 47 1800 -4500)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 48 1800 -5000)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 49 1800 -5500)
+      (pin RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0 50 1800 -6000)
+    )
+    (padstack Round[A]Pad_1400.000000_um
+      (shape (circle F.Cu 1400))
+      (shape (circle In1.Cu 1400))
+      (shape (circle In2.Cu 1400))
+      (shape (circle B.Cu 1400))
+      (attach off)
+    )
+    (padstack Round[A]Pad_650.000000_um
+      (shape (circle F.Cu 650))
+      (shape (circle In1.Cu 650))
+      (shape (circle In2.Cu 650))
+      (shape (circle B.Cu 650))
+      (attach off)
+    )
+    (padstack RoundRect[T]Pad_46000.000000x1200.000000_300.000000_um_0.000000_0
+      (shape (polygon F.Cu 0  -23000 344.793  -22997.1 369.875  -22951.8 472.478  -22872.5 551.787
+            -22769.9 597.09  -22744.8 599.999  22744.8 600  22769.9 597.09
+            22872.5 551.787  22951.8 472.478  22997.1 369.875  23000 344.792
+            23000 -344.793  22997.1 -369.875  22951.8 -472.478  22872.5 -551.787
+            22769.9 -597.09  22744.8 -599.999  -22744.8 -600  -22769.9 -597.09
+            -22872.5 -551.787  -22951.8 -472.478  -22997.1 -369.875  -23000 -344.792
+            -23000 344.793))
+      (attach off)
+    )
+    (padstack RoundRect[T]Pad_88000.000000x1400.000000_350.000000_um_0.000000_0
+      (shape (polygon F.Cu 0  -44000 383.219  -43990.1 451.249  -43938.8 556.189  -43856.2 638.786
+            -43751.2 690.088  -43683.2 699.999  43683.2 700  43751.2 690.088
+            43856.2 638.786  43938.8 556.189  43990.1 451.249  44000 383.218
+            44000 -383.219  43990.1 -451.249  43938.8 -556.189  43856.2 -638.786
+            43751.2 -690.088  43683.2 -699.999  -43683.2 -700  -43751.2 -690.088
+            -43856.2 -638.786  -43938.8 -556.189  -43990.1 -451.249  -44000 -383.218
+            -44000 383.219))
+      (attach off)
+    )
+    (padstack RoundRect[T]Pad_1000.000000x300.000000_75.000000_um_0.000000_0
+      (shape (polygon F.Cu 0  -500 82.385  -495.648 104.263  -479.072 129.072  -454.263 145.648
+            -432.384 149.999  432.385 150  454.263 145.648  479.072 129.072
+            495.648 104.263  499.999 82.384  500 -82.385  495.648 -104.263
+            479.072 -129.072  454.263 -145.648  432.384 -149.999  -432.385 -150
+            -454.263 -145.648  -479.072 -129.072  -495.648 -104.263  -499.999 -82.384
+            -500 82.385))
+      (attach off)
+    )
+    (padstack RoundRect[T]Pad_1050.000000x44000.000000_262.500000_um_0.000000_0
+      (shape (polygon F.Cu 0  -525 21763.4  -509.77 21839.9  -451.752 21926.8  -364.923 21984.8
+            -288.356 22000  288.356 22000  364.923 21984.8  451.752 21926.8
+            509.77 21839.9  525 21763.4  525 -21763.4  509.77 -21839.9  451.752 -21926.8
+            364.923 -21984.8  288.356 -22000  -288.356 -22000  -364.923 -21984.8
+            -451.752 -21926.8  -509.77 -21839.9  -525 -21763.4  -525 21763.4))
+      (attach off)
+    )
+    (padstack "Via[0-3]_400:200_um"
+      (shape (circle F.Cu 400))
+      (shape (circle In1.Cu 400))
+      (shape (circle In2.Cu 400))
+      (shape (circle B.Cu 400))
+      (attach off)
+    )
+  )
+  (network
+    (net EL58
+      (pins STRIP58-1 STRIP58-1@1 J_B-27)
+    )
+    (net EL51
+      (pins STRIP51-1 STRIP51-1@1 J_B-20)
+    )
+    (net EL2
+      (pins STRIP2-1 STRIP2-1@1 J_A-3)
+    )
+    (net EL6
+      (pins STRIP6-1 STRIP6-1@1 J_A-7)
+    )
+    (net EL43
+      (pins STRIP43-1 STRIP43-1@1 J_B-12)
+    )
+    (net EL5
+      (pins STRIP5-1 STRIP5-1@1 J_A-6)
+    )
+    (net EL44
+      (pins STRIP44-1 STRIP44-1@1 J_B-13)
+    )
+    (net EL16
+      (pins STRIP16-1 STRIP16-1@1 J_A-17)
+    )
+    (net EL10
+      (pins STRIP10-1 STRIP10-1@1 J_A-11)
+    )
+    (net EL52
+      (pins STRIP52-1 STRIP52-1@1 J_B-21)
+    )
+    (net EL12
+      (pins STRIP12-1 STRIP12-1@1 J_A-13)
+    )
+    (net EL34
+      (pins STRIP34-1 STRIP34-1@1 J_B-3)
+    )
+    (net EL7
+      (pins STRIP7-1 STRIP7-1@1 J_A-8)
+    )
+    (net EL26
+      (pins STRIP26-1 STRIP26-1@1 J_A-27)
+    )
+    (net EL31
+      (pins STRIP31-1 STRIP31-1@1 J_A-32)
+    )
+    (net EL35
+      (pins STRIP35-1 STRIP35-1@1 J_B-4)
+    )
+    (net EL41
+      (pins STRIP41-1 STRIP41-1@1 J_B-10)
+    )
+    (net EL53
+      (pins STRIP53-1 STRIP53-1@1 J_B-22)
+    )
+    (net EL21
+      (pins STRIP21-1 STRIP21-1@1 J_A-22)
+    )
+    (net GND
+      (pins G_L-1 G_TOP-1 G_R-1 J_PZTG-1 J_PZTG-2 J_PZTG-3 J_PZTG-4 J_A-33 J_A-34
+        J_A-35 J_A-36 J_A-37 J_A-38 J_A-39 J_A-40 J_A-41 J_A-42 J_A-43 J_A-44 J_A-45
+        J_A-46 J_A-47 J_A-48 J_A-49 J_A-50 J_B-33 J_B-34 J_B-35 J_B-36 J_B-37 J_B-38
+        J_B-39 J_B-40 J_B-41 J_B-42 J_B-43 J_B-44 J_B-45 J_B-46 J_B-47 J_B-48 J_B-49
+        J_B-50)
+    )
+    (net EL45
+      (pins STRIP45-1 STRIP45-1@1 J_B-14)
+    )
+    (net EL57
+      (pins STRIP57-1 STRIP57-1@1 J_B-26)
+    )
+    (net EL47
+      (pins STRIP47-1 STRIP47-1@1 J_B-16)
+    )
+    (net EL48
+      (pins STRIP48-1 STRIP48-1@1 J_B-17)
+    )
+    (net EL42
+      (pins STRIP42-1 STRIP42-1@1 J_B-11)
+    )
+    (net EL25
+      (pins STRIP25-1 STRIP25-1@1 J_A-26)
+    )
+    (net EL36
+      (pins STRIP36-1 STRIP36-1@1 J_B-5)
+    )
+    (net EL49
+      (pins STRIP49-1 STRIP49-1@1 J_B-18)
+    )
+    (net EL62
+      (pins STRIP62-1 STRIP62-1@1 J_B-31)
+    )
+    (net EL22
+      (pins STRIP22-1 STRIP22-1@1 J_A-23)
+    )
+    (net EL29
+      (pins STRIP29-1 STRIP29-1@1 J_A-30)
+    )
+    (net EL60
+      (pins STRIP60-1 STRIP60-1@1 J_B-29)
+    )
+    (net EL39
+      (pins STRIP39-1 STRIP39-1@1 J_B-8)
+    )
+    (net EL3
+      (pins STRIP3-1 STRIP3-1@1 J_A-4)
+    )
+    (net EL15
+      (pins STRIP15-1 STRIP15-1@1 J_A-16)
+    )
+    (net EL17
+      (pins STRIP17-1 STRIP17-1@1 J_A-18)
+    )
+    (net EL0
+      (pins STRIP0-1 STRIP0-1@1 J_A-1)
+    )
+    (net EL30
+      (pins STRIP30-1 STRIP30-1@1 J_A-31)
+    )
+    (net EL50
+      (pins STRIP50-1 STRIP50-1@1 J_B-19)
+    )
+    (net EL55
+      (pins STRIP55-1 STRIP55-1@1 J_B-24)
+    )
+    (net EL19
+      (pins STRIP19-1 STRIP19-1@1 J_A-20)
+    )
+    (net EL56
+      (pins STRIP56-1 STRIP56-1@1 J_B-25)
+    )
+    (net EL13
+      (pins STRIP13-1 STRIP13-1@1 J_A-14)
+    )
+    (net EL32
+      (pins STRIP32-1 STRIP32-1@1 J_B-1)
+    )
+    (net EL20
+      (pins STRIP20-1 STRIP20-1@1 J_A-21)
+    )
+    (net EL9
+      (pins STRIP9-1 STRIP9-1@1 J_A-10)
+    )
+    (net EL37
+      (pins STRIP37-1 STRIP37-1@1 J_B-6)
+    )
+    (net EL8
+      (pins STRIP8-1 STRIP8-1@1 J_A-9)
+    )
+    (net EL14
+      (pins STRIP14-1 STRIP14-1@1 J_A-15)
+    )
+    (net EL61
+      (pins STRIP61-1 STRIP61-1@1 J_B-30)
+    )
+    (net EL24
+      (pins STRIP24-1 STRIP24-1@1 J_A-25)
+    )
+    (net EL28
+      (pins STRIP28-1 STRIP28-1@1 J_A-29)
+    )
+    (net EL46
+      (pins STRIP46-1 STRIP46-1@1 J_B-15)
+    )
+    (net EL40
+      (pins STRIP40-1 STRIP40-1@1 J_B-9)
+    )
+    (net EL27
+      (pins STRIP27-1 STRIP27-1@1 J_A-28)
+    )
+    (net EL4
+      (pins STRIP4-1 STRIP4-1@1 J_A-5)
+    )
+    (net EL11
+      (pins STRIP11-1 STRIP11-1@1 J_A-12)
+    )
+    (net EL54
+      (pins STRIP54-1 STRIP54-1@1 J_B-23)
+    )
+    (net EL63
+      (pins STRIP63-1 STRIP63-1@1 J_B-32)
+    )
+    (net EL18
+      (pins STRIP18-1 STRIP18-1@1 J_A-19)
+    )
+    (net EL1
+      (pins STRIP1-1 STRIP1-1@1 J_A-2)
+    )
+    (net EL59
+      (pins STRIP59-1 STRIP59-1@1 J_B-28)
+    )
+    (net EL23
+      (pins STRIP23-1 STRIP23-1@1 J_A-24)
+    )
+    (net EL38
+      (pins STRIP38-1 STRIP38-1@1 J_B-7)
+    )
+    (net EL33
+      (pins STRIP33-1 STRIP33-1@1 J_B-2)
+    )
+    (net PZT0_HV
+      (pins J_PZT-1)
+    )
+    (net PZT1_HV
+      (pins J_PZT-2)
+    )
+    (net PZT2_HV
+      (pins J_PZT-3)
+    )
+    (net PZT3_HV
+      (pins J_PZT-4)
+    )
+    (class kicad_default EL0 EL1 EL10 EL11 EL12 EL13 EL14 EL15 EL16 EL17 EL18
+      EL19 EL2 EL20 EL21 EL22 EL23 EL24 EL25 EL26 EL27 EL28 EL29 EL3 EL30
+      EL31 EL32 EL33 EL34 EL35 EL36 EL37 EL38 EL39 EL4 EL40 EL41 EL42 EL43
+      EL44 EL45 EL46 EL47 EL48 EL49 EL5 EL50 EL51 EL52 EL53 EL54 EL55 EL56
+      EL57 EL58 EL59 EL6 EL60 EL61 EL62 EL63 EL7 EL8 EL9 GND PZT0_HV PZT1_HV
+      PZT2_HV PZT3_HV
+      (circuit
+        (use_via "Via[0-3]_400:200_um")
+      )
+      (rule
+        (width 150)
+        (clearance 103)
+      )
+    )
+  )
+  (wiring
+    (wire (path F.Cu 150  49500 -1150  5020 -1150)(net GND)(type route))
+    (wire (path F.Cu 150  97850 -27000  97850 -3520)(net GND)(type route))
+    (wire (path F.Cu 150  1150 -27000  1150 -3520)(net GND)(type route))
+    (wire (path B.Cu 150  59000 -49700  59000 -47600)(net GND)(type route))
+    (wire (path B.Cu 200  32000 -49700  32500 -49700)(net GND)(type route))
+    (wire (path B.Cu 200  60500 -49700  61000 -49700)(net GND)(type route))
+    (wire (path B.Cu 200  63000 -49700  63500 -49700)(net GND)(type route))
+    (wire (path B.Cu 200  59000 -49700  59500 -49700)(net GND)(type route))
+    (wire (path B.Cu 150  34000 -49700  34000 -47600)(net GND)(type route))
+    (wire (path B.Cu 200  58000 -49700  58500 -49700)(net GND)(type route))
+    (wire (path B.Cu 200  31500 -49700  32000 -49700)(net GND)(type route))
+    (wire (path B.Cu 150  64000 -49700  64000 -47600)(net GND)(type route))
+    (wire (path B.Cu 200  56500 -49700  57000 -49700)(net GND)(type route))
+    (wire (path B.Cu 150  35000 -49700  35000 -47600)(net GND)(type route))
+    (wire (path B.Cu 200  33500 -49700  34000 -49700)(net GND)(type route))
+    (wire (path B.Cu 150  37000 -49700  37000 -47600)(net GND)(type route))
+    (wire (path B.Cu 150  63000 -49700  63000 -47600)(net GND)(type route))
+    (wire (path B.Cu 200  63500 -49700  64000 -49700)(net GND)(type route))
+    (wire (path B.Cu 200  37500 -49700  38000 -49700)(net GND)(type route))
+    (wire (path B.Cu 200  60000 -49700  60500 -49700)(net GND)(type route))
+    (wire (path B.Cu 150  60000 -49700  60000 -47600)(net GND)(type route))
+    (wire (path B.Cu 150  56000 -49700  56000 -47600)(net GND)(type route))
+    (wire (path B.Cu 200  38000 -49700  38500 -49700)(net GND)(type route))
+    (wire (path B.Cu 150  31000 -49700  31000 -47600)(net GND)(type route))
+    (wire (path B.Cu 150  57000 -49700  57000 -47600)(net GND)(type route))
+    (wire (path B.Cu 200  33000 -49700  33500 -49700)(net GND)(type route))
+    (wire (path B.Cu 200  62500 -49700  63000 -49700)(net GND)(type route))
+    (wire (path B.Cu 150  33000 -49700  33000 -47600)(net GND)(type route))
+    (wire (path B.Cu 150  58000 -49700  58000 -47600)(net GND)(type route))
+    (wire (path B.Cu 200  57500 -49700  58000 -49700)(net GND)(type route))
+    (wire (path B.Cu 200  58500 -49700  59000 -49700)(net GND)(type route))
+    (wire (path B.Cu 200  35000 -49700  35500 -49700)(net GND)(type route))
+    (wire (path B.Cu 200  59500 -49700  60000 -49700)(net GND)(type route))
+    (wire (path B.Cu 200  32500 -49700  33000 -49700)(net GND)(type route))
+    (wire (path B.Cu 200  64000 -49700  64500 -49700)(net GND)(type route))
+    (wire (path B.Cu 200  39000 -49700  39500 -49700)(net GND)(type route))
+    (wire (path B.Cu 150  36000 -49700  36000 -47600)(net GND)(type route))
+    (wire (path B.Cu 200  61000 -49700  61500 -49700)(net GND)(type route))
+    (wire (path B.Cu 200  34500 -49700  35000 -49700)(net GND)(type route))
+    (wire (path B.Cu 200  38500 -49700  39000 -49700)(net GND)(type route))
+    (wire (path B.Cu 150  32000 -49700  32000 -47600)(net GND)(type route))
+    (wire (path B.Cu 200  31000 -49700  31500 -49700)(net GND)(type route))
+    (wire (path B.Cu 200  62000 -49700  62500 -49700)(net GND)(type route))
+    (wire (path B.Cu 200  61500 -49700  62000 -49700)(net GND)(type route))
+    (wire (path B.Cu 150  62000 -49700  62000 -47600)(net GND)(type route))
+    (wire (path B.Cu 150  38000 -49700  38000 -47600)(net GND)(type route))
+    (wire (path B.Cu 200  34000 -49700  34500 -49700)(net GND)(type route))
+    (wire (path B.Cu 200  36000 -49700  36500 -49700)(net GND)(type route))
+    (wire (path B.Cu 200  57000 -49700  57500 -49700)(net GND)(type route))
+    (wire (path B.Cu 200  37000 -49700  37500 -49700)(net GND)(type route))
+    (wire (path B.Cu 200  36500 -49700  37000 -49700)(net GND)(type route))
+    (wire (path B.Cu 200  56000 -49700  56500 -49700)(net GND)(type route))
+    (wire (path B.Cu 150  61000 -49700  61000 -47600)(net GND)(type route))
+    (wire (path B.Cu 150  39000 -49700  39000 -47600)(net GND)(type route))
+    (wire (path B.Cu 200  35500 -49700  36000 -49700)(net GND)(type route))
+    (via "Via[0-3]_400:200_um"  62000 -47600 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  57000 -47600 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  37000 -47600 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  31000 -47600 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  1150 -3520 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  56000 -47600 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  35000 -47600 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  64000 -47600 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  61000 -47600 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  38000 -47600 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  5020 -1150 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  32000 -47600 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  58000 -47600 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  34000 -47600 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  39000 -47600 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  97850 -3520 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  59000 -47600 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  63000 -47600 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  33000 -47600 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  36000 -47600 (net GND)(type route))
+    (via "Via[0-3]_400:200_um"  60000 -47600 (net GND)(type route))
+  )
+)

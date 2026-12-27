@@ -12,10 +12,6 @@ ROOT = Path(__file__).resolve().parents[2]
 MECH = ROOT / "build" / "mechanical"
 
 PRINTABLE_STEPS = (
-    ("32ch/shell-32ch.step", "shell-32ch.stl"),
-    ("32ch/lid-32ch.step", "lid-32ch.stl"),
-    ("128ch/shell-128ch.step", "shell-128ch.stl"),
-    ("128ch/lid-128ch.step", "lid-128ch.stl"),
     ("pocket-pod/pocket-pod-shell.step", "pocket-pod-shell.stl"),
     ("pocket-pod/pocket-pod-lid.step", "pocket-pod-lid.stl"),
 )

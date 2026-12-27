@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from amaranth import ClockDomain, ClockSignal, Elaboratable, Module, Signal
 
+from ..comms.eth_mac import RgmiiPacketMac
+from ..comms.rgmii_phy import RgmiiIoLogic
 from ..core.builder import SonarCore
 
 
@@ -41,6 +43,7 @@ class Ecp5CarrierTop(Elaboratable):
         self.ETH_TX_CLK = Signal(name="ETH_TX_CLK")
         self.ETH_TX_CTL = Signal(name="ETH_TX_CTL")
         self.ETH_TXD = [Signal(name=f"ETH_TXD{i}") for i in range(4)]
+        self.ETH_RX_CLK = Signal(name="ETH_RX_CLK")
         self.ETH_RX_CTL = Signal(name="ETH_RX_CTL")
         self.ETH_RXD = [Signal(name=f"ETH_RXD{i}") for i in range(4)]
         self.FLASH_CS_N = Signal(name="FLASH_CS_N")
@@ -68,7 +71,7 @@ class Ecp5CarrierTop(Elaboratable):
             self.TX_INA, self.TX_INB, self.HUM_INT, self.I2C_SCL, self.SENS_SDA,
             self.HR_CS0_N, self.HR_CS1_N, self.HR_CK_FPGA,
             self.ETH_RST_N, self.ETH_MDC, self.ETH_MDIO, self.ETH_TX_CLK, self.ETH_TX_CTL, *self.ETH_TXD,
-            self.ETH_RX_CTL, *self.ETH_RXD,
+            self.ETH_RX_CLK, self.ETH_RX_CTL, *self.ETH_RXD,
             self.FLASH_CS_N, self.FLASH_MOSI, self.FLASH_MISO, self.USER_LED_N,
             *self.slot_cs, *self.slot_drdy, *self.slot_sda,
             *(sig for lanes in self.slot_dout for sig in lanes),
@@ -85,7 +88,26 @@ class Ecp5CarrierTop(Elaboratable):
         m = Module()
         m.domains.sync = ClockDomain("sync")
         m.d.comb += ClockSignal("sync").eq(self.FPGA_CLK16M)
+        # Provisional: legacy 16 MHz top has no dedicated 125 MHz Ethernet
+        # clock pins routed; eth domains hang off the sys clock until this
+        # design migrates to the MimoTop clock plan (docs/fpga-mimo.md).
+        m.domains.eth_tx = ClockDomain("eth_tx")
+        m.domains.eth_rx = ClockDomain("eth_rx")
+        m.d.comb += [
+            ClockSignal("eth_tx").eq(self.FPGA_CLK16M),
+            ClockSignal("eth_rx").eq(self.ETH_RX_CLK),
+        ]
+        # PHY reset stretch: hold B50612D in reset ~10 ms after config done.
+        phy_rst_cnt = Signal(21)
+        self._phy_rst_n = Signal(name="phy_rst_n")
+        with m.If(~phy_rst_cnt.all()):
+            m.d.sync += phy_rst_cnt.eq(phy_rst_cnt + 1)
+        m.d.comb += self._phy_rst_n.eq(phy_rst_cnt.all())
         m.submodules.core = self.core
+        io = RgmiiIoLogic(use_iologic=False)
+        mac = RgmiiPacketMac()
+        m.submodules.rgmii_io = io
+        m.submodules.rgmii_mac = mac
 
         c = self.core
         sub = c.sub
@@ -110,12 +132,26 @@ class Ecp5CarrierTop(Elaboratable):
             self.HR_CS0_N.eq(sub.hyperram.cs0_n),
             self.HR_CS1_N.eq(sub.hyperram.cs1_n),
             self.HR_CK_FPGA.eq(sub.hyperram.ck),
-            self.ETH_RST_N.eq(sub.rgmii_tx.phy_rst_n),
+            self.ETH_RST_N.eq(self._phy_rst_n),
             self.ETH_MDC.eq(sub.mdio.mdc),
             sub.mdio.mdio_i.eq(self.ETH_MDIO),
-            self.ETH_TX_CLK.eq(self.FPGA_CLK16M),
-            self.ETH_TX_CTL.eq(sub.rgmii_tx.tx_ctl),
-            sub.rgmii_rx.rx_ctl.eq(self.ETH_RX_CTL),
+            self.ETH_TX_CLK.eq(io.txc_o),
+            self.ETH_TX_CTL.eq(io.tx_ctl_o),
+            io.rxc_i.eq(self.ETH_RX_CLK),
+            io.rx_ctl_i.eq(self.ETH_RX_CTL),
+            sub.rgmii_rx.rx_valid.eq(mac.rx_valid),
+            sub.rgmii_rx.rx_byte_in.eq(mac.rx_byte),
+            sub.rgmii_rx.rx_last.eq(mac.rx_last),
+            mac.rx_dv_i.eq(io.rx_dv),
+            mac.rx_err_i.eq(io.rx_err),
+            mac.rx_byte_i.eq(io.rx_byte),
+            mac.tx_w_en.eq(sub.rgmii_tx.out_valid),
+            mac.tx_w_data.eq(sub.rgmii_tx.out_byte),
+            mac.tx_w_last.eq(sub.rgmii_tx.out_last),
+            sub.rgmii_tx.out_ready.eq(mac.tx_w_ready),
+            io.tx_en.eq(mac.tx_en),
+            io.tx_err.eq(mac.tx_err),
+            io.tx_byte.eq(mac.tx_byte),
             sub.pll.clk_in.eq(self.FPGA_CLK16M),
             self.FLASH_CS_N.eq(sub.spi_flash.cs_n),
             self.FLASH_MOSI.eq(sub.spi_flash.mosi),
@@ -124,8 +160,8 @@ class Ecp5CarrierTop(Elaboratable):
         ]
         for i in range(4):
             m.d.comb += [
-                self.ETH_TXD[i].eq(sub.rgmii_tx.txd[i]),
-                sub.rgmii_rx.rxd[i].eq(self.ETH_RXD[i]),
+                self.ETH_TXD[i].eq(io.txd_o[i]),
+                io.rxd_i[i].eq(self.ETH_RXD[i]),
             ]
         for s in range(self.profile.slots):
             m.d.comb += [

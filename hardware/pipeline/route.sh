@@ -1,11 +1,10 @@
 #!/bin/sh
-# Route one board end to end: KiCad export (pcb image) → router on all cores (route image, native arm64) → import +
-# KiCad DRC (pcb image). Progress: tail -f build/pcb/v2-1row-120deg/<board>/<board>-route.log.
-#   hardware/pipeline/route.sh rx-front-32 900            # fastroute (owner choice: pairs/length tuning)
-#   hardware/pipeline/route.sh carrier 300
+# Route the pocket-poe board end to end: KiCad export (pcb image) → router on all cores (route image, native
+# arm64) → import + KiCad DRC (pcb image). Progress: tail -f build/pcb/mimo-4x64/pocket-poe/pocket-poe-route.log.
+#   hardware/pipeline/route.sh 600
 set -e
-b=${1:?board}; t=${2:-600}; r=${ROUTER:-fastroute}; f=${FANOUT:-false}
-d=build/pcb/v2-1row-120deg/$b
+b=pocket-poe; t=${1:-600}; r=${ROUTER:-fastroute}; f=${FANOUT:-false}
+d=build/pcb/mimo-4x64/$b
 cd "$(dirname "$0")/../.."
 docker compose run --rm -T pcb hardware/pipeline/route.py export "$d/$b.kicad_pcb" 2>&1 | tail -1
 if [ "$r" = traxide ]; then

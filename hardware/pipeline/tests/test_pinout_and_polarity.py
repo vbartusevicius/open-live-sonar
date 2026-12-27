@@ -1,5 +1,6 @@
 """Independent datasheet pinout, 3D F.Cu/B.Cu pad chirality, diode/TVS/Zener polarity, I2C address uniqueness,
-and passive topology verification directly on the routed .kicad_pcb files across all 5 boards."""
+and passive topology verification directly on the routed pocket-poe .kicad_pcb file. The legacy 32/128-ch
+carrier / rx-front / rx-adc / tx-board pinout checks were removed with the archived stake head (ADR-0041)."""
 
 import math
 import sys
@@ -12,8 +13,8 @@ sys.path[:0] = [str(ROOT / "hardware" / "pipeline"), str(ROOT / "mechanical")]
 
 from fls_pcb.part_catalog import resolve_part  # noqa: E402
 
-PCB_DIR = ROOT / "build" / "pcb" / "v2-1row-120deg"
-BOARDS = ("rx-front-32", "rx-adc-32", "tx-board", "carrier", "carrier-128", "pocket-poe")
+PCB_DIR = ROOT / "build" / "pcb" / "mimo-4x64"
+BOARDS = ("pocket-poe",)
 
 RAILS_3V3 = {"+3V3", "+3V3_IN", "+3V3_CLK", "AVDD", "DVDD"}
 RAILS_5V = {"+5V", "+5V_IN", "+5V_FILT", "+5VA", "+5V_TR", "CHG_REGN", "+5V_ANA", "+5V_ANA_S1", "+5V_ANA_S2", "+5V_ANA_S3", "+5V_ANA_S4"}
@@ -236,28 +237,12 @@ def test_independent_ic_datasheet_pinouts_across_all_5_boards():
                 # ST 250V N-MOSFET SOT-223: 1=Gate, 2=Drain, 3=Source(-HV!), 4=Drain
                 assert pm["1"] == "HV_GN" and pm["2"] == pm["4"] == "TX_DRV" and pm["3"] == "-HV"
 
-        if bname.startswith("carrier"):
-            assert i2c_addrs_used == {0x30, 0x40, 0x48, 0x60, 0x68}, f"{bname} I2C bus collision/missing: {i2c_addrs_used}"
-
 
 def test_diode_led_tvs_zener_polarity_and_passives_topology():
     """Verify Pin 1 (Anode) vs Pin 2 (Cathode) polarity + silkscreen cathode bar on all diodes, and no shorted passives."""
-    # Expected (Anode_Pin1_Net, Cathode_Pin2_Net) on carrier & carrier-128
+    # Expected (Anode_Pin1_Net, Cathode_Pin2_Net) on pocket-poe:
+    # BQ25798 SMBJ28A + LMR14030 catch + 4x 1S-PCM reverse-bypass Schottkys
     expected_diodes = {
-        "D400": ("POE_RAW_P", "+12V_RAW"),   # PoE bridge upper-A: conducts into +12V_RAW
-        "D401": ("POE_RAW_N", "+12V_RAW"),   # PoE bridge upper-B: conducts into +12V_RAW
-        "D402": ("GND", "POE_RAW_P"),        # PoE bridge lower-A: conducts from GND
-        "D403": ("GND", "POE_RAW_N"),        # PoE bridge lower-B: conducts from GND
-        "D404": ("GND", "+12V_RAW"),         # SMBJ28A unidirectional TVS: Cathode MUST be on +12V_RAW, Anode on GND!
-        "D606": ("HV_HW_EN", "HV_TRIP_N"),   # Pulls HV_HW_EN low immediately when active-low HV_TRIP_N trips to 0 V
-        "D600": ("HV_SECP", "+HV"),          # Positive HV rail rectifier
-        "D601": ("-HV", "HV_SECN"),          # Negative HV rail rectifier
-        "D602": ("HV_GP", "+HV"),            # P-FET gate DC-restorer & -12 V Zener clamp (Source = +HV)
-        "D603": ("-HV", "HV_GN"),            # N-FET gate DC-restorer & +12 V Zener clamp (Source = -HV)
-        "D604": ("TX1_HV", "+HV"),           # Output clamp to +HV
-        "D605": ("-HV", "TX1_HV"),           # Output clamp from -HV
-        "D610": ("HV_LED_A", "TX_RTN"),      # Red HV-present LED: Anode -> HV_LED_A, Cathode -> TX_RTN
-        # pocket-poe BQ25798 SMBJ28A + LMR14030 catch + 4x 1S-PCM reverse-bypass Schottkys
         "D4": ("GND", "VBUS_IN"),
         "D5": ("GND", "B5_SW"),
         "D12": ("GND", "BAT_B1"),

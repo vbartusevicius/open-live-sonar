@@ -122,24 +122,27 @@ def test_mdio_controller_reads_bmsr_link_up():
 def test_rgmii_udp_dynamic_ipv4_checksum_valid_rfc1071():
     tx = RgmiiUdpTransmitter(udp_port=5120)
     payload = b"FLS1" + bytes(range(28))  # 32-byte UDP payload
-    nibbles: list[int] = []
+    out: list[int] = []
 
     async def bench(ctx):
+        ctx.set(tx.out_ready, 1)
         ctx.set(tx.udp_payload_len, len(payload))
         idx = 0
-        for _ in range(360):
+        for _ in range(600):
             if idx < len(payload):
                 ctx.set(tx.in_valid, 1)
                 ctx.set(tx.in_byte, payload[idx])
                 ctx.set(tx.in_last, 1 if idx == len(payload) - 1 else 0)
             else:
                 ctx.set(tx.in_valid, 0)
+                ctx.set(tx.in_last, 0)
             if ctx.get(tx.in_ready) == 1 and idx < len(payload):
                 idx += 1
             await ctx.tick()
-            if ctx.get(tx.tx_ctl) == 1:
-                nibbles.append(ctx.get(tx.txd))
-            if ctx.get(tx.frame_sent) == 1:
+            if ctx.get(tx.out_valid) and ctx.get(tx.out_ready):
+                out.append(ctx.get(tx.out_byte))
+            if ctx.get(tx.out_last) and ctx.get(tx.out_valid) \
+                    and ctx.get(tx.out_ready):
                 break
 
     sim = Simulator(tx)
@@ -147,8 +150,9 @@ def test_rgmii_udp_dynamic_ipv4_checksum_valid_rfc1071():
     sim.add_testbench(bench)
     sim.run()
 
-    raw = bytes((nibbles[i + 1] << 4) | nibbles[i] for i in range(0, len(nibbles) - 1, 2))
-    # Skip 8-byte preamble+SFD and 14-byte Ethernet header -> 20-byte IPv4 header
+    raw = bytes(out)
+    # Byte stream is a complete Ethernet frame: 8B preamble+SFD,
+    # 14B Ethernet header, then the 20-byte IPv4 header.
     ip_hdr = raw[22:42]
     words = struct.unpack("!10H", ip_hdr)
     total = sum(words)
@@ -182,14 +186,21 @@ def test_control_dispatcher_and_telemetry_poller():
 
     async def bench_ctrl(ctx):
         nonlocal got_ack, got_rearm
-        ctx.set(rx.rx_ctl, 1)
-        for b in wire:
-            ctx.set(rx.rxd, b & 0x0F)
+        # MAC forwards the Ethernet FCS too: rx_last must fall after the
+        # FLS1 CRC bytes or it pre-empts the final comparison.
+        padded = wire + b"\xde\xad\xbe\xef"
+        ctx.set(rx.rx_valid, 1)
+        for i, b in enumerate(padded):
+            ctx.set(rx.rx_byte_in, b)
+            ctx.set(rx.rx_last, 1 if i == len(padded) - 1 else 0)
             await ctx.tick()
-            ctx.set(rx.rxd, (b >> 4) & 0x0F)
-            await ctx.tick()
-        ctx.set(rx.rx_ctl, 0)
-        for _ in range(6):
+            if ctx.get(disp.ack_pulse) == 1:
+                got_ack = True
+            if ctx.get(disp.rearm_hv_pulse) == 1:
+                got_rearm = True
+        ctx.set(rx.rx_valid, 0)
+        ctx.set(rx.rx_last, 0)
+        for _ in range(40):
             await ctx.tick()
             if ctx.get(disp.ack_pulse) == 1:
                 got_ack = True

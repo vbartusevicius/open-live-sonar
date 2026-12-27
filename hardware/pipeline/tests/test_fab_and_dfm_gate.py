@@ -1,9 +1,13 @@
-"""Order-ready fab package parity (Gerbers/BOM/CPL/LCSC), FPGA-to-routed-J5 cross-check, and DFM/ampacity/stitching."""
+"""Order-ready fab package parity (Gerbers/BOM/CPL/LCSC) and DFM/ampacity checks for the pocket-poe board.
+
+The legacy FPGA-to-routed-J5 SODIMM cross-check and the 32/128-ch carrier / rx-front / rx-adc / tx-board fab/DFM
+loops were removed with the archived stake head (ADR-0041); the 4x64 MIMO boards have their own fab gate in
+`test_mimo_pcb_gate.py`. This file now covers only the surviving pocket-poe board.
+"""
 
 from __future__ import annotations
 
 import csv
-import math
 import sys
 import zipfile
 from collections import defaultdict
@@ -12,19 +16,12 @@ from pathlib import Path
 import pcbnew
 
 ROOT = Path(__file__).resolve().parents[3]
-sys.path[:0] = [str(ROOT / "hardware" / "pipeline"), str(ROOT / "mechanical"), str(ROOT / "fpga")]
+sys.path[:0] = [str(ROOT / "hardware" / "pipeline")]
 
-from fls_fpga.platform.board_profile import BoardProfileFactory  # noqa: E402
-from fls_fpga.platform.colorlight_i9 import (  # noqa: E402
-    ETH_PHY_ACTIVE_PINS,
-    PCLKT_BALLS,
-    SODIMM_TO_BALL,
-    SPI_FLASH_PINS,
-)
 from fls_pcb.footprints import PARTS  # noqa: E402
 
-PCB_DIR = ROOT / "build" / "pcb" / "v2-1row-120deg"
-ALL_BOARDS = ("rx-front-32", "rx-adc-32", "tx-board", "carrier", "carrier-128", "pocket-poe")
+PCB_DIR = ROOT / "build" / "pcb" / "mimo-4x64"
+ALL_BOARDS = ("pocket-poe",)
 
 # Required Gerber/drill/netlist file suffixes inside every 4-layer *_gerbers.zip
 REQUIRED_GERBER_PARTS = (
@@ -44,10 +41,10 @@ POWER_MIN_WIDTH_MM = {
 
 def test_fab_packages_gerbers_bom_cpl_and_lcsc_parity():
     """Verify every committed fab ZIP/BOM/CPL/LCSC matches its routed .kicad_pcb 1-to-1 before JLCPCB upload."""
-    elsewhere = PCB_DIR / "order_elsewhere.csv"
+    elsewhere = PCB_DIR / "pocket-poe" / "order_elsewhere.csv"
     assert elsewhere.exists() and elsewhere.stat().st_size > 1000
     else_txt = elsewhere.read_text(encoding="utf-8")
-    assert "SOM1_PROG_DOCK" in else_txt and "TR3000_PCB" in else_txt
+    assert "TR3000_PCB" in else_txt
 
     for bname in ALL_BOARDS:
         bdir = PCB_DIR / bname
@@ -118,47 +115,10 @@ def test_fab_packages_gerbers_bom_cpl_and_lcsc_parity():
                 assert int(row["Quantity"]) == len(refs), f"{bname} order_lcsc qty mismatch: {row}"
 
 
-def test_fpga_lpf_matches_actual_routed_carrier_j5_pads():
-    """Cross-domain check: verify FPGA BoardProfile/.lpf matches ACTUAL routed J5 SODIMM copper on carrier & carrier-128."""
-    for channels, bname in ((32, "carrier"), (128, "carrier-128")):
-        profile = BoardProfileFactory.create(channels)
-        board = pcbnew.LoadBoard(str(PCB_DIR / bname / f"{bname}-routed.kicad_pcb"))
-        j5 = next(fp for fp in board.GetFootprints() if fp.GetReference() == "J5")
-
-        routed_j5 = {pd.GetNumber(): pd.GetNetname() for pd in j5.Pads() if pd.GetNetname()}
-        assert "41" not in routed_j5, f"{bname} routed J5 Pin 41 must stay unconnected (ADR-0036)"
-        assert routed_j5["89"] == "FPGA_CLK16M" and SODIMM_TO_BALL[89] == "J20" and "J20" in PCLKT_BALLS
-        assert routed_j5["91"] == "SUB_OSC" and SODIMM_TO_BALL[91] == "J19" and "J19" in PCLKT_BALLS
-
-        routed_gpio_balls: dict[str, str] = {}
-        for pin_str, net in routed_j5.items():
-            if not pin_str.isdigit():
-                continue
-            pin_no = int(pin_str)
-            if pin_no not in SODIMM_TO_BALL:
-                continue
-            ball = SODIMM_TO_BALL[pin_no]
-            assert ball not in routed_gpio_balls, f"{bname} routed ball collision {ball}"
-            routed_gpio_balls[ball] = net
-            assert profile.signal_to_ball.get(net) == ball, (
-                f"{bname} FPGA BoardProfile drift on J5 Pin {pin_no} ({net}): "
-                f"routed={ball} vs profile={profile.signal_to_ball.get(net)}"
-            )
-
-        # Ensure zero ball collisions with onboard Colorlight i9 ETH2 PHY or W25Q64 SPI Flash
-        onboard_reserved = set(ETH_PHY_ACTIVE_PINS.values()) | set(SPI_FLASH_PINS.values())
-        assert not (set(routed_gpio_balls.keys()) & onboard_reserved)
-
-
 def test_dfm_manufacturability_power_ampacity_and_gnd_stitching():
-    """Verify JLCPCB 4-layer DFM track/via margins, power-net widths (IPC-2152), and single-ended HS GND return vias."""
-    # Single-ended high-speed clocks/HyperRAM/SPI need nearby GND return vias; balanced diff pairs (CAT_D/ETH_D) return P<->N
-    hs_prefixes = ("FPGA_CLK", "TCXO_", "CLK_", "LO_S", "HR_", "SCLK")
-
+    """Verify JLCPCB 4-layer DFM track/via margins and power-net widths (IPC-2152) on the pocket-poe board."""
     for bname in ALL_BOARDS:
         board = pcbnew.LoadBoard(str(PCB_DIR / bname / f"{bname}-routed.kicad_pcb"))
-        gnd_vias: list[tuple[float, float]] = []
-        hs_vias: list[tuple[str, float, float]] = []
         min_pwr_w: dict[str, float] = defaultdict(lambda: 99.0)
 
         for t in board.GetTracks():
@@ -169,11 +129,6 @@ def test_dfm_manufacturability_power_ampacity_and_gnd_stitching():
                 annular = (outer - drill) / 2.0
                 assert drill >= 0.20 - 1e-4, f"{bname} via drill {drill:.3f} mm < 0.20 mm JLCPCB min"
                 assert annular >= 0.075 - 1e-4, f"{bname} via annular ring {annular:.3f} mm < 0.075 mm"
-                vx, vy = pcbnew.ToMM(t.GetPosition().x), pcbnew.ToMM(t.GetPosition().y)
-                if net == "GND":
-                    gnd_vias.append((vx, vy))
-                elif net.startswith(hs_prefixes):
-                    hs_vias.append((net, vx, vy))
             else:
                 w = pcbnew.ToMM(t.GetWidth())
                 assert w >= 0.095, f"{bname} track {net} width {w:.3f} mm < 0.10 mm JLCPCB 4L min"
@@ -185,13 +140,3 @@ def test_dfm_manufacturability_power_ampacity_and_gnd_stitching():
                 assert min_pwr_w[pnet] >= req_w - 1e-3, (
                     f"{bname} power net {pnet} min track width {min_pwr_w[pnet]:.3f} mm < {req_w:.2f} mm"
                 )
-
-        # Every high-speed via on carrier / carrier-128 must have a nearby GND return-path via (<= 10 mm)
-        if bname.startswith("carrier") and hs_vias:
-            assert len(gnd_vias) >= 20, f"{bname} insufficient GND stitching vias ({len(gnd_vias)})"
-            far = []
-            for net, vx, vy in hs_vias:
-                dmin = min(math.hypot(vx - gx, vy - gy) for gx, gy in gnd_vias)
-                if dmin > 10.0:
-                    far.append((net, round(dmin, 2)))
-            assert not far, f"{bname} high-speed vias without nearby GND return via (>10 mm): {far[:5]}"

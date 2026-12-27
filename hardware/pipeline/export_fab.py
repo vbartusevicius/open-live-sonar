@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
-"""Export JLCPCB-ready Gerbers, BOM (*_bom_jlc.csv), and CPL (*_cpl_jlc.csv) from routed boards (pcb image).
+"""Export JLCPCB-ready Gerbers, BOM (*_bom_jlc.csv), and CPL (*_cpl_jlc.csv) for the pocket-poe board (pcb image).
 
     docker compose run --rm -T pcb hardware/pipeline/export_fab.py
+
+The legacy 32/128-ch carrier / rx-front / rx-adc / tx-board fab export was removed with the archived stake
+head (ADR-0041); the 4x64 MIMO boards have their own `export_mimo_fab.py`. This script now covers only the
+surviving pocket-poe board and regenerates the unified `order_elsewhere.csv` (pocket-poe non-LCSC items).
 """
 
 import csv
@@ -16,12 +20,10 @@ from pathlib import Path
 import pcbnew
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path[:0] = [str(ROOT / "hardware" / "pipeline"), str(ROOT / "mechanical")]
+sys.path[:0] = [str(ROOT / "hardware" / "pipeline")]
 
-from fls_mech.params import for_channels  # noqa: E402
-from fls_pcb import circuit, split  # noqa: E402
+from fls_pcb import circuit  # noqa: E402
 from fls_pcb.bom_notes import write_components_csv, write_external_bom_csv, write_order_elsewhere_csv  # noqa: E402
-from fls_pcb.carrier import carrier_circuit  # noqa: E402
 from fls_pcb.footprints import PARTS  # noqa: E402
 from fls_pcb.part_catalog import resolve_part  # noqa: E402
 from fls_pcb.pocket_poe import pocket_poe_circuit  # noqa: E402
@@ -115,71 +117,20 @@ def export_board(tag: str, name: str, pcb_path: Path, circ: circuit.Circuit, out
     }
 
 
-UNIT_32CH_BOARDS = ("rx-front-32", "rx-adc-32", "carrier", "tx-board", "pocket-poe")
-
-
-def write_combined_order_lcsc(
-    out_path: Path,
-    per_board: dict[str, tuple[dict[str, list[str]], dict[str, tuple[str, str, str]]]],
-    boards: tuple[str, ...] = UNIT_32CH_BOARDS,
-) -> int:
-    """Merge per-board LCSC items into one deduplicated BOM for 1x 32-ch unit + pocket pod."""
-    merged_refs: dict[str, list[str]] = defaultdict(list)
-    merged_meta: dict[str, tuple[str, str, str]] = {}
-    for bname in boards:
-        if bname not in per_board:
-            continue
-        groups, meta = per_board[bname]
-        for lcsc, refs in groups.items():
-            merged_refs[lcsc].extend(f"{bname}:{r}" for r in refs)
-            if lcsc not in merged_meta:
-                merged_meta[lcsc] = meta[lcsc]
-    with open(out_path, "w", newline="", encoding="utf-8") as fh:
-        w = csv.writer(fh)
-        w.writerow(["LCSC Part Number", "Quantity", "Manufacturer Part Number", "Value", "Footprint", "Designators"])
-        for lcsc in sorted(merged_refs):
-            refs = merged_refs[lcsc]
-            mpn, spec, fp = merged_meta[lcsc]
-            w.writerow([lcsc, len(refs), mpn, spec, fp, " ".join(refs)])
-    return len(merged_refs)
-
-
 def main() -> None:
-    p = for_channels(32)
-    pins = [(x - p.mod_x0(0), y + p.mod_ear) for x, y in p.pin_xy(0)]
-    gnd = [(x - p.mod_x0(0), y + p.mod_ear) for x, y in p.ground_xy(0)]
-    yc = p.plate_h / 2 + p.mod_ear
-    b2b = (p.slot_centre(0) - p.mod_x0(0), yc)
-    front_c, adc_c, _ = split.split(pins, gnd, b2b)
-    tx_c = circuit.tx_board(
-        [(p.tx_pcb_in, p.border + (s + 0.5) * p.row_pitch + p.mod_ear) for s in range(p.rows)],
-        [(p.tx_pcb_in, y + p.mod_ear) for _, y in p.tx_tabs()],
-    )
-    v2 = ROOT / "build" / "pcb" / "v2-1row-120deg"
-    targets = [
-        ("rx-front-32", "rx-front-32", v2 / "rx-front-32" / "rx-front-32-routed.kicad_pcb", front_c, v2 / "rx-front-32" / "fab"),
-        ("rx-adc-32", "rx-adc-32", v2 / "rx-adc-32" / "rx-adc-32-routed.kicad_pcb", adc_c, v2 / "rx-adc-32" / "fab"),
-        ("tx-board", "tx-board", v2 / "tx-board" / "tx-board-routed.kicad_pcb", tx_c, v2 / "tx-board" / "fab"),
-        ("carrier", "carrier", v2 / "carrier" / "carrier-routed.kicad_pcb", carrier_circuit(p), v2 / "carrier" / "fab"),
-        ("carrier-128", "carrier-128", v2 / "carrier-128" / "carrier-128-routed.kicad_pcb",
-         carrier_circuit(for_channels(128)), v2 / "carrier-128" / "fab"),
-        ("pocket-poe", "pocket-poe", v2 / "pocket-poe" / "pocket-poe-routed.kicad_pcb",
-         pocket_poe_circuit(), v2 / "pocket-poe" / "fab"),
-    ]
-    all_non_lcsc = []
-    per_board_lcsc: dict[str, tuple[dict[str, list[str]], dict[str, tuple[str, str, str]]]] = {}
-    for tag, name, kpath, circ, fab_dir in targets:
-        if not kpath.exists():
-            print(f"SKIP {tag}/{name}: missing {kpath.relative_to(ROOT)}")
-            continue
-        info = export_board(tag, name, kpath, circ, fab_dir)
-        all_non_lcsc.extend(info.pop("non_lcsc_smd"))
-        per_board_lcsc[name] = (info.pop("lcsc_groups"), info.pop("lcsc_meta"))
-        print(f"{tag}/{name}: {info}")
-    n_lcsc = write_combined_order_lcsc(v2 / "order_lcsc.csv", per_board_lcsc)
-    print(f"order_lcsc.csv: {n_lcsc} consolidated LCSC lines ({', '.join(UNIT_32CH_BOARDS)})")
-    mech_csv = ROOT / "build" / "mechanical" / "32ch" / "mechanical_bom.csv"
-    n_else = write_order_elsewhere_csv(v2 / "order_elsewhere.csv", mech_csv, all_non_lcsc)
+    base = ROOT / "build" / "pcb" / "mimo-4x64"
+    name = "pocket-poe"
+    kpath = base / name / f"{name}-routed.kicad_pcb"
+    if not kpath.exists():
+        print(f"SKIP {name}: missing {kpath.relative_to(ROOT)}")
+        return
+    info = export_board(name, name, kpath, pocket_poe_circuit(), base / name / "fab")
+    all_non_lcsc = info.pop("non_lcsc_smd")
+    info.pop("lcsc_groups")
+    info.pop("lcsc_meta")
+    print(f"{name}: {info}")
+    # Per-board order_lcsc.csv is already written by export_board; no combined merge needed (single board).
+    n_else = write_order_elsewhere_csv(base / name / "order_elsewhere.csv", None, all_non_lcsc)
     print(f"order_elsewhere.csv: {n_else} consolidated non-LCSC items")
 
 

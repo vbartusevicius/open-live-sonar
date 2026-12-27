@@ -25,15 +25,15 @@ CORE_W, CORE_H = 136.0, 134.0
 CORNER_R = 8.0
 
 # Internal bay & front cartridge pocket (360-deg seating ledge: 5.0 mm in X, 4.0 mm in Y)
-BAY_W, BAY_H = 110.0, 102.0
-FRONT_PKT_W, FRONT_PKT_H = 120.0, 110.0         # 117.4 x 107.4 mm datum plate + 1.3 mm/side marine PU trough
+BAY_W, BAY_H = 118.0, 102.0   # two RX @ +-29.2 span 116 mm -> grow +8 (was 110)
+FRONT_PKT_W, FRONT_PKT_H = 128.0, 110.0         # 117.4 x 107.4 mm datum plate + 1.3 mm/side marine PU trough
 
 # Z-stack (mm, water face = 0.0 -> rear Al lid = 50.0)
 Z_PU_FACE = 0.0
 Z_DATUM_0, Z_DATUM_1 = 2.7, 5.7                 # 3.0 mm laser-cut 6061-T6 Al datum carrier plate
 Z_RETAINER_0, Z_RETAINER_1 = 5.7, 7.2           # 1.5 mm G10/FR-4 rear TX pressure-retainer & moisture-cap plate
-Z_RX_PCB = 9.2                                   # 2x mimo-rx-32 (52.0 x 72.0 x 1.6 mm)
-Z_TX_PCB = 16.5                                  # mimo-tx-4ch (102.0 x 56.0 x 1.6 mm)
+Z_RX_PCB = 9.2                                   # 2x mimo-rx-32 (57.6 x 96.0 x 1.6 mm)
+Z_TX_PCB = 16.5                                  # mimo-tx-4ch (102.0 x 72.0 x 1.6 mm, grew for HV monitor+snubber)
 Z_CAR_PCB = 28.0                                 # mimo-carrier (104.0 x 88.0 x 1.6 mm) + Colorlight i9
 PCB_T = 1.6
 Z_SPLIT = 44.5                                   # ASA shell rear face / CNC Al lid mating plane
@@ -44,11 +44,11 @@ Z_REAR = Z_SPLIT + LID_T                         # 50.0 mm total depth
 ORING_CS = 2.50
 ORING_DEPTH = 1.90
 ORING_GROOVE_W = 3.20
-ORING_W, ORING_H = 118.0, 110.0                 # Centerline: inner wall +-57.4/+-53.4, outer +-60.6/+-56.6 mm
+ORING_W, ORING_H = 126.0, 110.0                 # Centerline: inner wall +-61.4/+-53.4, outer +-64.6/+-56.6 mm
 
 # Acoustic coordinates (mm, matches dsp/src/mimo_fdm.cpp & ADR-0039)
 RX_PCB_W, RX_PCB_H = 101.4, 56.0
-RX_CUTOUT_W, RX_CUTOUT_H = 86.0, 44.0           # Central B2B header window (clears +-46.5, +-23.5 pressure posts!)
+RX_CUTOUT_W, RX_CUTOUT_H = 86.0, 44.0           # Central B2B header window (clears +-48.4, +-43.5 pressure posts!)
 TX_CORNERS = ((-47.68, +40.0), (-47.68, -40.0), (+47.68, -40.0), (+47.68, +40.0))
 TX_VERNIER = (+52.0, 0.0)                        # Reserved 5th y=0 Vernier TX pocket
 TX_MOAT_W, TX_MOAT_H = 11.0, 24.0                # Soft Shore-A 40 PU decoupling moat pocket (y = +-28..+-52)
@@ -59,11 +59,11 @@ TX_WIRE_HOLE_D = 3.0                             # Potted Ø3.0 mm TX wire-exit 
 LID_SCREWS = (
     (-56.0, -62.0), (0.0, -62.0), (+56.0, -62.0),
     (-56.0, +62.0), (0.0, +62.0), (+56.0, +62.0),
-    (-64.0, 0.0), (+64.0, 0.0),
+    (-68.0, 0.0), (+68.0, 0.0),
 )
 # 4 full-length Ø5.0 mm CNC Al posts (Z = 7.2..44.5 mm) pass straight through Ø5.6 mm clearance holes in all 3 PCBs
 # and press flush onto the G10 retainer + Al datum plate right beside RX overlap & TX moats (2.0 mm clear of TX moats).
-LID_PCB_BOSSES = ((-46.5, -23.5), (+46.5, -23.5), (-46.5, +23.5), (+46.5, +23.5))
+LID_PCB_BOSSES = ((-48.4, -43.5), (+48.4, -43.5), (-48.4, +43.5), (+48.4, +43.5))  # RX +-19.2 local, pitch 58.4
 LID_POST_D = 5.0                                 # Full-length integral Ø5.0 mm CNC Al pressure post (r = 2.5 mm)
 LID_BOSS_R = LID_POST_D / 2.0
 PCB_PASS_HOLE_D = 5.6                            # Ø5.6 mm clearance hole through all 3 PCBs (0.3 mm radial clearance)
@@ -225,9 +225,9 @@ def build_al_lid() -> cq.Workplane:
 def build_datum_plate() -> cq.Workplane:
     """Laser-cut 3.0 mm 6061-T6 Al datum carrier plate (117.4 x 107.4 mm) aligning PVDF RX & 4+1 PZT-4 TX."""
     plate = _rrect(117.4, 107.4, 4.8, Z_DATUM_1 - Z_DATUM_0, Z_DATUM_0)
-    # Central B2B header cutout (86 x 44 mm -> 7.7 mm X / 6.0 mm Y RX FR-4 overlap shelf; 100% solid under +-46.5,+-23.5 posts)
+    # Central B2B header cutout (86 x 44 mm -> 7.7 mm X / 6.0 mm Y RX FR-4 overlap shelf; 100% solid under +-48.4,+-43.5 posts)
     plate = plate.cut(cq.Workplane("XY").workplane(offset=Z_DATUM_0 - 0.2).rect(RX_CUTOUT_W, RX_CUTOUT_H).extrude(4.0))
-    # 4 corner-symmetric PZT-4 TX decoupling-moat pockets (y = +-28..+-52, 2.0 mm clear of +-23.5 posts)
+    # 4 corner-symmetric PZT-4 TX decoupling-moat pockets (y = +-28..+-52, 2.0 mm clear of +-43.5 posts)
     for tx_x, tx_y in TX_CORNERS:
         plate = plate.cut(cq.Workplane("XY").workplane(offset=Z_DATUM_0 - 0.2).center(tx_x, tx_y)
                           .rect(TX_MOAT_W, TX_MOAT_H).extrude(4.0))
@@ -240,7 +240,7 @@ def build_datum_plate() -> cq.Workplane:
 def build_tx_retainer_plate() -> cq.Workplane:
     """1.5 mm G10/FR-4 rear pressure-retainer & moisture-cap plate bonded behind datum plate (Z = 5.7..7.2 mm).
 
-    4 full-length Ø5.0 mm CNC Al lid posts land directly on its rear face at (+-46.5, +-23.5) with zero holes needed
+    4 full-length Ø5.0 mm CNC Al lid posts land directly on its rear face at (+-48.4, +-43.5) with zero holes needed
     in the datum plate (unbroken wet face!). Potted Ø3.0 mm wire exits at (+-47.68, +-40.0) open into a 20.8 mm wide-open
     channel (Z = 7.2..28.0 mm) completely clear of mimo-rx-32 (y=+-36) and mimo-tx-4ch (y=+-28).
     """
@@ -257,9 +257,9 @@ def build_tx_retainer_plate() -> cq.Workplane:
 def build_dummies() -> dict[str, cq.Workplane]:
     """Internal electronics with Ø5.6 mm full-post pass-through holes & acoustic elements."""
     rx_pad_pcb = cq.Workplane("XY").workplane(offset=1.1).rect(RX_PCB_W, RX_PCB_H).extrude(PCB_T)
-    rx_l = cq.Workplane("XY").workplane(offset=Z_RX_PCB).center(-26.5, 0.0).rect(52.0, 72.0).extrude(PCB_T)
-    rx_r = cq.Workplane("XY").workplane(offset=Z_RX_PCB).center(+26.5, 0.0).rect(52.0, 72.0).extrude(PCB_T)
-    tx_pcb = cq.Workplane("XY").workplane(offset=Z_TX_PCB).rect(102.0, 56.0).extrude(PCB_T)
+    rx_l = cq.Workplane("XY").workplane(offset=Z_RX_PCB).center(-29.2, 0.0).rect(57.6, 96.0).extrude(PCB_T)
+    rx_r = cq.Workplane("XY").workplane(offset=Z_RX_PCB).center(+29.2, 0.0).rect(57.6, 96.0).extrude(PCB_T)
+    tx_pcb = cq.Workplane("XY").workplane(offset=Z_TX_PCB).rect(102.0, 72.0).extrude(PCB_T)
     car_pcb = cq.Workplane("XY").workplane(offset=Z_CAR_PCB).rect(104.0, 88.0).extrude(PCB_T)
     i9_mod = cq.Workplane("XY").workplane(offset=Z_CAR_PCB + 5.6).center(6.0, 6.0).rect(67.6, 35.5).extrude(3.2)
 
@@ -285,7 +285,7 @@ def build_dummies() -> dict[str, cq.Workplane]:
 
 
 def _render_pressure_stack_png(out_png: Path) -> None:
-    """Render a 3-panel engineering verification figure (3D cutaway + YZ section at X=+46.5 + Rear Face Wire/Post map)."""
+    """Render a 3-panel engineering verification figure (3D cutaway + YZ section at X=+48.4 + Rear Face Wire/Post map)."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.patches as mpatches
@@ -297,9 +297,9 @@ def _render_pressure_stack_png(out_png: Path) -> None:
         fontsize=13, fontweight="bold", y=0.97,
     )
 
-    # --- Panel 1: Side YZ Cross-Section cut directly through X = +46.5 mm (Post + TX_TR/TX_BR axis!) ---
+    # --- Panel 1: Side YZ Cross-Section cut directly through X = +48.4 mm (Post + TX_TR/TX_BR axis!) ---
     ax1 = fig.add_subplot(1, 3, 1)
-    ax1.set_title("1. Section at X = +46.5 mm (Posts & TX Wire Bay)", fontsize=10.5, fontweight="bold", pad=8)
+    ax1.set_title("1. Section at X = +48.4 mm (Posts & TX Wire Bay)", fontsize=10.5, fontweight="bold", pad=8)
     ax1.set_xlabel("Z depth (mm): Water Face (0) → CNC Al Lid (50)", fontsize=9)
     ax1.set_ylabel("Y coordinate (mm)", fontsize=9)
     ax1.set_xlim(-3, 54)
@@ -308,11 +308,11 @@ def _render_pressure_stack_png(out_png: Path) -> None:
 
     # 1.0 mm Rho-c PU front window
     ax1.add_patch(mpatches.Rectangle((0.0, -55), 1.0, 110, fc="#7dd3fc", ec="#0369a1", lw=1.0))
-    # 3.0 mm Al datum plate (solid at y = +-23.5, open at RX +-22 and TX moats +-28..+-52)
+    # 3.0 mm Al datum plate (solid at y = +-43.5, open at RX +-22 and TX moats +-28..+-52)
     for y0, y1 in ((-53.7, -52.0), (-28.0, -22.0), (22.0, 28.0), (52.0, 53.7)):
         ax1.add_patch(mpatches.Rectangle((2.7, y0), 3.0, y1 - y0, fc="#94a3b8", ec="#334155", lw=1.0))
     # RX PVDF-on-PCB (Z = 1.1..2.7, y = -28..+28 -> overlaps Al shelf y = +-22..+-28!)
-    ax1.add_patch(mpatches.Rectangle((1.1, -28.0), 1.6, 56.0, fc="#34d399", ec="#065f46", lw=1.1))
+    ax1.add_patch(mpatches.Rectangle((1.1, -36.0), 1.6, 72.0, fc="#34d399", ec="#065f46", lw=1.1))
     # TX_TR & TX_BR strips + Shore-A 40 soft moat + syntactic backing (y = +-28..+-52)
     for yc_tx in (-40.0, +40.0):
         ax1.add_patch(mpatches.Rectangle((1.0, yc_tx - 12.0), 4.7, 24.0, fc="#fef08a", ec="#a16207", lw=0.9))
@@ -322,22 +322,22 @@ def _render_pressure_stack_png(out_png: Path) -> None:
     for y0, y1 in ((-50.5, -41.5), (-38.5, -22.0), (22.0, 38.5), (41.5, 50.5)):
         ax1.add_patch(mpatches.Rectangle((5.7, y0), 1.5, y1 - y0, fc="#a16207", ec="#422006", lw=1.0))
 
-    # 3 PCBs shown with actual Ø5.6 mm clearance gaps around y = +-23.5!
+    # 3 PCBs shown with actual Ø5.6 mm clearance gaps around y = +-43.5!
     pcb_specs = [
         (Z_RX_PCB, 36.0, "#bbf7d0", "RX"),
         (Z_TX_PCB, 28.0, "#fed7aa", "TX"),
         (Z_CAR_PCB, 44.0, "#bfdbfe", "CAR"),
     ]
     for z0, half_h, col, _ in pcb_specs:
-        # Three segments split by the two Ø5.6 mm holes at y = -23.5 and +23.5
-        segs = [(-half_h, -23.5 - PCB_HOLE_R), (-23.5 + PCB_HOLE_R, 23.5 - PCB_HOLE_R), (23.5 + PCB_HOLE_R, half_h)]
+        # Three segments split by the two Ø5.6 mm holes at y = -43.5 and +43.5
+        segs = [(-half_h, -43.5 - PCB_HOLE_R), (-43.5 + PCB_HOLE_R, 43.5 - PCB_HOLE_R), (43.5 + PCB_HOLE_R, half_h)]
         for y0, y1 in segs:
             if y1 > y0:
                 ax1.add_patch(mpatches.Rectangle((z0, y0), PCB_T, y1 - y0, fc=col, ec="#1e293b", lw=1.0))
 
     # CNC Al rear lid (Z = 44.5..50.0) + FULL-LENGTH integral Ø5.0 mm posts (Z = 7.2..44.5) passing right through PCB holes!
     ax1.add_patch(mpatches.Rectangle((Z_SPLIT, -67.0), LID_T, 134.0, fc="#94a3b8", ec="#1e293b", lw=1.2))
-    for py in (-23.5, +23.5):
+    for py in (-43.5, +43.5):
         ax1.add_patch(mpatches.Rectangle((Z_RETAINER_1, py - LID_BOSS_R), Z_SPLIT - Z_RETAINER_1, LID_POST_D,
                                          fc="#64748b", ec="#0f172a", lw=1.1))
 
@@ -380,35 +380,35 @@ def _render_pressure_stack_png(out_png: Path) -> None:
     for tx_x, tx_y in TX_CORNERS:
         ax2.add_patch(mpatches.Rectangle((tx_x - 5.5, tx_y - 12.0), 11.0, 24.0, fc="#fde68a", ec="#b45309", lw=1.0, ls="--"))
         ax2.add_patch(mpatches.Circle((tx_x, tx_y), 1.8, fc="#dc2626", ec="#7f1d1d", lw=1.0))
-    # 4 CNC Al post landing footprints (±46.5, ±23.5, Ø5.0 mm) + PCB Ø5.6 mm hole rings
+    # 4 CNC Al post landing footprints (±48.4, ±43.5, Ø5.0 mm) + PCB Ø5.6 mm hole rings
     for bx, by in LID_PCB_BOSSES:
         ax2.add_patch(mpatches.Circle((bx, by), PCB_HOLE_R, fc="none", ec="#0284c7", lw=1.2, ls=":"))
         ax2.add_patch(mpatches.Circle((bx, by), LID_BOSS_R, fc="#64748b", ec="#0f172a", lw=1.2))
-    # Outline of mimo_tx_4ch (102 x 56 mm) showing it stops at y = +-28 (leaving TX wires at y = +-40 completely open!)
-    ax2.add_patch(mpatches.Rectangle((-51.0, -28.0), 102.0, 56.0, fc="none", ec="#ea580c", lw=1.2, ls="-."))
+    # Outline of mimo_tx_4ch (102 x 72 mm) showing it spans y = +-36 (leaving TX wires at y = +-40 completely open!)
+    ax2.add_patch(mpatches.Rectangle((-51.0, -36.0), 102.0, 72.0, fc="none", ec="#ea580c", lw=1.2, ls="-."))
     ax2.text(0, 58.2, "Red dots = Ø3 mm potted TX wire exits (y=±40, clear of PCBs!)", ha="center", fontsize=7.6, color="#b91c1c", fontweight="bold")
-    ax2.text(0, -59.5, "Grey circles = Ø5.0 mm Al posts (±46.5,±23.5) · Orange dash-dot = TX PCB", ha="center", fontsize=7.6, color="#0f172a", fontweight="bold")
+    ax2.text(0, -59.5, "Grey circles = Ø5.0 mm Al posts (±48.4,±43.5) · Orange dash-dot = TX PCB", ha="center", fontsize=7.6, color="#0f172a", fontweight="bold")
 
-    # --- Panel 3: Top XZ Cross-Section at Y = +23.5 mm (Shows Post Passing Through All 3 PCB Holes + RX Overlap!) ---
+    # --- Panel 3: Top XZ Cross-Section at Y = +43.5 mm (Shows Post Passing Through All 3 PCB Holes + RX Overlap!) ---
     ax3 = fig.add_subplot(1, 3, 3)
-    ax3.set_title("3. Top Section at Y = +23.5 mm (Through-PCB Posts)", fontsize=10.5, fontweight="bold", pad=8)
+    ax3.set_title("3. Top Section at Y = +43.5 mm (Through-PCB Posts)", fontsize=10.5, fontweight="bold", pad=8)
     ax3.set_xlabel("X (mm)", fontsize=9)
     ax3.set_ylabel("Z depth (mm): Water (0) → Al Lid (50)", fontsize=9)
     ax3.set_xlim(-69, 69)
     ax3.set_ylim(-2, 53)
     ax3.grid(True, linestyle=":", alpha=0.35)
 
-    # Front PU + RX FR-4 PCB + Al Datum Plate + G10 Retainer (all solid at y=+23.5!)
+    # Front PU + RX FR-4 PCB + Al Datum Plate + G10 Retainer (all solid at y=+43.5!)
     ax3.add_patch(mpatches.Rectangle((-60.0, 0.0), 120.0, 1.0, fc="#7dd3fc", ec="#0369a1", lw=1.0))
     ax3.add_patch(mpatches.Rectangle((-50.7, 1.1), 101.4, 1.6, fc="#34d399", ec="#065f46", lw=1.0))
     ax3.add_patch(mpatches.Rectangle((-58.7, 2.7), 117.4, 3.0, fc="#94a3b8", ec="#334155", lw=1.0))
     ax3.add_patch(mpatches.Rectangle((-54.5, 5.7), 109.0, 1.5, fc="#a16207", ec="#422006", lw=1.0))
 
-    # 3 PCBs split by the Ø5.6 mm clearance holes at X = -46.5 and +46.5!
+    # 3 PCBs split by the Ø5.6 mm clearance holes at X = -48.4 and +48.4!
     for z0, x_spans, col in (
-        (Z_RX_PCB, [(-52.5, -46.5 - PCB_HOLE_R), (-46.5 + PCB_HOLE_R, -0.5), (0.5, 46.5 - PCB_HOLE_R), (46.5 + PCB_HOLE_R, 52.5)], "#bbf7d0"),
-        (Z_TX_PCB, [(-51.0, -46.5 - PCB_HOLE_R), (-46.5 + PCB_HOLE_R, 46.5 - PCB_HOLE_R), (46.5 + PCB_HOLE_R, 51.0)], "#fed7aa"),
-        (Z_CAR_PCB, [(-52.0, -46.5 - PCB_HOLE_R), (-46.5 + PCB_HOLE_R, 46.5 - PCB_HOLE_R), (46.5 + PCB_HOLE_R, 52.0)], "#bfdbfe"),
+        (Z_RX_PCB, [(-52.5, -48.4 - PCB_HOLE_R), (-48.4 + PCB_HOLE_R, -0.5), (0.5, 48.4 - PCB_HOLE_R), (48.4 + PCB_HOLE_R, 52.5)], "#bbf7d0"),
+        (Z_TX_PCB, [(-51.0, -48.4 - PCB_HOLE_R), (-48.4 + PCB_HOLE_R, 48.4 - PCB_HOLE_R), (48.4 + PCB_HOLE_R, 51.0)], "#fed7aa"),
+        (Z_CAR_PCB, [(-52.0, -48.4 - PCB_HOLE_R), (-48.4 + PCB_HOLE_R, 48.4 - PCB_HOLE_R), (48.4 + PCB_HOLE_R, 52.0)], "#bfdbfe"),
     ):
         for x0, x1 in x_spans:
             ax3.add_patch(mpatches.Rectangle((x0, z0), x1 - x0, PCB_T, fc=col, ec="#1e293b", lw=1.0))
@@ -416,7 +416,7 @@ def _render_pressure_stack_png(out_png: Path) -> None:
     # CNC Al rear lid + heatsink boss + 2 full-length Ø5.0 mm posts passing cleanly through Ø5.6 mm PCB holes!
     ax3.add_patch(mpatches.Rectangle((-68.0, Z_SPLIT), 136.0, LID_T, fc="#94a3b8", ec="#1e293b", lw=1.2))
     ax3.add_patch(mpatches.Rectangle((-30.0, Z_SPLIT - 2.0), 72.0, 2.2, fc="#94a3b8", ec="#1e293b", lw=1.0))
-    for px in (-46.5, +46.5):
+    for px in (-48.4, +48.4):
         ax3.add_patch(mpatches.Rectangle((px - LID_BOSS_R, Z_RETAINER_1), LID_POST_D, Z_SPLIT - Z_RETAINER_1,
                                          fc="#64748b", ec="#0f172a", lw=1.1))
 

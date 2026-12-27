@@ -1,0 +1,20 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * pulser_rx.cir -- generated from tx circuit: md1213 timing + tc6320 into 1nf||500r
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Operating point simulation skipped by 'uic',
+  now using transient initial conditions.
+ Reference value :  6.69509e-05 Reference value :  8.70566e-05 Reference value :  1.07134e-04 Reference value :  1.27186e-04 Reference value :  1.47248e-04 Reference value :  1.67320e-04 Reference value :  1.87418e-04 Reference value :  2.07348e-04 Reference value :  2.27412e-04 Reference value :  2.48037e-04 Reference value :  2.68214e-04 Reference value :  2.88231e-04 Reference value :  3.07638e-04 Reference value :  3.27575e-04 Reference value :  3.47532e-04 Reference value :  3.66720e-04 Reference value :  3.85042e-04 Reference value :  4.04489e-04 Reference value :  4.24449e-04 Reference value :  4.44404e-04 Reference value :  4.63910e-04 Reference value :  4.83493e-04 Reference value :  5.02932e-04 Reference value :  5.22866e-04 Reference value :  5.42410e-04 Reference value :  5.62017e-04 Reference value :  5.81446e-04 Reference value :  6.01387e-04 Reference value :  6.19789e-04 Reference value :  6.39031e-04 Reference value :  6.58843e-04 Reference value :  6.78305e-04 Reference value :  6.98258e-04 Reference value :  7.17812e-04 Reference value :  7.37310e-04 Reference value :  7.56727e-04 Reference value :  7.76698e-04 Reference value :  7.96312e-04 Reference value :  8.15842e-04 Reference value :  8.35291e-04 Reference value :  8.55269e-04 Reference value :  8.75269e-04 Reference value :  8.95241e-04 Reference value :  9.14480e-04 Reference value :  9.33883e-04 Reference value :  9.53811e-04 Reference value :  9.73767e-04 Reference value :  9.93346e-04 Reference value :  1.01300e-03 Reference value :  1.03229e-03 Reference value :  1.08829e-03
+No. of Data Rows : 2147593
+vopp                =  8.172982e+01 at=  2.956084e-04
+vopn                =  -8.173039e+01 at=  7.790594e-04
+both                =  0.000000e+00 at=  1.099997e-03
+iclamp              =  5.992257e-03 at=  5.525801e-04
+vlna_pk             =  3.846098e+00 at=  5.525801e-04
+trec                =  5.012406e-05
+Note: Simulation executed from .control section 

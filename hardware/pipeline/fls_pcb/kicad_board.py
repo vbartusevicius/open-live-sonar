@@ -63,13 +63,20 @@ def _footprint(board, ref, kind, x, y, rot, side, nets_of, show_all_refs=False):
     fp.SetReference(ref)
     drill = PARTS[kind].get("drill")
     fp.SetAttributes(pcbnew.FP_THROUGH_HOLE if drill else pcbnew.FP_SMD)
-    for name, px, py, w, h in PARTS[kind]["pads"]:
+    for pd in PARTS[kind]["pads"]:
+        name, px, py, w, h = pd[:5]
+        pdrill = pd[5] if len(pd) > 5 else drill              # per-pad drill for mixed SMD+PTH kinds
         pad = pcbnew.PAD(fp)
-        pad.SetShape(pcbnew.PAD_SHAPE_CIRCLE if kind.startswith(("pogo", "bga")) or drill else pcbnew.PAD_SHAPE_ROUNDRECT)
-        pad.SetAttribute(pcbnew.PAD_ATTRIB_PTH if drill else pcbnew.PAD_ATTRIB_SMD)
-        pad.SetLayerSet(pad.PTHMask() if drill else pad.SMDMask())
-        if drill:
-            pad.SetDrillSize(_v(drill, drill))
+        pad.SetShape(pcbnew.PAD_SHAPE_CIRCLE if kind.startswith(("pogo", "bga")) or pdrill else pcbnew.PAD_SHAPE_ROUNDRECT)
+        pad.SetAttribute(pcbnew.PAD_ATTRIB_PTH if pdrill else pcbnew.PAD_ATTRIB_SMD)
+        if not pdrill and PARTS[kind].get("bare_cu"):
+            ls = pcbnew.LSET(); ls.AddLayer(pcbnew.F_Cu if side == "F" else pcbnew.B_Cu)
+            ls.AddLayer(pcbnew.F_Mask if side == "F" else pcbnew.B_Mask)   # mask opening -> bare ENIG electrode
+            pad.SetLayerSet(ls)
+        else:
+            pad.SetLayerSet(pad.PTHMask() if pdrill else pad.SMDMask())
+        if pdrill:
+            pad.SetDrillSize(_v(pdrill, pdrill))
         pad.SetSize(_v(w, h)); pad.SetNumber(name); pad.SetPosition(_v(px, py))
         if (ref, name) in nets_of:
             pad.SetNet(nets_of[(ref, name)])
@@ -96,6 +103,23 @@ def _rule_area(board, r, layers, no_copper=False):
     for layer in layers:
         ls.AddLayer(layer)
     z.SetLayerSet(ls); z.Outline().AddOutline(_rect_poly(r)); board.Add(z)
+
+
+def _named_area(board, x, y, w, h, name):
+    """Named marker area (no keepout): gives custom DRC rules a scoped region via insideArea."""
+    z = pcbnew.ZONE(board)
+    z.SetIsRuleArea(True)
+    z.SetDoNotAllowFootprints(False); z.SetDoNotAllowTracks(False)
+    z.SetDoNotAllowVias(False); z.SetDoNotAllowPads(False)
+    (z.SetDoNotAllowZoneFills if hasattr(z, "SetDoNotAllowZoneFills") else z.SetDoNotAllowCopperPour)(False)
+    z.SetZoneName(name)
+    ls = pcbnew.LSET()
+    for layer in (pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu):
+        ls.AddLayer(layer)
+    z.SetLayerSet(ls)
+    from types import SimpleNamespace
+    z.Outline().AddOutline(_rect_poly(SimpleNamespace(x0=x - w / 2, y0=y - h / 2, x1=x + w / 2, y1=y + h / 2)))
+    board.Add(z)
 
 
 def _in_poly(x: float, y: float, poly: list) -> bool:
@@ -129,7 +153,11 @@ def _plane_via(board, pos, net, via_dia, via_drill):
     v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu); v.SetNet(net); board.Add(v)
 
 
-def _add_plane_vias(board, net, box, w, h, hard_keep, clearance, track_width, via_dia, via_drill, placed_vias, corner_r=0.0):
+_PRE_LAYERS = {"F.Cu": pcbnew.F_Cu, "B.Cu": pcbnew.B_Cu}
+
+
+def _add_plane_vias(board, net, box, w, h, hard_keep, clearance, track_width, via_dia, via_drill, placed_vias,
+                    corner_r=0.0, skip_refs=frozenset(), obs_segs=(), obs_vias=()):
     """Place collision-free adjacent vias + stub tracks from SMD pads into an internal plane (avoids via-in-pad)."""
     poly = box if isinstance(box, list) else None
     x0, y0, x1, y1 = (0.4, 0.4, w - 0.4, h - 0.4) if poly else (box or (0.3, 0.3, w - 0.3, h - 0.3))
@@ -179,6 +207,16 @@ def _add_plane_vias(board, net, box, w, h, hard_keep, clearance, track_width, vi
             return False
         if any((vx - ovx) ** 2 + (vy - ovy) ** 2 < (via_dia + clearance + 0.05) ** 2 for ovx, ovy in placed_vias):
             return False
+        if any((vx - ovx) ** 2 + (vy - ovy) ** 2 < (via_dia + clearance + 0.05) ** 2 for ovx, ovy in obs_vias):
+            return False
+        if obs_segs:
+            from .clean_tracks import seg_pair_min_dist
+            for ol, sx0, sy0, sx1, sy1 in obs_segs:
+                if seg_pair_min_dist((vx, vy), (vx, vy), (sx0, sy0), (sx1, sy1))[0] < via_dia / 2 + clearance + 0.03:
+                    return False
+                if not is_ep and _PRE_LAYERS.get(ol) == side and _seg_hits(
+                        px, py, vx, vy, sx0, sy0, sx1, sy1, track_width + clearance + 0.05):
+                    return False
         if not is_ep and any(os == side and _seg_hits(px, py, vx, vy, sx0, sy0, sx1, sy1, track_width + clearance + 0.05)
                              for os, sx0, sy0, sx1, sy1 in placed_stubs):
             return False
@@ -212,7 +250,7 @@ def _add_plane_vias(board, net, box, w, h, hard_keep, clearance, track_width, vi
             if (round(x0_, 3), round(y0_, 3), s0) not in j2_skip:
                 j2_skip.add((round(x1_, 3), round(y1_, 3), s1))
     for px, py, hw, hh, pnet, side, is_b2b, is_ep, is_j2, ref, pnum, is_pth in sorted(pads, key=lambda item: not item[8]):
-        if pnet != net.GetNetname() or is_pth or (is_b2b and not is_j2):
+        if pnet != net.GetNetname() or is_pth or (is_b2b and not is_j2) or ref in skip_refs:
             continue
         if ref.startswith("U3") and pnum in ("1", "15") and ref in ep_of and len(ref) == 4:
             ex, ey = ep_of[ref]
@@ -266,8 +304,20 @@ def add_board_holes(board, holes: list) -> None:
         s.SetLayer(pcbnew.Edge_Cuts); s.SetWidth(MM(0.1)); board.Add(s)
 
 
+def add_hole_keepouts(board, holes: list, margin: float = 0.45) -> None:
+    """No-copper rule areas around Edge.Cuts holes so the router keeps copper off the
+    annulus (Edge.Cuts alone was not respected -> copper_edge_clearance hits)."""
+    from types import SimpleNamespace
+    for hx, hy, d in holes:
+        r = d / 2 + margin
+        _rule_area(board, SimpleNamespace(x0=hx - r, y0=hy - r, x1=hx + r, y1=hy + r),
+                   [pcbnew.F_Cu, pcbnew.B_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu,
+                    pcbnew.In3_Cu, pcbnew.In4_Cu], no_copper=True)
+
+
 def write(path, circuit, placed, keep, w, h, planes=("GND", "+5VA"), clearance=0.2, layers=4,
-          track_width=0.12, via_dia=0.40, via_drill=0.20, holes=(), corner_r=0.0, cutouts=(), extra_classes=None):
+          track_width=0.12, via_dia=0.40, via_drill=0.20, holes=(), corner_r=0.0, cutouts=(), extra_classes=None,
+          prewires=(), previas=(), plane_skip_refs=frozenset()):
     board = pcbnew.BOARD()
     board.SetCopperLayerCount(layers)
     ds = board.GetDesignSettings()
@@ -288,10 +338,19 @@ def write(path, circuit, placed, keep, w, h, planes=("GND", "+5VA"), clearance=0
     nets_of = {pin: nets[name] for name, pins in circuit.nets.items() for pin in pins}
     _outline(board, w, h, corner_r)
     add_board_holes(board, holes)
+    add_hole_keepouts(board, holes)
     add_board_cutouts(board, cutouts)
     show_all = circuit.name.startswith("carrier")
     for ref, (x, y, rot, side) in placed.items():
-        _footprint(board, ref, circuit.parts[ref].kind, x, y, rot, side, nets_of, show_all_refs=show_all)
+        kind = circuit.parts[ref].kind
+        _footprint(board, ref, kind, x, y, rot, side, nets_of, show_all_refs=show_all)
+        if kind == "soic8_hv":
+            # Component-pin-field relief (TC6320): pad local clearance 0.2 mm. The 0.67 mm pin
+            # gaps are inside the rated 200 V component (DS20005697A); the staggered dog-bone
+            # escape toes in the footprint mean tracks only attach at toe tips >= 1.25 mm from
+            # every cross-domain pad edge, so NO pre-routed stub tracks are needed any more.
+            for _p in board.FindFootprintByReference(ref).Pads():
+                _p.SetLocalClearance(MM(0.2))
     add_board_silk(board, circuit, placed, w, h, cutouts=cutouts)
     inner_layers = (pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.In3_Cu, pcbnew.In4_Cu)
     all_cu = [pcbnew.F_Cu, *inner_layers[:layers - 2], pcbnew.B_Cu]
@@ -311,12 +370,29 @@ def write(path, circuit, placed, keep, w, h, planes=("GND", "+5VA"), clearance=0
     place_silk_refs(board, w, h, hard_keep, corner_r, circuit_name=circuit.name, cutouts=cutouts)
     default_slots = (1, 2 if layers == 4 else 4)
     placed_vias = []
+    # Locked replayed copper must be an obstacle for plane stub-via placement.
+    obs_segs = [(lname, x0, y0, x1, y1) for _, lname, x0, y0, x1, y1, _ in prewires]
+    obs_vias = [(vx, vy) for _, vx, vy, *_ in previas]
     for i, item in enumerate(planes):
-        name, idx, box = item if isinstance(item, tuple) else (item, default_slots[i], None)
+        name, idx, box = (*item, None)[:3] if isinstance(item, tuple) else (item, default_slots[i], None)
         if name in nets and 1 <= idx <= layers - 2:
             _plane(board, nets[name], inner_layers[idx - 1], w, h, box)
             _add_plane_vias(board, nets[name], box, w, h, hard_keep, clearance, track_width, via_dia, via_drill,
-                            placed_vias, corner_r)
+                            placed_vias, corner_r, skip_refs=plane_skip_refs,
+                            obs_segs=obs_segs, obs_vias=obs_vias)
+    # Pre-routed copper (tiled slice replay / locked escapes): added AFTER plane vias so stub
+    # placement matches the template board's conditions; locked so cleanup keeps them.
+    layer_ids = {"F.Cu": pcbnew.F_Cu, "In1.Cu": pcbnew.In1_Cu, "In2.Cu": pcbnew.In2_Cu,
+                 "In3.Cu": pcbnew.In3_Cu, "In4.Cu": pcbnew.In4_Cu, "B.Cu": pcbnew.B_Cu}
+    for net_name, lname, x0, y0, x1, y1, tw in prewires:
+        t = pcbnew.PCB_TRACK(board)
+        t.SetStart(_v(x0, y0)); t.SetEnd(_v(x1, y1))
+        t.SetWidth(MM(tw)); t.SetLayer(layer_ids[lname])
+        t.SetNet(nets[net_name]); t.SetLocked(True); board.Add(t)
+    for net_name, vx, vy, vd, vdr in previas:
+        v = pcbnew.PCB_VIA(board)
+        v.SetPosition(_v(vx, vy)); v.SetWidth(MM(vd)); v.SetDrill(MM(vdr))
+        v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu); v.SetNet(nets[net_name]); v.SetLocked(True); board.Add(v)
     pro_path = Path(path).with_suffix(".kicad_pro")
     Path(path).with_suffix(".kicad_prl").unlink(missing_ok=True)
     rules = {"min_clearance": min(0.10, clearance), "min_copper_edge_clearance": 0.2,
@@ -339,5 +415,40 @@ def write(path, circuit, placed, keep, w, h, planes=("GND", "+5VA"), clearance=0
     pro = {"board": {"design_settings": {"rules": rules}}, "meta": {"filename": pro_path.name, "version": 3},
            "net_settings": net_set}
     pro_path.write_text(json.dumps(pro, indent=2), encoding="utf-8")
+    # Custom DRC rules (override netclass constraints; KiCad applies the LAST matching rule, so
+    # hv_board also governs same-domain and HV-vs-LV tracks/vias/zones at 1.25 mm).
+    # Voltage-DIFFERENCE matrix (IPC-2221B Table 6-1, worst-case rail to rail ~190 V):
+    #   same-domain pairs (G_Px|HV_POS, G_Nx|HV_NEG): |dV| <= ~25 V (TC6320 VZGS 13.2-25 V)
+    #       -> 0.2 mm (component land / escape domain).
+    #   pad<->pad where EITHER pad carries an HV-domain net: component termination zone
+    #       -> 0.45 mm (IPC-2221B B4, conformal coat mandatory); foreign pads are kept >= ~1.3 mm away by the 1.35 mm
+    #       HV courtyard halo, so the exemption can never mask a real foreign pair. Series
+    #       HV passives (sense resistors, snubber R/C) land one pad on a non-HV net by
+    #       definition — the package pair itself is still the legal termination zone.
+    #   HV-domain vs every non-HV net (GND/logic/12 V): <= ~95 V -> 1.0 mm (>= B2 0.6 mm).
+    #   HV-domain vs HV-domain (HV_POS vs HV_NEG ~190 V, MIMO_TX* +-82 V vs all):
+    #       -> 1.25 mm outer AND inner (IPC-2221B B2 151-250 V = 1.25 mm; B1 = 0.2 mm exceeded).
+    if extra_classes and ("HVP" in extra_classes or "HVN" in extra_classes or "HVX" in extra_classes):
+        _hv = "(A.NetClass == 'HVP' || A.NetClass == 'HVN' || A.NetClass == 'HVX')"
+        _hv_b = _hv.replace("A.", "B.")
+        dru = Path(path).with_suffix(".kicad_dru")
+        dru.write_text(
+            "(version 1)\n"
+            "(rule hv_dom_p\n"
+            "  (constraint clearance (min 0.2mm))\n"
+            "  (condition \"A.NetClass == 'HVP' && B.NetClass == 'HVP'\"))\n"
+            "(rule hv_dom_n\n"
+            "  (constraint clearance (min 0.2mm))\n"
+            "  (condition \"A.NetClass == 'HVN' && B.NetClass == 'HVN'\"))\n"
+            "(rule hv_term\n"
+            "  (constraint clearance (min 0.45mm))\n"
+            f"  (condition \"A.Type == 'pad' && B.Type == 'pad' && ({_hv} || {_hv_b})\"))\n"
+            "(rule hv_lv\n"
+            "  (constraint clearance (min 1.0mm))\n"
+            f"  (condition \"!(A.Type == 'pad' && B.Type == 'pad') && (({_hv} && !({_hv_b})) || ({_hv_b} && !({_hv})))\"))\n"
+            "(rule hv_board\n"
+            "  (constraint clearance (min 1.25mm))\n"
+            f"  (condition \"!(A.Type == 'pad' && B.Type == 'pad') && ({_hv} || {_hv_b})\"))\n",
+            encoding="utf-8")
     board.Save(path)
     return board

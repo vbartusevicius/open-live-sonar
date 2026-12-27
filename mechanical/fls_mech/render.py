@@ -1,21 +1,17 @@
-"""Previews as SVG only: exploded hidden-line view coloured by maker, and a filled 2D section through a module."""
+"""Previews as SVG only: exploded hidden-line view coloured by maker.
+
+The legacy filled 2D section renderer (`section_svg` / `cut_faces` / `render_all`) lived here before ADR-0041
+archived the stake head; the surviving 4x64 MIMO and pocket-pod CAD use only the HLR exploded view below.
+"""
 
 import math
 from pathlib import Path
 
 import cadquery as cq
-import matplotlib
-
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt                                   # noqa: E402
-from matplotlib.collections import PolyCollection                 # noqa: E402
-from matplotlib.patches import Patch                              # noqa: E402
 from OCP.gp import gp_Ax2, gp_Dir, gp_Pnt                         # noqa: E402
 from OCP.HLRAlgo import HLRAlgo_Projector                         # noqa: E402
 from OCP.HLRBRep import HLRBRep_Algo, HLRBRep_HLRToShape          # noqa: E402
 
-from .assembly import tag                                         # noqa: E402
-from .geom import box                                             # noqa: E402
 from .makers import MAKERS                                        # noqa: E402
 
 EXPLODE_VIEW = (-1.0, 0.55, -0.9)                  # model axes (Y up): from the side, above, behind
@@ -80,50 +76,3 @@ def hlr_svg(items: list, path: Path, view: tuple, title: str) -> None:
         out.append(f'<path d="{d}" fill="none" stroke="{MAKERS[pt.maker][0]}" stroke-width="1.1" '
                    f'vector-effect="non-scaling-stroke" stroke-linejoin="round"><title>{pt.name}</title></path>')
     path.write_text("\n".join(out + ["</svg>"]), encoding="utf-8")
-
-
-def cut_faces(shape, x: float) -> list:
-    """2D (z, y) triangles of the section of `shape` by the plane X = x."""
-    bb = shape.BoundingBox()
-    if not (bb.xmin < x < bb.xmax):
-        return []
-    slab = box(x - 0.01, bb.ymin - 1, bb.zmin - 1, x + 0.01, bb.ymax + 1, bb.zmax + 1)
-    tris = []
-    for face in shape.intersect(slab).Faces():
-        if abs(abs(face.normalAt().x) - 1) > 1e-6 or face.Center().x < x:
-            continue
-        verts, idx = face.tessellate(0.05, 0.2)
-        tris += [[(verts[i].z, verts[i].y) for i in t] for t in idx]
-    return tris
-
-
-def section_svg(p, parts: list, slot: int, path: Path, title: str) -> None:
-    x = p.slot_centre(slot)
-    fig, ax = plt.subplots(figsize=(11, 10))
-    for pt in parts:
-        tris = cut_faces(pt.shape, x)
-        if tris:
-            col = MAKERS[pt.maker][0]
-            ax.add_collection(PolyCollection(tris, facecolors=col, edgecolors=col, linewidths=0.3))
-    bb = cq.Compound.makeCompound([pt.shape for pt in parts]).BoundingBox()
-    ax.set_xlim(bb.zmin - 3, bb.zmax + 3)
-    ax.set_ylim(bb.ymin - 3, bb.ymax + 3)
-    ax.set_aspect("equal")
-    ax.set_xlabel("Z: depth from the plate water face (mm), water on the left")
-    ax.set_ylabel("Y (mm), datum A at 0")
-    ax.grid(alpha=0.25)
-    ax.set_title(title, fontsize=12)
-    ax.legend(handles=[Patch(color=c, label=lab) for c, lab in MAKERS.values()], loc="upper center",
-              bbox_to_anchor=(0.5, -0.07), fontsize=8, ncol=1)
-    fig.tight_layout()
-    fig.savefig(path)
-    plt.close(fig)
-
-
-def render_all(p, parts: list, out: Path, slot: int) -> list:
-    t = tag(p)
-    f_ex, f_sec = out / f"exploded-{t}.svg", out / f"section-{t}.svg"
-    hlr_svg(exploded(parts), f_ex, EXPLODE_VIEW, f"{t}: exploded along Z (depth); colour = who makes it")
-    section_svg(p, parts, slot, f_sec,
-                f"{t}: section at X = {p.slot_centre(slot):.2f} mm (centre of module #{slot + 1})")
-    return [f_ex, f_sec]
