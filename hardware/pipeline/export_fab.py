@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Export JLCPCB-ready Gerbers, BOM (*_bom_jlc.csv), and CPL (*_cpl_jlc.csv) for the pocket-poe board (pcb image).
+"""Export JLCPCB-ready Gerbers, BOM (*_bom_jlc.csv), and CPL (*_cpl_jlc.csv) for the pocket-poe board (eda image).
 
-    docker compose run --rm -T pcb hardware/pipeline/export_fab.py
+    docker compose run --rm -T eda "python3 hardware/pipeline/export_fab.py"
 
 The legacy 32/128-ch carrier / rx-front / rx-adc / tx-board fab export was removed with the archived stake
 head (ADR-0041); the 4x64 MIMO boards have their own `export_mimo_fab.py`. This script now covers only the

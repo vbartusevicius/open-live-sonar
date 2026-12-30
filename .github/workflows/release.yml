@@ -17,9 +17,9 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - run: docker build -f docker/cad.Dockerfile -t fls-cad:rel .
-      - run: docker run --rm -v "$PWD:/work" -w /work fls-cad:rel python3 -m pytest -c mechanical/pytest.ini mechanical/tests -q
-      - run: docker run --rm -v "$PWD:/work" -w /work fls-cad:rel python3 mechanical/scripts/export_stls.py --out build/release/stl
+      - run: docker compose pull -q cad
+      - run: docker compose run --rm -T cad "python3 -m pytest -c mechanical/pytest.ini mechanical/tests -q"
+      - run: docker compose run --rm -T cad "python3 mechanical/scripts/export_stls.py --out build/release/stl"
       - uses: actions/upload-artifact@v4
         with:
           name: fls-stls-manual
@@ -30,8 +30,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - run: docker build -f docker/pcb.Dockerfile -t fls-pcb:rel .
-      - run: docker run --rm -v "$PWD:/work" -w /work fls-pcb:rel python3 -m pytest -c hardware/pytest.ini hardware/pipeline/tests -q
+      - run: docker compose pull -q eda
+      - run: docker compose run --rm -T eda "python3 -m pytest -c hardware/pytest.ini hardware/pipeline/tests -q"
 
   app:
     name: App (WASM + WebGL2 + Capacitor APK)

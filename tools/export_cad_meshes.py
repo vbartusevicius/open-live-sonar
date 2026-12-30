@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Export photorealistic PBR-material glTF 2.0 (.glb) assembly for the pocket pod.
 
-    docker compose run --rm -T cad tools/export_cad_meshes.py
+    docker compose run --rm -T cad "python3 tools/export_cad_meshes.py"
 """
 
 from __future__ import annotations

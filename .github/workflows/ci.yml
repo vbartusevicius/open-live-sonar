@@ -35,23 +35,23 @@ jobs:
             echo "run=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          if git diff --name-only "${{ github.event.pull_request.base.sha }}" HEAD | grep -Eq '^(mechanical/|tools/drawings/|docker/cad|build/mechanical/|\.github/workflows/)'; then
+          if git diff --name-only "${{ github.event.pull_request.base.sha }}" HEAD | grep -Eq '^(mechanical/|tools/drawings/|compose\.yaml|build/mechanical/|\.github/workflows/)'; then
             echo "run=true" >> "$GITHUB_OUTPUT"
           else
             echo "run=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Build CAD image
+      - name: Pull CAD image
         if: steps.filter.outputs.run == 'true'
-        run: docker build -f docker/cad.Dockerfile -t fls-cad:ci .
+        run: docker compose pull -q cad
 
       - name: Verify committed CAD, seals, clearances & mass
         if: steps.filter.outputs.run == 'true'
-        run: docker run --rm -v "$PWD:/work" -w /work fls-cad:ci python3 -m pytest -c mechanical/pytest.ini mechanical/tests -q
+        run: docker compose run --rm -T cad "python3 -m pytest -c mechanical/pytest.ini mechanical/tests -q"
 
       - name: Tessellate printable STLs from committed STEPs
         if: github.event_name == 'push'
-        run: docker run --rm -v "$PWD:/work" -w /work fls-cad:ci python3 mechanical/scripts/export_stls.py --out build/release/stl
+        run: docker compose run --rm -T cad "python3 mechanical/scripts/export_stls.py --out build/release/stl"
 
       - name: Upload STL artifacts
         if: github.event_name == 'push'
@@ -75,19 +75,19 @@ jobs:
             echo "run=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          if git diff --name-only "${{ github.event.pull_request.base.sha }}" HEAD | grep -Eq '^(hardware/|mechanical/fls_mech/|fpga/fls_fpga/platform/|docker/pcb\.Dockerfile|build/pcb/|\.github/workflows/)'; then
+          if git diff --name-only "${{ github.event.pull_request.base.sha }}" HEAD | grep -Eq '^(hardware/|mechanical/fls_mech/|fpga/fls_fpga/platform/|compose\.yaml|build/pcb/|\.github/workflows/)'; then
             echo "run=true" >> "$GITHUB_OUTPUT"
           else
             echo "run=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Build PCB image
+      - name: Pull PCB image
         if: steps.filter.outputs.run == 'true'
-        run: docker build -f docker/pcb.Dockerfile -t fls-pcb:ci .
+        run: docker compose pull -q eda
 
       - name: Verify committed PCBs, DRC, Fab ZIP/BOM/CPL, DFM & SPICE
         if: steps.filter.outputs.run == 'true'
-        run: docker run --rm -v "$PWD:/work" -w /work fls-pcb:ci python3 -m pytest -c hardware/pytest.ini hardware/pipeline/tests -q
+        run: docker compose run --rm -T eda "python3 -m pytest -c hardware/pytest.ini hardware/pipeline/tests -q"
 
   fpga-and-dsp:
     name: FPGA & DSP

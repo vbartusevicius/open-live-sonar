@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render realistic layer SVGs (sibling style + DRC/unrouted markers) (pcb container).
 
-    docker compose run --rm -T pcb hardware/pipeline/export_views.py      # → build/pcb/mimo-4x64/views/<board>/
+    docker compose run --rm -T eda "python3 hardware/pipeline/export_views.py"      # → build/pcb/mimo-4x64/views/<board>/
 """
 
 import json

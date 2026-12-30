@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Place and write the clean-sheet 4x64 FDM-MIMO 4-layer zero-BGA boards (ADR-0039).
 
-    docker compose run --rm -T pcb hardware/pipeline/build_mimo_boards.py
+    docker compose run --rm -T eda "python3 hardware/pipeline/build_mimo_boards.py"
 """
 
 from __future__ import annotations

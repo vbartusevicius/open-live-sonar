@@ -131,7 +131,7 @@ This file holds only current rules, structure and pointers. Keep it under 12 KB 
 AGENTS.md  README.md  .gitignore
 docs/        market/  decisions/  requirements, acoustics, architecture, roadmap, risks, lessons-learned
 tools/       acoustics/array_budget.py   drawings/*.py   check_docs.py
-mechanical/  fls_mech/  scripts/build_enclosure.py  tests/      docker/ (CAD/PCB/route images)
+mechanical/  fls_mech/  scripts/build_enclosure.py  tests/      docker/ (FPGA/app images)
 hardware/    pipeline/  fls_pcb/  tests/
 ```
 
@@ -142,12 +142,12 @@ hardware/    pipeline/  fls_pcb/  tests/
 | Regenerate acoustic budgets | `python3 tools/acoustics/array_budget.py` |
 | Check AGENTS.md size/line length and ADR index | `python3 tools/check_docs.py` |
 | Concept & RFQ drawings (`build/drawings/`) | `python3 tools/drawings/mimo_4x64_front.py` |
-| CAD parts + previews (`build/mechanical/`) | `docker compose run --rm -T cad mechanical/scripts/build_enclosure.py` |
-| CAD tests | `docker compose run --rm -T cad -m pytest -c mechanical/pytest.ini mechanical/tests -q` |
-| 4x64 PCB build | `docker compose run --rm -T pcb hardware/pipeline/build_mimo_boards.py` |
-| 4x64 board SVGs | `docker compose run --rm -T pcb hardware/pipeline/export_views.py mimo-4x64` |
+| CAD parts + previews | `docker compose run --rm -T cad "python3 mechanical/scripts/build_enclosure.py"` |
+| CAD tests | `docker compose run --rm -T cad "python3 -m pytest -c mechanical/pytest.ini mechanical/tests -q"` |
+| 4x64 PCB build | `docker compose run --rm -T eda "python3 hardware/pipeline/build_mimo_boards.py"` |
+| 4x64 board SVGs | `docker compose run --rm -T eda "python3 hardware/pipeline/export_views.py mimo-4x64"` |
 | Route 4x64 / pod | `hardware/pipeline/route_mimo.sh <board> 180` / `hardware/pipeline/route.sh 180` |
-| PCB gate tests | `docker compose run --rm -T pcb -m pytest -c hardware/pytest.ini hardware/pipeline/tests -q` |
+| PCB gate tests | `docker compose run --rm -T eda "pytest -c hardware/pytest.ini hardware/pipeline/tests -q"` |
 
 ## Working agreements for agents
 

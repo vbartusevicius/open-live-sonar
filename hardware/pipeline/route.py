@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""KiCad side of routing (pcb image): export the Specctra DSN, or import the router's SES and run the DRC.
+"""KiCad side of routing (eda image): export the Specctra DSN, or import the router's SES and run the DRC.
 
     hardware/pipeline/route.sh tx-board [seconds]          # export → router → import + DRC
-    docker compose run --rm -T pcb hardware/pipeline/route.py export build/pcb/mimo-4x64/pocket-poe/pocket-poe.kicad_pcb
-    docker compose run --rm -T pcb hardware/pipeline/route.py import build/pcb/mimo-4x64/pocket-poe/pocket-poe.kicad_pcb
+    docker compose run --rm -T eda "python3 hardware/pipeline/route.py export build/pcb/mimo-4x64/pocket-poe/pocket-poe.kicad_pcb"
+    docker compose run --rm -T eda "python3 hardware/pipeline/route.py import build/pcb/mimo-4x64/pocket-poe/pocket-poe.kicad_pcb"
 """
 
 import json

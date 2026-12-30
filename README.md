@@ -169,14 +169,14 @@ Deep engineering docs: [Architecture](docs/architecture.md) · [Acoustics](docs/
 
 ```bash
 python3 tools/check_docs.py
-docker compose run --rm -T cad -m pytest -c mechanical/pytest.ini mechanical/tests -q
-docker compose run --rm -T pcb -m pytest -c hardware/pytest.ini hardware/pipeline/tests -q
+docker compose run --rm -T cad "python3 -m pytest -c mechanical/pytest.ini mechanical/tests -q"
+docker compose run --rm -T eda "python3 -m pytest -c hardware/pytest.ini hardware/pipeline/tests -q"
 docker compose run --rm -T --entrypoint bash fpga -c "cmake -S dsp -B build/dsp -DCMAKE_BUILD_TYPE=Release && cmake --build build/dsp -j && ctest --test-dir build/dsp --output-on-failure && python3 -m pytest tools/protocol/tests -q && python3 -m pytest -c sim/pytest.ini sim/tests -q && python3 -m pytest -c fpga/pytest.ini fpga/tests -q"
 docker compose run --rm -T app "cmake -S dsp -B build/dsp-app -DCMAKE_BUILD_TYPE=Release && cmake --build build/dsp-app -j && emcmake cmake -S dsp -B build/dsp-wasm -DCMAKE_BUILD_TYPE=Release && cmake --build build/dsp-wasm -j && cd app && npm ci && npm run typecheck && FLS_DSP_SIM_BIN=/work/build/dsp-app/fls_dsp_sim npm test && npm run build"
 
 # Refresh 3D PCB renders & CAD GLBs
-docker compose run --rm -T pcb tools/render_pcb_3d.py
-docker compose run --rm -T cad tools/export_cad_meshes.py
+docker compose run --rm -T eda "python3 tools/render_pcb_3d.py"
+docker compose run --rm -T cad "python3 tools/export_cad_meshes.py"
 ```
 
 </details>

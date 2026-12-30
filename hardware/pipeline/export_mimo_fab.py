@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Export JLCPCB-ready Gerbers, deduplicated BOM, CPL (B.Cu flipped), and order CSVs for 4x64 FDM-MIMO (ADR-0039).
 
-    docker compose run --rm -T pcb hardware/pipeline/export_mimo_fab.py
+    docker compose run --rm -T eda "python3 hardware/pipeline/export_mimo_fab.py"
 """
 
 from __future__ import annotations

@@ -1,4 +1,4 @@
-"""Write a placed circuit as a 4-layer KiCad board (pcbnew API, runs in the fls-pcb container)."""
+"""Write a placed circuit as a 4-layer KiCad board (pcbnew API, runs in the eda image)."""
 
 import json
 import math

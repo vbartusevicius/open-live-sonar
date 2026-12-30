@@ -5,13 +5,13 @@ tolerance/load budgets live in `docs/mechanical-fixing.md` (ADR-0023/0035/0037).
 
 | Step | Command |
 | --- | --- |
-| Build CAD or PCB/Router images once | `docker compose build cad pcb router` |
-| Generate pocket-pod CAD STEP parts | `docker compose run --rm -T cad mechanical/scripts/build_enclosure.py` |
-| Run all CAD geometry, interference & 3D fit tests | `docker compose run --rm -T cad -m pytest -c mechanical/pytest.ini mechanical/tests -q` |
+| Download the shared CAD and board images | `docker compose pull eda cad` |
+| Generate pocket-pod CAD STEP parts | `docker compose run --rm -T cad "python3 mechanical/scripts/build_enclosure.py"` |
+| Run all CAD geometry, interference & 3D fit tests | `docker compose run --rm -T cad "python3 -m pytest -c mechanical/pytest.ini mechanical/tests -q"` |
 | Route the pocket-poe PCB with FastRoute 0.1.14 (`FANOUT=false`) | `hardware/pipeline/route.sh 180` |
-| Export pocket-poe layer SVGs + JLCPCB + `order_lcsc`/`order_elsewhere` BOMs | `docker compose run --rm -T pcb hardware/pipeline/export_views.py && docker compose run --rm -T pcb hardware/pipeline/export_fab.py` |
-| Export `mimo-4x64` JLCPCB Gerbers, BOM/CPL & combined `order_lcsc`/`order_elsewhere` | `docker compose run --rm -T pcb hardware/pipeline/export_mimo_fab.py` |
-| Run all automated PCB DRC/SI/HV/3D/BOM/pinout/SPICE gate tests | `docker compose run --rm -T pcb -m pytest -c hardware/pytest.ini hardware/pipeline/tests -q` |
+| Export pocket-poe layer SVGs + JLCPCB + `order_lcsc`/`order_elsewhere` BOMs | `docker compose run --rm -T eda "python3 hardware/pipeline/export_views.py" && docker compose run --rm -T eda "python3 hardware/pipeline/export_fab.py"` |
+| Export `mimo-4x64` JLCPCB Gerbers, BOM/CPL & combined `order_lcsc`/`order_elsewhere` | `docker compose run --rm -T eda "python3 hardware/pipeline/export_mimo_fab.py"` |
+| Run all automated PCB DRC/SI/HV/3D/BOM/pinout/SPICE gate tests | `docker compose run --rm -T eda "python3 -m pytest -c hardware/pytest.ini hardware/pipeline/tests -q"` |
 
 ## Mandatory PCB, 3D-Printing & CNC Finishing Specs
 

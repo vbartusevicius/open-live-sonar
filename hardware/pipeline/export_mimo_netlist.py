@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Export KiCad-style .net netlists for the MIMO boards from the Circuit objects.
 
-    docker compose run --rm -T pcb hardware/pipeline/export_mimo_netlist.py
+    docker compose run --rm -T eda "python3 hardware/pipeline/export_mimo_netlist.py"
 Writes build/pcb/mimo-4x64/<board>.net — feed to scripts/schematic_erc_audit.py.
 """
 from __future__ import annotations

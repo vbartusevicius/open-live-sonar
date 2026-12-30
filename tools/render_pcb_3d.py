@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render photorealistic KiCad 10 raytraced 3D PCB views into docs/images/pcb/ and studio summary sheets.
 
-    docker compose run --rm -T pcb tools/render_pcb_3d.py
+    docker compose run --rm -T eda "python3 tools/render_pcb_3d.py"
 """
 
 from __future__ import annotations
