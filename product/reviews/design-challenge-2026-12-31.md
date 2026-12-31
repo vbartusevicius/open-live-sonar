@@ -93,6 +93,23 @@ five fixed height beams it needs 80 cm in height; 50 cm needs nine beams, so abo
 **New recommendation:** floating board first, tried with a bought live sonar; then the scattered disc in place of the
 crossed row, from two of the same 32-receiver boards. The owner has not chosen yet.
 
+## Third round: present design, rows, motor boat
+
+Same simulator, 10 m, nothing measured. The owner leans towards the scattered receivers with a column, and keeps the boat.
+
+- **Present 4×64:** 40 cm sideways, no reliable height. Copies of each fish about 1.8° above and below, −1 dB. Salmon
+  25 cm above stones found in 12 % of still pictures.
+- **Rows instead of a disc (64 receivers):** height comes from spreading them over about 100 mm. One row 8 %, two rows
+  25 mm apart 4 %, four rows over 99 mm 100 %. Even spacing makes a false echo of −5 dB at 26°; uneven spacing brings it
+  to −21 dB (disc −24 dB). **Proposed: four rows of 16, uneven spacing**, 40 cm sideways and 20 cm in height.
+- **Motor boat, 120° × 90°:** 64 receivers across, 16 transmitters along. In 2.5 m of water a salmon shows from 25 cm
+  above stones below the boat and 2 m aside, from 40 cm at 3.5 m aside or 1 m ahead. At 1.5 m ahead: not reliable.
+- **Holding the spot:** two motors, bow upstream, plain satellite position: 1.3 m typical error up to 1.3 m/s, 35 W at
+  1 m/s. The Neris was measured at 0.3–0.7 m/s in summer low water
+  ([study](https://lmaleidykla.lt/ojs/index.php/energetika/article/download/3254/2059)).
+- **Correction:** the earlier 100 % for a salmon 15 cm above stones below the floating board was wrong. The test cut off
+  the bed below the board. The limit is 25 cm.
+
 ## What others do
 
 - **ARIS 1200/1800** (salmon counting): 28° × 14° view, 48 or 96 beams, 3–15 pictures/s
