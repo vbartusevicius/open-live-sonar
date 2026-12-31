@@ -5,8 +5,8 @@ Uses the Neris shallow-river scene (sim/fls_sim/river_scene.py) with exact 4x64 
 point-spread physics (0.70 deg azimuth, 0.75 cm range detail, 4 C absorption, post-MTI
 B_y = 80 mm 3-D depth readout + side-profile water-column inset + unwrapped velocity).
 
-Run inside fls-pcb or fls-cad container (provides numpy + Pillow):
-    docker run --rm -v "$PWD:/work" -w /work --entrypoint python3 fls-pcb:kicad-10.0 sim/render_mimo_gif.py
+Run in the eda image (provides numpy + Pillow):
+    docker compose run --rm -T eda "python3 sim/render_mimo_gif.py"
 """
 
 from __future__ import annotations

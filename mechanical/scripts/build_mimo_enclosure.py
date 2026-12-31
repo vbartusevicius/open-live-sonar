@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build 4x64 Corner-Symmetric FDM-MIMO Hybrid Enclosure STEP parts, SVG preview & BOM.
 
-    docker compose run --rm -T cad mechanical/scripts/build_mimo_enclosure.py
+    docker compose run --rm -T cad "python3 mechanical/scripts/build_mimo_enclosure.py"
 """
 
 from __future__ import annotations

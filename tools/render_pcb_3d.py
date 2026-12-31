@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render photorealistic KiCad 10 raytraced 3D PCB views into docs/images/pcb/ and studio summary sheets.
 
-    docker compose run --rm -T pcb tools/render_pcb_3d.py
+    docker compose run --rm -T eda "python3 tools/render_pcb_3d.py"
 """
 
 from __future__ import annotations
@@ -103,8 +103,8 @@ def _build_wrl_for_footprint(kind: str, w: float, h: float) -> str:
             + _box_wrl(2.0, 0, 0.6, 0.7, 3.25, 1.24, silver, (0.9, 0.9, 0.9), 0.8)
         )
 
-    if kind in ("led0805", "rgb_5050"):
-        bw, bd, bh = (5.0, 5.0, 1.6) if kind == "rgb_5050" else (2.0, 1.25, 0.8)
+    if kind == "led0805":
+        bw, bd, bh = 2.0, 1.25, 0.8
         return (
             header
             + _box_wrl(0, 0, bh * 0.45, bw, bd, bh * 0.9, (0.92, 0.92, 0.94))
@@ -224,8 +224,10 @@ def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as td:
         wrl_dir = Path(td)
-        for routed in sorted(PCB_ROOT.glob("pocket-poe/*-routed.kicad_pcb")):
-            name = routed.stem.replace("-routed", "")
+        for routed in sorted(PCB_ROOT.glob("*/*-routed.kicad_pcb")):
+            name = routed.parent.name
+            if routed.stem != f"{name}-routed":
+                continue
             board = pcbnew.LoadBoard(str(routed))
             pcbnew.ZONE_FILLER(board).Fill(board.Zones())
             _populate_models(board, wrl_dir)

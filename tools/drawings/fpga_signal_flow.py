@@ -69,7 +69,7 @@ def build_svg() -> str:
     # Title banner
     ELEMENTS.append(
         '<text x="24" y="34" font-size="20" font-weight="bold" fill="#1a1a1a">'
-        'Open Live Sonar — Signal Flow: Water → Analog Front-End → Colorlight i9 (ECP5) → Cat6 FTP → Pocket Pod</text>'
+        'Open Live Sonar — Signal Flow: Water → Analog Front-End → Colorlight i9 (ECP5) → Cat6 FTP → Dry Side</text>'
     )
     ELEMENTS.append(
         '<text x="24" y="54" font-size="12" fill="#555555">'
@@ -81,7 +81,7 @@ def build_svg() -> str:
     zone(20, 72, 330, 860, "1. WET FRONT & SPLIT RX MODULES (×1..4)", "#eef6fb", "#1f5fbf")
     zone(368, 72, 290, 860, "2. CARRIER ANALOG / TX / SENSORS", "#fdf4ec", "#b35c00")
     zone(676, 72, 620, 860, "3. COLORLIGHT i9 v7.2 (ECP5 LFE5U-45F GATEWARE)", "#eef8f0", "#1f6e45")
-    zone(1314, 72, 266, 860, "4. CAT6 FTP & DRY POD", "#f5effa", "#6c3483")
+    zone(1314, 72, 266, 860, "4. CAT6 FTP & DRY SIDE", "#f5effa", "#6c3483")
 
     # Zone 1: Acoustic front & RX split boards
     box(36, 110, 298, 128, "Vendor PZT Array Plate (6.80 mm)", [
@@ -235,28 +235,27 @@ def build_svg() -> str:
         "One-time bench bootstrap via MuseLab Ext-Board pogo JTAG -> ecpmulti 64-Mbit multiboot image",
     ], fill="#fff9e6", stroke="#b7950b")
 
-    # Zone 4: Cat6 FTP & Dry Pocket Pod
+    # Zone 4: Cat6 FTP & dry side (ADR-0042)
     box(1330, 140, 234, 188, "Potted Cat6 FTP (5–10 m)", [
-        "OBO V-TEC VM12+ / VM16+ IP68",
+        "OBO V-TEC VM12+ IP68",
         "TIA/EIA-568B 4-pair 1000BASE-T",
-        "UP (Head -> Pod): UDP port 5120",
+        "UP (Head -> dry side): UDP port 5120",
         "  • BEAM_FRAME (mag + meta)",
         "  • IQ_BLOCK (raw debug)",
         "  • STATUS + ACK / ERROR",
-        "DOWN (Pod -> Head):",
+        "DOWN (dry side -> Head):",
         "  • CONTROL + OTA_CMD",
-        "  • +13–17 V passive PoE (4/5,7/8)",
+        "Power: separate two-core 12 V cable",
     ], fill="#ffffff", stroke="#6c3483")
 
-    box(1330, 388, 234, 210, "Wader-Pocket Pod (ASA IP65)", [
-        "pocket-poe PCB + 4S 606090 pack",
-        "  • BQ25798 5–20 V USB-C charger",
-        "  • CH224K PD + 4S BMS + 11.5V UVLO",
-        "  • G2474CE PoE tee (shield -> GND!)",
-        "Cudy TR3000 (MT7981B OpenWrt)",
-        "  • AX3000 5 GHz Wi-Fi 6 AP bridge",
-        "  • 500+ Mbit/s transparent UDP",
-        "  • Zero custom dry-box firmware",
+    box(1330, 388, 234, 210, "Dry Side (bought parts, ADR-0042)", [
+        "12.8 V LiFePO4 pack with BMS",
+        "  • 3 A fuse at the pack",
+        "  • 12 V two-core cable to head",
+        "Wi-Fi router as AP bridge",
+        "  • transparent UDP",
+        "  • model not chosen yet",
+        "Bench: 12 V 3 A supply + laptop",
     ], fill="#eef8f0", stroke="#1f6e45")
 
     box(1330, 658, 234, 230, "Android App / Dev Laptop", [
@@ -292,7 +291,7 @@ def build_svg() -> str:
     arrow(1137, 742, 1137, 768, "#b7950b", "OTA_CMD / ACK", 1192, 758)
     arrow(835, 768, 835, 580, "#c0392b", "ota_active", 795, 598, dash="4,3")
     arrow(1278, 675, 1330, 260, "#6c3483", "RGMII", 1304, 460)
-    arrow(1447, 328, 1447, 388, "#6c3483", "Cat6 FTP + PoE", 1508, 362)
+    arrow(1447, 328, 1447, 388, "#6c3483", "Cat6 FTP", 1508, 362)
     arrow(1447, 598, 1447, 658, "#1f5fbf", "Wi-Fi 6 (5 GHz)", 1508, 632)
 
     markers = "".join(

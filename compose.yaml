@@ -1,0 +1,28 @@
+# eda and cad: https://github.com/vbartusevicius/hardware-toolchains
+services:
+  eda:
+    image: valentas/hardware-eda:2026.12.28.1125@sha256:26bb4bd779f19b829792c3f8b5581ae64f3c7c482b84e3893ab703481bc8cb69
+    volumes: [".:/work"]
+
+  cad:
+    image: valentas/hardware-cad:2026.12.28.1125@sha256:72ffc1b2f9ca674e3a3163a2aa6cb772a0cd7c7468b91c38ab10e712d97fd843
+    volumes: [".:/work"]
+
+  fpga:
+    build:
+      context: .
+      dockerfile: docker/fpga.Dockerfile
+    image: fls-fpga:ecp5-1
+    platform: linux/arm64
+    volumes: [".:/work"]
+    working_dir: /work
+    entrypoint: ["python3"]
+
+  app:
+    build:
+      context: .
+      dockerfile: docker/app.Dockerfile
+    image: fls-app:wasm-1
+    volumes: [".:/work"]
+    working_dir: /work
+    entrypoint: ["bash", "-c"]

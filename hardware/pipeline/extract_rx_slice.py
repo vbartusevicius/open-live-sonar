@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Dump the routed mimo-rx-slice template's intra-slice copper to rx_slice_template.json
 (coords relative to the cell origin at 1.0,1.0; plane nets excluded — they are re-stubbed
-per board by _add_plane_vias).  Runs inside the pcb container:
+per board by _add_plane_vias).  Runs in the eda image:
 
-    docker compose run --rm -T pcb hardware/pipeline/extract_rx_slice.py \
-        build/pcb/mimo-4x64/mimo-rx-slice/mimo-rx-slice-routed.kicad_pcb
+    docker compose run --rm -T eda "python3 hardware/pipeline/extract_rx_slice.py \
+        build/pcb/mimo-4x64/mimo-rx-slice/mimo-rx-slice-routed.kicad_pcb"
 """
 
 import json

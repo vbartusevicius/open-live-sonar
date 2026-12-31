@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Score the route_bench.py results with KiCad's DRC (pcb image) and print a ranking table.
+"""Score the route_bench.py results with KiCad's DRC (eda image) and print a ranking table.
 
-    docker compose run --rm -T pcb hardware/pipeline/bench_score.py pocket-poe
+    docker compose run --rm -T eda "python3 hardware/pipeline/bench_score.py mimo-rx-32"
 Best = fewest unrouted connections (board connectivity; the DRC list caps at 499), then fewest real violations (lib_footprint_issues excluded: generated footprints).
 """
 

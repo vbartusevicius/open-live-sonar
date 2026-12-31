@@ -2,6 +2,7 @@
 
 - Status: Accepted (consolidated from 0015, 0016, 0017, 0036)
 - Date: 2026-11-21
+- Note 2026-12-31: the pocket pod and its power over the Cat6 were dropped by 0042
 
 ## Context
 

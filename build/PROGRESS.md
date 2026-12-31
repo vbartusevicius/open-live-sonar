@@ -2,8 +2,8 @@
 
 > **Archived 2026-12-27 (ADR-0041):** the legacy `32/64/128`-ch stake head (`v2-1row-120deg`) is removed from the
 > working tree; code + generated output are in `archive/legacy-32-128ch-2026-12-27.zip` (see `docs/legacy-32-128ch.md`).
-> The surviving `build/` serves the `4×64` MIMO and pocket-pod designs: `build/pcb/mimo-4x64/`,
-> `build/pcb/mimo-4x64/pocket-poe/`, `build/mechanical/pocket-pod/`, `build/drawings/fpga/`. The historical
+> The surviving `build/` serves the `4×64` MIMO design: `build/pcb/mimo-4x64/`, `build/mechanical/mimo-4x64/`,
+> `build/drawings/fpga/`. The pocket pod outputs were deleted on 2026-12-31 (ADR-0042). The historical
 > content below describes the archived legacy baseline.
 
 Updated: 2026-11-20 (`carrier` ECP5 PCB designed, placed with OR-Tools CP-SAT, routed 0/0 DRC-clean, 3D-fit-verified; `build/` organized per board/head folder).

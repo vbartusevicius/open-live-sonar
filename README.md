@@ -30,7 +30,7 @@
 
 <table>
   <tr>
-    <td width="46%"><img src="docs/images/hero-enclosures.png" alt="Open Live Sonar 32-ch, 128-ch Stake heads and Pocket Pod 3D render"></td>
+    <td width="46%"><img src="docs/images/enclosure-128ch-exploded.png" alt="Fallback 128-channel Stake head, exploded 3D render"></td>
     <td width="54%"><img src="docs/images/app-live-sim.gif" alt="Live 120-degree sonar fan rendered from C++20 simulator via FLS1 UDP and WebAssembly"></td>
   </tr>
 </table>
@@ -85,8 +85,9 @@ flowchart LR
   A --> RX["2× 32-ch zero-BGA AFE cards<br/>OPA2810 + stepped TGC"]
   RX --> ADC["64× ADS7046<br/>2.40 MSPS synchronous"]
   ADC --> FPGA["ECP5 in-head DDC<br/>480 kSPS complex baseband"]
-  FPGA -- "Potted Cat6<br/>1000BASE-T" --> POD["Wader-Pocket Pod<br/>12 V LiFePO4 + Wi-Fi"]
-  POD -- "UDP / WS" --> APP["Android Phone / Tablet<br/>C++20 DSP + WebGL2"]
+  FPGA -- "Potted Cat6<br/>1000BASE-T" --> NET["Wi-Fi router<br/>on the dry side"]
+  BAT["Bought 12.8 V LiFePO4 pack<br/>BMS + 3 A fuse"] -- "two-core 12 V cable" --> FPGA
+  NET -- "UDP / WS" --> APP["Android Phone / Tablet<br/>C++20 DSP + WebGL2"]
 ```
 
 1. **Four simultaneous TX bands:** Four corner-symmetric narrowband PZT-4 strips transmit left/right-balanced `95 kHz` LFM CHIRP bands across `400–795 kHz` (ADR-0039).
@@ -104,8 +105,8 @@ flowchart LR
 | Array &amp; computed resolution | `32 × 1` (`50 mm`, `1.49 mm` pitch), `2.96°` broadside | `128 × 1` (`194.7 mm` one-piece), `0.74°` broadside |
 | Sector &amp; elevation slab | `120°` live fan, `~2.8°` vertical slab (`15–40 m` target) | `120°` live fan, `~2.8°` vertical slab |
 | Housing (5 m seal target, untested) | FDM `ASA` + CNC `SUS304` L-bezels + Hard-PU + O-rings | FDM `ASA-CF` + CNC `SUS304` L-bezels + Hard-PU + O-rings |
-| PCB suite | `carrier`, `1× rx-front-32`, `1× rx-adc-32`, `tx-board`, `pocket-poe` | `carrier-128`, `4× rx-front-32`, `4× rx-adc-32`, `tx-board`, `pocket-poe` |
-| Dry-side Pocket Pod | `4S 74 Wh` Li-Po + `pocket-poe` + `Cudy TR3000` Wi-Fi 6 AP | Same |
+| PCB suite | `carrier`, `1× rx-front-32`, `1× rx-adc-32`, `tx-board` | `carrier-128`, `4× rx-front-32`, `4× rx-adc-32`, `tx-board` |
+| Power (`4×64` and fallback, ADR-0042) | Bought `12.8 V` LiFePO4 pack with BMS, `3 A` fuse, two-core cable; bench supply `12 V 3 A` for first tests | Same |
 
 <details>
 <summary><strong>Exploded 3D enclosures &amp; raytraced KiCad 10 PCB renders</strong></summary>
@@ -116,10 +117,6 @@ flowchart LR
 
 ![128-ch Stake head exploded front and back isometric](docs/images/enclosure-128ch-exploded.png)
 
-![Wader-Pocket Pod exploded front and back isometric](docs/images/enclosure-pocket-pod-exploded.png)
-
-![32-ch Stake head and Pocket Pod PCBs raytraced 3D](docs/images/pcb-32ch.png)
-
 ![128-ch ECP5 carrier PCB raytraced 3D](docs/images/pcb-128ch.png)
 
 | Board | Top (3D) | Bottom (3D) |
@@ -129,7 +126,6 @@ flowchart LR
 | `rx-front-32` | [<img src="docs/images/pcb/rx-front-32-top.png" alt="rx-front-32 PCB top 3D render" width="320">](docs/images/pcb/rx-front-32-top.png) | [<img src="docs/images/pcb/rx-front-32-bottom.png" alt="rx-front-32 PCB bottom 3D render" width="320">](docs/images/pcb/rx-front-32-bottom.png) |
 | `rx-adc-32` | [<img src="docs/images/pcb/rx-adc-32-top.png" alt="rx-adc-32 PCB top 3D render" width="320">](docs/images/pcb/rx-adc-32-top.png) | [<img src="docs/images/pcb/rx-adc-32-bottom.png" alt="rx-adc-32 PCB bottom 3D render" width="320">](docs/images/pcb/rx-adc-32-bottom.png) |
 | `tx-board` | [<img src="docs/images/pcb/tx-board-top.png" alt="tx-board PCB top 3D render" width="320">](docs/images/pcb/tx-board-top.png) | [<img src="docs/images/pcb/tx-board-bottom.png" alt="tx-board PCB bottom 3D render" width="320">](docs/images/pcb/tx-board-bottom.png) |
-| `pocket-poe` | [<img src="docs/images/pcb/pocket-poe-top.png" alt="pocket-poe PCB top 3D render" width="320">](docs/images/pcb/pocket-poe-top.png) | [<img src="docs/images/pcb/pocket-poe-bottom.png" alt="pocket-poe PCB bottom 3D render" width="320">](docs/images/pcb/pocket-poe-bottom.png) |
 
 </details>
 
@@ -142,7 +138,7 @@ Deep engineering docs: [Architecture](docs/architecture.md) · [Acoustics](docs/
 1. **Do not order yet as a production build:** ADR-0040 allows exactly one measurement-first `4×64` PCB set only after the electrical, assembly, supply, firmware and owner-safety gates pass; a board audit is still open.
 2. **Primary transducers:** source off-the-shelf `110 µm` PVDF film and stock PZT-4 TX strips per ADR-0039. The custom `32×1/128×1` plate RFQ belongs to the fallback path.
 3. **No housing/CNC spend before measured G1 data** (ADR-0040). Fallback enclosure instructions remain in the legacy docs.
-4. **Flash &amp; connect:** JTAG-flash the `4×64` MIMO ECP5 bitstream once, sideload `open-live-sonar-app.apk`, and join the Pocket Pod Wi-Fi 6 AP.
+4. **Flash &amp; connect:** JTAG-flash the `4×64` MIMO ECP5 bitstream once, sideload `open-live-sonar-app.apk`, and join the Wi-Fi of the dry-side router.
 
 <details>
 <summary><strong>CI Release Bundles &amp; FPGA OTA details</strong> (<a href="https://github.com/vbartusevicius/open-live-sonar/releases">Releases</a>)</summary>
@@ -152,7 +148,6 @@ Deep engineering docs: [Architecture](docs/architecture.md) · [Acoustics](docs/
 | File | Use |
 | :--- | :--- |
 | [`open-live-sonar-mimo-4x64-firmware.zip`](https://github.com/vbartusevicius/open-live-sonar/releases/latest) | `4×64` MIMO ECP5 `.bit` (SRAM + SPI-flash) + `.lpf` + timing/utilization reports + signal-flow diagram |
-| [`open-live-sonar-pocket-pod.zip`](https://github.com/vbartusevicius/open-live-sonar/releases/latest) | Pocket Pod STLs/STEPs + `pocket-poe` Gerbers, JLCPCB BOM/CPL &amp; external BOMs |
 | [`open-live-sonar-app.apk`](https://github.com/vbartusevicius/open-live-sonar/releases/latest) | Sideloadable Android app (32/128-ch `FLS1` streams; `4×64` support not written yet) |
 | [`SHA256SUMS.txt`](https://github.com/vbartusevicius/open-live-sonar/releases/latest) | SHA-256 checksums of all release assets |
 
@@ -171,7 +166,7 @@ Deep engineering docs: [Architecture](docs/architecture.md) · [Acoustics](docs/
 | [`fpga/`](fpga/) | Amaranth HDL ECP5 gateware (`4×64` MIMO capture, Fresnel-FFT, safety interlocks, OTA, cocotb/Verilator) |
 | [`app/`](app/) | TypeScript + WebGL2 + Capacitor Android app wrapping compiled `dsp/` WASM |
 | [`hardware/`](hardware/) | Automated schematic-as-code, OR-Tools CP-SAT placer, FastRoute, KiCad DRC/DFM/SPICE gate |
-| [`mechanical/`](mechanical/) | Parametric CadQuery 5 m Stake head &amp; Pocket Pod enclosures + tolerance/seal tests |
+| [`mechanical/`](mechanical/) | Parametric CadQuery `4×64` head enclosure + load-path/seal tests |
 | [`tools/`](tools/) | Acoustic budgets, `FLS1` protocol reference, SVG drawings, 3D renderers, doc checks |
 
 <details>
@@ -179,14 +174,13 @@ Deep engineering docs: [Architecture](docs/architecture.md) · [Acoustics](docs/
 
 ```bash
 python3 tools/check_docs.py
-docker compose run --rm -T cad -m pytest -c mechanical/pytest.ini mechanical/tests -q
-docker compose run --rm -T pcb -m pytest -c hardware/pytest.ini hardware/pipeline/tests -q
+docker compose run --rm -T cad "python3 -m pytest -c mechanical/pytest.ini mechanical/tests -q"
+docker compose run --rm -T eda "python3 -m pytest -c hardware/pytest.ini hardware/pipeline/tests -q"
 docker compose run --rm -T --entrypoint bash fpga -c "cmake -S dsp -B build/dsp -DCMAKE_BUILD_TYPE=Release && cmake --build build/dsp -j && ctest --test-dir build/dsp --output-on-failure && python3 -m pytest tools/protocol/tests -q && python3 -m pytest -c sim/pytest.ini sim/tests -q && python3 -m pytest -c fpga/pytest.ini fpga/tests -q"
 docker compose run --rm -T app "cmake -S dsp -B build/dsp-app -DCMAKE_BUILD_TYPE=Release && cmake --build build/dsp-app -j && emcmake cmake -S dsp -B build/dsp-wasm -DCMAKE_BUILD_TYPE=Release && cmake --build build/dsp-wasm -j && cd app && npm ci && npm run typecheck && FLS_DSP_SIM_BIN=/work/build/dsp-app/fls_dsp_sim npm test && npm run build"
 
-# Refresh 3D PCB renders & CAD GLBs
-docker compose run --rm -T pcb tools/render_pcb_3d.py
-docker compose run --rm -T cad tools/export_cad_meshes.py
+# Refresh 3D PCB renders
+docker compose run --rm -T eda "python3 tools/render_pcb_3d.py"
 ```
 
 </details>

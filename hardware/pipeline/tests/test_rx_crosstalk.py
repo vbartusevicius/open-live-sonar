@@ -56,10 +56,10 @@ Planted-fault mode: `--fault` synthesises a 5 mm SDO track 0.15 mm from a
 PVDF track on the same layer; the gate MUST fail. A limit it cannot fail
 would prove nothing.
 
-Run inside the pcb image:
-  docker compose run --rm -T pcb python3 \
+Run in the eda image:
+  docker compose run --rm -T eda "python3 \
       hardware/pipeline/tests/test_rx_crosstalk.py \
-      build/pcb/mimo-4x64/mimo-rx-32/mimo-rx-32-routed-routed.kicad_pcb
+      build/pcb/mimo-4x64/mimo-rx-32/mimo-rx-32-routed-routed.kicad_pcb"
 """
 from __future__ import annotations
 

@@ -5,7 +5,7 @@ phase 2 together with the Python reader in `tools/` and golden captures.
 
 ## Transport
 
-- Head → dry box: UDP over Gigabit Ethernet (PoE), one datagram per frame slice, sequence-numbered.
+- Head → dry box: UDP over Gigabit Ethernet, one datagram per frame slice, sequence-numbered.
 - Dry box → app: WebSocket over Wi-Fi (binary frames for images, JSON for status/control).
 - Every message starts with: magic `FLS1`, protocol version (u16), message type (u16), sequence (u32),
   head timestamp (u64, µs), payload length (u32); little-endian. Unknown versions or types are rejected and counted.

@@ -17,21 +17,16 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - run: docker build -f docker/cad.Dockerfile -t fls-cad:rel .
-      - run: docker run --rm -v "$PWD:/work" -w /work fls-cad:rel python3 -m pytest -c mechanical/pytest.ini mechanical/tests -q
-      - run: docker run --rm -v "$PWD:/work" -w /work fls-cad:rel python3 mechanical/scripts/export_stls.py --out build/release/stl
-      - uses: actions/upload-artifact@v4
-        with:
-          name: fls-stls-manual
-          path: build/release/stl/*.stl
+      - run: docker compose pull -q cad
+      - run: docker compose run --rm -T cad "python3 -m pytest -c mechanical/pytest.ini mechanical/tests -q"
 
   pcb:
     name: PCB
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - run: docker build -f docker/pcb.Dockerfile -t fls-pcb:rel .
-      - run: docker run --rm -v "$PWD:/work" -w /work fls-pcb:rel python3 -m pytest -c hardware/pytest.ini hardware/pipeline/tests -q
+      - run: docker compose pull -q eda
+      - run: docker compose run --rm -T eda "python3 -m pytest -c hardware/pytest.ini hardware/pipeline/tests -q"
 
   app:
     name: App (WASM + WebGL2 + Capacitor APK)
@@ -80,10 +75,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: fls-stls-manual
-          path: build/release/stl
-      - uses: actions/download-artifact@v4
-        with:
           name: fls-app-manual
           path: build/app
       - run: docker build -f docker/fpga.Dockerfile -t fls-fpga:rel .
@@ -108,7 +99,6 @@ jobs:
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           python3 tools/drawings/fpga_signal_flow.py
           python3 tools/package_release.py \
-            --stl-dir build/release/stl \
             --fpga-dir build/fpga \
             --app-apk build/app/open-live-sonar-app.apk \
             --out-dir build/release/assets \

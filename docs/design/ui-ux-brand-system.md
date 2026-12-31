@@ -78,4 +78,3 @@ Source of truth: `app/src/ui/theme.ts` & `app/src/ui/styles.css`.
 - **Stake Head (`shell-32ch` / `shell-128ch`):** Matte warm charcoal FDM ASA / ASA-CF (`#131519`–`#22262d`).
 - **Acoustic Cartridge L-Bezel:** Raw brushed `SUS304` stainless steel.
 - **Stake Tilt/Rotation Clamp Index:** Anodized amber-gold (`#e59a24`) alignment knob & index tick.
-- **Pocket Pod:** Matte charcoal ASA with amber strain-relief collar and stainless M12 power switch.

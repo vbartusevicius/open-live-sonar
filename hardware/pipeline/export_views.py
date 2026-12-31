@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render realistic layer SVGs (sibling style + DRC/unrouted markers) (pcb container).
 
-    docker compose run --rm -T pcb hardware/pipeline/export_views.py      # → build/pcb/mimo-4x64/views/<board>/
+    docker compose run --rm -T eda "python3 hardware/pipeline/export_views.py"      # → build/pcb/mimo-4x64/views/<board>/
 """
 
 import json
@@ -159,7 +159,7 @@ def _standoffs_for(name: str) -> dict:
     """Return {'F': [(x, y, bore_r)], 'B': [(x, y, bore_r)]} of standoffs landing on this board.
 
     The legacy 32/128-ch carrier / rx-front / rx-adc / tx-board standoff overlays were removed with the
-    archived stake head (ADR-0041); the surviving pocket-poe and 4x64 MIMO boards draw no standoff markers.
+    archived stake head (ADR-0041); the 4x64 MIMO boards draw no standoff markers.
     """
     return {"F": [], "B": []}
 

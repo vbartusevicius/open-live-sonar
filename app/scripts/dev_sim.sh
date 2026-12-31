@@ -7,7 +7,7 @@ CHANNELS="${1:-128}"
 SCENARIO="${2:-neris-fish}"
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 
-docker compose -f "$ROOT/docker-compose.yml" run --rm -T \
+docker compose -f "$ROOT/compose.yaml" run --rm -T \
   -p 5173:5173 -p 8080:8080 app "
   set -euo pipefail
   cmake -S dsp -B build/dsp-app -DCMAKE_BUILD_TYPE=Release > /dev/null

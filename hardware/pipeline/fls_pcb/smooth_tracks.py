@@ -5,7 +5,7 @@ from collections import defaultdict
 
 import pcbnew
 
-from .nets import HV_NETS, QUIET_NETS
+from .nets import HV_NETS
 from .clean_tracks import _pt_seg_proj, has_same_layer_issue, seg_pair_min_dist
 from .mimo_4x64 import MIMO_HV_NETS, MIMO_HVP_NETS, MIMO_HVN_NETS, MIMO_HVX_NETS
 
@@ -22,7 +22,7 @@ def _hv_req(moving: str, other: str, base: float) -> float:
 
 QUIET_VICTIMS = {"TCXO_16M", "FPGA_CLK16M", "S1_CLK_IN", "S1_LO_S0", "S1_LO_S1", "VCM_OUT", "VREF_FILT",
                  "CLKIN", "CLK_IN", "CLKIN_DRV", "SCLK", "SCLK_IN", "SCLK_DRV",
-                 "LO_S0", "LO_S1", "LO_S0_IN", "LO_S1_IN", "LO_S0_DRV", "LO_S1_DRV", *QUIET_NETS}
+                 "LO_S0", "LO_S1", "LO_S0_IN", "LO_S1_IN", "LO_S0_DRV", "LO_S1_DRV"}
 
 
 def _is_octilinear(a: tuple, b: tuple, tol: float = 0.02) -> bool:

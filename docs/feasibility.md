@@ -251,7 +251,7 @@ LiveScope-style at 20 m needs about 128.
 | Size/weight limit | ≤ 80 mm, ≤ 150 g | free: 100–200 mm array, ~0.5–1 kg head on a stake |
 | Vertical beam | ~15° (small puck) | 2–3° (tall elements), the key to shallow-water range |
 | Channels | 16–32 (64 max) | 64–128 realistic |
-| Power | ≈ 1 W internal | 2–6 W from a USB-C power bank or a backpack battery, for hours |
+| Power | ≈ 1 W internal | 2–6 W from a bought 12.8 V LiFePO4 battery (ADR-0042), for hours |
 | Link | Wi-Fi from the float (bottleneck) | short cable to a bank/belt unit; beamforming there; Wi-Fi to the tablet over 1–2 m |
 | Where | anywhere you can cast | around where you stand, but you can fish while watching it |
 | Risks | towing, Wi-Fi | levelling, wading safety in current (0.6–1.9 m/s), bubbles |

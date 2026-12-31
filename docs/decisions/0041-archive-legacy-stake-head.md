@@ -2,6 +2,7 @@
 
 - Status: Accepted (owner decision 2026-12-27)
 - Amends: 0034, 0035, 0037, 0038, 0040
+- Note 2026-12-31: the pocket pod kept here was dropped by 0042
 - Related: 0006 (generated artifacts outside git history)
 
 ## Context
