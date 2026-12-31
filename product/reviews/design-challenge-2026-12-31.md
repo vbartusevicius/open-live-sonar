@@ -71,6 +71,28 @@ tilt joint; a ledge hides fish behind it; a longer pole shakes more.
 A 90° view (−3 dB at ±45°) allows transmit bars only about 1.5 mm wide (calculated). Cutting and matching them is a
 stage 2 risk beside the film.
 
+## Second round: eleven concepts in one 3-D simulation
+
+Same scene for all: bed sloping to 2.5 m, cobbles, surface echo, noise, pole shake. Smallest gap = at least 95 % of 40
+cases. Salmon columns: 5 % false alarms, 18–26 cases. Simulated only; costs are estimates.
+
+| At 10 m | Side gap | Height gap | Salmon 25 cm up, still | 15 cm up, bed learned | Parts, est. | Pictures/s |
+|---|---|---|---|---|---|---|
+| Floating board, 32 receivers, looks down | 20 cm | ≤ 5 cm | 100 % | 100 % (8 % at 1.2 m aside) | €650–900 | 20+ |
+| 64 scattered receivers + 8-bar column | 40 cm | 25 cm | 100 % | 81 % | €1,200–1,500 | 6 |
+| Turning mirror 240 × 180 mm, 8 feeds | 25 cm | 30 cm | 100 % | 92 % | €600–850 | 0.3–1 |
+| Fluid ball lens, 110 mm | 60 cm | 60 cm | 8 % | 69 % | €1,100–1,600 | 3 |
+| Frequency-steered strips, 175 mm | 60 cm | 60 cm | 72 % | 89 % | €600–850 | 6 |
+| Crossed layout, nine height beams | 50 cm | 50 cm | 12 % | 81 % | €1,200–1,500 | 6 |
+
+Rejected: coded mask, 12-receiver tracker, scattered receivers without the column, bed rope. Spare: turning flat strip.
+
+**Corrections to this memo:** the crossed layout needs 50 cm sideways at 10 m, not 29 cm, for reliable separation. With
+five fixed height beams it needs 80 cm in height; 50 cm needs nine beams, so about 6 pictures/s, not 11.
+
+**New recommendation:** floating board first, tried with a bought live sonar; then the scattered disc in place of the
+crossed row, from two of the same 32-receiver boards. The owner has not chosen yet.
+
 ## What others do
 
 - **ARIS 1200/1800** (salmon counting): 28° × 14° view, 48 or 96 beams, 3–15 pictures/s
