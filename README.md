@@ -14,7 +14,7 @@
 
 <p align="center">
   <a href="https://github.com/vbartusevicius/open-live-sonar/actions/workflows/ci.yml"><img src="https://github.com/vbartusevicius/open-live-sonar/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
-  <img src="https://img.shields.io/badge/Stage-Phase%200%20Pre--Hardware-d97706" alt="Stage: Phase 0 Pre-Hardware">
+  <img src="https://img.shields.io/badge/Status-Archived-6b7280" alt="Status: archived">
   <img src="https://img.shields.io/badge/Primary-4%C3%9764%20FDM--MIMO-0e7490" alt="Primary 4 by 64 FDM-MIMO">
   <img src="https://img.shields.io/badge/DSP-C%2B%2B20%20WASM%20%2B%20ECP5-2ea043" alt="C++20 WASM and ECP5 FPGA">
 </p>
@@ -35,8 +35,18 @@
   </tr>
 </table>
 
-> [!NOTE]
-> **Primary model: `4×64` wideband FDM-MIMO (ADR-0039/0040); `0` physical units built, `bench_results: []`.** One measurement-first PCB set is allowed before Gate-G1 bench data, but only after electrical, assembly, supply, firmware and owner-safety gates pass. The legacy `32/64/128`-channel head shown in the current renders is the fallback. Range/beamwidth figures remain computed and unmeasured in water.
+> [!CAUTION]
+> **This project is stopped and archived (2026-12-31). Do not order or build the boards, including those in the
+> published releases.** No unit was ever built and nothing was measured in water.
+>
+> - **The boards are not ready.** A circuit audit of all five boards found faults that block an order.
+> - **Fire hazard: do not build the battery pod.** Its guide tells you to remove the cells' protection boards, and the
+>   pod does not replace them.
+> - **It costs too much.** The redesign that worked best in simulation was estimated at EUR 2,300 to 3,300 in parts,
+>   too much for a home-built fishing sonar.
+>
+> The app, simulator, signal processing and documents stay here for anyone who wants to learn from them or reuse them.
+> All range, beam and detection figures are computed, not measured. Issues and pull requests are no longer followed.
 
 ---
 

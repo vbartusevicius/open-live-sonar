@@ -4,12 +4,12 @@ active_variant: mimo-4x64-adr0039
 portfolio_priority: 4
 commercial_role: "High-upside R&D moonshot (EUR 1,740-3,800+ market umbrella; owner selected ADR-0039/0040 4x64 off-the-shelf PVDF + stock PZT-4 as primary; custom PZT plate is fallback)"
 
-stage: P0_PRE_FIRST_ORDER_MIMO_4X64
+stage: ARCHIVED
 physical_units_built: 0
 units_sold: 0
-last_pulse_date: "2026-12-26"
+last_pulse_date: "2026-12-31"
 
-next_action: "Finish the running 4x64 board audit and pre-first-order electrical/assembly/supply/firmware/safety gates; only then order exactly one measurement-first 4x64 PCB set under ADR-0040"
+next_action: "None. The owner stopped the project on 2026-12-31. Do not order any board."
 
 open_blockers:
   - "BLOCKER 2026-12-27: mimo-rx-32 crosstalk. hardware/layout/mimo-rx-32 is DRC 0/0, but calculated data noise exceeds the receiver's own noise on 25 of 32 channels (worst about 60x). Do not order. See hardware/layout/mimo-rx-32/README.md"
