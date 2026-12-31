@@ -54,6 +54,23 @@ Share of cases in which two equal fish, one above the other, show as two (ripple
 row, where 10 % would be chance. Height cannot show it. Movement, shadow or a gap to the side must. With the fish 50 cm
 above the bed, 8 or 12 bars show it at 10 m in all cases, also over a stone 20 dB brighter.
 
+### Deeper water
+
+The owner fishes the Neris, where fish stay deeper than 1 m. The 8-bar case was repeated at 1.5, 2 and 3 m, head 1 m above
+the bed, tilted to fish centred 0.6 m above it (60 cases each). Depth changes the results by at most 10 points:
+
+| Distance | Two fish 30 / 40 / 50 / 60 cm apart | One fish 20 / 30 / 40 / 50 cm above the bed, stone +10 dB |
+|---|---|---|
+| 5 m | 100 % for all | 30–37 / 100 / 100 / 100 % |
+| 10 m | 0 / 23–32 / 100 / 100 % | 22–32 / 25–52 / 100 / 100 % |
+| 15 m | 0 / 0 / 0 / 22–32 % | 5–12 / 25–38 / 40–50 / 87–97 % |
+
+New limits from depth: the view is only about 8° tall (0.7 m at 5 m, 1.4 m at 10 m, 2.1 m at 15 m), so the head needs a
+tilt joint; a ledge hides fish behind it; a longer pole shakes more.
+
+A 90° view (−3 dB at ±45°) allows transmit bars only about 1.5 mm wide (calculated). Cutting and matching them is a
+stage 2 risk beside the film.
+
 ## What others do
 
 - **ARIS 1200/1800** (salmon counting): 28° × 14° view, 48 or 96 beams, 3–15 pictures/s
