@@ -78,7 +78,7 @@ cases. Salmon columns: 5 % false alarms, 18–26 cases. Simulated only; costs ar
 
 | At 10 m | Side gap | Height gap | Salmon 25 cm up, still | 15 cm up, bed learned | Parts, est. | Pictures/s |
 |---|---|---|---|---|---|---|
-| Floating board, 32 receivers, looks down | 20 cm | ≤ 5 cm | 100 % | 100 % (8 % at 1.2 m aside) | €650–900 | 20+ |
+| Floating board, 32 receivers, looks down | 20 cm | ≤ 5 cm | 100 % | wrong, see third round | €650–900 | 20+ |
 | 64 scattered receivers + 8-bar column | 40 cm | 25 cm | 100 % | 81 % | €1,200–1,500 | 6 |
 | Turning mirror 240 × 180 mm, 8 feeds | 25 cm | 30 cm | 100 % | 92 % | €600–850 | 0.3–1 |
 | Fluid ball lens, 110 mm | 60 cm | 60 cm | 8 % | 69 % | €1,100–1,600 | 3 |
