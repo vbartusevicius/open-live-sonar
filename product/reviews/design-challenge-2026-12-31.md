@@ -126,6 +126,33 @@ colour for height. Still simulation only.
   within 50 cm of a big boulder. Over a boulder's edge it cannot be told from the boulder (same mark in the empty river).
   About two false marks per picture.
 
+## Fifth round: 64, 96 or 128 receivers, pole against boat
+
+All in random rough rivers (3.75 stones per m2, boulders, dunes, sound shadows), a 72 cm salmon 35 cm above the bed at
+random places. Seen = louder than 95 % of the same places without fish. Simulated only. 136 to 320 fish per pole number.
+
+| Salmon in one picture | 5 m | 10 m | 15 m | Strongest false echo | Price with VAT |
+|---|---|---|---|---|---|
+| Present 4×64 | 88 % | 55 % | 20 % | | |
+| Square, 64 | 98 % | 88 % | 56 % | −32 dB | €2,335 |
+| Square, 96 | 99 % | 90 % | 64 % | −35 dB | €2,715 |
+| Square, 128 | 99 % | 96 % | 71 % | −35 dB | €3,255 |
+
+- Beam width stays 0.7° to 0.8° and pictures per second stay the same: both do not depend on the receiver count.
+- Learning the bed adds little in this river (58 % against 56 % at 15 m), unlike the simpler river of the round before.
+- At 5 m the 8° view is 70 cm tall. 17 height beams instead of 9 raise small fish 1 m above the bed from 27 to 83 %.
+- Boat with the real map software, 8 new random rivers, salmon 0-1 / 1-2 / 2-3 m aside:
+  2×32 receivers 14 of 16 / 13 of 16 / 9 of 16 (€3,265), 2×64 receivers 15 of 16 / 11 of 16 / 4 of 16 (€4,185).
+  False marks per picture: 1.9 and 0.4.
+  The map settings were made for 2×32, so the 2×64 result may improve; nothing shows yet that it is worth its price.
+  The 98 % within 2.7 m of the round before came from 16 hand-picked places on two riverbeds and was too good.
+- Prices contain two sets of each board, because the assembler builds at least two. Chips checked at JLCPCB on
+  2026-12-31; boards, FPGA module, case, cut ceramic and boat are estimates. Test piece and tools (€700 to 950) are
+  extra.
+- 96 receivers just exceed the free pins of the FPGA module; 128 need a second module and probably six layers.
+
+Recommended: pole, 64 receivers; 128 only if 15 m matters. The test piece is the same for all three.
+
 ## What others do
 
 - **ARIS 1200/1800** (salmon counting): 28° × 14° view, 48 or 96 beams, 3–15 pictures/s
