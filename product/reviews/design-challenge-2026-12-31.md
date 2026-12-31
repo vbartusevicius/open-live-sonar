@@ -110,6 +110,22 @@ Same simulator, 10 m, nothing measured. The owner leans towards the scattered re
 - **Correction:** the earlier 100 % for a salmon 15 cm above stones below the floating board was wrong. The test cut off
   the bed below the board. The limit is 25 cm.
 
+## Fourth round: square pole head, one flat boat picture
+
+The owner chose the scattered receivers for the pole, as a square instead of a disc, and one flat map from the boat with
+colour for height. Still simulation only.
+
+- **Pole head:** 64 pads of 1.3 × 10 mm in 120 × 120 mm, places found by simulated annealing (minimise the strongest false
+  echo over the view and the chirp; 1.5 mm free beside a pad, 32 per half). Six runs ended between −20.9 and −21.4 dB; the
+  old disc scores −13.5 dB. After the agreement check −32 dB (disc −24 dB). At 10 m: 30 cm sideways, 25 cm in height, salmon
+  25 cm above stones 100 %. At 15 m: 50 and 40 cm, 42 %.
+- **Boat front:** two crossed rows of 32 receivers, each with a crossed row of 16 transmitters. An echo counts only where
+  both views see it. The scattered square fails under the boat: the bed leaks everywhere. A single row of 64 smears fish
+  lengthwise. About 4 pictures/s.
+- **Boat result:** salmon 35 cm above the bed shown in 164 of 168 pictures within 2.7 m, 2 of 24 at 3.1 m aside, 5 of 12
+  within 50 cm of a big boulder. Over a boulder's edge it cannot be told from the boulder (same mark in the empty river).
+  About two false marks per picture.
+
 ## What others do
 
 - **ARIS 1200/1800** (salmon counting): 28° × 14° view, 48 or 96 beams, 3–15 pictures/s
