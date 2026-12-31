@@ -146,7 +146,7 @@ class FlsOtaFlasher:
 def main() -> int:
     ap = argparse.ArgumentParser(description="Flash Colorlight i9 ECP5 bitstream over Cat6 FTP UDP (FLS1 OTA)")
     ap.add_argument("bitstream", type=Path, help="Path to compressed .bit file")
-    ap.add_argument("--host", default="10.51.2.10", help="Stake head IP (via Pocket Pod Wi-Fi 6 bridge)")
+    ap.add_argument("--host", default="10.51.2.10", help="Stake head IP (via the Wi-Fi bridge)")
     ap.add_argument("--port", type=int, default=5120)
     ap.add_argument("--no-reboot", action="store_true")
     args = ap.parse_args()

@@ -159,7 +159,7 @@ def _standoffs_for(name: str) -> dict:
     """Return {'F': [(x, y, bore_r)], 'B': [(x, y, bore_r)]} of standoffs landing on this board.
 
     The legacy 32/128-ch carrier / rx-front / rx-adc / tx-board standoff overlays were removed with the
-    archived stake head (ADR-0041); the surviving pocket-poe and 4x64 MIMO boards draw no standoff markers.
+    archived stake head (ADR-0041); the 4x64 MIMO boards draw no standoff markers.
     """
     return {"F": [], "B": []}
 

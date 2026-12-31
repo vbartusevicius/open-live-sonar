@@ -2,7 +2,7 @@
 
 Part choices are the smallest catalogue packages (est.) until the real schematic review; pin numbers follow the
 generic footprints in footprints.py. The legacy 32-ch RX module and TX contact board builders lived here before
-ADR-0041 archived the stake head; the 4x64 MIMO and pocket-poe circuits build their own `Circuit` instances.
+ADR-0041 archived the stake head; the 4x64 MIMO circuits build their own `Circuit` instances.
 """
 
 from dataclasses import dataclass, field

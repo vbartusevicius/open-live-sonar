@@ -1,6 +1,6 @@
 # 0038. Wader-pocket pod architecture, `pocket-poe` PCB, router trade study, and unified ordering BOMs
 
-- Status: Accepted (extends 0036 & 0037)
+- Status: Superseded by 0042 (2026-12-31); only decision 3, the ordering list formats, still applies
 - Date: 2026-11-27
 
 ## Context

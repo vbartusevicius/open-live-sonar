@@ -378,10 +378,6 @@ def resolve_part(board_name: str, ref: str, kind: str) -> PartSpec:
                     or ref in ("C510", "C512", "C514", "C515", "C516", "C517", "C600", "C602", "C610", "C612", "C613")):
                 return LIB["C_100N_X7R"]
 
-    elif board_name == "pocket-poe":
-        from .pocket_poe import resolve_pocket_part
-        return resolve_pocket_part(ref, kind)
-
     elif board_name.startswith("mimo-"):
         from .mimo_catalog import resolve_mimo_part
         return resolve_mimo_part(board_name, ref, kind)

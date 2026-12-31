@@ -224,7 +224,7 @@ export function buildSystemModalHtml(): string {
           <div id="sys-banner" class="status-banner ok">Waiting for head telemetry...</div>
           <div class="setup-grid">
             <div class="setup-card">
-              <span class="lbl-k">Pocket Pod Wi-Fi Bridge</span>
+              <span class="lbl-k">Wi-Fi Bridge</span>
               <div class="mfd-row">
                 <input id="ws-url" class="mfd-input" type="text" value="ws://127.0.0.1:8080" aria-label="Bridge WebSocket URL" />
                 <button id="btn-connect" type="button" class="c-btn active">Connect</button>
@@ -340,7 +340,7 @@ export function buildSystemModalHtml(): string {
               <button id="btn-ota-flash" type="button" class="c-btn active">Install Update</button>
             </div>
             <div class="ota-bar-wrap"><div id="ota-bar" class="ota-bar"></div></div>
-            <div id="ota-status" class="sys-note">Ready. Keep PoE power connected during update.</div>
+            <div id="ota-status" class="sys-note">Ready. Keep the head powered during update.</div>
           </div>
         </section>
 

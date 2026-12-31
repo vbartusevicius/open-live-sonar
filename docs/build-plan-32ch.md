@@ -9,6 +9,8 @@ production build.
 > working tree and preserved in `archive/legacy-32-128ch-2026-12-27.zip`; see `docs/legacy-32-128ch.md` for the
 > board/enclosure data and restore steps. This build plan stays as the fallback reference.
 
+> **2026-12-31 (ADR-0042):** the pocket pod named below was dropped; the head runs from a bought 12.8 V LiFePO4 pack.
+
 ## 1. Where to order every subsystem
 
 All PCB Gerbers, JLCPCB SMD BOM/CPL CSVs, and external BOM CSVs (with verified **Mouser, DigiKey, and TME** SKUs) are

@@ -3,6 +3,8 @@
 Updated 2026-11-21 (ADRs 0009, 0021, 0023, 0026, 0034, 0035, 0036, 0037). Physics: `tools/acoustics/array_budget.py`
 (`docs/acoustics.md`). Prices marked **(est.)** exclude VAT/shipping until formal vendor quotes land.
 
+> **2026-12-31 (ADR-0042):** the pocket pod named below was dropped; the head runs from a bought 12.8 V LiFePO4 pack.
+
 ## 1. Architecture for modular growth (`32 → 64 → 128 ch`)
 
 ```text

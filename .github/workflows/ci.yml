@@ -49,18 +49,6 @@ jobs:
         if: steps.filter.outputs.run == 'true'
         run: docker compose run --rm -T cad "python3 -m pytest -c mechanical/pytest.ini mechanical/tests -q"
 
-      - name: Tessellate printable STLs from committed STEPs
-        if: github.event_name == 'push'
-        run: docker compose run --rm -T cad "python3 mechanical/scripts/export_stls.py --out build/release/stl"
-
-      - name: Upload STL artifacts
-        if: github.event_name == 'push'
-        uses: actions/upload-artifact@v4
-        with:
-          name: fls-stls
-          path: build/release/stl/*.stl
-          retention-days: 7
-
   pcb:
     name: PCB
     runs-on: ubuntu-24.04
@@ -224,11 +212,6 @@ jobs:
 
       - uses: actions/download-artifact@v4
         with:
-          name: fls-stls
-          path: build/release/stl
-
-      - uses: actions/download-artifact@v4
-        with:
           name: fls-fpga-fw
           path: build/release/fpga
 
@@ -244,7 +227,6 @@ jobs:
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           python3 tools/drawings/fpga_signal_flow.py
           python3 tools/package_release.py \
-            --stl-dir build/release/stl \
             --fpga-dir build/release/fpga \
             --app-apk build/app/open-live-sonar-app.apk \
             --out-dir build/release/assets \

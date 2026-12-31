@@ -19,11 +19,6 @@ jobs:
       - uses: actions/checkout@v4
       - run: docker compose pull -q cad
       - run: docker compose run --rm -T cad "python3 -m pytest -c mechanical/pytest.ini mechanical/tests -q"
-      - run: docker compose run --rm -T cad "python3 mechanical/scripts/export_stls.py --out build/release/stl"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: fls-stls-manual
-          path: build/release/stl/*.stl
 
   pcb:
     name: PCB
@@ -80,10 +75,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: fls-stls-manual
-          path: build/release/stl
-      - uses: actions/download-artifact@v4
-        with:
           name: fls-app-manual
           path: build/app
       - run: docker build -f docker/fpga.Dockerfile -t fls-fpga:rel .
@@ -108,7 +99,6 @@ jobs:
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           python3 tools/drawings/fpga_signal_flow.py
           python3 tools/package_release.py \
-            --stl-dir build/release/stl \
             --fpga-dir build/fpga \
             --app-apk build/app/open-live-sonar-app.apk \
             --out-dir build/release/assets \

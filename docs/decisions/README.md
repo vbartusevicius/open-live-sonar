@@ -20,9 +20,10 @@ Consolidated active Architecture Decision Records (obsolete and intermediate ADR
 | 0026 | Finished vendor PZT plate: co-diced conductive λ/4 matching, soft PU face, one-piece 128-ch dicing | Accepted |
 | 0034 | Stake head array & RX module baseline: 1-row 50 mm, 512 kHz, 120° fan, 2×4 split PCB (3-row deferred) | Accepted |
 | 0035 | 5 m mechanical & Z-stack: FDM ASA/ASA-CF shell, SUS304 L-bezel + Hard-PU fill, rectangular carrier, 8 mm SODIMM | Accepted |
-| 0036 | ECP5 Carrier digital, 64 MB HyperRAM, sensors, Cu/Al submersion foil, T568B FTP & Wi-Fi 6 + PoE pocket pod | Accepted |
+| 0036 | ECP5 Carrier digital, 64 MB HyperRAM, sensors, Cu/Al submersion foil, T568B FTP & Wi-Fi 6 + PoE pocket pod | Accepted (pocket pod and PoE dropped by 0042) |
 | 0037 | OR-Tools CP-SAT placement, FastRoute 0.1.14, planar loop pruning, +Y-up views & organized build/BOM layout | Accepted |
-| 0038 | Wader-pocket pod architecture (`Cudy TR3000` + `pocket-poe` PCB, single IP65 ASA shell) & unified ordering BOMs | Accepted |
+| 0038 | Wader-pocket pod architecture (`Cudy TR3000` + `pocket-poe` PCB, single IP65 ASA shell) & unified ordering BOMs | Superseded by 0042 (ordering list formats still apply) |
 | 0039 | Clean-sheet `4×64` Corner-Symmetric Wideband Simultaneous FDM-MIMO prototype branch (`PVDF + OPA2810 + ADS7046 + ECP5`) | Accepted (primary architecture per 0040) |
 | 0040 | `4×64` MIMO primary model; one measurement-first PCB set allowed before G1 bench data | Accepted |
 | 0041 | Archive the legacy 32/64/128-channel stake head from the working tree (ZIP exception to ADR-0006) | Accepted |
+| 0042 | Drop the pocket pod; bought 12.8 V LiFePO4 pack with BMS on the carrier's 12 V connector | Accepted |

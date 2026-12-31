@@ -24,7 +24,7 @@ _DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
 _PASSIVE_KINDS = {  # 2-pin passives/diodes/beads: truth is trivial (pads "1","2"), no table needed
     "r0402", "c0402", "r0603", "c0603", "r0805", "c0805", "r1206", "c1206", "c1812", "c2220", "r1210",
     "r2512", "ind_4x4", "ind_6x6_hv", "ind_12x12_hv", "sod123", "sod123_hv", "smb", "sma_hv", "ptc_1812",
-    "led0805", "jst_xh_4", "jst_ph_2", "jst_ph_6", "wire_pads_4", "term_2p_508",
+    "led0805", "jst_xh_4", "jst_ph_2", "wire_pads_4", "term_2p_508",
     "pvdf_el", "gnd_rail", "gnd_rail_v", "via_s", "jst_xh_2", "ptc_1812", "shld_pad", "sot23_3",
     "tap_pad",
 }

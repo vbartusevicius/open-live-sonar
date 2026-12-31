@@ -1,7 +1,7 @@
 # Mechanical fixing, cartridge sealing, Z-stack, and assembly
 
 Status: Phase 0 baseline, updated 2026-11-21 (ADRs 0023, 0026, 0034, 0035, 0036). Computed numbers come from
-`docker compose run --rm -T cad "python3 mechanical/scripts/build_enclosure.py --report"`. Requirements: `MEC-1` (5 m depth),
+the archived `build_enclosure.py --report` (ADR-0041). Requirements: `MEC-1` (5 m depth),
 `MEC-6` (−2…+30 °C water), `R-PIN-1`.
 
 ## 1. 5 m load path & cartridge front seal (zero ceramic clamping preload)

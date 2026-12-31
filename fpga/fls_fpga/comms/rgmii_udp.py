@@ -55,7 +55,7 @@ class RgmiiUdpTransmitter(Elaboratable):
 
         # 42-byte Ethernet(14) + IPv4(20) + UDP(8) header template (10.51.2.10 -> 10.51.2.255)
         hdr_init = [
-            0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,  # Dst MAC broadcast (wader-pocket AP bridge)
+            0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,  # Dst MAC broadcast (Wi-Fi AP bridge)
             0x02, 0x46, 0x4C, 0x53, 0x00, 0x01,  # Src MAC locally administered FLS
             0x08, 0x00,                          # EtherType IPv4
             0x45, 0x00, 0x00, 0x38,              # [16..17] patched dynamically with ip_total_len

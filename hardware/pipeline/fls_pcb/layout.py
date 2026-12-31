@@ -1,4 +1,4 @@
-"""Axis-aligned rectangle helper shared by the 4x64 MIMO and pocket-poe circuit placers (pure Python, no KiCad)."""
+"""Axis-aligned rectangle helper for the 4x64 MIMO circuit placers (pure Python, no KiCad)."""
 
 from dataclasses import dataclass
 

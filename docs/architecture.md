@@ -9,8 +9,8 @@ before Gate-G1 data only after electrical, assembly, supply, firmware and owner-
 
 | Head | Configuration | Status |
 | --- | --- | --- |
-| **`4×64` MIMO head** | `64×` PVDF-on-PCB RX + `4×` corner PZT-4 TX, simultaneous `400–795 kHz` FDM CHIRPs, ECP5 in-head DDC, Cat6 to pocket pod | **Primary** |
-| **Legacy Stake head** | **512 kHz, 120° fan**, modular `32 → 64 → 128` ch on stake / pole / boat clamp; potted Cat6 to `Wi-Fi 6` pod | Fallback |
+| **`4×64` MIMO head** | `64×` PVDF-on-PCB RX + `4×` corner PZT-4 TX, simultaneous `400–795 kHz` FDM CHIRPs, ECP5 in-head DDC, Cat6 to the dry side, `12 V` from a bought LiFePO4 pack (ADR-0042) | **Primary** |
+| **Legacy Stake head** | **512 kHz, 120° fan**, modular `32 → 64 → 128` ch on stake / pole / boat clamp; potted Cat6 to the dry side | Fallback |
 | **Float puck** | Castable Ø ≈ 78 mm, ≤ 150 g, `16 → 32` ch ~512 kHz ±30° down-looking fan, Li-ion + Qi, Wi-Fi raw I/Q to phone WASM | Secondary (P2) |
 
 ## 2. Primary `4×64` MIMO architecture
@@ -20,6 +20,8 @@ See ADR-0039 and `docs/mimo-virtual-array.md` for the authoritative primary arra
 numbers because the primary PCB implementation is still under audit and no measured hardware exists.
 
 ## 3. Legacy fallback Stake head: end-to-end block diagram
+
+The wader-pocket pod in this drawing, with its PoE and power bank, was dropped by ADR-0042.
 
 ```text
  WET STAKE HEAD (5 m FDM ASA / ASA-CF shell, SUS304 L-bezels)          CABLE (5–10 m)    WADER-POCKET POD              PHONE / TABLET
@@ -83,7 +85,7 @@ numbers because the primary PCB implementation is still under audit and no measu
  fpga/ (ECP5 gateware: SPI capture, cal weights, CHIRP FIR, bistatic Fresnel-FFT, CF, 16–32 ping Doppler; cocotb vs dsp/)
         │ 1000BASE-T UDP (beam+Doppler frames 20–40 Mbit/s, or 24-bit raw I/Q 197 Mbit/s)
         ▼
- Wader-Pocket Wi-Fi 6 Pod (MT7981 OpenWrt AP bridge; or optional bank/ ESP32-P4 recorder)
+ Wi-Fi router as AP bridge (model open, ADR-0042; or optional bank/ ESP32-P4 recorder)
         ▼ 5 GHz Wi-Fi 6, versioned binary protocol (docs/protocol.md)
  app/ (TypeScript + Capacitor Android): dsp/ in WASM for TVG, clutter, IMU stabilisation, CFAR, tracking, WebGL2 UI
  dsp/ (pure portable C++20): golden reference for fpga/, native tools/replay & sim/, and WASM for app/ & Float
@@ -95,7 +97,7 @@ numbers because the primary PCB implementation is still under audit and no measu
 | --- | --- |
 | `docs/`, `docs/decisions/` | Architecture, physics, RFQ, build plan, requirements, risks, and consolidated ADRs |
 | `tools/` | `acoustics/array_budget.py`, `drawings/*.py` (MIMO & FPGA SVGs), `check_docs.py`, `package_release.py` |
-| `mechanical/` | CadQuery parametric pocket-pod enclosure, Z-stack & tolerance budgets |
+| `mechanical/` | CadQuery parametric `4×64` head enclosure |
 | `hardware/pipeline/` | Schematic-as-code, OR-Tools CP-SAT placers, FastRoute 0.1.14 + `clean_tracks`, fab/view exporters |
-| `build/` *(git-ignored)* | `pcb/mimo-4x64/<board>/` (4x64 boards and `pocket-poe`, + `fab/`), `pcb/mimo-4x64/views/<board>/`, `mechanical/pocket-pod/`, `drawings/fpga/` |
+| `build/` *(git-ignored)* | `pcb/mimo-4x64/<board>/` (4x64 boards, + `fab/`), `pcb/mimo-4x64/views/<board>/`, `mechanical/mimo-4x64/`, `drawings/fpga/` |
 | *Planned (create on start)* | `spec/`, `bench/`, `dsp/`, `fpga/`, `app/`, `sim/`, `bank/`, `puck/`, `test-data/` |

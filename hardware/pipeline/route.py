@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """KiCad side of routing (eda image): export the Specctra DSN, or import the router's SES and run the DRC.
 
-    hardware/pipeline/route.sh tx-board [seconds]          # export → router → import + DRC
-    docker compose run --rm -T eda "python3 hardware/pipeline/route.py export build/pcb/mimo-4x64/pocket-poe/pocket-poe.kicad_pcb"
-    docker compose run --rm -T eda "python3 hardware/pipeline/route.py import build/pcb/mimo-4x64/pocket-poe/pocket-poe.kicad_pcb"
+    hardware/pipeline/route_mimo.sh mimo-rx-32 [seconds]   # export → router → import + DRC
+    docker compose run --rm -T eda "python3 hardware/pipeline/route.py export build/pcb/mimo-4x64/mimo-rx-32/mimo-rx-32.kicad_pcb"
+    docker compose run --rm -T eda "python3 hardware/pipeline/route.py import build/pcb/mimo-4x64/mimo-rx-32/mimo-rx-32.kicad_pcb"
 """
 
 import json
@@ -16,7 +16,7 @@ import pcbnew
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bench_score import score  # noqa: E402
 from fls_pcb import ses as ses_io  # noqa: E402
-from fls_pcb.nets import CARRIER_PWR_NETS, HV_NETS, QUIET_NETS  # noqa: E402
+from fls_pcb.nets import CARRIER_PWR_NETS, HV_NETS  # noqa: E402
 from fls_pcb.mimo_4x64 import MIMO_HVN_NETS, MIMO_HVP_NETS, MIMO_HVX_NETS  # noqa: E402
 
 
@@ -63,15 +63,11 @@ def main() -> None:
         sclk = [n for n in ("S1_CLK_IN", "S1_LO_S0", "S1_LO_S1", "VCM_OUT")
                 if n in net_names] if "S4_CLK_IN" not in net_names else []
         quiet = [n for n in ("CLKIN", "CLK_IN", "CLKIN_DRV", "SCLK", "SCLK_IN", "SCLK_DRV",
-                             "LO_S0", "LO_S1", "LO_S0_IN", "LO_S1_IN", "LO_S0_DRV", "LO_S1_DRV", *QUIET_NETS)
+                             "LO_S0", "LO_S1", "LO_S0_IN", "LO_S1_IN", "LO_S0_DRV", "LO_S1_DRV")
                  if n in net_names and n not in mclk]
-        hi_cur = [n for n in ("BAT_B1", "BAT_B2", "BAT_B3", "VBUS_F", "VBUS_PRE", "VBUS_SW",
-                              "B5_SW", "+5V_TR", "POE_F", "POE_SH", "POE_PLUS") if n in net_names]
-        qfn_cur = [n for n in ("VBUS_IN", "VBAT_4S", "VSYS_NVDC", "CHG_SW1", "CHG_SW2", "CHG_PMID") if n in net_names]
-        poe_pair = [n for n in ("CAT_D2_P", "CAT_D2_N", "CAT_D3_P", "CAT_D3_N") if n in net_names]
         pwr = [n for n in ("+5VA", "+5V_IN", "+3V3", "+3V3_IN", "AVDD", "DVDD", "VCM", "VCM_IN", *CARRIER_PWR_NETS)
-               if n in net_names and n not in quiet and n not in mclk and n not in hi_cur and n not in qfn_cur]
-        special = set(hv + mimo_hv + hi_cur + qfn_cur + poe_pair + pwr + quiet + mclk)
+               if n in net_names and n not in quiet and n not in mclk]
+        special = set(hv + mimo_hv + pwr + quiet + mclk)
         if special:
             def _strip(m):
                 toks = [t for t in m.group(1).split() if t not in special and t.strip('"') not in special]
@@ -107,17 +103,6 @@ def main() -> None:
                 rule_at = txt.find("(rule", start)
                 assert rule_at >= 0, f"{cname},Default rule block missing from DSN"
                 txt = txt[:rule_at + 5] + f" {rule}" + txt[rule_at + 5:]
-        if hi_cur:
-            q_hc = " ".join(f'"{n}"' if any(c in n for c in "+-") else n for n in hi_cur)
-            cls += (f'    (class HighCurrent {q_hc}\n      (circuit (use_via "Via[0-3]_400:200_um"))\n'
-                    f'      (rule (width 700) (clearance 140) (clearance 103 (type wire_smd)) (clearance 103 (type via_smd))))\n')
-        if qfn_cur:
-            q_qc = " ".join(f'"{n}"' if any(c in n for c in "+-") else n for n in qfn_cur)
-            cls += (f'    (class QfnPower {q_qc}\n      (circuit (use_via "Via[0-3]_400:200_um"))\n'
-                    f'      (rule (width 420) (clearance 120) (clearance 103 (type wire_smd)) (clearance 103 (type via_smd))))\n')
-        if poe_pair:
-            cls += (f'    (class PoEPair {" ".join(poe_pair)}\n      (circuit (use_via "Via[0-3]_400:200_um"))\n'
-                    f'      (rule (width 320) (clearance 120) (clearance 103 (type wire_smd))))\n')
         if pwr:
             q_pwr = " ".join(f'"{n}"' if any(c in n for c in "+-") else n for n in pwr)
             cls += f'    (class Power {q_pwr}\n      (circuit (use_via "Via[0-3]_400:200_um"))\n      (rule (width 240) (clearance 103)))\n'

@@ -68,11 +68,11 @@ array of 32-channel modules described in older rows.
 
 | ID | P | Requirement | Acceptance | V |
 | --- | --- | --- | --- | --- |
-| PWR-1 | P0 | Dry box + head run from a USB-C PD power bank (12 V trigger); P1 also 12 V boat power (10–16 V, reverse-polarity protected) | full function at 9 V PD and 12 V | B |
-| PWR-2 | P0 | Runtime | ≥ 12 h on a 74 Wh power bank at 32 ch (goal 20 h) | B |
+| PWR-1 | P0 | Head runs from a bought 12.8 V LiFePO4 pack with BMS through the 12 V connector (10–16 V, reverse-polarity protected), 3 A fuse at the pack (rev. 2026-12-31, ADR-0042; before: USB-C PD power bank) | full function at 10 V, 12.8 V and 16 V | B |
+| PWR-2 | P0 | Runtime | ≥ 12 h on the bought pack (goal 20 h); capacity to be chosen (rev. 2026-12-31, ADR-0042; before: 74 Wh power bank at 32 ch) | B |
 | PWR-3 | P0 | TX inhibit out of water and on over-temperature | inhibit within 1 ping | B |
 | PWR-4 | P0 | Head power ≤ 2 W at 32 ch, ≤ 3 W at 128 ch | measured | B |
-| LNK-1 | P0 | Potted fixed shielded Cat6 head → dry box, 5–10 m: beam frames on 100BASE-TX, passive PoE on spare pairs; Gigabit raw I/Q to a laptop for development; no connector in water | error-free 1 h at the 128-ch beam rate (83 Mbit/s) | B/T |
+| LNK-1 | P0 | Potted fixed shielded Cat6 head → dry box, 5–10 m: beam frames on 100BASE-TX, power on a separate two-core cable (rev. 2026-12-31, ADR-0042); Gigabit raw I/Q to a laptop for development; no connector in water | error-free 1 h at the 128-ch beam rate (83 Mbit/s) | B/T |
 | LNK-2 | P0 | Dry box → app Wi-Fi 6 (2.4 GHz, ESP32-C6), 1–10 m, decimated + compressed beam frames | ≥ 15 fps, no dropped frames at 10 m | B |
 
 ## 7. Mechanical and environment

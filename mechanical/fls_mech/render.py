@@ -1,7 +1,7 @@
 """Previews as SVG only: exploded hidden-line view coloured by maker.
 
 The legacy filled 2D section renderer (`section_svg` / `cut_faces` / `render_all`) lived here before ADR-0041
-archived the stake head; the surviving 4x64 MIMO and pocket-pod CAD use only the HLR exploded view below.
+archived the stake head; the surviving 4x64 MIMO CAD uses only the HLR exploded view below.
 """
 
 import math
