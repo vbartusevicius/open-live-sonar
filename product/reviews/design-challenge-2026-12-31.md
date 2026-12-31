@@ -1,0 +1,109 @@
+# Concept review, 2026-12-31: which sonar to build
+
+Status: **waiting for the owner's choice.** Nothing here has been measured on hardware. Figures are calculated or
+simulated unless a source is linked; "est." is an estimate.
+
+## The scene that decides
+
+Owner on the river bank, water about 1 m deep, head on a pole in the river bed, turned to the river centre. They want
+to see salmon near stones and the bed, the layers in which other fish swim, and separate fish. A 90° view is
+enough. Assumed range: 2–12 m must work, 15 m is the goal (not yet confirmed by the owner).
+
+## Recommendation
+
+1. **Stop the present `4×64` design** (four frequency bands from four corners). Order none of its boards.
+2. **If we build, build the crossed layout:** one band near 600 kHz, a horizontal row of 64 receivers and a vertical row
+   of 8 transmitters that sends height beams in turn. 12 transmitters are the option for finer height.
+3. **Before any large board:** try a ready-made live sonar at the same spot, then build a small 8-receiver,
+   4-transmitter test board.
+4. **Treat it as a personal project for now.** The margin at 50 units is about 42 % (est.) and no demand is proven.
+
+## Why the present design goes
+
+It gets its sharpness by adding four bands as if each echo kept a fixed phase between them. That holds for one point.
+
+| At 20 m, 600 kHz region | Sideways beam | False echoes beside the object |
+|---|---|---|
+| Present, single point | 0.90° | −33 dB |
+| Present, object 1 cm deep in range | 1.80° | −16 dB |
+| One transmitter, 64 receivers, any depth | 2.10° (1.64° with a better weighting) | −31 dB (−30 dB) |
+
+- Height from the four bands is also unreliable: at 10 m a compact fish gives 2 cm median error, but 33 cm in the worst
+  10 % of cases.
+- Its receivers are 50 mm tall and see only about 2.4° in height, so about one layer.
+- Limit of this result: it assumes independent echoes, which is too pessimistic for a fish seen exactly side-on.
+
+## Can height be separated in 1 m of water?
+
+Own image-source simulation: direct, surface and bed paths, four pings averaged, head at 0.5 m, no electrical noise.
+Share of cases in which two equal fish, one above the other, show as two (rippled surface / calm surface):
+
+| Transmit row | Distance | 30 cm apart | 40 cm | 50 cm | 60 cm |
+|---|---|---|---|---|---|
+| 4 bars, 48 mm, 2.8° | 5 m | 6 / 5 % | 95 / 99 % | 100 % | 100 % |
+| | 10 m | 0 % | 0 % | 0 % | 9 / 20 % |
+| | 15 m | 0 % | 0 % | 0 % | 0 % |
+| 8 bars, 80 mm, 1.7° | 5 m | 100 % | 100 % | 100 % | 100 % |
+| | 10 m | 0 % | 20 / 11 % | 100 % | 100 % |
+| | 15 m | 0 % | 0 % | 0 % | 45 / 65 % |
+| 12 bars, 100 mm, 1.4° | 5 m | 100 % | 100 % | 100 % | 100 % |
+| | 10 m | 6 / 0 % | 100 % | 100 % | 100 % |
+| | 15 m | 0 % | 1 / 0 % | 42 / 35 % | 99 / 100 % |
+
+**A salmon 20 cm above the bed, directly over a stone 10 dB brighter, at 10 m:** seen in 15–38 % of cases with every
+row, where 10 % would be chance. Height cannot show it. Movement, shadow or a gap to the side must. With the fish 50 cm
+above the bed, 8 or 12 bars show it at 10 m in all cases, also over a stone 20 dB brighter.
+
+## What others do
+
+- **ARIS 1200/1800** (salmon counting): 28° × 14° view, 48 or 96 beams, 3–15 pictures/s
+  ([1200](http://www.soundmetrics.com/products/aris-sonars/ARIS-Explorer-1200/016623-A-ARIS-Explorer-1200-Specifications),
+  [1800](http://www.soundmetrics.com/products/aris-sonars/ARIS-Explorer-1800/016622-A-ARIS-Explorer-1800-Specifications)).
+  One tall beam: no height for each fish.
+- **Alaska river practice:** at shallow sites the beam fills the water from bed to surface, aimed 1–1.5° down, and 4° down
+  where the surface echo was strong. The authors expect a narrower vertical beam to help there
+  ([ADF&G 2009](https://www.adfg.alaska.gov/fedaidpdfs/fms09-03.pdf)). A 2° lens is used on the Sheenjek River to reduce
+  surface and bed echoes ([ADF&G 2025](https://www.adfg.alaska.gov/FedAidPDFs/FDS25-25.pdf)).
+- **Water Linked Sonar 3D-15:** 90° × 40°, 0.85° × 1.6°, 15 m, 5 pictures/s at 1.2 MHz
+  ([datasheet](https://waterlinked.com/datasheets/sonar-3d-15)), listed at
+  [$32,790, "not available for sale"](https://waterlinked.com/shop/wl-21045-2-sonar-3d-15-689).
+- **Crossed rows** are an established way to get 3-D ([IEEE](https://ieeexplore.ieee.org/document/7003133/),
+  [Seapix](https://arxiv.org/pdf/2303.17979)).
+- **Open source:** no other open imaging-sonar hardware was found. Useful software and data: 1,500 annotated ARIS salmon
+  videos ([Caltech](https://data.caltech.edu/records/1y23m-j8r69)) and simulators with approximate multipath
+  ([survey](https://arxiv.org/pdf/2606.06130)).
+
+## Options
+
+| | Present, repaired | Crossed layout (B) | Crossed, 4 bars (A) | Ready-made live sonar |
+|---|---|---|---|---|
+| Sideways at 10 m | 16–32 cm, false echoes | 29 cm | 29 cm | not checked |
+| Height | unreliable | two fish 50 cm apart at 10 m | 60 cm often fails at 10 m | slice or fan, not both |
+| View | 90° | 90°, about 11 pictures/s at 12 m | 90° | 39° (PingLive Mini) |
+| Parts, est. | €1,100–1,400 | €1,200–1,500 | €1,100–1,300 | €750–2,700 |
+| Works first time, reviewer's guess | 10 % | 45 % | 45 % | 85 % |
+| Verdict | reject | **ADOPT, in stages** | fallback | **try first** |
+
+Three structural taxes of the present design: phase between bands (drives five boards and 737 Mbit/s), hand-fitted and
+off-board parts at 30 % of cost, and a full board set before any acoustic measurement.
+
+## Steps and stop rules
+
+| Step | Money, est. | Continue if | Stop if |
+|---|---|---|---|
+| 1. Ready-made live sonar at the spot | borrow, or about €750 and resell | it leaves out what the owner needs | it already shows salmon and layers well enough |
+| 2. Small board, 8 receivers, 4 transmitters | €450–550 | film at least 16 µV/Pa and ±2 dB; neighbours −25 dB; noise ≤ 12 nV/√Hz; ball height within 5 cm at 5 m | film fails twice |
+| 3. 64 receivers, 8 transmitters, lake | €600–800 | two balls 50 cm apart in height seen at 10 m | side lobes above −22 dB after calibration |
+| 4. River, braced pole | €100 | fish-sized target 40 cm above stones seen at 10 m | the bed hides it even when it moves |
+
+Changed from the reviewer's plan: the €110 test of phase between bands is left out. It only serves the design we drop.
+
+## Not checked
+
+- Patents: needed before any sale or kit. EP3945347B1 (Navico) is one to screen.
+- Using sonar for salmon in Lithuania in closed periods: ask AAD in writing.
+- Ready-made units in 1 m of stony river: no report found. Shop prices come mostly from search results.
+- Bubbles, plants, pole shake, uneven bed and electrical noise are not in the height simulation.
+- PVDF film on a circuit board near 600 kHz: no published measurement found.
+
+Circuit faults of the present boards: `circuit-audit-2026-12-31.md`.
