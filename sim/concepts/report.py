@@ -10,7 +10,7 @@ def table(files=None, rate=RATE):
     G = defaultdict(list)
     for fn in files or sorted(glob.glob("out/*.jsonl")):
         for l in open(fn):
-            o = json.loads(l); G[(o["use"], o["depth"], o["h"], o.get("bed", "normal"), o.get("fish", "salmon"), o.get("swim", 0), o.get("shake", 1))].append(o)
+            o = json.loads(l); G[(o["use"], o["depth"], o["h"], o.get("bed", "normal"), o.get("fish", "salmon"), o.get("swim", 0), o.get("shake", 1), " ".join(f"{k}={o[k]}" for k in ("live", "leaves", "surface", "weak") if k in o))].append(o)
     rows = []
     for key, v in G.items():
         area = sum(o["area"] for o in v)
@@ -24,5 +24,5 @@ def table(files=None, rate=RATE):
 
 if __name__ == "__main__":
     print(f"{'use':20s}depth  h   bed    fish   swim shake | score         found   +/-   n   <7.5m >7.5m")
-    for (u, d, h, b, f, sw, sh), s, p, se, n, a, c in sorted(table(), key=lambda r: (r[0][0], r[1], r[0][1:])):
-        print(f"{u:20s}{d:4.1f} {h:4.2f} {b:7s}{f:7s}{sw:4.1f} {sh:4.0f} | {s:14s}{100*p:4.0f} % {100*se:3.0f}  {n:4d}  {100*a:4.0f}  {100*c:4.0f}")
+    for (u, d, h, b, f, sw, sh, x), s, p, se, n, a, c in sorted(table(), key=lambda r: (r[0][0], r[1], r[0][1:])):
+        print(f"{u:20s}{d:4.1f} {h:4.2f} {b:7s}{f:7s}{sw:4.1f} {sh:4.0f} | {s:14s}{100*p:4.0f} % {100*se:3.0f}  {n:4d}  {100*a:4.0f}  {100*c:4.0f}  {x}")

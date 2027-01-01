@@ -46,7 +46,7 @@ class World:
     def __init__(s, seed, rv, box):
         s.rng = np.random.default_rng(seed); s.rv, s.box = rv, box
         s.Z = S.heightmap(s.rng, rv, *box); s.Z -= np.median(s.Z)
-        s.P, s.N, s.w = S.bed_scatterers(s.rng, s.Z, box[0], box[2]); s.sub = int(s.rng.integers(1 << 30))
+        s.P, s.N, s.w = S.bed_scatterers(s.rng, s.Z, box[0], box[2]); s.sub = int(s.rng.integers(1 << 30)); s.drift = None
 
     def frame(s, d, o, R, fish, sway=(0, 0, 0), bend=0., near=None, surf=True, cull=None, tick=0):
         """(empty, with fish) captures at one pose; tick changes noise and surface ripples between pictures."""
@@ -58,7 +58,9 @@ class World:
         bedz = S.z_at(s.Z, s.box[0], s.box[2], fish.pos[0], fish.pos[1]); arg = (o, s.Z, S.G, s.box[0], s.box[2])
         cen = np.array([fish.pos[0], fish.pos[1], bedz + fish.pos[2]]) + np.asarray(sway)
         fp, fw, ell = S.fish_scatterers(np.random.default_rng(s.sub + 1), fish, cen, o, bend=bend)
-        see = E.visible(P, *arg); P, A = P[see], A[see]; hid = ~E.visible(P, *arg, ell); fw = fw * E.visible(fp, *arg)
+        see = E.visible(P, *arg); P, A = P[see], A[see]
+        if s.drift is not None: P, A = np.vstack([P, s.drift[0]]), np.r_[A, s.drift[1]]
+        hid = ~E.visible(P, *arg, ell); fw = fw * E.visible(fp, *arg)
         return d.capture(P, A, o, R, rng, s.rv.depth, s.rv.surface if surf else 0., (hid, fp, fw))
 
 
@@ -66,7 +68,7 @@ def smooth_range(I, dr, m=.04):
     return uniform_filter(I, [1] * (I.ndim - 1) + [max(1, round(m / dr))])
 
 
-def pole(seed, rv, dname, mode, fish, tilt=-4., K=1, head=.55, half=28., swim=0.0, shake=1.0):
+def pole(seed, rv, dname, mode, fish, tilt=-4., K=1, head=.55, half=28., swim=0.0, shake=1.0, live=1.0, leaves=0.0):
     """Head on a pole at x=0. mode: 'plan' (fan flat) or 'forward' (fan upright, aimed at the fish +/- 5 deg)."""
     d = CAT[dname]; w = World(seed, rv, (-.5, 12.6, -6.8, 6.8)); rng = np.random.default_rng(seed + 9)
     o0 = np.array([0, 0, max(rv.depth * head, .35)]); fl = mode == "forward"
@@ -83,11 +85,14 @@ def pole(seed, rv, dname, mode, fish, tilt=-4., K=1, head=.55, half=28., swim=0.
     dirs = (np.cos(els)[None, :, None] * np.cos(b)[:, None, None] * R[0] + np.cos(els)[None, :, None] * np.sin(b)[:, None, None] * R[1]
             + np.sin(els)[None, :, None] * R[2])
     pix = o0 + r[:, None, None, None] * dirs[None]
+    n = rng.poisson(leaves * 12 * 13) if leaves else 0                # drifting leaves: -42 dB each, 0.5 m/s downstream
+    LV, LA = np.c_[rng.uniform(.8, 12.5, n), rng.uniform(-6, 7, n), rng.uniform(.3, rv.depth - .1, n)], 10 ** (-42 / 20) * np.exp(2j * np.pi * rng.random(n))
     for q in range(K):
         j = rng.normal(size=3) * shake if K > 1 else np.zeros(3); ph = 2 * np.pi * 1.7 * .2 * q
         az, el = aim + np.radians(.15) * j[0], np.radians(tilt) + np.radians(.10) * j[1]; o = o0 + [0, .003 * j[2], 0]
-        sw = (.02 * np.sin(ph * .31), swim * .2 * (q - K / 2), 0) if K > 1 else (0, 0, 0)
-        for s, cap in zip(st, w.frame(d, o, rot(az, el, fl), fish, sw, .06 * np.sin(ph) if K > 1 else 0., tick=q)): s.append(d.image(cap, pix))
+        sw = (.02 * live * np.sin(ph * .31), swim * .2 * (q - K / 2), 0) if K > 1 else (0, 0, 0)
+        if leaves: w.drift = (LV - [0, .5 * .2 * q, 0], LA)
+        for s, cap in zip(st, w.frame(d, o, rot(az, el, fl), fish, sw, live * .06 * np.sin(ph) if K > 1 else 0., tick=q)): s.append(d.image(cap, pix))
     gx, gy = r[:, None] * np.cos(aim + 0 * b if fl else b), r[:, None] * np.sin(aim + 0 * b if fl else b); dl = np.radians(.6) * 6.
     hh = o0[2] + r[:, None] * (np.sin(np.radians(tilt)) * np.cos(b) + np.cos(np.radians(tilt)) * np.sin(b)) if fl else None
     res = {}
@@ -107,11 +112,11 @@ def pole(seed, rv, dname, mode, fish, tilt=-4., K=1, head=.55, half=28., swim=0.
     return res, area
 
 
-def boat_down(seed, rv, dname, fish, channels=(0.,), half=0., step=.10, length=3.0, cover=None):
+def boat_down(seed, rv, dname, fish, channels=(0.,), half=0., step=.10, length=3.0, cover=None, roll_deg=1.5):
     """Boat moves upstream over the fish; sonar looks down. half: across-track view (deg) of an array."""
     d = CAT[dname]; w = World(seed, rv, (-4, 4, -3.5, 3.5)); rng = np.random.default_rng(seed + 9)
     b = np.radians(np.arange(-half, half + .1, 2.)) if half else np.zeros(1); r = np.arange(.5, rv.depth + 1.2, .012); ys = np.arange(-length / 2, length / 2, step)
-    roll = np.radians(1.5) * np.sin(2 * np.pi * .7 * ys / .5 + rng.uniform(0, 6)); xo = .03 * np.sin(2 * ys + 1)
+    roll = np.radians(roll_deg) * np.sin(2 * np.pi * .7 * ys / .5 + rng.uniform(0, 6)); xo = .03 * np.sin(2 * ys + 1)
     prof = np.zeros((2, len(ys), len(channels) * len(b), len(r))); gx, gy = np.zeros(prof.shape[1:]), np.zeros(prof.shape[1:])
     near = np.hypot(1.25 * rv.depth * np.tan(np.radians(max(half, 14))), .4) + .3
     for i, y in enumerate(ys):
@@ -122,7 +127,7 @@ def boat_down(seed, rv, dname, fish, channels=(0.,), half=0., step=.10, length=3
             for q, cap in enumerate(w.frame(d, o, R, fish, near=near, surf=False, cull=(2, .35))): prof[q, i, s] = d.image(cap, pix)
     res = {}; om = OMEGA[dname]
     for tag, I in zip(("empty", "fish"), prof):
-        g = gap(smooth_range(I, .012, .036), r, om, d.sigma * 1.8); res[tag] = {"gap": peaks(uniform_filter(g, (5, 1, 5)), gx, gy)}
+        g = gap(smooth_range(I, .012, .036), r, om, d.sigma * 1.8); res[tag] = {"gap": peaks(uniform_filter(g, (max(1, round(.5 / step)), 1, 5)), gx, gy)}
     width = cover or 2 * rv.depth * .9 * np.tan(np.radians(half)); return res, width * length
 
 

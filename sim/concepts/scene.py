@@ -67,6 +67,7 @@ def bed_amp(P, N, w, o, mu_db):
     return w * 10 ** (mu_db / 20) * np.maximum(c, 0)        # Lambert: sigma = mu sin^2(grazing) dA
 
 
+WEAK_DB = 0.0                       # stress test: fish weaker than published
 BODY = np.array([.5, .11, .065])   # half axes / length: along, vertical, width  (0.72 m fish: 16 cm high, 9 cm wide)
 
 
@@ -88,6 +89,6 @@ def fish_scatterers(rng, f, centre, o, n=60, bend=0.0):
     P = (centre + np.outer(u * .5 * L, h) + np.outer(lat * BODY[2] * L + bend * np.maximum(-u, 0) ** 2, side)
          + np.outer(ver * BODY[1] * L, [0, 0, 1]))
     los = (centre - np.asarray(o)) / np.linalg.norm(centre - np.asarray(o))
-    ts = fish_ts(L, los @ h, los[2] ** 2)
+    ts = fish_ts(L, los @ h, los[2] ** 2) - WEAK_DB
     w = (rng.normal(size=n) + 1j * rng.normal(size=n)) / np.sqrt(2 * n)
     return P, w * 10 ** (ts / 20), (centre, h[:2], BODY * 0 + [.5 * L, BODY[2] * L, BODY[1] * L])
