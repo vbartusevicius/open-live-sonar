@@ -108,4 +108,7 @@ Measure one piece before cutting the rest.
 | 4. The other 56 elements, case, pole | 220 | | |
 
 Step 3 replaces the EUR 480 test with a bought transducer: its parts go into the sonar. Shipping is included; the reserve comes on top.
+**Pole:** the current twists the longer head about four times as hard. At 0.6 m/s a 4 m steel pole then turns about 0.13 degrees in gusts instead of 0.08 (calculated).
+The large head still found 83 % of 25 cm fish at 25 m with 0.45 degrees of shake (6 rivers).
+
 The weakness stays the same as before: large humps in the bed hide fish, whatever the head costs.
