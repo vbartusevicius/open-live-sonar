@@ -88,11 +88,10 @@ boards failed the [circuit audit](circuit-audit-2026-12-31.md), so the electroni
 - **Weaker pulse:** ten times less power looks safe, so the transmitter can be simple.
 - **Cheap stand:** the worst place to save. Shake costs detections.
 
-## Before building: one small river test
+## Before building: a river test in two steps
 
-The result hangs on three assumptions: how much stones flicker in Neris water, the echo strength that arrives from 48 m,
-and how much of the bed is in shadow. One transmitter and 4 receivers on a stand can measure all three for about
-EUR 300 (est.). Stop if a moved 25 cm dead fish at 25 m is not found in 8 of 10 blind tries.
+First log the water temperature (about EUR 75), then listen to a dead fish at 25 m with a bought transducer (about EUR 445).
+Parts, prices and the results that mean build or stop: [river test plan](river-test-2027-01-01.md).
 
 ## Swirling water, product options within 12 m
 

@@ -33,9 +33,10 @@ def track(s, r, a, R, b, dt, still, g=.12, vmax=1.2):
     return T.peaks(best, X, Y, max(.5, b))
 
 
-def far(seed, rv, dname, fish, R, K=4, swim=0., live=1., shake=1., tilt=-1.5, chirp=18., water=None, head=.55):
+def far(seed, rv, dname, fish, R, K=4, swim=0., live=1., shake=1., tilt=-1.5, chirp=18., water=None, head=.55, pulse=None, raw=False):
     """Fish near range R. swim: m/s along its heading. chirp: extra dB over noise from a long coded pulse (generous)."""
     d = custom(dname) if "/" in dname else copy.copy(T.CAT[dname]); d.noise_db -= chirp
+    if pulse: d.sigma, d.dr = pulse, .6 * pulse                                    # a plain tone burst instead of a coded pulse
     if tilt is None: tilt = np.degrees(np.arctan2(min(.35, fish.pos[2] + .15) - max(rv.depth * head, .35), R))      # aimed at the bed zone
     b = spot(d, R); half = max(3., 3.2 * b); rng = np.random.default_rng(seed + 9)
     r0, r1 = R - 2.2, R + 2.2; d.rmin, d.rmax = max(r0 - .3, .7), r1 + .3; d.blank = 0.
@@ -51,6 +52,7 @@ def far(seed, rv, dname, fish, R, K=4, swim=0., live=1., shake=1., tilt=-1.5, ch
         j = rng.normal(size=3) * shake; ph = 2 * np.pi * .3 * k; w.water.t = k * wat.dt; o = o0 + [0, .003 * j[2], 0]
         sw = np.r_[h * swim * wat.dt * (k - (K - 1) / 2), 0.] + [.02 * g * live * np.sin(ph * .31), 0, 0]
         for s, c in zip(st, w.frame(d, o, T.rot(np.radians(.15) * j[0], np.radians(tilt) + np.radians(.1) * j[1]), fish, sw, live * .06 * g * np.sin(ph), tick=k)): s.append(d.image(c, pix))
+    if raw: return st, r, a, b
     res = {}; dl = R * (a[1] - a[0]); size = (.12, max(.4, b)); ring = (1.4, max(2.6, 4 * b))
     for tag, s in zip(("empty", "fish"), st):
         s = np.array(s); res[tag] = {"bright": T.peaks(T.cfar(s.mean(0), .02, dl, size, ring)[0], gx, gy, max(.5, b)), "motion": T.peaks(T.cfar(np.sqrt(s).var(0), .02, dl, size, ring)[0], gx, gy, max(.5, b))}

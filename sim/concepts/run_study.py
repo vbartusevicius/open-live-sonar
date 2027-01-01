@@ -13,7 +13,7 @@ BED = {"normal": {}, "rough": dict(stones=6, boulders=.15, dune=.10), "bright": 
 
 
 WATER = {"still": W.Water(flow=0, swirl=0, temp=0, sv=-120), "calm": W.Water(), "silty": W.Water(sv=-50.), "bubbly": W.Water(sv=-40., patchy=1.5),
-         "weir": W.Water(sv=-30., patchy=1.5), "swirls": W.Water(swirl=.25, temp=.05), "hot": W.Water(swirl=.25, temp=.20),
+         "mid": W.Water(swirl=.17, temp=.03), "flowonly": W.Water(swirl=.25), "warmonly": W.Water(temp=.05), "weir": W.Water(sv=-30., patchy=1.5), "swirls": W.Water(swirl=.25, temp=.05), "hot": W.Water(swirl=.25, temp=.20),
          "bad": W.Water(swirl=.25, temp=.05, sv=-40., patchy=1.5)}
 
 
@@ -127,6 +127,8 @@ PARTS = {
     "scatterfar": (["scatter64"], [dict(FIX, gain=20, **f) for f in (dict(SMALL, K=8), DRIFTER, SALMON)], 10),
     "minimal": (["0.25/3/450/4.4/20"], [dict(FIX, **f) for f in (dict(SALMON, bed="uneven"), dict(SALMON, water="bad"), dict(SALMON, live=0.), dict(len=.55, h=.15),
         dict(SMALL, K=8, R=10.), dict(SMALL, K=8, water="bubbly"), dict(SMALL, K=8, water="swirls"), dict(SMALL, K=8, head=.55))], 10),
+    "gauge": (["0.25/3/450/4.4/20"], [dict(FIX, **SMALL, K=8, water=w) for w in ("calm", "mid", "flowonly", "warmonly", "swirls")]
+              + [dict(FIX, **SMALL, K=8, bed="bright"), dict(FIX, **{**SMALL, "K": 8, "R": 25., "water": "warmonly"}), dict(FIX, **SALMON, water="warmonly")], 10),   # what the river test must tell apart
     "customlive": (["scatter64:live"], [BASE[1]], 16),
 }
 

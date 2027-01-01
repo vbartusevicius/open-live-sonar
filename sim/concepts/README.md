@@ -21,6 +21,7 @@ python3 literature.py /tmp/papers.json  # paper records from OpenAlex
 | `designs.py` | the sonars; values marked `est.` are assumptions |
 | `water.py` | swirls that shift travel times, drifting particles and bubbles that echo |
 | `far.py` | fish at 5 to 50 m, with a score for fish that swim past |
+| `rig.py` | the small river test: one bought transducer, fish against bare line |
 | `trial.py` | one river, one fish, pictures with and without the fish, and the detection scores |
 | `run_study.py`, `report.py` | the study and its tables |
 
