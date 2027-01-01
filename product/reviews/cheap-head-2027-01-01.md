@@ -3,6 +3,9 @@
 Status: **waiting for the owner.** Costs are estimates, detection is simulated, nothing was built or ordered (ADR-0005).
 Question from the owner: where do the costs come from, and can used electronics or medical devices lower them?
 
+**Update 2027-01-02:** the owner can solder boards at home and has an M18 battery. The board design, converter, totals and spending steps
+are replaced by the [home-soldered head](home-soldered-head-2027-01-02.md).
+
 ## Result
 
 | Fixed head | Before | Now (est.) | If one board order must be repeated |
