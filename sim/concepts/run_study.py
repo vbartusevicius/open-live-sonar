@@ -13,7 +13,7 @@ BED = {"normal": {}, "rough": dict(stones=6, boulders=.15, dune=.10), "bright": 
 
 
 WATER = {"still": W.Water(flow=0, swirl=0, temp=0, sv=-120), "calm": W.Water(), "silty": W.Water(sv=-50.), "bubbly": W.Water(sv=-40., patchy=1.5),
-         "mid": W.Water(swirl=.17, temp=.03), "flowonly": W.Water(swirl=.25), "warmonly": W.Water(temp=.05), "weir": W.Water(sv=-30., patchy=1.5), "swirls": W.Water(swirl=.25, temp=.05), "hot": W.Water(swirl=.25, temp=.20),
+         "mid": W.Water(swirl=.17, temp=.03), "sunny": W.Water(edge=.05), "hotedge": W.Water(edge=.10), "flowonly": W.Water(swirl=.25), "warmonly": W.Water(temp=.05), "weir": W.Water(sv=-30., patchy=1.5), "swirls": W.Water(swirl=.25, temp=.05), "hot": W.Water(swirl=.25, temp=.20),
          "bad": W.Water(swirl=.25, temp=.05, sv=-40., patchy=1.5)}
 
 
@@ -61,7 +61,7 @@ def far(job):
     use, c, seed = job; seed += 5 * 10 ** 7 * c.get("fresh", 0); rng = np.random.default_rng(seed + 10 ** 6); rv = S.River(depth=c["depth"], **BED[c.get("bed", "normal")]); R = c["R"]
     h = c["h"]; yaw = rng.normal(0, np.radians(12)) if not c.get("swim") else rng.uniform(0, 2 * np.pi)
     p = (R + rng.uniform(-.6, .6), rng.uniform(-.8, .8), h)
-    res, area, b = FAR.far(seed, rv, use, S.Fish(p, c["len"], yaw), R, K=c.get("K", 4), swim=c.get("swim", 0.), live=c.get("live", 1.), shake=c.get("shake", 1.), head=c.get("head", .55), tilt=None if "/" in use else -1.5, chirp=18. + c.get("gain", 0), water=W.Water(**{**WATER[c.get("water", "calm")].__dict__, "dt": c.get("dt", .5)}))
+    res, area, b = FAR.far(seed, rv, use, S.Fish(p, c["len"], yaw), R, K=c.get("K", 4), swim=c.get("swim", 0.), live=c.get("live", 1.), shake=c.get("shake", 1.), head=c.get("head", .55), tilt=None if "/" in use else -1.5, chirp=18. + c.get("gain", 0), water=W.Water(**{**WATER[c.get("water", "calm")].__dict__, "dt": c.get("dt", .5)}), known=c.get("known", 1), bank=c.get("bank"))
     near = lambda q: abs(q[1] - p[0]) < .45 + c.get("swim", 0) * .5 and abs(q[2] - p[1]) < max(.45, .6 * b) + c.get("swim", 0) * .5
     out = dict(use="far:" + use, seed=job[2], area=round(area, 2), spot=round(b, 3), pos=[round(float(v), 2) for v in p], **c)
     out["hit"] = {k: round(max([q[0] for q in v if near(q)] or [-99]), 2) for k, v in res["fish"].items()}
@@ -129,6 +129,10 @@ PARTS = {
         dict(SMALL, K=8, R=10.), dict(SMALL, K=8, water="bubbly"), dict(SMALL, K=8, water="swirls"), dict(SMALL, K=8, head=.55))], 10),
     "gauge": (["0.25/3/450/4.4/20"], [dict(FIX, **SMALL, K=8, water=w) for w in ("calm", "mid", "flowonly", "warmonly", "swirls")]
               + [dict(FIX, **SMALL, K=8, bed="bright"), dict(FIX, **{**SMALL, "K": 8, "R": 25., "water": "warmonly"}), dict(FIX, **SALMON, water="warmonly")], 10),   # what the river test must tell apart
+    "mount": (["0.25/3/450/4.4/20"], [dict(FIX, **{**SMALL, "K": 8, "known": 0, "bank": (1.0, 15.), **f}) for f in (
+        dict(shake=.2), dict(shake=1.), dict(shake=3.), dict(shake=7.), dict(shake=1., known=1), dict(shake=3., known=1), dict(shake=.2, head=.75), dict(shake=1., R=25.), dict(shake=3., R=25.))], 10),   # sonar on the bank
+    "mount2": (["0.25/3/450/4.4/20"], [dict(FIX, **{**SMALL, "K": 8, "known": 0, "bank": (1.0, 15.), **f}) for f in (
+        dict(depth=1.6, head=.81, bank=(.8, 15.)), dict(shake=1., R=35.), dict(shake=3., R=10.), dict(SALMON, shake=1.), dict(SALMON, shake=3.), dict(shake=.5), dict(shake=.2, R=25.), dict(water="sunny"), dict(water="hotedge"))], 10),
     "customlive": (["scatter64:live"], [BASE[1]], 16),
 }
 

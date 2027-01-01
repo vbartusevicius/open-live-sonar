@@ -56,6 +56,8 @@ Particle echo strength and temperature differences are assumptions, not Neris da
 
 ## Known limits
 
+`far.py` runs from before the bank study assume the picture software knows the shaken angle exactly (`known=True`).
+
 Weeds, white water, bait fish, electrical noise, head strumming and the vendor's own picture processing are not modelled.
 Fish that flee from a boat are not modelled either, so the boat figures are upper limits. The scattered-pad layouts come
 from a short optimisation and could be better. The detection scores are simple; a trained detector may do better for all.

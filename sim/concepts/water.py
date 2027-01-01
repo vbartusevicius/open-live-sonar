@@ -21,6 +21,8 @@ class Water:
     patchy: float = 1.0     # rms of ln(echo) between swirls
     dt: float = .5          # seconds between pictures
     points: int = 40000
+    edge: float = 0.        # rms temperature difference in the sun-warmed water by the bank, deg C; 0 = same as temp
+    edge_m: float = 6.      # how far that water reaches
 
 
 def field(rng, ny, nx, scale):
@@ -59,7 +61,8 @@ class Moving:
             q = o + a * axis; d = P[:, :2] - q[:2]; r, b = np.hypot(*d.T), np.arctan2(d[:, 1], d[:, 0])
             bb = np.arange(b.min() - .01, b.max() + .01, min(.006, .15 / r.max())); rr = np.arange(0, r.max() + 3 * ds, ds) + ds / 2
             x, y = q[0] + rr[:, None] * np.cos(bb), q[1] + rr[:, None] * np.sin(bb)
-            tem = np.cumsum(s.at(s.T, x, y), 0) * ds * s.w.temp * DC_DT / C
+            warm = np.where(rr < s.w.edge_m, max(s.w.edge, s.w.temp), s.w.temp)[:, None]
+            tem = np.cumsum(s.at(s.T, x, y) * warm, 0) * ds * DC_DT / C
             vel = np.cumsum(s.at(s.ux, x, y) * np.cos(bb) + s.at(s.uy, x, y) * np.sin(bb), 0) * ds * s.w.swirl / C
             ix = [r / ds - 1, (b - bb[0]) / (bb[1] - bb[0])]; st = np.linalg.norm(P - q, axis=1) / np.maximum(r, .05)   # slant / level length
             tem, vel = (map_coordinates(f, ix, order=1, mode="nearest") * st for f in (tem, vel))

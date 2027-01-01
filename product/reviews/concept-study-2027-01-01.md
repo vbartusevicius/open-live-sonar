@@ -30,7 +30,8 @@ The Mini figures use its real limits as far as known: 25 W, no access to raw dat
    flicker raised resting 25 cm fish at 48 m from 0 of 8 to 4 of 8 rivers with the same hardware (0.5 m head).
 2. **Power and pitch:** 450 kHz and about 200 W in a 1 ms coded pulse. Ten times less power changed nothing.
 3. **Flat beam:** 3 degrees tall. With 10 degrees and less power, resting fish fell from 75 to 38 % (n 8).
-4. **Steady and high:** 1.7 m above the bed in 2 m of water, 0.03 degrees of shake. At 0.15 degrees: 60 %.
+4. **Steady and high:** 1.7 m above the bed in 2 m of water, 0.03 degrees of shake. At 0.15 degrees: 60 % if the software
+   knows the angle exactly, 20 % if not (corrected after the bank runs).
 5. **Not size:** heads of 0.12, 0.25 and 0.5 m with 17 to 71 receivers found about the same fish. Size buys a sharper spot.
 
 ## Where it still fails
@@ -90,8 +91,11 @@ boards failed the [circuit audit](circuit-audit-2026-12-31.md), so the electroni
 
 ## Before building: a river test in two steps
 
-First log the water temperature (about EUR 75), then listen to a dead fish at 25 m with a bought transducer (about EUR 445).
+First log the water temperature (about EUR 105), then listen to a dead fish at 25 m with a bought transducer (about EUR 520).
 Parts, prices and the results that mean build or stop: [river test plan](river-test-2027-01-01.md).
+
+**Mounting:** nobody wades. The head hangs on a ladder laid out from the bank, 0.3 m under the surface where the bed is about 1 m deep and
+falls away. In simulation that keeps the 48 m view if the ladder shakes less than about 0.1 degrees. It adds a turning motor, about EUR 60 to 100 (est.).
 
 ## Swirling water, product options within 12 m
 
