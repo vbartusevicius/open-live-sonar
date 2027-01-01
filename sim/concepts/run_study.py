@@ -61,7 +61,7 @@ def far(job):
     use, c, seed = job; seed += 5 * 10 ** 7 * c.get("fresh", 0); rng = np.random.default_rng(seed + 10 ** 6); rv = S.River(depth=c["depth"], **BED[c.get("bed", "normal")]); R = c["R"]
     h = c["h"]; yaw = rng.normal(0, np.radians(12)) if not c.get("swim") else rng.uniform(0, 2 * np.pi)
     p = (R + rng.uniform(-.6, .6), rng.uniform(-.8, .8), h)
-    res, area, b = FAR.far(seed, rv, use, S.Fish(p, c["len"], yaw), R, K=c.get("K", 4), swim=c.get("swim", 0.), live=c.get("live", 1.), shake=c.get("shake", 1.), head=c.get("head", .55), tilt=c.get("tilt", None if "/" in use else -1.5), move=c.get("move", 0.), aim=c.get("aim", 0.), chirp=18. + c.get("gain", 0), water=W.Water(**{**WATER[c.get("water", "calm")].__dict__, "dt": c.get("dt", .5)}), known=c.get("known", 1), bank=c.get("bank"))
+    res, area, b = FAR.far(seed, rv, use, S.Fish(p, c["len"], yaw), R, K=c.get("K", 4), swim=c.get("swim", 0.), live=c.get("live", 1.), shake=c.get("shake", 1.), head=c.get("head", .55), tilt=c.get("tilt", None if "/" in use else -1.5), move=c.get("move", 0.), aim=c.get("aim", 0.), flaw=c.get("flaw"), pulse=c.get("pulse"), turns=c.get("turns", False), chirp=18. + c.get("gain", 0), water=W.Water(**{**WATER[c.get("water", "calm")].__dict__, "dt": c.get("dt", .5)}), known=c.get("known", 1), bank=c.get("bank"))
     near = lambda q: abs(q[1] - p[0]) < .45 + c.get("swim", 0) * .5 and abs(q[2] - p[1]) < max(.45, .6 * b) + c.get("swim", 0) * .5
     out = dict(use="far:" + use, seed=job[2], area=round(area, 2), spot=round(b, 3), pos=[round(float(v), 2) for v in p], **c)
     out["hit"] = {k: round(max([q[0] for q in v if near(q)] or [-99]), 2) for k, v in res["fish"].items()}
@@ -150,6 +150,8 @@ PARTS = {
     "compactlong": ([COMPACT], [dict({**POLE, **f}, gain=5) for f in (
         dict(SMALL, R=48.), dict(SMALL, R=48., K=16), dict(DRIFTER, R=25.), dict(ASP, R=25.), dict(DRIFTER, R=12.), dict(SMALL, R=25.))], 10),       # a 3 ms pulse
     "compactsalmon": ([COMPACT], [dict(POLE, **SALMON, R=q, **f) for q in (25., 48.) for f in (dict(shake=3.), dict(water="mid"), dict(bed="uneven"), dict(water="bad"))], 10),
+    "scrap": ([COMPACT, WIDE], [dict(POLE, **f, **g) for g in (dict(flaw=(3., 30., .06)), dict(flaw=(6., 60., .12)), dict(gain=-10), dict(pulse=.014)) for f in (dict(SALMON, R=48.), dict(SMALL, R=25.))], 10),       # uneven or dead salvaged elements, quieter ones, a narrower chirp
+    "scrapfixed": ([COMPACT, WIDE], [dict(POLE, **f, flaw=(1., 10., .06)) for f in (dict(SALMON, R=48.), dict(SMALL, R=25.))], 10),       # the same after calibration, 1 in 16 still dead
     "compact16": ([COMPACT16], [dict(POLE, **SMALL, R=q) for q in (25., 48.)], 10),
     "readypole": (["mini"], [dict(POLE, **f, R=q) for q in (5., 7.5, 10., 15.) for f in (SALMON, SMALL, ASP)], 10),
     "readyfloat": (["mini"], [dict(POLE, **f, R=q, bank=None, shake=10., move=.05) for q in (5., 10.) for f in (SALMON, SMALL, ASP)], 10),

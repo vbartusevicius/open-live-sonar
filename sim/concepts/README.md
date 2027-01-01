@@ -10,7 +10,8 @@ python3 check_physics.py                # 11 checks against textbook values, abo
 python3 run_study.py mini               # parts: boats, mini, ministress, control, livescope, custom, customlive, tall, stress,
                                         # water, waterrival, far, farnear, farmove, faruneven,
                                         # cut, final, minimal, scatterfar, gauge, mount, mount2, watch,
-                                        # fixed*, compact*, power, readypole, readyfloat, scatterpole
+                                        # fixed*, compact*, power, readypole, readyfloat, scatterpole,
+                                        # scrap, scrapfixed
 python3 report.py                       # detection tables; an interrupted part resumes where it stopped
 python3 literature.py /tmp/papers.json  # paper records from OpenAlex
 ```
@@ -23,6 +24,7 @@ python3 literature.py /tmp/papers.json  # paper records from OpenAlex
 | `water.py` | swirls that shift travel times, drifting particles and bubbles that echo |
 | `far.py` | fish at 5 to 50 m, with a score for fish that swim past |
 | `pole.py` | bend, twist and humming of a 2 cm pole laid down the bank |
+| `cheap_rx.py` | one receiver made of a switch and an audio converter, against a perfect one |
 | `rig.py` | the small river test: one bought transducer, fish against bare line |
 | `trial.py` | one river, one fish, pictures with and without the fish, and the detection scores |
 | `run_study.py`, `report.py` | the study and its tables |
