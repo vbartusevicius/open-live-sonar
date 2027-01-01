@@ -61,7 +61,7 @@ def far(job):
     use, c, seed = job; seed += 5 * 10 ** 7 * c.get("fresh", 0); rng = np.random.default_rng(seed + 10 ** 6); rv = S.River(depth=c["depth"], **BED[c.get("bed", "normal")]); R = c["R"]
     h = c["h"]; yaw = rng.normal(0, np.radians(12)) if not c.get("swim") else rng.uniform(0, 2 * np.pi)
     p = (R + rng.uniform(-.6, .6), rng.uniform(-.8, .8), h)
-    res, area, b = FAR.far(seed, rv, use, S.Fish(p, c["len"], yaw), R, K=c.get("K", 4), swim=c.get("swim", 0.), live=c.get("live", 1.), shake=c.get("shake", 1.), head=c.get("head", .55), tilt=None if "/" in use else -1.5, chirp=18. + c.get("gain", 0), water=W.Water(**{**WATER[c.get("water", "calm")].__dict__, "dt": c.get("dt", .5)}), known=c.get("known", 1), bank=c.get("bank"))
+    res, area, b = FAR.far(seed, rv, use, S.Fish(p, c["len"], yaw), R, K=c.get("K", 4), swim=c.get("swim", 0.), live=c.get("live", 1.), shake=c.get("shake", 1.), head=c.get("head", .55), tilt=c.get("tilt", None if "/" in use else -1.5), move=c.get("move", 0.), aim=c.get("aim", 0.), chirp=18. + c.get("gain", 0), water=W.Water(**{**WATER[c.get("water", "calm")].__dict__, "dt": c.get("dt", .5)}), known=c.get("known", 1), bank=c.get("bank"))
     near = lambda q: abs(q[1] - p[0]) < .45 + c.get("swim", 0) * .5 and abs(q[2] - p[1]) < max(.45, .6 * b) + c.get("swim", 0) * .5
     out = dict(use="far:" + use, seed=job[2], area=round(area, 2), spot=round(b, 3), pos=[round(float(v), 2) for v in p], **c)
     out["hit"] = {k: round(max([q[0] for q in v if near(q)] or [-99]), 2) for k, v in res["fish"].items()}
@@ -74,6 +74,8 @@ DRIFTER = dict(len=.25, h=.50, swim=.5, K=8, dt=.25)          # a 25 cm fish on 
 
 
 FIX = dict(depth=2., R=48., shake=.2, head=.85, fresh=1)
+POLE = dict(FIX, K=8, known=2, bank=(1.0, 15.), tilt=-3., shake=1.)          # fixed head on a 2 cm pole; the bed's echoes take the shake out
+WIDE, HALFW, FULLW, SLIM, COMPACT, COMPACT16 = "0.25/7/450/1.2/7", "0.25/7/450/2.4/10", "0.113/7/450/0.55/4", "0.25/3/450/4.4/20", "0.113/7/450/1.1/6", "0.113/7/450/2.2/6"      # 48, 24, 90, 13, 52 and 26 deg of view
 
 
 def one(job):
@@ -133,6 +135,25 @@ PARTS = {
         dict(shake=.2), dict(shake=1.), dict(shake=3.), dict(shake=7.), dict(shake=1., known=1), dict(shake=3., known=1), dict(shake=.2, head=.75), dict(shake=1., R=25.), dict(shake=3., R=25.))], 10),   # sonar on the bank
     "mount2": (["0.25/3/450/4.4/20"], [dict(FIX, **{**SMALL, "K": 8, "known": 0, "bank": (1.0, 15.), **f}) for f in (
         dict(depth=1.6, head=.81, bank=(.8, 15.)), dict(shake=1., R=35.), dict(shake=3., R=10.), dict(SALMON, shake=1.), dict(SALMON, shake=3.), dict(shake=.5), dict(shake=.2, R=25.), dict(water="sunny"), dict(water="hotedge"))], 10),
+    "watch": (["0.25/3/450/4.4/20"], [dict(FIX, **{"known": 0, "bank": (1.0, 15.), **f}) for f in (
+        *(dict(SMALL, K=k) for k in (4, 16, 32)), *(dict(DRIFTER, K=k) for k in (4, 8, 16)), dict(SALMON, K=2), dict(SALMON, K=4))], 10),   # how long to look before turning on
+    "wider": (["0.25/3/450/2.2/17", "0.25/3/450/1.1/14"], [dict(FIX, **{**f, "K": 8, "known": 0, "bank": (1.0, 15.)}) for f in (SMALL, DRIFTER)], 10),   # 26 and 52 deg fans, same power
+    "fixed": ([WIDE], [dict(POLE, **f, R=q) for q in (12., 25., 40., 48.) for f in (SMALL, SALMON, DRIFTER)], 10),
+    "fixedshake": ([WIDE], [dict(POLE, **SMALL, R=q, **f) for q in (25., 48.) for f in (dict(shake=3.), dict(shake=7.), dict(shake=1., known=0))], 10),
+    "fixedalt": ([HALFW, FULLW], [dict(POLE, **SMALL, R=q) for q in (25., 48.)], 10),
+    "fixedslim": ([SLIM], [dict(POLE, **SMALL, R=48., tilt=None, shake=q) for q in (1., 3.)], 10),
+    "fixedwater": ([WIDE], [dict(POLE, **SMALL, R=q, **f) for q in (25., 48.) for f in (dict(water="mid"), dict(water="sunny"), dict(bed="uneven"))], 10),
+    "compact": ([COMPACT], [dict(POLE, **f, R=q) for q in (12., 25., 48.) for f in (SMALL, SALMON, DRIFTER, ASP)], 10),
+    "compactaim": ([COMPACT], [dict(POLE, **f, R=q, aim=18.) for q in (25., 48.) for f in (SMALL, SALMON)], 10),       # fish near the edge of the view
+    "compactbad": ([COMPACT], [dict(POLE, **SMALL, R=q, **f) for q in (25., 48.) for f in (dict(shake=3.), dict(shake=7.), dict(water="mid"), dict(water="sunny"), dict(bed="uneven"), dict(water="bad"))], 10),
+    "power": ([WIDE, COMPACT, HALFW], [dict(POLE, **f, R=48., gain=g) for g in (0, 10) for f in (DRIFTER, ASP)], 10),       # is a far swimmer lost in noise?
+    "compactlong": ([COMPACT], [dict({**POLE, **f}, gain=5) for f in (
+        dict(SMALL, R=48.), dict(SMALL, R=48., K=16), dict(DRIFTER, R=25.), dict(ASP, R=25.), dict(DRIFTER, R=12.), dict(SMALL, R=25.))], 10),       # a 3 ms pulse
+    "compactsalmon": ([COMPACT], [dict(POLE, **SALMON, R=q, **f) for q in (25., 48.) for f in (dict(shake=3.), dict(water="mid"), dict(bed="uneven"), dict(water="bad"))], 10),
+    "compact16": ([COMPACT16], [dict(POLE, **SMALL, R=q) for q in (25., 48.)], 10),
+    "readypole": (["mini"], [dict(POLE, **f, R=q) for q in (5., 7.5, 10., 15.) for f in (SALMON, SMALL, ASP)], 10),
+    "readyfloat": (["mini"], [dict(POLE, **f, R=q, bank=None, shake=10., move=.05) for q in (5., 10.) for f in (SALMON, SMALL, ASP)], 10),
+    "scatterpole": (["scatter64"], [dict(POLE, **SMALL, R=q, gain=20) for q in (12., 25., 48.)], 10),
     "customlive": (["scatter64:live"], [BASE[1]], 16),
 }
 

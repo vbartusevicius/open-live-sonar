@@ -9,7 +9,8 @@ cd sim/concepts
 python3 check_physics.py                # 11 checks against textbook values, about 20 s
 python3 run_study.py mini               # parts: boats, mini, ministress, control, livescope, custom, customlive, tall, stress,
                                         # water, waterrival, far, farnear, farmove, faruneven,
-                                        # cut, final, minimal, scatterfar
+                                        # cut, final, minimal, scatterfar, gauge, mount, mount2, watch,
+                                        # fixed*, compact*, power, readypole, readyfloat, scatterpole
 python3 report.py                       # detection tables; an interrupted part resumes where it stopped
 python3 literature.py /tmp/papers.json  # paper records from OpenAlex
 ```
@@ -21,6 +22,7 @@ python3 literature.py /tmp/papers.json  # paper records from OpenAlex
 | `designs.py` | the sonars; values marked `est.` are assumptions |
 | `water.py` | swirls that shift travel times, drifting particles and bubbles that echo |
 | `far.py` | fish at 5 to 50 m, with a score for fish that swim past |
+| `pole.py` | bend, twist and humming of a 2 cm pole laid down the bank |
 | `rig.py` | the small river test: one bought transducer, fish against bare line |
 | `trial.py` | one river, one fish, pictures with and without the fish, and the detection scores |
 | `run_study.py`, `report.py` | the study and its tables |
@@ -57,6 +59,7 @@ Particle echo strength and temperature differences are assumptions, not Neris da
 ## Known limits
 
 `far.py` runs from before the bank study assume the picture software knows the shaken angle exactly (`known=True`).
+With `known=2` it measures the turn from the bed's echoes, as `fixed*`, `compact*` and `ready*` do. `known=0` leaves the shake in.
 
 Weeds, white water, bait fish, electrical noise, head strumming and the vendor's own picture processing are not modelled.
 Fish that flee from a boat are not modelled either, so the boat figures are upper limits. The scattered-pad layouts come

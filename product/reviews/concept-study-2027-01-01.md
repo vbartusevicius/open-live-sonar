@@ -1,5 +1,8 @@
 # Concept study, 2027-01-01: the cheapest sonar that sees 25 cm fish at 50 m
 
+**Newer recommendation: [a small fixed head on a 2 cm pole](bank-pole-2027-01-01.md).** The owner rejected the turning head and its ladder.
+The figures below are for that turning head.
+
 Status: **waiting for the owner's choice.** Everything here is simulated or estimated; nothing was measured in water
 (ADR-0005). Nothing was ordered. Simulator, limits and commands: [`sim/concepts`](../../sim/concepts/README.md).
 
@@ -91,11 +94,10 @@ boards failed the [circuit audit](circuit-audit-2026-12-31.md), so the electroni
 
 ## Before building: a river test in two steps
 
-First log the water temperature (about EUR 105), then listen to a dead fish at 25 m with a bought transducer (about EUR 520).
+First log the water temperature (about EUR 105), then listen to a dead fish at 25 m with a bought transducer (about EUR 480).
 Parts, prices and the results that mean build or stop: [river test plan](river-test-2027-01-01.md).
 
-**Mounting:** nobody wades. The head hangs on a ladder laid out from the bank, 0.3 m under the surface where the bed is about 1 m deep and
-falls away. In simulation that keeps the 48 m view if the ladder shakes less than about 0.1 degrees. It adds a turning motor, about EUR 60 to 100 (est.).
+**Mounting:** nobody wades, no ladder, no motor. A 2 cm pole lies down the bank: [bank pole design](bank-pole-2027-01-01.md).
 
 ## Swirling water, product options within 12 m
 
