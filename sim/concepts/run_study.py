@@ -3,20 +3,26 @@ import json, sys, time
 from multiprocessing import Pool
 from pathlib import Path
 import numpy as np
-import designs as D, scene as S, trial as T
+import designs as D, far as FAR, scene as S, trial as T, water as W
 
 COMB = [(i - 3.5) * .25 for i in range(8)]
 #        depth  height of fish centre above bed, other changes
 BASE = [dict(depth=1.8, h=h) for h in (.15, .25, .40)] + [dict(depth=d, h=.25) for d in (1.0, 3.0)]
 BEDS = [dict(depth=1.8, h=.25, bed="rough"), dict(depth=1.8, h=.25, bed="bright"), dict(depth=1.8, h=.15, fish="barbel")]
-BED = {"normal": {}, "rough": dict(stones=6, boulders=.15, dune=.10), "bright": dict(mu_db=-8)}
+BED = {"normal": {}, "rough": dict(stones=6, boulders=.15, dune=.10), "bright": dict(mu_db=-8), "uneven": dict(dune=.30)}
+
+
+WATER = {"still": W.Water(flow=0, swirl=0, temp=0, sv=-120), "calm": W.Water(), "silty": W.Water(sv=-50.), "bubbly": W.Water(sv=-40., patchy=1.5),
+         "weir": W.Water(sv=-30., patchy=1.5), "swirls": W.Water(swirl=.25, temp=.05), "hot": W.Water(swirl=.25, temp=.20),
+         "bad": W.Water(swirl=.25, temp=.05, sv=-40., patchy=1.5)}
 
 
 def uses():
     U = {}
-    for d in ("mini", "mini_sharp", "livescope"):
+    for d in ("mini", "mini_sharp", "mini_tall", "livescope"):
         for m in ("plan", "forward"): U[f"{d}:{m}"] = ("pole", dict(dname=d, mode=m, K=4))
     U["scatter64:plan"] = ("pole", dict(dname="scatter64", mode="plan", K=1)); U["scatter32:plan"] = ("pole", dict(dname="scatter32", mode="plan", K=1))
+    U["scatter64:live"] = ("pole", dict(dname="scatter64", mode="plan", K=4))
     U["comb8"] = ("down", dict(dname="sounder", channels=COMB, cover=2.0)); U["single12"] = ("down", dict(dname="sounder", channels=[0.], cover=.35))
     U["comb4x20"] = ("down", dict(dname="sounder455", channels=[-.9, -.3, .3, .9], cover=2.4))
     U["swath32"] = ("down", dict(dname="swath32", half=45)); U["swath16"] = ("down", dict(dname="swath16", half=45))
@@ -51,13 +57,35 @@ def stress(job):
                 false=dict(gap=[round(q[0], 2) for q in res["empty"]["gap"]]))
 
 
+def far(job):
+    use, c, seed = job; seed += 5 * 10 ** 7 * c.get("fresh", 0); rng = np.random.default_rng(seed + 10 ** 6); rv = S.River(depth=c["depth"], **BED[c.get("bed", "normal")]); R = c["R"]
+    h = c["h"]; yaw = rng.normal(0, np.radians(12)) if not c.get("swim") else rng.uniform(0, 2 * np.pi)
+    p = (R + rng.uniform(-.6, .6), rng.uniform(-.8, .8), h)
+    res, area, b = FAR.far(seed, rv, use, S.Fish(p, c["len"], yaw), R, K=c.get("K", 4), swim=c.get("swim", 0.), live=c.get("live", 1.), shake=c.get("shake", 1.), head=c.get("head", .55), tilt=None if "/" in use else -1.5, chirp=18. + c.get("gain", 0), water=W.Water(**{**WATER[c.get("water", "calm")].__dict__, "dt": c.get("dt", .5)}))
+    near = lambda q: abs(q[1] - p[0]) < .45 + c.get("swim", 0) * .5 and abs(q[2] - p[1]) < max(.45, .6 * b) + c.get("swim", 0) * .5
+    out = dict(use="far:" + use, seed=job[2], area=round(area, 2), spot=round(b, 3), pos=[round(float(v), 2) for v in p], **c)
+    out["hit"] = {k: round(max([q[0] for q in v if near(q)] or [-99]), 2) for k, v in res["fish"].items()}
+    out["false"] = {k: [round(q[0], 2) for q in v] for k, v in res["empty"].items()}
+    return out
+
+
+SALMON, SMALL, ASP = dict(len=.72, h=.25), dict(len=.25, h=.15), dict(len=.50, h=.90, swim=.8, K=8, dt=.25)
+DRIFTER = dict(len=.25, h=.50, swim=.5, K=8, dt=.25)          # a 25 cm fish on the move
+
+
+FIX = dict(depth=2., R=48., shake=.2, head=.85, fresh=1)
+
+
 def one(job):
+    if "R" in job[1]: return far(job)
     use, cond, seed = job; kind, kw = uses()[use]; kw = dict(kw); rng = np.random.default_rng(seed + 10 ** 6)
     rv = S.River(depth=cond["depth"], **BED[cond.get("bed", "normal")]); L = .55 if cond.get("fish") == "barbel" else .72
     yaw = rng.normal(0, np.radians(12)); h = cond["h"]
     if kind == "pole":
         r, a = rng.uniform(3, 11.5), np.radians(rng.uniform(-16, 16)); p = (r * np.cos(a), r * np.sin(a), h)
-        kw.update(swim=cond.get("swim", 0.), shake=cond.get("shake", 1.), live=cond.get("live", 1.), leaves=cond.get("leaves", 0.)); S.WEAK_DB = cond.get("weak", 0.); rv.surface = cond.get("surface", rv.surface); res, area = T.pole(seed, rv, fish=S.Fish(p, L, yaw), **kw)
+        kw.update(swim=cond.get("swim", 0.), shake=cond.get("shake", 1.), live=cond.get("live", 1.), leaves=cond.get("leaves", 0.)); S.WEAK_DB = cond.get("weak", 0.)
+        if "water" in cond: kw["water"] = WATER[cond["water"]]
+        rv.surface = cond.get("surface", rv.surface); res, area = T.pole(seed, rv, fish=S.Fish(p, L, yaw), **kw)
     elif kind in ("down", "3d"):
         w = kw.get("cover", 2 * rv.depth * .9 * np.tan(np.radians(kw.get("half", 45)))) / 2; p = (rng.uniform(-w, w), rng.uniform(-.6, .6), h); f = S.Fish(p, L, yaw)
         res, area = T.boat_down(seed, rv, fish=f, **kw) if kind == "down" else T.boat3d(seed, rv, f)
@@ -77,8 +105,29 @@ PARTS = {
     "stress": (list(variants()), [dict(depth=1.8, h=.25), dict(depth=1.2, h=.25), dict(depth=1.8, h=.15)], 60),
     "ministress": (["mini:plan"], [dict(depth=1.8, h=.25, **q) for q in (dict(live=.3), dict(live=.1), dict(leaves=.1), dict(surface=.7), dict(weak=6.), dict(shake=10.),
                                    dict(live=.3, leaves=.1, surface=.7, weak=6., shake=4., bed="rough"))], 40),
-    "livescope": (["livescope:plan", "livescope:forward"], BASE + [dict(depth=1.8, h=.25, bed="rough"), dict(depth=1.8, h=.25, shake=4.)], 32),
-    "custom": (["scatter64:plan", "scatter32:plan"], BASE + [dict(depth=1.8, h=.25, bed="rough")], 40),
+    "tall": (["mini_tall:plan"], [BASE[1], BASE[3]], 24),                                    # what if the unpublished slice is 40 deg
+    "control": (["mini:plan"], [dict(depth=1.8, h=.25, live=0.), dict(depth=1.8, h=.25, live=0., shake=0.)], 24),   # a dead-still fish must not stand out by motion
+    "livescope": (["livescope:plan"], [BASE[1], BASE[3], BASE[4]], 16),
+    "custom": (["scatter64:plan", "scatter32:plan"], [BASE[1], BASE[3], BASE[4]], 20),
+    "water": (["mini:plan"], [dict(BASE[1], water=q) for q in ("calm", "silty", "bubbly", "weir", "swirls", "hot", "bad")]
+              + [dict(BASE[1], water=q, live=0.) for q in ("calm", "bad")], 40),
+    "waterdepth": (["mini:plan"], [dict(BASE[i], water="calm") for i in (3, 4, 0)] + [dict(BASE[i], water="bubbly") for i in (3, 4)], 32),
+    "waterrival": (["livescope:plan", "scatter64:live"], [dict(BASE[1], water=q) for q in ("calm", "bad")], 16),
+    "far": (["mini", "livescope", "longflat"], [dict(depth=2., R=r, **f) for r in (10., 20., 35., 48.) for f in (SALMON, SMALL)], 16),
+    "farmove": (["mini", "livescope", "longflat"], [dict(depth=2., R=r, **f) for r in (10., 20., 35., 48.) for f in (ASP, DRIFTER)], 16),
+    "farnear": (["mini"], [dict(depth=2., R=r, **f) for r in (5., 7.5) for f in (SALMON, SMALL, ASP, DRIFTER)]
+                + [dict(depth=2., R=r, bed="uneven", **SALMON) for r in (5., 7.5)], 16),   # a stand lowered near the fish
+    "faruneven": (["mini", "livescope"], [dict(depth=2., R=r, bed="uneven", **SALMON) for r in (10., 20., 35., 48.)], 16),
+    "cut": (["0.5/3/450/2.2/20", "0.25/3/450/2.2/20", "0.12/3/450/2.2/20", "0.5/3/450/4.4/20", "0.5/10/450/4.4/10", "mini"],
+            [dict(depth=2., R=48., shake=.2, head=.85, **f) for f in (dict(SMALL, K=8), DRIFTER)], 16),
+    # finalists on rivers never used while tuning: one weakness at a time. fixed: 48 m, 0.03 deg shake, head 1.7 m up in 2 m of water
+    "final": (["0.5/3/450/4.4/20", "0.25/3/450/4.4/20", "0.12/3/450/2.2/20"], [dict(FIX, **f) for f in (
+        dict(SMALL, K=8), DRIFTER, SALMON, ASP, dict(SMALL, K=8, shake=1.), dict(SMALL, K=8, bed="uneven"), dict(SMALL, K=8, water="bad"),
+        dict(SMALL, K=8, R=25.), dict(SMALL, K=8, live=0.), dict(SMALL, K=8, gain=-10))], 16),
+    "scatterfar": (["scatter64"], [dict(FIX, gain=20, **f) for f in (dict(SMALL, K=8), DRIFTER, SALMON)], 10),
+    "minimal": (["0.25/3/450/4.4/20"], [dict(FIX, **f) for f in (dict(SALMON, bed="uneven"), dict(SALMON, water="bad"), dict(SALMON, live=0.), dict(len=.55, h=.15),
+        dict(SMALL, K=8, R=10.), dict(SMALL, K=8, water="bubbly"), dict(SMALL, K=8, water="swirls"), dict(SMALL, K=8, head=.55))], 10),
+    "customlive": (["scatter64:live"], [BASE[1]], 16),
 }
 
 if __name__ == "__main__":
@@ -87,7 +136,7 @@ if __name__ == "__main__":
     Path("out").mkdir(exist_ok=True); F = Path(f"out/{part}.jsonl"); done = set()
     if F.exists():                                       # resume an interrupted run
         L = [l for l in F.read_text().splitlines() if l.endswith("}")]; F.write_text("".join(l + "\n" for l in L))
-        done = {(o["use"], o["seed"]) for o in map(json.loads, L)}
+        done = {(o["use"].removeprefix("far:"), o["seed"]) for o in map(json.loads, L)}
     jobs = [j for j in jobs if (j[0], j[2]) not in done]
     with Pool(int(sys.argv[3]) if len(sys.argv) > 3 else 4) as P, open(F, "a") as f:
         for o in P.imap_unordered(stress if part == "stress" else one, jobs): f.write(json.dumps(o) + "\n"); f.flush()

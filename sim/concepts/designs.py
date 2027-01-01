@@ -30,23 +30,28 @@ class Design:
             b = a.copy(); b[:, 0:3] = a[:, 0:3] @ R + o; b[:, 3:6] = a[:, 3:6] @ R; b[:, 6:9] = a[:, 6:9] @ R; out.append(b)
         return out
 
-    def add(s, P, amp, phase, T, X, depth, surf, ns):
+    def add(s, P, amp, phase, T, X, depth, surf, ns, water=None, o=None, axis=None):
         """Channel data of scatterers P; phase: random phase per point for the leg that bounces off the surface."""
         if len(P) == 0: return 0
         Pt, dt = E.field(P, T, s.k, s.alpha); Pr, dr = E.field(P, X, s.k, s.alpha)
+        if water is not None:                                       # swirls lengthen or shorten each leg
+            off = np.array([(a[:, :3].mean(0) - o) @ axis for a in T + X]); go, back = water.legs(P, o, axis, off); e, b = go[:len(T)], back[len(T):]
+            bend = lambda F, q, x: ((F * np.exp(-1j * s.k * x)).astype(np.complex64), (q + x).astype(np.float32))
+            Pt, dt = bend(Pt, dt, e); Pr, dr = bend(Pr, dr, b)
         d = E.synth(amp, Pt, dt, Pr, dr, s.k, s.rmin, s.dr, ns, s.sigma)
         if surf > 0:
             Q = P.copy(); Q[:, 2] = 2 * depth - P[:, 2]; a2 = amp * surf * np.exp(2j * np.pi * phase)
             Qt, qt = E.field(Q, T, s.k, s.alpha); Qr, qr = E.field(Q, X, s.k, s.alpha)
+            if water is not None: Qt, qt = bend(Qt, qt, e); Qr, qr = bend(Qr, qr, b)
             d += E.synth(a2, Qt, qt, Pr, dr, s.k, s.rmin, s.dr, ns, s.sigma) + E.synth(a2, Pt, dt, Qr, qr, s.k, s.rmin, s.dr, ns, s.sigma)
         return d
 
-    def capture(s, P, amp, o, R, rng, depth=None, surf=0.0, fish=None):
+    def capture(s, P, amp, o, R, rng, depth=None, surf=0.0, fish=None, water=None):
         """R rows: local look, array, third axis in world. fish: (shadowed bed mask, fish points, fish amplitudes).
         Returns (empty, with fish) captures; the two share bed, noise and surface."""
         keep = lambda P, a: (np.abs(a) > 0) & (np.linalg.norm(P - o, axis=1) < s.rmax + .5) & ((P - o) @ R[0] > 0)
         T, X = s.place(s.tx, o, R), s.place(s.rx, o, R); ns = int((s.rmax + .6 - s.rmin) / s.dr); ph = rng.random(len(P))
-        arg = (T, X, depth, surf, ns); m = keep(P, amp); d = s.add(P[m], amp[m], ph[m], *arg)
+        arg = (T, X, depth, surf, ns, water, o, R[1]); m = keep(P, amp); d = s.add(P[m], amp[m], ph[m], *arg)
         d = (d + 10 ** (s.noise_db / 20) * (rng.normal(size=d.shape) + 1j * rng.normal(size=d.shape)) / np.sqrt(2)).astype(np.complex64)
         ct, cr = np.array([t[:, :3].mean(0) for t in T]), np.array([x[:, :3].mean(0) for x in X])
         if fish is None: return (d, ct, cr)
@@ -99,10 +104,10 @@ def catalogue():
     lam = lambda f: C / f
     # Ready-made live sonar, small: 39 deg fan (maker), 20 deg slice (est., same as its big brother), 125 mm case.
     f = 800e3
-    for tag, L in (("", .064), ("_sharp", .100)):                       # active length est.: 64 mm, or 100 mm at best
+    for tag, L, sl in (("", .064, .349), ("_sharp", .100, .349), ("_tall", .064, .698)):   # length est. 64 or 100 mm; slice 20 or 40 deg
         n = int(round(L / (1.4 * lam(f)))); p = L / n
-        D["mini" + tag] = Design("mini" + tag, f, .008, [ap([0, 0, .0], X, Y, lam(f) / .75, lam(f) * .886 / .349)],
-                                 line(n, p, p * .9, lam(f) * .886 / .349), .7, 12.5, .2, wr=H(n))
+        D["mini" + tag] = Design("mini" + tag, f, .008, [ap([0, 0, .0], X, Y, lam(f) / .75, lam(f) * .886 / sl)],
+                                 line(n, p, p * .9, lam(f) * .886 / sl), .7, 12.5, .2, wr=H(n))
     # Used Garmin LiveScope class: 135 x 20 deg, about 96 mm, two-wavelength range detail.
     n = 128; p = .55 * lam(f)
     D["livescope"] = Design("livescope", f, .007, [ap([0, 0, 0], X, Y, .4 * lam(f), lam(f) * .886 / .349)],
@@ -134,4 +139,9 @@ def catalogue():
     row = lambda m, ax: line(m, p, p * .9, p * .9, ax)
     D["boat3d_a"] = Design("boat3d_a", f, .010, row(16, 2), row(32, 1), .4, 4.5, .12, wt=H(16), wr=H(32))
     D["boat3d_b"] = Design("boat3d_b", f, .010, row(16, 1), row(32, 2), .4, 4.5, .12, wt=H(16), wr=H(32))
+    # What 50 m would take: half a metre of receivers, 20 deg or 3 deg tall, for a narrow fan of +/- 7 deg.
+    f = 800e3; n = 72
+    for tag, sl in (("long", .349), ("longflat", .052)):
+        D[tag] = Design(tag, f, .008, [ap([0, 0, 0], X, Y, 4 * lam(f), lam(f) * .886 / sl)], line(n, 4 * lam(f), 3.6 * lam(f), lam(f) * .886 / sl), .7, 12.5, .2, wr=H(n))
+    for d in D.values(): d.size = max(a[:, 1].max() for a in d.rx) - min(a[:, 1].min() for a in d.rx)
     return D

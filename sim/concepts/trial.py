@@ -1,7 +1,7 @@
 """One random river + one fish -> score lists with and without the fish, for one way of using one design."""
 import numpy as np
 from scipy.ndimage import uniform_filter, median_filter
-import designs as D, engine as E, scene as S
+import designs as D, engine as E, scene as S, water as W
 
 CAT = D.catalogue()
 R_DOWN = np.array([[0, 0, -1.], [1, 0, 0], [0, -1, 0]])          # looks down, array across the boat
@@ -46,7 +46,7 @@ class World:
     def __init__(s, seed, rv, box):
         s.rng = np.random.default_rng(seed); s.rv, s.box = rv, box
         s.Z = S.heightmap(s.rng, rv, *box); s.Z -= np.median(s.Z)
-        s.P, s.N, s.w = S.bed_scatterers(s.rng, s.Z, box[0], box[2]); s.sub = int(s.rng.integers(1 << 30)); s.drift = None
+        s.P, s.N, s.w = S.bed_scatterers(s.rng, s.Z, box[0], box[2]); s.sub = int(s.rng.integers(1 << 30)); s.drift = s.water = None
 
     def frame(s, d, o, R, fish, sway=(0, 0, 0), bend=0., near=None, surf=True, cull=None, tick=0):
         """(empty, with fish) captures at one pose; tick changes noise and surface ripples between pictures."""
@@ -60,17 +60,20 @@ class World:
         fp, fw, ell = S.fish_scatterers(np.random.default_rng(s.sub + 1), fish, cen, o, bend=bend)
         see = E.visible(P, *arg); P, A = P[see], A[see]
         if s.drift is not None: P, A = np.vstack([P, s.drift[0]]), np.r_[A, s.drift[1]]
+        if s.water is not None:
+            V, B = s.water.particles(o, R[0]); see = E.visible(V, *arg); P, A = np.vstack([P, V[see]]), np.r_[A, B[see]]
         hid = ~E.visible(P, *arg, ell); fw = fw * E.visible(fp, *arg)
-        return d.capture(P, A, o, R, rng, s.rv.depth, s.rv.surface if surf else 0., (hid, fp, fw))
+        return d.capture(P, A, o, R, rng, s.rv.depth, s.rv.surface if surf else 0., (hid, fp, fw), s.water)
 
 
 def smooth_range(I, dr, m=.04):
     return uniform_filter(I, [1] * (I.ndim - 1) + [max(1, round(m / dr))])
 
 
-def pole(seed, rv, dname, mode, fish, tilt=-4., K=1, head=.55, half=28., swim=0.0, shake=1.0, live=1.0, leaves=0.0):
+def pole(seed, rv, dname, mode, fish, tilt=-4., K=1, head=.55, half=28., swim=0.0, shake=1.0, live=1.0, leaves=0.0, water=None):
     """Head on a pole at x=0. mode: 'plan' (fan flat) or 'forward' (fan upright, aimed at the fish +/- 5 deg)."""
     d = CAT[dname]; w = World(seed, rv, (-.5, 12.6, -6.8, 6.8)); rng = np.random.default_rng(seed + 9)
+    if water is not None: w.water = W.Moving(np.random.default_rng(seed + 77), water, rv.depth)
     o0 = np.array([0, 0, max(rv.depth * head, .35)]); fl = mode == "forward"
     aim = np.arctan2(fish.pos[1], fish.pos[0]) + np.radians(rng.uniform(-5, 5)) if fl else 0.
     r = np.arange(1.5, 12.2, .02)
@@ -91,6 +94,7 @@ def pole(seed, rv, dname, mode, fish, tilt=-4., K=1, head=.55, half=28., swim=0.
         j = rng.normal(size=3) * shake if K > 1 else np.zeros(3); ph = 2 * np.pi * 1.7 * .2 * q
         az, el = aim + np.radians(.15) * j[0], np.radians(tilt) + np.radians(.10) * j[1]; o = o0 + [0, .003 * j[2], 0]
         sw = (.02 * live * np.sin(ph * .31), swim * .2 * (q - K / 2), 0) if K > 1 else (0, 0, 0)
+        if water is not None: w.water.t = q * water.dt
         if leaves: w.drift = (LV - [0, .5 * .2 * q, 0], LA)
         for s, cap in zip(st, w.frame(d, o, rot(az, el, fl), fish, sw, live * .06 * np.sin(ph) if K > 1 else 0., tick=q)): s.append(d.image(cap, pix))
     gx, gy = r[:, None] * np.cos(aim + 0 * b if fl else b), r[:, None] * np.sin(aim + 0 * b if fl else b); dl = np.radians(.6) * 6.
