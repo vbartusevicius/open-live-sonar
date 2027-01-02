@@ -1,7 +1,7 @@
 # Home-soldered head, 2027-01-02: eight small identical boards
 
-Status: **board drawn and simulated, nothing built or ordered** (ADR-0005). Costs are estimates.
-Drawing, simulation and what is still unchecked: [`hardware/pipeline/rx8`](../../hardware/pipeline/rx8/README.md).
+Status: **both boards drawn and simulated, nothing built or ordered** (ADR-0005). Costs are estimates.
+Drawings, simulations and what is still unchecked: [receiver board](../../hardware/pipeline/rx8/README.md) and [battery and transmitter board](../../hardware/pipeline/tx1/README.md).
 The owner has a PCB heating table and hot air, finds 0805 parts easy and owns a Milwaukee M18 battery. This changes how the
 [cheaper fixed head](cheap-head-2027-01-01.md) should be built. Detection figures stay as they were.
 
@@ -39,6 +39,15 @@ Work: 176 resistors and capacitors, 8 coils and 25 chips, diodes and ferrites pe
 
 The LED-wall card needs its output chips swapped for two-way ones (20 legs, hot air), a [known change](https://zeromips.org/posts/2022-05-29-5a-75b/).
 
+## Sender
+
+One board takes the battery in, cuts off at 15 V, makes 5 V and drives the sender. Simulated: 195 dB, about 13 dB more than the fish simulations need.
+Two findings matter for the ceramics:
+
+- **Every ceramic needs a front layer of epoxy, about 1.45 mm thick.** Without it the sender loses 3 dB and its response is uneven by 4.9 dB instead of 1.9 dB.
+- **Narrow cut strips probably ring lower than the whole plate** (est., from general knowledge: 330 to 380 kHz instead of 440). If sender and receivers are cut alike and the sweep
+  follows, only about 1 dB of sending strength is lost, but the picture gets coarser by the same share as the frequency drops. Step 2 below measures this, so order no boards before it.
+
 ## Milwaukee M18 battery
 
 The sonar should draw about 10 W (estimate: receivers 3, card 2, router 3, losses 2). With 15 % kept in reserve:
@@ -50,7 +59,7 @@ The sonar should draw about 10 W (estimate: receivers 3, card 2, router 3, losse
 
 The phone uses its own battery. **The pack must not be connected bare:** M18 tools read the pack's low-voltage signal and switch themselves off
 ([forum report](https://forum.allaboutcircuits.com/threads/5s-bms-strictly-for-undervoltage-protection.184717/post-1705390)), so a sonar that does not can ruin it.
-Add a fuse and a cut-off at 15 V. A plain [adapter](https://www.ebay.de/itm/202832968801) was about EUR 16 delivered;
+The transmitter board now contains the cut-off; the adapter needs a 3 A fuse. A plain [adapter](https://www.ebay.de/itm/202832968801) was about EUR 16 delivered;
 [one with a cut-off](https://www.partsbuilt.com/battery-adapter-with-low-voltage-protection-milwaukee-dewalt-compatible) is USD 24.95 before shipping. The pack stays on dry ground.
 
 ## Cost
@@ -64,7 +73,7 @@ Add a fuse and a cut-off at 15 V. A plain [adapter](https://www.ebay.de/itm/2028
 | Transmitter | 30 | 30 |
 | Pole, stake, clamps, weight | 60 | 60 |
 | Router | 15 | 15 |
-| M18 adapter, fuse, cut-off | 20 | 20 |
+| M18 adapter, fuse | 20 | 20 |
 | Shipping | 60 | 60 |
 | LED-wall card | 29 | 29 |
 | Reserve, 30 % | 170 | 137 |
@@ -77,7 +86,7 @@ Tools on top: about EUR 120 (network analyser, used USB oscilloscope, solder pas
 | Step | Spend (est.) | Total | Go on if |
 |---|---|---|---|
 | 1. Temperature log | 105 | 105 | as in the [river test](river-test-2027-01-01.md) |
-| 2. One ceramic plate, network analyser | 110 | 215 | a cut piece rings cleanly near 450 kHz |
+| 2. One ceramic plate, network analyser | 110 | 215 | a cut piece rings cleanly; boards are then tuned to its frequency |
 | 3. Ten bare boards, parts for one, LED-wall card, sender, battery adapter | 200 | 415 | it hears a ping-pong ball at 25 m in a lake, then a dead fish in the river |
 | 4. Parts for the other boards, ceramics, case, pole | 305 | 720 | |
 
