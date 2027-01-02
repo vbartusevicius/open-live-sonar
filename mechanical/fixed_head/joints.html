@@ -1,0 +1,38 @@
+<!doctype html><meta charset="utf-8"><title>Wires and seals at the ceramics</title>
+<style>body{margin:0;background:#fff;width:1500px;font:21px Inter,Helvetica,Arial,sans-serif;color:#1b2733}h1{font-size:34px;margin:26px 34px 4px}p{margin:0 34px 6px;color:#45525e}svg{display:block}text{font-size:20px;fill:#1b2733}.h{font-size:25px;font-weight:700}.s{fill:#45525e;font-size:18px}.l{stroke:#1b2733;stroke-width:1.6;fill:none}</style>
+<h1>How the ceramics are wired and how water stays out</h1><p>Receivers, drawn about 20 times larger. The sender is built the same way on a curved front. Draft, nothing built.</p>
+<svg width="1500" height="960" viewBox="0 0 1500 960">
+<text class="h" x="34" y="40">Upright cut through the front</text>
+<rect x="40" y="60" width="150" height="860" fill="#d6ebf8"/><text x="62" y="490" fill="#2b5d8c">River</text>
+<!-- case wall: pocket and ledge -->
+<path d="M190 60H400V150H240V160H190Z M190 900V870H240V880H400V920H190Z" fill="#59646e"/>
+<path d="M190 160H240V150H400V190H270V195H240V160Z M190 870H240V835H270V840H400V880H240V870Z" fill="#59646e"/>
+<path d="M190 160H240V195H270V240H219V180H190Z M190 870H240V835H270V790H219V850H190Z" fill="#efe3bf" stroke="#b39b4a"/>
+<rect x="190" y="180" width="29" height="670" fill="#8fc7e8" stroke="#3e7ea6"/>
+<rect x="219" y="250" width="100" height="530" fill="#d9c27a" stroke="#8d7a35"/>
+<rect x="219" y="250" width="4" height="530" fill="#8c9197"/><rect x="315" y="250" width="4" height="530" fill="#8c9197"/>
+<rect x="325" y="270" width="60" height="510" fill="#2f2f33"/>
+<path d="M221 262V243H330V225H560" stroke="#b8651b" stroke-width="5" fill="none"/>
+<circle cx="319" cy="764" r="8" fill="#aab2b9" stroke="#333"/><path d="M322 768L345 800H560" stroke="#c22" stroke-width="4" fill="none"/>
+<rect x="400" y="195" width="6" height="645" fill="none"/>
+<g><path class="l" d="M205 300L430 300"/><text x="436" y="307">Epoxy front, 1.45 mm</text>
+<path class="l" d="M270 380L430 380"/><text x="436" y="387">Ceramic, 5 mm, silver on both faces</text>
+<path class="l" d="M360 460L430 460"/><text x="436" y="467">Foam, 3 mm</text>
+<path class="l" d="M250 215L300 120L430 120"/><text x="436" y="112" style="font-weight:700">Ledge and silicone bed</text><text class="s" x="436" y="136">River pressure pushes the front onto it</text>
+<text x="436" y="215">Copper foil on the front silver: ground</text><text class="s" x="436" y="253">soldered before the front is glued on</text>
+<text x="436" y="829">Thin wire on the back silver: signal</text>
+<path class="l" d="M350 900L430 880"/><text x="436" y="887">Printed case, painted inside with epoxy</text></g>
+<text x="436" y="600" class="s">Behind this: dry air and the boards</text>
+<!-- right: rear view of one piece -->
+<text class="h" x="880" y="40">One piece seen from behind, foam off</text>
+<g id="p"></g>
+<text class="h" x="880" y="600">Four barriers against water</text>
+<g id="b"></g>
+</svg>
+<script>
+const g=document.getElementById('p');let o='<rect x="890" y="84" width="560" height="22" fill="#b8651b"/><rect x="890" y="106" width="560" height="270" fill="#9a6b3f"/>';
+for(let i=0;i<8;i++){const x=893+70*i;for(const d of [0,33])o+=`<rect x="${x+d}" y="106" width="27" height="270" fill="#c3c7cb" stroke="#8d7a35"/><circle cx="${x+d+13}" cy="356" r="6" fill="#7d858c" stroke="#333"/>`;o+=`<path d="M${x+13} 356H${x+46}L${x+30} 384V430" stroke="#c22" stroke-width="3.5" fill="none"/>`}
+for(const x of [1000,1340])o+=`<path d="M${x} 90V62" stroke="#333" stroke-width="4"/>`;
+o+='<text x="1020" y="76">2 ground wires to J1</text><rect x="885" y="430" width="570" height="34" fill="#2e7d4f"/><text x="1000" y="454" style="fill:#fff">Board rx8, J1: eight signal wires</text><text class="s" x="890" y="500">Each wire bridges the two halves of one receiver.</text><text class="s" x="890" y="526">One piece has eight receivers and belongs to one board.</text>';g.innerHTML=o;
+document.getElementById('b').innerHTML=[['1','Fronts','glued on a silicone bed, pressed on by the river'],['2','Lid','flat aluminium, 3 mm gasket, 18 screws with stops'],['3','Cables','two glands, and the wire ends sealed with resin'],['4','Case','epoxy coat inside, because prints leak along layers']].map((r,i)=>`<circle cx="906" cy="${646+66*i}" r="19" fill="#2b5d8c"/><text x="900" y="${653+66*i}" style="fill:#fff;font-weight:700">${r[0]}</text><text x="940" y="${642+66*i}" style="font-weight:700">${r[1]}</text><text class="s" x="940" y="${665+66*i}">${r[2]}</text>`).join('');
+</script>

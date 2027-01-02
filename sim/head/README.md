@@ -12,4 +12,6 @@ Status: **simulated only.** Used for the [crosstalk review](../../product/review
 | `... leak` | sender into receivers through the case |
 | `... ghost` | echoes inside the case after the first arrival, with foam or potted |
 
+`build_study.py web` asks how deep the saw must go, `build_study.py ledge` how much of the sender leaks through the ledge that carries the fronts.
+
 Limits: textbook material data, strips endless in the third direction, no cutting faults. Measure a cut piece before trusting the frequency.

@@ -6,9 +6,9 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const LOOK = {
-  tub: ['#3c4650', .75], lid: ['#4a5661', .7], deck: ['#c9ced3', .8], seal: ['#d8432e', .6], screws: ['#c4c8cc', .3, 1], receivers: ['#d9c27a', .45, .35], sender: ['#e08a3c', .45, .35],
+  tub: ['#3c4650', .75], lid: ['#aeb6bd', .42, .85], deck: ['#c9ced3', .8], seal: ['#d8432e', .6], screws: ['#c4c8cc', .3, 1], receivers: ['#d9c27a', .45, .35], sender: ['#e08a3c', .45, .35],
   'receiver-filler': ['#9a6b3f', .95], 'receiver-front': ['#8fc7e8', .15, 0, .38], 'sender-front': ['#8fc7e8', .15, 0, .38], 'receiver-back-foam': ['#2f2f33', 1], 'sender-back-foam': ['#2f2f33', 1],
-  glands: ['#222529', .6], 'network-cable': ['#2f6fd0', .6], 'battery-cable': ['#1c1c1e', .6], fork: ['#59646e', .6], clamp: ['#59646e', .6], pole: ['#b9bec4', .28, 1], 'tilt-bolt': ['#c4c8cc', .3, 1],
+  'soft-bed': ['#e9e3d2', .8], 'test-port': ['#c4c8cc', .3, 1], glands: ['#222529', .6], 'network-cable': ['#2f6fd0', .6], 'battery-cable': ['#1c1c1e', .6], fork: ['#59646e', .6], clamp: ['#59646e', .6], pole: ['#b9bec4', .28, 1], 'tilt-bolt': ['#c4c8cc', .3, 1],
 };
 const PITCH = 31.5, BY = -6, BZ = -17, DECK = 19;
 const boardX = i => -PITCH * 3.5 + PITCH * i;          // board 1..8 from left to right as seen from behind

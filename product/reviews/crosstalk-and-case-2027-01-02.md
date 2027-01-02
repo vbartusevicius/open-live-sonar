@@ -53,7 +53,7 @@ Resting fish at 408 kHz, large head, 10 simulated rivers each: salmon 100 % at 2
 | tx1 J2 | 5 V for all eight receiver boards and the LED-wall card |
 | tx1 J3 | the sender, 72 V in water, 123 V if switched on in air: **do not touch** |
 | tx1 J4 | an extra plug on ribbon 8 |
-| rx8 J1 | 8 receivers: signal and ground wire each, soldered |
+| rx8 J1 | 8 receivers: a signal wire each and two shared ground wires, soldered |
 | rx8 J2 | its own ribbon socket on the LED-wall card |
 | rx8 J3 | 5 V from tx1 |
 | Card, network socket | network cable through gland 2 to the router on the bank |
@@ -61,6 +61,8 @@ Resting fish at 408 kHz, large head, 10 simulated rivers each: salmon 100 % at 2
 The router needs its own 5 V on the bank: a USB charger on the battery adapter, about EUR 5 (est.), was missing in the plan.
 
 ## Case
+
+**Changed the same day:** ledge, gasket, lid, size and wiring are now in [wiring and sealing](wiring-and-sealing-2027-01-02.md).
 
 Drawing in [`mechanical/fixed_head`](../../mechanical/fixed_head/README.md): 278 x 77 x 145 mm, dry, lid with seal. It floats by about 1.2 kg and needs ballast of about 1.5 kg.
 Sender above, receivers below, 10 mm apart. The pole clamps underneath, and a hinge sets the tilt.
