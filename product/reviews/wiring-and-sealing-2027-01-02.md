@@ -75,5 +75,6 @@ Sender sound into the receivers through the new ledge: -44 dB at worst in the ba
 
 - Nobody has sawn these strips yet. The first plate should practise the foil, the saw depth and the wires, and give the frequency.
 - The case stands on its back, turned diagonally, in a 256 mm printer with 3 mm to spare (calculated). On a smaller printer it needs two halves.
+- All four plates are now needed, because each gives two pieces. A fifth plate as a spare costs about EUR 25 (est.).
 - Silicone that smells of vinegar attacks copper. Use a neutral one.
 - Lid, gasket, hand pump and epoxy cost about EUR 50 together (est.), of which about EUR 25 was not in the plan.
