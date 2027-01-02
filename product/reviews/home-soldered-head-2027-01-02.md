@@ -1,6 +1,7 @@
 # Home-soldered head, 2027-01-02: eight small identical boards
 
-Status: **waiting for the owner.** Costs are estimates, nothing was designed in detail, built or ordered (ADR-0005).
+Status: **board drawn and simulated, nothing built or ordered** (ADR-0005). Costs are estimates.
+Drawing, simulation and what is still unchecked: [`hardware/pipeline/rx8`](../../hardware/pipeline/rx8/README.md).
 The owner has a PCB heating table and hot air, finds 0805 parts easy and owns a Milwaukee M18 battery. This changes how the
 [cheaper fixed head](cheap-head-2027-01-01.md) should be built. Detection figures stay as they were.
 
@@ -16,7 +17,7 @@ goes wrong**: a board mistake costs about EUR 60 instead of 190, and the first r
 
 ## The plan: eight boards of eight receivers
 
-One small board, about 31 x 100 mm, carries 8 receivers. Four of them make the small head, eight the large one. Order ten bare boards and a
+One small board, about 31.2 x 100 mm, carries 8 receivers. Four of them make the small head, eight the large one. Order ten bare boards and a
 stencil once; fill **one** board first.
 
 - It fits the LED-wall card: that card has [eight connectors](https://github.com/q3k/chubby75/tree/master/5a-75b), one 16-wire ribbon per board. Each board returns four data wires.
@@ -26,15 +27,15 @@ stencil once; fill **one** board first.
 | Part | Choice | Why |
 |---|---|---|
 | Converter, 2 per board | TI [PCM1865](https://www.lcsc.com/product-detail/C181312.html), from USD 3.64 for 4 receivers, 552 in stock on 2026-12-14 | Legs are visible, so a bad joint can be seen and fixed. The cheaper TLV320ADC5140 (USD 2.78) hides its joints underneath |
-| Preamplifier | OPA1678 in the 8-leg SOIC case | large legs |
+| Amplifiers, 1 chip per 2 receivers | [OPA1679](https://www.lcsc.com/product-detail/C2878631.html), USD 0.51, 4,102 in stock | large legs; every receiver needs two stages, which the simulation showed |
 | Resistors, capacitors | 0805 | as the owner prefers |
-| Coil, 1 per receiver, after the preamplifier | 100 uH with 1.2 nF | small enough for 0805 or 1008; a coil directly at the ceramic would need about 600 uH |
+| Coil, 1 per receiver, between the two stages | 100 uH, size 1210, with 1.2 nF | a good 100 uH coil does not exist in 0805; directly at the ceramic it would need about 600 uH |
 
 The PCM1865 datasheet lists four channels at 192 kHz and passes sound up to 0.454 of the rate, 87 kHz
-([datasheet](https://www.ti.com/lit/ds/symlink/pcm1863.pdf)). Calculated loss: 0.7 dB, the same as before (`sim/concepts/cheap_rx.py`).
-**Place the filter slightly high:** 5 % too low costs 2.3 dB, 5 or 10 % too high only 0.4 dB. Aim for about 460 kHz.
+([datasheet](https://www.ti.com/lit/ds/symlink/pcm1863.pdf)). **Simulated loss: 0.9 dB, up to 1.2 dB with parts 5 % off** (ngspice). With one amplifier per
+receiver, as first planned, it would have been about 3 dB.
 
-Work: about 160 small parts per board (estimate), so about 1,300 for the large head. The factory could still place them if that is too dull.
+Work: 176 resistors and capacitors, 8 coils and 25 chips, diodes and ferrites per board, so about 1,700 parts for the large head. The factory could still place them.
 
 The LED-wall card needs its output chips swapped for two-way ones (20 legs, hot air), a [known change](https://zeromips.org/posts/2022-05-29-5a-75b/).
 
