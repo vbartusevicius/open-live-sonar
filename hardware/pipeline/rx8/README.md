@@ -5,7 +5,7 @@ One board serves eight ceramic elements. Four boards make the small fixed head, 
 ([plan and costs](../../../product/reviews/home-soldered-head-2027-01-02.md)).
 
 ```text
-ceramic -> 220R + clamp -> x16 -> 450 kHz coil filter -> x3 -> switch at 409.6 kHz -> PCM1865 (192 kHz, 4 channels)
+ceramic -> 220R + clamp -> x16 -> 408 kHz coil filter -> x3 -> switch at 361.4 kHz -> PCM1865 (192 kHz, 4 channels)
 ```
 
 | File | What it does |
@@ -21,13 +21,14 @@ The boards in the owner's tool image: `docker compose run --rm -T eda "sh hardwa
 
 | Check | Result |
 |---|---|
-| Echo lost against a perfect receiver | 0.9 dB, up to 1.2 dB with coil and capacitor 5 % off |
-| Gain from ceramic to converter | 27 to 31 times over 432 to 467 kHz; unchanged up to 30 mV at the ceramic |
-| After 5 V from the sender | quiet to 0.1 mV in 157 microseconds, about 12 cm of range |
-| Leak between neighbouring coils (estimate) | -20 dB side by side, so coils are staggered: -37 dB |
+| Echo lost against a perfect receiver | 0.7 dB, up to 0.9 dB with coil and capacitor 5 % off |
+| Gain from ceramic to converter | 27 to 30 times over 390 to 426 kHz; unchanged up to 30 mV at the ceramic |
+| After 5 V from the sender | quiet to 0.1 mV in 120 microseconds, about 9 cm of range |
+| All leaks between receivers | [crosstalk review](../../../product/reviews/crosstalk-and-case-2027-01-02.md) |
+| Leak between neighbouring coils (estimate) | -20 dB side by side, so coils are staggered: -35 dB |
 
 Two things changed against the first plan. **Each receiver needs two amplifiers:** with one, about 3 dB of the echo would be lost in the converter's own noise.
-The switch runs at 24.576 MHz / 60 = 409.6 kHz, not 420 kHz, which keeps noise from the mirror frequency lower.
+The switch runs at 24.576 MHz / 68 = 361.4 kHz, because the cut strips ring near 408 kHz.
 
 ## Rule checks (KiCad 10)
 
@@ -45,5 +46,5 @@ holes from 0.3 mm. The router works with chance: `build.sh` starts again from th
 ## Not checked
 
 - The ceramic is modelled as 200 pF and 3 nV of noise (est.). Measure a cut piece before ordering boards.
-- The converter's noise between 60 and 63 kHz, digital noise on the board, and the real amplifiers.
+- The converter's noise up to 69 kHz, digital noise on the board, and the real amplifiers.
 - The coil (Murata LQH32MN101J23L) was out of stock at LCSC; other shops carry it.

@@ -1,7 +1,7 @@
 """ngspice check of one receiver of the 8-receiver board. Simulated only, nothing was measured.
 
 python3 hardware/pipeline/rx8/rx_chain.py   (needs ngspice; about one minute)
-Ceramic (200 pF) -> clamp -> OPA1679 x16 -> coil filter -> OPA1679 x3 -> switch at 409.6 kHz -> PCM1865 differential input.
+Ceramic (200 pF) -> clamp -> OPA1679 x16 -> coil filter -> OPA1679 x3 -> switch at 361.4 kHz -> PCM1865 differential input.
 """
 import pathlib
 import subprocess
@@ -10,8 +10,8 @@ import tempfile
 import numpy as np
 from scipy.signal import butter, sosfiltfilt
 
-LO = 24.576e6 / 60
-V = dict(rs=220, rb=100e3, rf1=3300, rg1=220, cg1=10e-9, rt=2200, l=100e-6, rl=7, ql=28, c=1.2e-9, rf2=2000, rg2=1000, cg2=10e-9, rlp=1000, clp=680e-12, cac=100e-9, cel=200e-12)
+LO = 24.576e6 / 68
+V = dict(rs=220, rb=100e3, rf1=3300, rg1=220, cg1=10e-9, rt=2200, l=100e-6, rl=7, ql=28, c=1.5e-9, rf2=2000, rg2=1000, cg2=10e-9, rlp=1000, clp=680e-12, cac=100e-9, cel=200e-12)
 ADC_NOISE = 24e-9    # V/sqrt(Hz) at the input with 32 dB of gain, from TI's 90 dB (4.2 Vrms full scale at 0 dB, 20 kHz)
 WATER = 3e-9         # noise of the loaded ceramic itself (est.)
 OPAMP = """.subckt opa o p n
@@ -48,7 +48,7 @@ Cg1 g1 0 {v['cg1']}
 Rt o1 t {v['rt']}
 Lt t lx {v['l']}
 Rl lx vb {v['rl']}
-Rq t vb {2 * np.pi * 450e3 * v['l'] * v['ql']}
+Rq t vb {2 * np.pi * 408e3 * v['l'] * v['ql']}
 Ct t 0 {v['c']}
 X2 o2 t f2 opa
 Rf2 o2 f2 {v['rf2']}
@@ -100,11 +100,11 @@ def gain(f, a=1e-3, **change):
 
 
 def loss(**change):
-    """Signal to noise lost against a perfect receiver that has only the preamplifier's and ceramic's noise; averaged over 427-472 kHz."""
+    """Signal to noise lost against a perfect receiver that has only the preamplifier's and ceramic's noise; averaged over 386-430 kHz."""
     k = lambda r: 4 * 1.38e-23 * 290 * r
     en2 = 4.5e-9 ** 2 + k(V["rs"]) + k(V["rf1"] * V["rg1"] / (V["rf1"] + V["rg1"])) + WATER ** 2
     out = []
-    for f, w in ((432e3, .5), (450e3, 1.), (467e3, .5)):
+    for f, w in ((390e3, .5), (408e3, 1.), (426e3, .5)):
         b = f - LO; g = gain(f, **change); rest = [gain(x, **change) for x in (LO - b, 3 * LO - b, 3 * LO + b)]
         n = en2 * (g * g + sum(r * r for r in rest)) + (ADC_NOISE ** 2 + 2 * (5.5e-9 * 3 * 1.27) ** 2)
         out.append((w, g * g * en2 / n, g, rest[0]))
@@ -112,20 +112,20 @@ def loss(**change):
 
 
 def overload():
-    """The sender's pulse couples 5 V into the ceramic for 1 ms: microseconds until the 15-65 kHz band is quiet (1 mV, then 0.1 mV)."""
-    t, x = transient("Bs e1 0 V=time>50u && time<1050u ? 5*sin(6.2832*450k*time) : 0", 1.8e-3, 0)
-    d = sosfiltfilt(butter(2, (15e3, 65e3), "band", fs=1 / (t[1] - t[0]), output="sos"), x[:, 0] - x[:, 1]); d = d[t < 1.7e-3]; t = t[t < 1.7e-3]
+    """The sender's pulse couples 5 V into the ceramic for 1 ms: microseconds until the 20-75 kHz band is quiet (1 mV, then 0.1 mV)."""
+    t, x = transient("Bs e1 0 V=time>50u && time<1050u ? 5*sin(6.2832*408k*time) : 0", 1.8e-3, 0)
+    d = sosfiltfilt(butter(2, (20e3, 75e3), "band", fs=1 / (t[1] - t[0]), output="sos"), x[:, 0] - x[:, 1]); d = d[t < 1.7e-3]; t = t[t < 1.7e-3]
     return [(t[np.abs(d) > a].max() - 1.05e-3) * 1e6 for a in (1e-3, 1e-4)], x[:, 2].min(), x[:, 2].max()
 
 
 def crosstalk(d, r=1.2e-3):
     """Echo leaking into the next receiver through two open coils d metres apart, side by side. r: effective radius of the 1210 coil (est.)."""
-    z = 2 * np.pi * 450e3 * V["l"]; q = 1 / (z / V["rt"] + 1 / V["ql"]); return 20 * np.log10(r ** 3 / (2 * d ** 3) * q)
+    z = 2 * np.pi * 408e3 * V["l"]; q = 1 / (z / V["rt"] + 1 / V["ql"]); return 20 * np.log10(r ** 3 / (2 * d ** 3) * q)
 
 
 if __name__ == "__main__":
     l, g, im = loss(); print(f"nominal: loses {-l:.2f} dB; gain {g.round(1)}; mirror frequency gain {im.round(1)}", flush=True)
-    for a in (1e-3, 10e-3, 20e-3, 30e-3): print(f"input {a * 1e3:.0f} mV peak: gain {gain(450e3, a):.1f}", flush=True)
+    for a in (1e-3, 10e-3, 20e-3, 30e-3): print(f"input {a * 1e3:.0f} mV peak: gain {gain(408e3, a):.1f}", flush=True)
     for dl in (.95, 1.05):
         for dc in (.95, 1.05): print(f"coil x{dl}, capacitor x{dc}: loses {-loss(l=V['l'] * dl, c=V['c'] * dc)[0]:.2f} dB", flush=True)
     (a, b), lo, hi = overload(); print(f"after a 5 V pulse: {a:.0f} us to 1 mV, {b:.0f} us to 0.1 mV; first amplifier {lo:.1f} to {hi:.1f} V")

@@ -1,0 +1,20 @@
+<!doctype html><meta charset=utf8><style>body{margin:0;background:#fff}text{font-family:Inter,Helvetica,Arial,sans-serif}</style><svg id=s width=1500 height=1130></svg><script>
+const o=[],C={p:'#c02c2c',r:'#7b858f',n:'#2f6fd0',t:'#d9781e',g:'#b8860b'};
+const B=(x,y,w,h,t,sub,f='#f1f4f7')=>{o.push(`<rect x=${x} y=${y} width=${w} height=${h} rx=10 fill="${f}" stroke="#1b2733" stroke-width=1.6 />`);o.push(`<text x=${x+w/2} y=${y+28} font-size=20 font-weight=700 text-anchor=middle fill=#1b2733>${t}</text>`);(sub||[]).forEach((s,i)=>o.push(`<text x=${x+w/2} y=${y+53+22*i} font-size=16 text-anchor=middle fill=#3c4a57>${s}</text>`))};
+const L=(pts,c,w=5)=>o.push(`<polyline points="${pts.map(p=>p.join()).join(' ')}" fill=none stroke="${c}" stroke-width=${w} stroke-linejoin=round />`);
+const T=(x,y,t,c,a='middle')=>{const w=t.length*8.3+12,X=a==='middle'?x-w/2:x;o.push(`<rect x=${X} y=${y-16} width=${w} height=22 fill=#fff rx=4 />`);o.push(`<text x=${X+w/2} y=${y} font-size=15.5 font-weight=600 text-anchor=middle fill="${c}">${t}</text>`)};
+o.push('<text x=28 y=44 font-size=28 font-weight=700 fill=#1b2733>Where every connector goes (large head, 64 receivers)</text>');
+o.push('<rect x=28 y=70 width=1444 height=190 rx=14 fill=#eef6ee stroke=#8fb391 stroke-dasharray="7 5"/><text x=46 y=98 font-size=18 font-weight=700 fill=#3d6b40>On the bank</text>');
+o.push('<rect x=28 y=345 width=1444 height=755 rx=14 fill=#eaf2fa stroke=#7fa3c7 stroke-dasharray="7 5"/><text x=300 y=378 font-size=18 font-weight=700 fill=#2f5f8f>Inside the head, under water</text>');
+L([[250,180],[330,180]],C.p);L([[470,218],[470,300],[250,300],[250,400]],C.p);L([[560,165],[720,165]],C.p);L([[850,218],[850,400]],C.n);L([[980,165],[1150,165]],C.n,4);
+L([[400,470],[640,470]],C.p);L([[250,560],[250,1010],[330,1010]],C.t);L([[400,530],[520,530],[520,642]],C.p);L([[520,640],[1400,640]],C.p);
+for(let i=0;i<8;i++){const x=640+100*i;L([[x+30,640],[x+30,720]],C.p,4);L([[x+60,555],[x+60,720]],C.r,9);L([[x+45,830],[x+45,905]],C.g,4)}
+L([[1400,590],[1440,590],[1440,310],[1455,310]],'none');L([[700,590],[440,590],[440,545],[400,545]],C.r,9);
+B(60,120,190,100,'M18 battery',['15 to 20.5 V']);B(330,120,230,98,'Battery adapter',['3 A fuse, plus a small','USB charger for the router']);B(720,120,260,98,'Travel router',['network in, Wi-Fi out']);B(1150,120,230,98,'Your phone',['makes the picture']);
+B(100,400,300,160,'Board tx1',['J1: battery in','J2: 5 V out, J4: ribbon 8','J3: to the sender'],'#dff0df');B(640,400,790,155,'LED-wall card (Colorlight 5A-75B)',['network socket: to the router, power terminal: 5 V from tx1','eight ribbon sockets, one per receiver board, 16 wires each'],'#dff0df');
+for(let i=0;i<8;i++){const x=640+100*i;B(x,720,90,110,'rx8 · '+(8-i),['J3: 5 V','J2: ribbon','J1: wires'],'#dff0df');o.push(`<text x=${x+60} y=545 font-size=15 font-weight=700 text-anchor=middle fill=#1b2733>J${8-i}</text>`)}
+B(640,905,790,75,'64 receivers',['8 ceramic strips per board: one signal wire and one ground wire each'],'#fbf1d8');B(330,965,230,90,'Sender',['8 ceramic strips in parallel','2 wires, about 72 V in water'],'#fbe3cc');
+T(290,172,'18 V',C.p);T(360,306,'battery cable, 2 wires, gland 1',C.p);T(640,157,'5 V by USB',C.p);T(850,306,'network cable, gland 2',C.n);T(1065,157,'Wi-Fi',C.n);T(520,462,'5 V',C.p);T(960,632,'5 V line to all eight boards',C.p);T(540,584,'ribbon 8, extra plug',C.r);T(250,800,'sender pulse',C.t);
+[['5 V and battery',C.p],['16-wire ribbon',C.r],['network',C.n],['sender',C.t],['receiver wires',C.g]].forEach(([t,c],i)=>{const x=[655,830,1005,1120,1230][i];o.push(`<line x1=${x} y1=1050 x2=${x+34} y2=1050 stroke="${c}" stroke-width=6 /><text x=${x+42} y=1056 font-size=16 fill=#1b2733>${t}</text>`)});
+document.getElementById('s').innerHTML=o.join('').replace(/=(#?[\w.-]+)(?=[ >\/])/g,'="$1"');
+</script>

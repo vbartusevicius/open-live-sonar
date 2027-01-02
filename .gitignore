@@ -1,6 +1,7 @@
 # Build outputs and caches: never commit (ADR-0006)
 build/rx8/
 build/tx1/
+build/head/
 build/dsp/
 build/dsp-app/
 build/dsp-wasm/

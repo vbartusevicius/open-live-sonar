@@ -156,6 +156,7 @@ PARTS = {
     "readypole": (["mini"], [dict(POLE, **f, R=q) for q in (5., 7.5, 10., 15.) for f in (SALMON, SMALL, ASP)], 10),
     "readyfloat": (["mini"], [dict(POLE, **f, R=q, bank=None, shake=10., move=.05) for q in (5., 10.) for f in (SALMON, SMALL, ASP)], 10),
     "scatterpole": (["scatter64"], [dict(POLE, **SMALL, R=q, gain=20) for q in (12., 25., 48.)], 10),
+    "cutstrips": (["0.243/7.8/408/1.071/7"], [dict(POLE, **f, R=q) for q in (25., 48.) for f in (SMALL, SALMON, DRIFTER)], 10),       # large head at the 408 kHz where the cut strips ring
     "customlive": (["scatter64:live"], [BASE[1]], 16),
 }
 

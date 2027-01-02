@@ -30,7 +30,7 @@ def channel(s, j, y):
         f = r(rf, vf, (x, lo), 90); g = r(rg, vg, (fx, lo + 7.62)); cc = c(cg, "10n", (fx, lo + 17.78)); s.wire(u(minus), (fx, u(minus)[1]), (fx, lo), g(1)); s.wire((fx, lo), f(1)); s.wire(f(2), (x + 10.16, lo), (x + 10.16, u(o)[1]), u(o)); s.wire(g(2), cc(1)); gnd(cc(2))
         s.dot((fx, lo), (x + 10.16, u(o)[1])); return (x + 10.16, u(o)[1])
     o1 = amp(71.12, u1, 3, 4, 1, "3.3k", "220", m); rt = r(5, "2.2k", (93.98, o1[1]), 90); s.wire(o1, rt(1)); t = (106.68, o1[1])
-    l = s.add("L", one("L"), "100uH", (106.68, o1[1] + 10.16), 0, FP["L"], lcsc="C113073"); ct = c(2, "1.2n", (116.84, o1[1] + 10.16)); t2 = (116.84, o1[1]); s.wire(rt(2), t, t2); s.wire(t, l(1)); s.wire(t2, ct(1)); s.dot(t, t2)
+    l = s.add("L", one("L"), "100uH", (106.68, o1[1] + 10.16), 0, FP["L"], lcsc="C113073"); ct = c(2, "1.5n", (116.84, o1[1] + 10.16)); t2 = (116.84, o1[1]); s.wire(rt(2), t, t2); s.wire(t, l(1)); s.wire(t2, ct(1)); s.dot(t, t2)
     bot = o1[1] + 17.78; s.wire(l(2), (106.68, bot), (116.84, bot), ct(2)); s.label("VB", (106.68, bot), 270); s.dot((106.68, bot))
     y += 2.54; o2 = amp(139.7, u2, 6, 7, 3, "2k", "1k", t2); sw = s.add("SN74LVC1G3157", one("U", 10), "SN74LVC1G3157", (172.72, o2[1] + 2.54), 0, FP["SW"], lcsc="C10426"); s.wire(o2, sw(4)); s.label("LO", sw(6), 180); gnd(sw(2)); up("+3V3A", sw(5))
     dc = c(8, "100n", (187.96, o2[1] - 12.7)); up("+3V3A", dc(1)); gnd(dc(2))
@@ -40,7 +40,7 @@ def channel(s, j, y):
 
 
 def pair():
-    s = Sheet("pair", "rx8: two receivers"); s.text("Ceramic, clamp, x16, 450 kHz filter, x3, switch at 409.6 kHz, converter", (20, 18)); channel(s, 0, 50.8); channel(s, 1, 165.1)
+    s = Sheet("pair", "rx8: two receivers"); s.text("Ceramic, clamp, x16, 408 kHz filter, x3, switch at 361.4 kHz, converter", (20, 18)); channel(s, 0, 50.8); channel(s, 1, 165.1)
     u = s.add("OPA1679", {p: f"U{n + 1}" for n, p in enumerate(PATHS)}, "OPA1679", (266.7, 60.96), 0, FP["Q"], 5); s.label("+5VA", u(4), 90); s.label("GND", u(11), 270)
     for i, (net, x) in enumerate((("+5VA", 279.4), ("VB", 292.1))): c = s.add("C", {p: f"C{n + 31 + 4 * i}" for n, p in enumerate(PATHS)}, "100n", (x, 60.96), 0, C); s.label(net, c(1), 90); s.label("GND", c(2), 270)
     return s

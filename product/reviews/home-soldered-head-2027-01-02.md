@@ -1,6 +1,7 @@
 # Home-soldered head, 2027-01-02: eight small identical boards
 
 Status: **both boards drawn and simulated, nothing built or ordered** (ADR-0005). Costs are estimates.
+**Newest: [crosstalk, 408 kHz retuning and the case](crosstalk-and-case-2027-01-02.md).** Where figures differ, that file counts.
 Drawings, simulations and what is still unchecked: [receiver board](../../hardware/pipeline/rx8/README.md) and [battery and transmitter board](../../hardware/pipeline/tx1/README.md).
 The owner has a PCB heating table and hot air, finds 0805 parts easy and owns a Milwaukee M18 battery. This changes how the
 [cheaper fixed head](cheap-head-2027-01-01.md) should be built. Detection figures stay as they were.
